@@ -1,4 +1,4 @@
-"""Service rooms, shrine approaches and optical paths for the v21 proposal."""
+"""Service rooms, shrine approaches and optical paths in the Observatory."""
 
 from dataclasses import dataclass
 from itertools import product

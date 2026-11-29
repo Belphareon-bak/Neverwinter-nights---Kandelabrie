@@ -5,7 +5,7 @@ from random import Random
 
 from architecture import BASALT, LIMESTONE, MASONRY
 from art import BRASS, GILT, TRIM, Material, Mesh
-from navrh_v21 import (B, BEAM_HEIGHT as HEIGHT, BLUE_TO_MIX, FEED_RAY, G, IRIS,
+from opticky_plan import (B, BEAM_HEIGHT as HEIGHT, BLUE_TO_MIX, FEED_RAY, G, IRIS,
                        OPTICAL_SLOT, OPTICS, OUTLET, OUTLET_PANEL, PILOT, PILOT_IRIS, PILOT_STAR, R, RED_TO_MIX,
                        RUBBLE, RUBBLE_BLOCKS, SOURCE, SOURCE_LIP, WHITE, WHITE_TO_RUBBLE, BLUE_TO_RUBBLE)
 

@@ -4,7 +4,7 @@ from math import cos, hypot, sin, tau
 
 from architecture import CHECKPOINT_WALLS
 from interiors import YARD_MODELS
-from navrh_v21 import RUBBLE
+from opticky_plan import RUBBLE
 from shrines import footprint as shrine_footprint
 from sunrepair import rubble_origin
 from temple import PLINTH_WIDTH

@@ -1,0 +1,33 @@
+# Mapy Hvězdárny
+
+[Přehled dungeonu](../README.md) · [Půdorys dungeonu](#půdorys-dungeonu) · [Přístup z Kandelábrie I](#přístup-z-kandelábrie-i) · [Pracovna správkyně](#pracovna-správkyně)
+
+Mapy obsahují místa zápisů a skryté odbočky. Na půdorysech jedno pole odpovídá jedné dlaždici Aurora o rozměru 10 × 10 m. Orientaci ukazuje legenda každého obrázku.
+
+## Půdorys dungeonu
+
+Nástup po trase **1 → 2** vede z tábora přes Výstupovou římsu do vstupní síně Dílen. Zkušebna má do Chodeb clon spojku **3**, horní dílna k Archivu samostatnou spojku **4**. Kopule je mezi dolním a horním okruhem. Brány **6** a **10** vyžadují seřízení. **S1** značí skálu do pracovny, **S2** dveře z pracovny na Ochozy a dvojice **R1** přístup do Světelného servisu. **B1–B9** jsou knihy v pořadí legendy na mapě.
+
+Půdorys zobrazuje tábor samostatného vydání. V Kandelábrii tábor navazuje na Rozsedlinu přes lávku. Vnitřní trasy dungeonu a místa knih B2–B9 platí pro obě sestavy.
+
+[![Půdorys jedenácti oblastí, přechody a devět knih](pudorys-knih-hvezdarny.png)](pudorys-knih-hvezdarny.png)
+
+## Přístup z Kandelábrie I
+
+Sněhové Sedlo leží v atlasu jihovýchodně od Sněhového Údolí. Z **horního nástupu** vede stezka přes přechod **3** do Údolí, potom přes **4** na sever do Rozsedliny a přes **5** k lávce před táborem. Modré značky **1–2** označují původní dolní přechody. Těm ještě chybí schůdné napojení na horní stezku. Celý dungeon je na této mapě otočený podle jeho napojení na svět Kandelábrie. [Návod k napojení](../napojeni/README.md)
+
+[![Horská stezka v atlasu Kandelábrie a osmnáct přechodů](pudorys-hvezdne-hory.png)](pudorys-hvezdne-hory.png)
+
+## Pracovna správkyně
+
+Vlevo je celý průchod od římsy po Visuté ochozy. Zvětšený výřez ukazuje předsíň, dva pásy pastí, dveře a jejich plynovou past, pracovní stůl se zápisem a klíčem i sejf v mapovém archivu. Orientace výřezu odpovídá atlasu Kandelábrie. [Mechanismy pracovny a sejfu](../pruvodce.md#odbočky-a-odměny)
+
+[![Detail pracovny s popisky, pastmi, stolem a sejfem](pudorys-pracovny.png)](pudorys-pracovny.png)
+
+## Obnovení půdorysu dungeonu
+
+Generátor používá půdorysy ze zdrojů stavby a kontroluje prahy a místa knih ve skutečném samostatném modulu. K exportu použij Python, ReportLab, písmo DejaVu Sans a pro PNG také `pdftoppm`. Ze složky dungeonu spusť následující příkaz. [Generátor mapy](../zdroje/mapa_hvezdarny.py)
+
+```bash
+python3 zdroje/mapa_hvezdarny.py "moduly/Hvezdarna druheho nebe.mod" podklady/pudorys-knih-hvezdarny.png
+```

@@ -1,25 +1,42 @@
 # Hvězdná hora v Kandelábrii I
 
-Napojení přidá Hvězdárnu s jedenácti oblastmi a horský výstup. Horní stezka vede ze Sněhového Sedla přes Sněhové Údolí, Rozsedlinu pod ledopádem a Horský tábor. V Rozsedlině jsou mraziví obři, obři Mrakové a prastaří vzdušní elementálové. Bílý drak žije na odbočce. U ohně v táboře funguje běžný odpočinek i pečení masa podle pravidel Kandelábrie. Nová výprava se připraví po úplném odchodu z Hvězdárny přes tábor do Rozsedliny a začne dalším příchodem do tábora. [Mapa napojení](../podklady/pudorys-hvezdne-hory.png)
-
-Z původních dolních nástupů v Sedle a Údolí zatím na horní stezku chybí schůdný svah. Průchod je ověřený od horního nástupu. Samostatná Hvězdárna začíná přímo v táboře. [Samostatný export](../moduly/README.md)
+Napojení přidává Hvězdárnu s jedenácti oblastmi a výstup Rozsedlinou pod ledopádem. Zachovává původní místo nástupu do Kandelábrie I. Horní stezka je ověřená od horního nástupu. Z původních dolních příchodů v Sedle a Údolí na ni ještě chybí schůdný svah. [Mapa přístupu a popisky](../podklady/README.md#přístup-z-kandelábrie-i)
 
 ## Potřebné soubory
 
-- **Neverwinter Nights: Enhanced Edition** a základní `Kandelabrie201126.mod` s otiskem SHA-256 `c9eea0f0f8d5bbb5205c7787a9ce2aea5741d1cf7ffe8367503f374f64da1b66`. Skript pracuje s touto konkrétní sestavou.
-- **20 původních balíků HAK Kandelábrie I včetně CEP 2** a `kand_002.tlk`. Přesné názvy a pořadí načítání uvádí [soupis vydání](obsah.json).
-- **Čtyři balíky Hvězdné hory** v ZIPu vydání. Jmenují se `kxh_hvezdna_hora.hak`, `kxh_hora_spoje.hak`, `kxh_hora_rimsy.hak` a `kxh_vez_v1.hak`. [Vydání Hvězdné hory](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/hvezdarna-slunovrat)
-- **Původní databáze Kandelábrie** pro plné chování jejích serverových funkcí. Lokální kopie bez ní při startu hlásí chybějící tabulky původních systémů, například `module_variables`, `characters_variables` a `IBS_PRICE`. Pro hraní samotné Hvězdárny je k dispozici [samostatný export](../moduly/README.md).
+| Soubor nebo sada | Použití |
+| --- | --- |
+| **Neverwinter Nights: Enhanced Edition** | Spuštění modulu |
+| **`Kandelabrie201126.mod`** | Původní vstup pro sestavení. SHA-256 `c9eea0f0f8d5bbb5205c7787a9ce2aea5741d1cf7ffe8367503f374f64da1b66` |
+| **20 původních HAKů** | Pět souborů Kandelábrie I a patnáct souborů Community Expansion Packu 2 |
+| **Čtyři HAKy Hvězdné hory** | Součást ZIPu napojení. Obsahují prostředky dungeonu, horský terén a návaznosti. |
+| **`kand_002.tlk`** | Původní česká textová tabulka Kandelábrie |
+| **Původní databáze Kandelábrie** | Plné chování serverových funkcí. Čistá lokální instalace bez ní při startu hlásí chybějící tabulky, například `module_variables` a `IBS_PRICE`. |
+
+[Stáhnout napojení a čtyři přiložené HAKy](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/latest/download/napojeni-hvezdna-hora.zip) · [Strojový soupis závislostí a kontrolních součtů](obsah.json)
+
+## HAKy a CEP 2
+
+Pořadí uvnitř modulu je dané. Při běžné instalaci stačí mít všechny soubory uvedených názvů ve složce `hak/`. Následující skupiny jdou v pořadí z modulu.
+
+| Pořadí | Sada | Soubory |
+| --- | --- | --- |
+| 1–4 | Hvězdná hora z vydání | `kxh_hvezdna_hora.hak`, `kxh_hora_spoje.hak`, `kxh_hora_rimsy.hak`, `kxh_vez_v1.hak` |
+| 5–8 | Kandelábrie I | `kand_patch_1_71.hak`, `kandelabrie_pl.hak`, `kand_horses01.hak`, `kandelabrie_tl.hak` |
+| 9–10 | CEP 2 · hlavní tabulky | `cep2da.hak`, `cep2_top_v21.hak` |
+| 11–16 | CEP 2 · doplňky | `cep2_add_phenos5.hak`, `cep2_add_phenos4.hak`, `cep2_add_phenos3.hak`, `cep2_add_phenos2.hak`, `cep2_add_phenos1.hak`, `cep2_add_sb_v1.hak` |
+| 17–23 | CEP 2 · jádro | `cep2_core6.hak`, `cep2_core5.hak`, `cep2_core4.hak`, `cep2_core3.hak`, `cep2_core2.hak`, `cep2_core1.hak`, `cep2_core0.hak` |
+| 24 | Kandelábrie I | `kandelabrie12.hak` |
 
 ## Sestavení a instalace
 
-1. Rozbal ZIP a ve stejné složce spusť Python 3.10 nebo novější.
+1. Rozbal ZIP. Ve složce s jeho obsahem spusť pomocí Pythonu 3.10 nebo novějšího sestavení z odpovídající místní kopie Kandelábrie.
 
    ```bash
    python3 sestav_k1.py "/cesta/ke/Kandelabrie201126.mod"
    ```
 
-2. Výsledný soubor `Kandelabrie - Hvezdna hora.mod` vlož do `modules`, všechny požadované HAKy do `hak` a `kand_002.tlk` do `tlk`.
-3. Založ novou hru přes **New → Local → Kandelábrie · Hvězdná hora**. Hra začíná na původním výchozím místě Kandelábrie.
+2. Výsledný **`Kandelabrie - Hvezdna hora.mod`** vlož do `modules/`, všechny HAKy do `hak/` a `kand_002.tlk` do `tlk/` aktivního profilu.
+3. Založ novou hru přes **New → Local → Kandelábrie · Hvězdná hora**.
 
-Skript sestaví plný modul z tvé kopie Kandelábrie a zkontroluje otisk výsledku. Archiv úprav obsahuje změněné a doplněné zdroje Aurora, včetně skriptů pro přístup a obnovu výpravy. [Sestavovací skript](sestav_k1.py)
+Sestavovač ověří kontrolní součet vstupu, archivu úprav a výsledku. Balíček obsahuje úpravy Hvězdné hory a čtyři vlastní HAKy. Původní modul, serverové HAKy, TLK a databázi poskytuje místní instalace Kandelábrie. [Sestavovací skript](sestav_k1.py) · [Skripty napojení](skripty/) · [Samostatná Hvězdárna](../moduly/README.md)

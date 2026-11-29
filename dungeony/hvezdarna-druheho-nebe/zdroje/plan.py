@@ -1,7 +1,7 @@
 """North-up Toolset grid for the main observatory route."""
 
 from dataclasses import dataclass
-from navrh_v21 import (ACCESS_TURN, HALL_ACCESS, HALL_PREVIEW, R1_APPROACH, R1_FRAME, R1_SAFE_RETURN,
+from opticky_plan import (ACCESS_TURN, HALL_ACCESS, HALL_PREVIEW, R1_APPROACH, R1_FRAME, R1_SAFE_RETURN,
                        REPAIR_PASSAGES, SERVICE_PREVIEW, SERVICE_ROOMS, SERVICE_WALK, SHRINES,
                        check_ray_paths)
 

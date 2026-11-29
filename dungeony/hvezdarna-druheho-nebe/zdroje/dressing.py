@@ -6,7 +6,7 @@ from aurora import bite, flt, integer
 from furnishings import SCENERY as ROOM_FURNISHINGS
 from interiors import YARD_MODELS
 from lightart import SCENERY as LINK_SCENERY
-from navrh_v21 import HALL_ACCESS, HALL_PREVIEW
+from opticky_plan import HALL_ACCESS, HALL_PREVIEW
 from plan import (ENTRY_X, GATE_CLERK, GATE_EAST_BAY, GATE_WEST_BAY, RIM_ENTRY_X,
                   STORM_WICKTABLE, TEMPLE_ORIGIN, WING_POST, WORK_STATIONS)
 from workart import SCENERY as SHOP_FURNISHINGS

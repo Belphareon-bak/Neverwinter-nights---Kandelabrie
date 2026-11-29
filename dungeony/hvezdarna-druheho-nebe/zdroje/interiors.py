@@ -6,7 +6,7 @@ from struct import pack
 from architecture import BASALT, LIMESTONE, MASONRY, PALE, SLATE, SNOW, surface
 from art import BRASS, CROWN, TRIM, Material, Mesh, arch, star
 from flights import as_tile, parapet
-from navrh_v21 import ACCESS_DOOR, BEAM_HEIGHT, BREACH, OPTICAL_SLOT, R1_FRAME, R1_WIDTH, SLOT_WIDTH
+from opticky_plan import ACCESS_DOOR, BEAM_HEIGHT, BREACH, OPTICAL_SLOT, R1_FRAME, R1_WIDTH, SLOT_WIDTH
 from plan import (DIRECTIONS, ENTRY_X, JOINS, THRESHOLD_INSET, TILE,
                   WORK_BRIDGE_LANDING, WORK_SHELF, WORK_YARD_WALLS, ZONES)
 

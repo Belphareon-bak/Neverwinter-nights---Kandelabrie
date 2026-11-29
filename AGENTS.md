@@ -1,12 +1,12 @@
-# Pravidla worldbuildingu pro Kandelábrii
+# Pravidla pro stavbu světa v NWN:EE
 
-Platí pro návrh a stavbu světa, dungeonů a lokací Kandelábrie v NWN:EE. Rozsah práce vždy určuje aktuální zadání. U existujícího modulu si před zásahem projdi jeho návrh, půdorys a sestavu, kterou uživatel skutečně hraje.
+Platí pro návrh a stavbu světů, dungeonů a lokací v NWN:EE. Rozsah práce vždy určuje aktuální zadání. U existujícího modulu si před zásahem projdi jeho návrh, půdorys a sestavu, kterou uživatel skutečně hraje.
 
 ## 1. Začni tím, k čemu místo sloužilo
 
 - Ujasni si, kdo nebo co místo utvářelo, jak se používalo, co se změnilo a proč sem družina přichází právě teď. Pro každou oblast pojmenuj její úlohu ve světě a to, co se tu hráč dozví nebo udělá.
 - Vyprávěj hlavně uspořádáním prostoru a stopami po jeho užívání. V dílně patří nástroje k rozdělané práci, u hlídky označení směny a na bezpečné straně clony místo pro obsluhu. Zápisy doplňují souvislosti, které hráč z prostoru sám nevyčte.
-- Zasaď příběh do reálií Kandelábrie a Forgotten Realms. Rozliš doložené lore, vlastní příběh a pracovní předpoklady. Dokud chybí serverový modul, ber mapu K2 a vzpomínky na obsazení lokací jako podklady pro návrh. Skutečné napojení a možné tematické překryvy ověř po získání K1.
+- Zasaď příběh do reálií světa, pro který modul vzniká. Rozliš doložené reálie, vlastní příběh a pracovní předpoklady. U rozšíření existujícího světa ověř napojení a možné překryvy v cílovém modulu.
 
 ## 2. Postav nejdřív trasu a měřítko
 
@@ -58,4 +58,4 @@ Při podrobné obchůzce zkontroluj obě strany cesty zhruba po patnácti metrec
 
 Skrytý průchod zkontroluj cestou od předchozího veřejného orientačního bodu. V zakrytém stavu projdi hlavní cestu a podívej se zpět. Pak pěšky dojdi až k místu odhalení, použij herní mechanismus a projdi prahem tam i zpět. Na obou stranách si ověř souvislou stěnu nebo skálu před otevřením a průchozí terén po něm. K takové zkoušce patří i návrat po obnově výpravy.
 
-Příkladem odlišení stanovišť, návaznosti tras a postupného doplnění architektury a vybavení je Hvězdárna druhého nebe. [Záběry z NWN:EE](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/blob/bda148fb6ce3cbb17c287f4e95fddf2767fdc6a8/dungeony/hvezdarna-druheho-nebe/podklady/nahledy.jpg)
+Příklad návaznosti lokací, dvou okruhů a skrytých odboček ukazuje půdorys Hvězdárny druhého nebe. [Půdorysy a popisky](dungeony/hvezdarna-druheho-nebe/podklady/README.md)
