@@ -153,6 +153,7 @@ void HVD_Travel(object player, object passage)
     HVD_Jump(player, target);
 }
 
+
 void HVD_RefreshThresholds(string flag = "")
 {
     object module = HVD_Module();
@@ -161,39 +162,18 @@ void HVD_RefreshThresholds(string flag = "")
     while (GetIsObjectValid(marker))
     {
         string required = GetLocalString(marker, "required");
-        if (required != "" && (flag == "" || required == flag))
+        string view = GetLocalString(marker, "view");
+        if (required != "" && view != "" && (flag == "" || required == flag))
         {
             int open = GetLocalInt(module, required);
-            object sill = GetLocalObject(marker, "hvd_sill");
-            if (open && !GetIsObjectValid(sill))
-            {
-                sill = CreateObject(OBJECT_TYPE_PLACEABLE, GetLocalString(marker, "resource"), GetLocation(marker));
-                SetLocalObject(marker, "hvd_sill", sill);
-                if (GetIsObjectValid(sill) && GetLocalInt(marker, "secret"))
-                {
-                    SetName(sill, GetName(marker));
-                    SetLocalString(sill, "action", "service_cross");
-                    SetLocalString(sill, "target", GetLocalString(marker, "target"));
-                    SetLocalString(sill, "require", required);
-                    SetLocalInt(sill, "minimum_level", GetLocalInt(marker, "minimum_level"));
-                    SetLocalInt(sill, "hidden_route", TRUE);
-                }
-            }
-            if (!open && GetIsObjectValid(sill))
-            {
-                DestroyObject(sill);
-                DeleteLocalObject(marker, "hvd_sill");
-            }
-            string view = GetLocalString(marker, "view");
             object continuation = GetLocalObject(marker, "hvd_view");
-            if (open && view != "" && !GetIsObjectValid(continuation))
+            if (open && !GetIsObjectValid(continuation))
                 SetLocalObject(marker, "hvd_view", CreateObject(OBJECT_TYPE_PLACEABLE, view, GetLocation(marker)));
             if (!open && GetIsObjectValid(continuation))
             {
                 DestroyObject(continuation);
                 DeleteLocalObject(marker, "hvd_view");
             }
-            SetMapPinEnabled(marker, open);
         }
         marker = GetObjectByTag("hvd_route", ++index);
     }
@@ -228,13 +208,17 @@ string HVD_RomanMark(int mark)
 {
     if (mark == 1) return "I";
     if (mark == 2) return "II";
-    return "III";
+    if (mark == 3) return "III";
+    if (mark == 4) return "IV";
+    return "V";
 }
 
-string HVD_OpticsReading()
+int KXH_RollOptics()
 {
-    return "Západní clona " + HVD_RomanMark(HVD_OpticMark(1)) +
-           ", východní clona " + HVD_RomanMark(HVD_OpticMark(2)) + ".";
+    int west = Random(5) + 1;
+    int east = Random(4) + 1;
+    if (east >= west) ++east;
+    return west * 10 + east;
 }
 
 void HVD_TurnOptics()
@@ -245,8 +229,8 @@ void HVD_TurnOptics()
     float heading = IntToFloat((west + 1 - HVD_OpticMark(1)) * 17 +
                                (east + 1 - HVD_OpticMark(2)) * 9);
     HVD_PlacePart("hvd_tube", "hvd_tube", "hvd_refractor", heading);
-    HVD_PlacePart("hvd_needle_w", "hvd_needle", "hvd_dial_w", IntToFloat(west * 120));
-    HVD_PlacePart("hvd_needle_e", "hvd_needle", "hvd_dial_e", IntToFloat(east * 120));
+    HVD_PlacePart("hvd_needle_w", "hvd_needle", "hvd_dial_w", IntToFloat(west * 72));
+    HVD_PlacePart("hvd_needle_e", "hvd_needle", "hvd_dial_e", IntToFloat(east * 72));
 }
 
 void HVD_Reveal(string marker)
@@ -372,39 +356,7 @@ void HVD_ResetOpticalDoors()
     HVD_PlacePart("hvd_gate_cover","hvd_gateblind","hvd_final_gate",0.0);
 }
 
-int HVD_HallBranch()
-{
-    return GetLocalInt(HVD_Module(), "hvd_hall_branch");
-}
-
-void HVD_UpdateHallLights()
-{
-    int branch = HVD_HallBranch();
-    int index = 1;
-    string anchor = "hvd_hall_eye1";
-    object eye = GetWaypointByTag(anchor);
-    while (GetIsObjectValid(eye))
-    {
-        string resource = GetLocalInt(eye, "branch") == branch ? "hvd_ray_cut" : "hvd_ray_ready";
-        HVD_PlacePart("hvd_hall_light"+IntToString(index),resource,anchor,0.0);
-        anchor = "hvd_hall_eye"+IntToString(++index);
-        eye = GetWaypointByTag(anchor);
-    }
-}
-
-void HVD_RefreshHallPanel()
-{
-    int branch = HVD_HallBranch();
-    int part;
-    for (part = 1; part <= 3; ++part)
-    {
-        string index = IntToString(part);
-        if (part == branch) HVD_PlacePart("hvd_led"+index,"hvd_panel_lit","hvd_hall_led"+index,0.0);
-        else HVD_Extinguish("hvd_led"+index);
-    }
-    if (branch) HVD_PlacePart("hvd_hall_sink", "hvd_sinkglow", "hvd_hall_sink_home", 0.0);
-    else HVD_Extinguish("hvd_hall_sink");
-}
+#include "kxh_hall"
 
 int HVD_Digit(int code, int slot)
 {
@@ -466,36 +418,7 @@ string HVD_FilterName(int index)
     return "Slunce";
 }
 
-string HVD_Clue(int kind)
-{
-    object module = HVD_Module();
-    int signs = GetLocalInt(module, "hvd_order");
-    int filters = GetLocalInt(module, "hvd_lens_order");
-    int west = HVD_Digit(signs, 1);
-    int shutter = HVD_ShutterSign(signs);
-    if (kind == 1)
-    {
-        int low = west;
-        int high = shutter;
-        if (low > high)
-        {
-            low = shutter;
-            high = west;
-        }
-        return "Z dvojice " + HVD_Sign(low) + " a " + HVD_Sign(high) +
-            " šla jedna raznice do závory a druhá do jednoho z krajních sloupů. "
-            + "Pečeť se znakem " + HVD_Sign(shutter) + " nesmí pod clonu se znakem " +
-            HVD_FilterName(HVD_Digit(filters,1)) + ". Při poslední zkoušce by jí začalo měknout plnivo.";
-    }
-    string center = HVD_Sign(HVD_Digit(signs, 2));
-    if (kind == 2)
-        return "Vedle sebe svítily značky " + center + " a " + HVD_Sign(HVD_Digit(signs, 3)) +
-            ". Značka " + center + " byla západněji a nad její raznicí svítila clona se znakem " +
-            HVD_FilterName(HVD_Digit(filters, 2)) + ".";
-    string outer = HVD_FilterName(HVD_Digit(filters, 1));
-    return "Na skle se znakem " + outer + " zůstal otisk jedné ze dvou raznic uvedených v rozpisu z noclehu. "
-        + "Tenhle filtr byl západněji než sklo se znakem " + HVD_FilterName(HVD_Digit(filters, 3)) + ".";
-}
+#include "kxh_book_clues"
 
 string HVD_TestGuide()
 {
@@ -528,18 +451,19 @@ void HVD_PlaceBooks()
         string resource = GetLocalString(spot, "find");
         object previous = GetLocalObject(HVD_Module(), resource);
         if (GetIsObjectValid(previous)) DestroyObject(previous);
-        object book = CreateObject(OBJECT_TYPE_ITEM, resource, GetLocation(spot));
+        string tag = GetLocalString(spot, "find_in");
+        object container = tag == "" ? OBJECT_INVALID : GetObjectByTag(tag);
+        object book = GetIsObjectValid(container) ? CreateItemOnObject(resource, container)
+            : CreateObject(OBJECT_TYPE_ITEM, resource, GetLocation(spot));
         if (GetIsObjectValid(book))
         {
             SetLocalObject(HVD_Module(), resource, book);
             SetLocalInt(book, "hvd_run", HVD_Run());
-            if (resource == "hvd_book_dome")
-                SetDescription(book, GetDescription(book) + "\n\nPřepis měření pro tuto výpravu\n" + HVD_OpticsReading());
             int clue = GetLocalInt(spot, "clue");
             if (clue)
             {
                 SetLocalInt(book, "hvd_clue", clue);
-                SetDescription(book, GetDescription(book) + "\n\nZápis z poslední služby\n" + HVD_Clue(clue));
+                SetDescription(book, KXH_BookClue(GetDescription(book), clue));
             }
         }
         spot = GetObjectByTag("hvd_find", ++index);
@@ -573,7 +497,7 @@ void HVD_ClearTokens(object player)
             int sign = StringToInt(GetSubString(resource, 8, 1));
             if (!HVD_ValidSeal(item, sign)) DestroyObject(item);
         }
-        if ((resource == "hvd_mirror" || resource == "hvd_workkey" || resource == HVD_ITHREN_KEY ||
+        if ((resource == "hvd_mirror" || resource == HVD_ITHREN_KEY ||
              GetStringLeft(resource, 9) == "hvd_book_") &&
             GetLocalInt(item, "hvd_run") != HVD_Run()) DestroyObject(item);
         item = next;
@@ -745,11 +669,6 @@ void HVD_Recap(object player)
 {
     object module = HVD_Module();
     int step;
-    for (step = 1; step <= 3; ++step)
-    {
-        if (GetLocalInt(module, "hvd_clue" + IntToString(step)))
-            SendMessageToPC(player, HVD_Clue(step));
-    }
     for (step = 1; step <= 4; ++step)
     {
         if (GetLocalInt(module, "hvd_earned" + IntToString(step)) && !GetIsObjectValid(HVD_ActiveSeal(step)))
@@ -977,8 +896,8 @@ void HVD_NewRun()
     int previous = GetCampaignInt("hvezdarna_nebe", "last_order");
     int order = HVD_Order(previous);
     int previousOptics = GetCampaignInt("hvezdarna_nebe", "last_optics_pair");
-    int optics = HVD_LensOrder() / 10;
-    while (optics == previousOptics) optics = HVD_LensOrder() / 10;
+    int optics = KXH_RollOptics();
+    while (optics == previousOptics) optics = KXH_RollOptics();
     int run = GetCampaignInt("hvezdarna_nebe", "last_run") + 1;
     SetCampaignInt("hvezdarna_nebe", "last_order", order);
     SetCampaignInt("hvezdarna_nebe", "last_optics_pair", optics);
@@ -1000,7 +919,6 @@ void HVD_NewRun()
     DeleteLocalInt(module, "hvd_gate_open");
     DeleteLocalInt(module, "hvd_secret_rim");
     DeleteLocalInt(module, "hvd_secret_exit");
-    DeleteLocalInt(module, "hvd_hall_branch");
     DeleteLocalInt(module, "hvd_lab_trial");
     DeleteLocalInt(module, "hvd_chest_off");
     DeleteLocalInt(module, "hvd_notes");
@@ -1025,8 +943,7 @@ void HVD_NewRun()
     HVD_Extinguish("hvd_beyond_gate");
     HVD_Extinguish("hvd_socket_mirror");
     HVD_Extinguish("hvd_lab_light");
-    HVD_UpdateHallLights();
-    HVD_RefreshHallPanel();
+    KXH_HallReset();
     HVD_ResetGate();
     HVD_TurnOptics();
     HVD_ResetOpticalDoors();

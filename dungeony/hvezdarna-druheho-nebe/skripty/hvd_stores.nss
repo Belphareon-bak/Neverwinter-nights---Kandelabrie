@@ -38,7 +38,9 @@ void HVD_FillStores(int run)
     HVD_Stock(supply, "hvd_shield");
     HVD_Stock(supply, "hvd_heal", 5);
 
-    HVD_Stock(GetObjectByTag("hvd_keycase"), "hvd_workkey");
+
+    object desk = GetObjectByTag("kxh_study_desk");
+    if (!GetIsObjectValid(GetItemPossessedBy(desk, "hvd_workkey"))) HVD_Stock(desk, "hvd_workkey");
     HVD_Stock(GetObjectByTag("hvd_mirror_case"), "hvd_mirror");
 
     object workshop = GetObjectByTag("hvd_work_cache");
@@ -66,15 +68,14 @@ void HVD_FillStores(int run)
 void HVD_ResetStores()
 {
     HVD_ClearStock("hvd_supply");
-    HVD_ClearStock("hvd_keycase");
     HVD_ClearStock("hvd_mirror_case");
-    HVD_ClearStock("hvd_work_cache", TRUE);
+    HVD_ClearStock("hvd_work_cache");
     HVD_ClearStock("hvd_guard_cache");
     int category;
     for (category = 1; category <= HVD_REWARD_CATEGORIES; ++category)
         HVD_ClearStock("hvd_reward_" + IntToString(category), TRUE);
     HVD_ClearStock("hvd_walk_cache");
-    HVD_ClearStock("hvd_study_cache");
+    HVD_ClearStock("hvd_study_cache", TRUE);
     HVD_ClearStock("hvd_test_case");
     DelayCommand(0.15, HVD_FillStores(HVD_Run()));
 }

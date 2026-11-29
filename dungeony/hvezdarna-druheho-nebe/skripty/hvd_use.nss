@@ -8,11 +8,6 @@ void main()
     if (!HVD_IsPlayer(player)) return;
     string operation = GetLocalString(target, "action");
 
-    if (operation == "service_cross")
-    {
-        if (GetDistanceBetween(player, target) <= 3.3) HVD_Travel(player, target);
-        return;
-    }
     if (operation == "study_latch" || operation == "study_anchor" ||
         operation == "rim_latch" || operation == "walk_latch")
     {
@@ -63,11 +58,6 @@ void main()
         HVD_Optics(player);
         return;
     }
-    if (operation == "chime")
-    {
-        HVD_Chime(player, target);
-        return;
-    }
     if (operation == "rest")
     {
         HVD_Rest(player);
@@ -114,6 +104,11 @@ void main()
         HVD_TestOptics(player);
         return;
     }
+    if (operation == "hall_status")
+    {
+        KXH_HallStatus(player);
+        return;
+    }
     if (operation == "hall_switch")
     {
         HVD_HallSwitch(player, GetLocalInt(target,"control"));
@@ -135,29 +130,5 @@ void main()
         }
         else SendMessageToPC(player,"Západku seřiď se zneškodňováním pastí 15 nebo podle sešitu ze zkušebního stolu v dolní dílně.");
         return;
-    }
-    if (operation == "reset")
-    {
-        object member = GetFirstPC();
-        object camp = GetWaypointByTag("hvd_start");
-        while (GetIsObjectValid(member))
-        {
-            if (!GetIsDM(member) && (!HVD_PlayerIn(member, GetArea(camp)) || GetDistanceBetween(member, camp) > 17.0))
-            {
-                SendMessageToPC(player, "Před novou výpravou se všichni sejděte v noclehu.");
-                return;
-            }
-            member = GetNextPC();
-        }
-        if (!GetLocalInt(player, "hvd_asked_reset"))
-        {
-            SetLocalInt(player, "hvd_asked_reset", TRUE);
-            DelayCommand(10.0, DeleteLocalInt(player, "hvd_asked_reset"));
-            SendMessageToPC(player, "Dalším použitím ukončíš tuto výpravu a otevřeš novou.");
-            return;
-        }
-        DeleteLocalInt(player, "hvd_asked_reset");
-        HVD_NewRun();
-        HVD_AreaMessage(GetArea(player), "Hvězdárna připravila novou výpravu. Přečtěte si rozpis hlídky.");
     }
 }

@@ -1,0 +1,230 @@
+"""Mechanisms and books for the integrated Observatory areas."""
+
+from itertools import permutations
+from math import cos, sin, pi, tau
+import re
+import unicodedata
+
+from art import BLUE, BRASS, DARK, GILT, STONE, TRIM, Mesh
+from aurora import TYPE, bite, dword, integer, loc, ref, string
+from module_io import append, edit, put, table, table_data
+from plan import ZONES
+from pracovna import erase
+from workart import LAB_MIRROR, LAB_SCREEN, LAB_SOURCE, PALE, RAY_AMBER, RAY_BLUE
+from world import Area, variables
+
+LEVER_POSITIONS = (
+    ("Paprsková chodba", 45.45, 17.36, 0),
+    ("Stará filtrovna", 52.61, 36.51, 270),
+    ("Archiv", 25.28, 47.71, 0),
+)
+OPTICS_PAIRS = tuple(permutations(range(1, 6), 2))
+BOOKS = (
+    ("camp", (6, 2, 7)),
+    ("halls", (19, 2, 6)),
+    ("return", (29, 4, 8)),
+    ("optic", (10, 5, 2)),
+    ("dome", (13, 1, 3)),
+    ("steps", (21, 2, 9)),
+    ("gate", (34, 1, 4)),
+    ("study", (25, 1, 5)),
+    ("top", (17, 4, 1)),
+)
+SAFE_INSCRIPTION = (
+    "Na mosazné liště jsou iniciály S. V. a několik řádků.\n\n"
+    "Můj deník z Kopule začíná slovy Za druhé noci měření. "
+    "Od těch slov se počítá. První číslo dojde ke slovu, druhé k písmenu v něm "
+    "a poslední mu najde místo v hesle.\n\nS. V."
+)
+
+
+def five_mark_console():
+    mesh = Mesh()
+    mesh.disc(DARK, (0, 0, 0), (0, 0, .18), .77, sides=10)
+    mesh.tube(STONE, (0, 0, .18), (0, 0, .94), .47, .37, sides=10)
+    mesh.disc(TRIM, (0, 0, .92), (0, 0, 1.10), .64)
+    mesh.tube(BRASS, (0, 0, 1.11), (0, 0, 1.26), .58, .45, sides=18)
+    mesh.ring(GILT, .49, .048, 1.27)
+    mesh.disc(DARK, (0, 0, 1.258), (0, 0, 1.274), .475, sides=24)
+    for mark in range(5):
+        angle = pi / 2 + mark * tau / 5
+        length = .35 if mark == 0 else .40
+        mesh.trace(GILT, (length * cos(angle), length * sin(angle), 1.28),
+                   (.48 * cos(angle), .48 * sin(angle), 1.28), .051)
+    mesh.disc(BLUE, (0, 0, 1.25), (0, 0, 1.33), .17)
+    return mesh
+
+
+def optical_trace(west, east):
+    mesh = Mesh()
+    x, y = LAB_SOURCE
+    mx, my = LAB_MIRROR
+    sx, sy = LAB_SCREEN
+    mirror = (mx - x, my - y, 1.72)
+    screen = (sx - x, sy - y - .18, 1.76)
+    mesh.tube(RAY_AMBER, (-.52, .224, 1.51), mirror, .025, .04, sides=8, open_ends=True)
+    mesh.tube(RAY_BLUE, mirror, screen, .039, .023, sides=8, open_ends=True)
+    for offset, count, material in ((-.37, west, GILT), (.37, east, PALE)):
+        for mark in range(count):
+            tick = screen[0] + offset + .119 * (mark - (count - 1) / 2)
+            mesh.tube(material, (tick, screen[1] - .018, 1.46),
+                      (tick, screen[1] - .018, 1.93), .030, sides=6)
+    return mesh
+
+
+def lever_plate():
+    mesh = Mesh()
+    mesh.box(DARK, 0, 0, 1.02, .47, .119, .68)
+    mesh.box(BRASS, 0, -.055, 1.07, .40, .068, .58)
+    mesh.box(DARK, 0, -.091, 1.16, .135, .033, .41)
+    for x in (-.145, .145):
+        for z in (1.13, 1.58):
+            mesh.disc(GILT, (x, -.084, z), (x, -.114, z), .036, sides=8)
+    return mesh
+
+
+def lever_arm(isolated):
+    mesh = Mesh()
+    hinge = (0., -.128, 1.34)
+    grip = (0., -.32, 1.13 if isolated else 1.58)
+    mesh.tube(BRASS, hinge, grip, .040, .030, sides=10)
+    mesh.disc(GILT if isolated else DARK, (-.119, grip[1], grip[2]),
+              (.119, grip[1], grip[2]), .071, sides=12)
+    return mesh
+
+
+def assets_and_blueprints(resources, assets, inherited_looks):
+    columns, rows = table(assets["placeables.2da"])
+    next_appearance = max(rows) + 1
+    new_looks = {}
+    traces = {f"hvd_lab_trace{west}{east}": optical_trace(west, east) for west, east in OPTICS_PAIRS}
+    parts = {
+        "kxh_lever_plate": lever_plate(),
+        "kxh_lever_up": lever_arm(False),
+        "kxh_lever_down": lever_arm(True),
+    }
+    for name, mesh in (traces | parts).items():
+        assets[f"{name}.mdl"] = mesh.mdl(name)
+        appearance = inherited_looks.get(name)
+        if appearance is None:
+            appearance = next_appearance
+            next_appearance += 1
+            rows[appearance] = f"{name} 8932 {name} **** **** **** **** 0 1 0 **** **** 1"
+        new_looks[name] = appearance
+        if name != "kxh_lever_plate" and (name, TYPE["utp"]) not in resources:
+            template = edit(resources, "hvd_lab_trace12", "utp")
+            template.fields.update(Tag=string(name), TemplateResRef=ref(name),
+                                   Appearance=dword(appearance), LocName=loc(""))
+            put(resources, name, "utp", template)
+    assets["hvd_console.mdl"] = five_mark_console().mdl("hvd_console")
+    assets["placeables.2da"] = table_data(columns, rows)
+    return new_looks
+
+
+def install_books(resources, draft):
+    text = draft.read_text(encoding="utf-8").split("\nAUTORSKÝ KLÍČ KE STOPÁM\n")[0]
+    sections = re.split(r"(?m)^\d\d  [^\n]+\n", text)[1:]
+    if len(sections) != len(BOOKS) + 1:
+        raise ValueError("The Observatory draft must contain its nine books and the test sheet")
+    pages = [section.split("\n\n", 1)[1].strip() for section in sections]
+    diary = pages[4]
+    if not diary.startswith("Za druhé noci měření"):
+        raise ValueError("The diary opening carries the safe cipher")
+    words = re.findall(r"[^\W\d_]+", diary)
+    decoded = [""] * len(BOOKS)
+    for (kind, (word, letter, slot)), page in zip(BOOKS, pages):
+        decoded[slot - 1] = words[word - 1][letter - 1]
+        if kind != "dome":
+            page = "[Opis ze svazku správkyně clon]\n\n" + page
+        book_id = "hvd_book_" + kind
+        book = edit(resources, book_id, "uti")
+        description = loc(page + f"\n\nS. V. · {word}-{letter}-{slot}")
+        book.fields.update(Description=description, DescIdentified=description)
+        put(resources, book_id, "uti", book)
+    password = unicodedata.normalize("NFD", "".join(decoded).upper())
+    password = "".join(char for char in password if not unicodedata.combining(char))
+    if password != "SLUNOVRAT":
+        raise ValueError(f"The safe cipher resolved to {password}")
+
+
+def strip_transition_labels(git, gic, sill_looks):
+    props = git.value("Placeable List")
+    comments = gic.value("Placeable List")
+    for index in reversed(range(len(props))):
+        if props[index].value("Appearance") in sill_looks:
+            props.pop(index)
+            comments.pop(index)
+    for point in git.value("WaypointList"):
+        if point.value("Tag") in {"hvd_route", "hvd_upper_note"}:
+            point.fields.update(HasMapNote=bite(0), MapNoteEnabled=bite(0), MapNote=loc(""))
+    for trigger in git.value("TriggerList"):
+        if trigger.value("Tag").startswith("hvt_") or trigger.value("Tag") in {
+            "kv_c_a", "kv_a_c", "kv_c_r", "kv_r_c",
+        }:
+            trigger.fields.update(Type=integer(0), Cursor=bite(0), LinkedToFlags=bite(0),
+                                  LocalizedName=loc(""), TransitionDestin=loc(""))
+
+
+def update_areas(resources, assets, inherited_looks, draft_path):
+    looks = assets_and_blueprints(resources, assets, inherited_looks)
+    sill_looks = {index for name, index in inherited_looks.items() if name.startswith("hvd_sill")}
+    if not sill_looks:
+        raise ValueError("Missing Observatory threshold appearances")
+    remove = {
+        "camp": {"hvd_reset"}, "works": {"hvd_work_chime", "hvd_keycase"},
+        "steps": {"hvd_steps_chime"},
+    }
+    for area in ("camp", "works", "steps", "halls", "dome", "study"):
+        key = "hvd_" + area
+        git, gic = (edit(resources, key, kind) for kind in ("git", "gic"))
+        erase(git, gic, "Placeable List", remove.get(area, ()))
+        by_tag = {prop.value("Tag"): prop for prop in git.value("Placeable List")}
+        if area == "works":
+            cache = by_tag["hvd_work_cache"]
+            cache.fields.update(LocName=loc("Zásobní pouzdro brusírny"), Locked=bite(0),
+                                KeyName=string(""), Lockable=bite(0), OpenLockDC=bite(0),
+                                Description=loc("Dílenské zásoby v západním koutě brusírny."))
+        elif area == "halls":
+            panel = by_tag["hvd_ray_lock"]
+            panel.fields.update(VarTable=variables(action="hall_status"), Description=loc(
+                "Zleva Paprsková chodba, Stará filtrovna a Archiv. "
+                "Rozsvícená kontrolka znamená odstávku. Každá větev má páku za posledním pásem."))
+            for index in range(1, 4):
+                button = by_tag[f"hvd_hall_cmd{index}"]
+                button.fields.update(Static=bite(1), Useable=bite(0), OnUsed=ref(""))
+                button.fields.pop("VarTable", None)
+            hall = Area(key, "", "hvd_interior", 7, 6, [], "")
+            for index, (name, x, y, bearing) in enumerate(LEVER_POSITIONS, 1):
+                if not any(x0 < x < x1 and y0 < y < y1 for x0, y0, x1, y1 in ZONES["halls"].rooms):
+                    raise ValueError(f"Service lever outside the corridor {name}")
+                hall.prop(looks["kxh_lever_plate"], f"Páka odstávky · {name}", x, y, bearing=bearing,
+                          tag=f"kxh_hall_lever{index}", action="hall_switch", control=index,
+                          text="Protizávaží udrží uzávěr v odstávce jednu herní hodinu.", z=0.)
+                hall.point(f"kxh_lever_home{index}", x, y, bearing + 90, z=0.)
+            append(git, gic, "Placeable List", hall.places)
+            append(git, gic, "WaypointList", hall.waypoints)
+        elif area == "dome":
+            by_tag["hvd_refractor"].fields["Description"] = loc(
+                "Obě clony seřizují obraz v refraktoru. Zkušenost předchozí obsluhy zachycuje deník u západní stěny.")
+        elif area == "study":
+            safe = by_tag["hvd_study_cache"]
+            safe.fields.update(LocName=loc("Sejf správkyně"), Description=loc(SAFE_INSCRIPTION),
+                               Locked=bite(1), Lockable=bite(1), KeyRequired=bite(1),
+                               OpenLockDC=bite(255), KeyName=string("kxh_safe_code"),
+                               OnClick=ref("kxh_safe_open"))
+        for kind, data in (("git", git), ("gic", gic)):
+            put(resources, key, kind, data)
+
+    dungeon = {"hvd_" + name for name in ZONES} | {"hvd_service"}
+    for key in sorted(dungeon):
+        git, gic = (edit(resources, key, kind) for kind in ("git", "gic"))
+        strip_transition_labels(git, gic, sill_looks)
+        put(resources, key, "git", git)
+        put(resources, key, "gic", gic)
+    workkey = edit(resources, "hvd_workkey", "uti")
+    description = loc(
+        "Osobní klíč správkyně clon. Zub nese značku odpovídající drobnému vrypu "
+        "nízko v pevné skále za posledním ohybem Výstupové římsy.")
+    workkey.fields.update(Description=description, DescIdentified=description)
+    put(resources, "hvd_workkey", "uti", workkey)
+    install_books(resources, draft_path)

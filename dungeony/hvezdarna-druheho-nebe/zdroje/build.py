@@ -33,12 +33,15 @@ from temple import SCENERY as TEMPLE_SCENERY
 from workart import SCENERY as WORKSHOP_SCENERY, VISUALS as WORKSHOP_VISUALS
 from workart import portable_mirror_assets
 from world import Tileset, object_fields, variables
+import mechanismy
+from module_io import edit, read_resources, write_resources
+import pracovna
 
 
 MODULE_DIR = Path(__file__).resolve().parent.parent
 MODULE_NAME = "Hvezdarna druheho nebe.mod"
 CHARACTER_NAME = "Radan Hvezdar.bic"
-HAK_NAME = "hvd_obs_v24"  # Last version with changes to the art assets.
+HAK_NAME = "hvd_obs_v24"  # Stable resource name referenced by the standalone module.
 TEXT_ENCODING = "cp1250"
 
 
@@ -209,6 +212,13 @@ def build(game_path, compiler, directory, scripts, *, test_guide=False, reward_f
     for key, label in visual_labels:
         appearance = appearances["hvd_refractor" if key == "hvd_tube" else key]
         resources[f"{key}.utp"] = gff_encode("UTP",visual_blueprint(key,label,appearance),TEXT_ENCODING)
+    built = read_resources(resources)
+    study_tiles = edit(built, pracovna.STUDY, "are").value("Tile_List")
+    study_art, study_looks = pracovna.assets(study_tiles, art["placeables.2da"])
+    art.update(study_art)
+    pracovna.update(built, appearances, study_looks)
+    mechanismy.update_areas(built, art, appearances, Path(__file__).with_name("knihy.txt"))
+    resources = write_resources(built)
     compile_scripts(resources, game_path, compiler, scripts)
     if xp_module is not None:
         pwfxp = erf_index(xp_module).get(("pwfxp", TYPE["ncs"]))

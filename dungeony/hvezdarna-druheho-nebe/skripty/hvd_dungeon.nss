@@ -30,7 +30,7 @@ void HVD_TrapLine(object trigger, int visual)
 int HVD_TrapDisabled(object trigger)
 {
     int branch = GetLocalInt(trigger, "branch");
-    if (branch) return branch == HVD_HallBranch();
+    if (branch) return KXH_HallRemaining(branch) > 0;
     string flag = GetLocalString(trigger, "flag");
     return flag != "" && GetLocalInt(HVD_Module(), flag);
 }
@@ -74,20 +74,6 @@ void HVD_Trap(object trigger, int kind)
     HVD_TrapLine(trigger, VFX_IMP_SONIC);
     DelayCommand(2.8, HVD_TrapBurst(trigger, kind, HVD_Run()));
     DelayCommand(8.5, DeleteLocalInt(trigger, "hvd_busy"));
-}
-
-void HVD_HallSwitch(object player, int control)
-{
-    if (control < 1 || control > 3) return;
-    string name = control == 1 ? "Paprsková chodba" : (control == 2 ? "Stará filtrovna" : "Archiv");
-    if (HVD_HallBranch() != control)
-    {
-        SetLocalInt(HVD_Module(), "hvd_hall_branch", control);
-        PlaySound("as_sw_lever1");
-    }
-    HVD_UpdateHallLights();
-    HVD_RefreshHallPanel();
-    HVD_AreaMessage(GetArea(player), name + " · clony zakryly čočky a výboj převzal kamenný záchyt.");
 }
 
 int HVD_CurrentProjection(int run, int attempt)
@@ -193,7 +179,7 @@ void HVD_Dial(object player, int side)
         return;
     }
     string variable = "hvd_dial" + IntToString(side);
-    int angle = (GetLocalInt(module, variable) + 1) % 3;
+    int angle = (GetLocalInt(module, variable) + 1) % 5;
     SetLocalInt(module, variable, angle);
     HVD_TurnOptics();
     PlaySound("as_sw_lever1");
@@ -218,44 +204,9 @@ void HVD_Optics(object player)
     }
     else
     {
-        SendMessageToPC(player, "Obrazy se míjejí. Rysky pro tuhle směnu najdeš v deníku u západní stěny.");
+        SendMessageToPC(player, "Obrazy se míjejí. O zkoušce píše deník u západní stěny.");
         HVD_Trap(GetObjectByTag("hvd_domeray"), 2);
     }
-}
-
-void HVD_Chime(object player, object chime)
-{
-    object area = GetArea(chime);
-    object enemy = GetFirstObjectInArea(area);
-    object nearest = OBJECT_INVALID;
-    float range = 18.0;
-    while (GetIsObjectValid(enemy))
-    {
-        int role = GetLocalInt(enemy, "role");
-        float distance = GetDistanceBetween(chime, enemy);
-        if (role > 0 && role <= 4 && !GetIsDead(enemy) && distance < range &&
-            LineOfSightObject(chime, enemy))
-        {
-            nearest = enemy;
-            range = distance;
-        }
-        enemy = GetNextObjectInArea(area);
-    }
-    if (!GetIsObjectValid(nearest))
-    {
-        SendMessageToPC(player, "V dosahu ozvučnice je klidný vzduch.");
-        return;
-    }
-    if (GetLocalInt(chime, "hvd_chimed") == GetLocalInt(area, "hvd_wave"))
-    {
-        SendMessageToPC(player, "Ozvučnice pro tento střet už dozněla.");
-        return;
-    }
-    SetLocalInt(chime, "hvd_chimed", GetLocalInt(area, "hvd_wave"));
-    AssignCommand(chime, PlaySound("as_cv_gongring1"));
-    HVD_MarkLine(area, GetPosition(chime), GetPosition(nearest), VFX_IMP_SONIC);
-    ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectDamage(64, DAMAGE_TYPE_SONIC), nearest);
-    HVD_AreaMessage(area, "Ozvučnice vyslala zvukový výboj. Větrné tělo se rozkmitalo.");
 }
 
 void HVD_EndLabTrial(int run, int trial)
@@ -272,8 +223,7 @@ void HVD_TestOptics(object player)
     string markings = IntToString(HVD_OpticMark(1)) + IntToString(HVD_OpticMark(2));
     HVD_PlacePart("hvd_lab_light","hvd_lab_trace" + markings,"hvd_lab_switch",0.0);
     DelayCommand(5.0,HVD_EndLabTrial(HVD_Run(),trial));
-    SendMessageToPC(player, "Odraz ukázal nastavení pro Kopuli. " + HVD_OpticsReading() +
-                   " Záložní zrcadlo pro Poslední stupeň je v pouzdře u pracovního stolu.");
+    SendMessageToPC(player, "Na skle se rozsvítily dvě skupiny čárek.");
 }
 
 object HVD_FindMirror()
