@@ -25,7 +25,7 @@ Průvodce popisuje funkci zařízení a průběh střetů. [Přehled dungeonu](R
 ### Odbočky a odměny
 
 - **Světelný servis.** Ithrenův klíč otevírá dveře v Chodbách clon. Soustavou zrcadel se vede světlo kolem závalu. Červená s modrou dávají purpurovou pro lucernu. Zelené světlo osvítí čidlo a otevře výstupní clonu. Tabulka zvlášť potvrdí otevření clony a odeslání světla. Úspěch utiší vítr a skriptované větrné hlídky do konce výpravy. [Oprava světla](skripty/hvd_refraction.nss)
-- **Pracovna a sejf.** Spáru na Výstupové římse otevře klíč správkyně z psacího stolu nebo aktivní Hledání s TO 45. Vnitřní přístup hlídají bodce, mrazivé trysky a zamčené dveře s opakovatelnou plynovou pastí. Dveře na Visuté ochozy jsou volné. Devět knih odkazuje trojicemi čísel na slovo a písmeno ve společném deníku a určuje pořadí písmen v hesle. [Detail pracovny](podklady/README.md#pracovna-správkyně)
+- **Pracovna a sejf.** Spáru na Výstupové římse otevře klíč správkyně z psacího stolu nebo aktivní Hledání s TO 45. Přístup hlídají bodce, mrazivé trysky a dveře s opakovatelnou plynovou pastí. Z chodby lze past zneškodnit s TO 18 a zámek vypáčit s TO 29. Uvnitř pracovny malá neoznačená páka uzavře přívod plynu a k odemknutí je potřeba klíč správkyně. Dveře na Visuté ochozy jsou volné. Devět knih odkazuje trojicemi čísel na slovo a písmeno ve společném deníku a určuje pořadí písmen v hesle. [Detail pracovny](podklady/README.md#pracovna-správkyně)
 - **Odměna od Ithrena.** Po ohlášení opravy otevře výběr ze šesti kategorií. Jde o zbraň, zbroj, róbu, helmici, prsten nebo amulet. Export obsahuje prázdné schránky připravené pro vlastní předměty. [Vlastní odměny při sestavení](moduly/README.md#sestavení)
 
 ## Protivníci
@@ -41,9 +41,9 @@ Průvodce popisuje funkci zařízení a průběh střetů. [Přehled dungeonu](R
 
 **Stanoviště.** Elitní verze větrných protivníků číhají v horním okruhu. Vstup do pásu stanoviště spouští skupinu o 2–4 protivnících podle družiny v oblasti. Běžná stanoviště se obnovují po 450 sekundách souvisle prázdné oblasti. Jedineční strážci vydaných pečetí se obnoví s novou výpravou. [Šablony protivníků](zdroje/content.py) · [Bojové skripty](skripty/hvd_combat.nss) · [Pravidla výskytu](skripty/hvd_core.nss)
 
-**Horský přístup z Kandelábrie.** V Rozsedlině pod ledopádem žijí mraziví obři, obři Mrakové a prastaří vzdušní elementálové. Bílý drak je na boční cestě. V táboře se odpočívá u ohniště a peče maso podle pravidel Kandelábrie. [Mapa horského přístupu](podklady/README.md#přístup-z-kandelábrie-i)
+**Horský přístup z Kandelábrie.** V Rozsedlině pod ledopádem žijí mraziví obři, obři Mrakové a prastaří vzdušní elementálové. Bílý drak je na boční cestě. U jediného ohniště v Horském táboře se odpočívá a peče maso podle pravidel Kandelábrie. [Mapa horského přístupu](podklady/README.md#přístup-z-kandelábrie-i)
 
 ## Obnova výpravy
 
 - V **samostatné Hvězdárně** začíná další výprava založením nové místní hry.
-- V **Kandelábrii I** musí poslední postava opustit Hvězdárnu přes tábor do Rozsedliny. Při dalším příchodu z Rozsedliny do tábora se obnoví pečetě, stanoviště a nastavení mechanismů. Klíč správkyně zůstává v inventáři. [Skript obnovy v Kandelábrii](napojeni/skripty/kxh_expedition.nss)
+- V **Kandelábrii I** musí poslední postava opustit Hvězdárnu přes tábor do Rozsedliny. Při dalším příchodu z Rozsedliny do tábora se obnoví pečetě, stanoviště a nastavení mechanismů. Pokud zůstaly dveře pracovny otevřené, jejich zámek a past se obnoví při zavření. Klíč správkyně zůstává v inventáři. [Skript obnovy v Kandelábrii](napojeni/skripty/kxh_expedition.nss)

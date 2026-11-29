@@ -6,10 +6,10 @@ import re
 import unicodedata
 
 from art import BLUE, BRASS, DARK, GILT, STONE, TRIM, Mesh
-from aurora import TYPE, bite, dword, integer, loc, ref, string
+from aurora import TYPE, bite, dword, flt, integer, loc, ref, string
 from module_io import append, edit, put, table, table_data
 from plan import ZONES
-from pracovna import erase
+from pracovna import erase, local_fields
 from workart import LAB_MIRROR, LAB_SCREEN, LAB_SOURCE, PALE, RAY_AMBER, RAY_BLUE
 from world import Area, variables
 
@@ -172,9 +172,10 @@ def update_areas(resources, assets, inherited_looks, draft_path):
         raise ValueError("Missing Observatory threshold appearances")
     remove = {
         "camp": {"hvd_reset"}, "works": {"hvd_work_chime", "hvd_keycase"},
-        "steps": {"hvd_steps_chime"},
+        "steps": {"hvd_steps_chime"}, "walks": {"hvd_walk_cache"},
+        "gate": {"hvd_gate_rest_fire"},
     }
-    for area in ("camp", "works", "steps", "halls", "dome", "study"):
+    for area in ("camp", "works", "steps", "walks", "gate", "halls", "dome", "study"):
         key = "hvd_" + area
         git, gic = (edit(resources, key, kind) for kind in ("git", "gic"))
         erase(git, gic, "Placeable List", remove.get(area, ()))
@@ -184,6 +185,14 @@ def update_areas(resources, assets, inherited_looks, draft_path):
             cache.fields.update(LocName=loc("Zásobní pouzdro brusírny"), Locked=bite(0),
                                 KeyName=string(""), Lockable=bite(0), OpenLockDC=bite(0),
                                 Description=loc("Dílenské zásoby v západním koutě brusírny."))
+        elif area == "steps":
+            # Keep the book on the tabletop within reach from the aisle.
+            book = next(spot for spot in git.value("WaypointList")
+                        if spot.value("Tag") == "hvd_find"
+                        and local_fields(spot)["find"].value("Value") == "hvd_book_steps")
+            book.fields["XPosition"] = flt(15.36)
+        elif area == "gate":
+            erase(git, gic, "WaypointList", {"hvd_gate_rest"})
         elif area == "halls":
             panel = by_tag["hvd_ray_lock"]
             panel.fields.update(VarTable=variables(action="hall_status"), Description=loc(
@@ -223,8 +232,8 @@ def update_areas(resources, assets, inherited_looks, draft_path):
         put(resources, key, "gic", gic)
     workkey = edit(resources, "hvd_workkey", "uti")
     description = loc(
-        "Osobní klíč správkyně clon. Zub nese značku odpovídající drobnému vrypu "
-        "nízko v pevné skále za posledním ohybem Výstupové římsy.")
+        "Osobní klíč správkyně clon odemyká dveře pracovny zevnitř. Zub nese také značku "
+        "odpovídající drobnému vrypu nízko ve skále za posledním ohybem Výstupové římsy.")
     workkey.fields.update(Description=description, DescIdentified=description)
     put(resources, "hvd_workkey", "uti", workkey)
     install_books(resources, draft_path)

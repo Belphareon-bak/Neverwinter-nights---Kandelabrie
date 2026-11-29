@@ -51,8 +51,6 @@ void HVD_FillStores(int run)
     HVD_Stock(guard, "hvd_glass");
     HVD_Stock(guard, "hvd_heal", 3);
 
-    HVD_Stock(GetObjectByTag("hvd_walk_cache"),"hvd_glass");
-    HVD_Stock(GetObjectByTag("hvd_walk_cache"),"hvd_heal",2);
     HVD_Stock(GetObjectByTag("hvd_study_cache"),"hvd_resist");
     HVD_Stock(GetObjectByTag("hvd_study_cache"),"hvd_glass");
 
@@ -74,7 +72,6 @@ void HVD_ResetStores()
     int category;
     for (category = 1; category <= HVD_REWARD_CATEGORIES; ++category)
         HVD_ClearStock("hvd_reward_" + IntToString(category), TRUE);
-    HVD_ClearStock("hvd_walk_cache");
     HVD_ClearStock("hvd_study_cache", TRUE);
     HVD_ClearStock("hvd_test_case");
     DelayCommand(0.15, HVD_FillStores(HVD_Run()));

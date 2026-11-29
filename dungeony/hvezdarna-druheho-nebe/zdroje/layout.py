@@ -8,7 +8,7 @@ from interiors import TILESET, tile_assignments
 from lightart import (ADIT_CENTER, LAST_LANTERN, LAST_TOWER, LANTERN_SINK, LANTERN_TURN,
                       REFRACTOR, STAIR_PORTAL)
 from opticky_plan import ACCESS_DOOR, ACCESS_SIGN, OUTLET, PRISM, R1_SAFE_RETURN, REPAIR_PASSAGES, SHRINES, SOURCE
-from plan import (ENTRY_X, GATE_CLERK, GATE_REST, GATE_WEST_BAY, RIM_ENTRY_X, STORM_CABINET,
+from plan import (ENTRY_X, GATE_CLERK, GATE_WEST_BAY, RIM_ENTRY_X, STORM_CABINET,
                   TOP_COLUMNS, TOP_GUARDS, TOP_MIRROR, WING_POST, WORK_STATIONS, ZONES,
                   check_plan)
 from routes import place_transitions
@@ -314,7 +314,6 @@ def walks(art, terrain):
     for x, y, interval in ((29.33, 23.4, 19000), (64.37, 48.3, 26000)):
         a.sound("hvd_sfx_ice", "Praskání ledu na kraji ochozu", "as_na_x2iccrak1", x, y,
                 radius=8.5, volume=75, elevation=0.2, min_distance=2.0, interval=interval, variation=7000)
-    a.stash(7,"Kožený kufřík staré hlídky",60.1,69.34,"hvd_walk_cache",bearing=0)
     guards = (
         (3,"kopi","hvd_kopi","hvd_elit_vrhac",(11.75,74.75),(14.62,74.52),"hvd_elit_strh",(9.35,73.35)),
         (4,"lucerna","hvd_svetlonos","hvd_elit_strh",(70.01,74.98),(67.05,74.22),"hvd_elit_vrhac",(73.02,74.1)),
@@ -364,7 +363,6 @@ def gate(art, terrain, *, test_guide):
     a.special_tiles = terrain.decks['gate']
     west_x, west_y = GATE_WEST_BAY
     clerk_x, clerk_y = GATE_CLERK
-    a.point("hvd_gate_rest",*GATE_REST,90,"Odpočívárna stráže")
     a.point("hvd_final_gate", *GATE, 90)
     cloudbed(a, 35, 38)
     feature(a, "hvd_gatearch", "Kamenné ostění Brány tří paprsků", *GATE, tag="hvd_stone_frame")
@@ -388,7 +386,6 @@ def gate(art, terrain, *, test_guide):
     if test_guide:
         a.stash(7, "TEST · Pouzdro s řešením brány", west_x-.62,west_y+2.37, "hvd_test_case",
                 bearing=90,text="Zkušební list obsahuje přesnou sestavu pro tuto výpravu.")
-    a.prop(58, "Odpočinek ve strážnici",*GATE_REST,action="rest",tag="hvd_gate_rest_fire")
     a.stash(8, "Schránka poslední hlídky", 52, 34.4, "hvd_guard_cache")
     feature(a, "hvd_dial", "Zakrytí proudu ve strážnici", 48.1, 30.6, action="disarm",
             flag="hvd_chest_off", skill=15, tag="hvd_guard_lock")

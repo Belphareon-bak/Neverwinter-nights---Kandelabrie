@@ -889,6 +889,7 @@ void HVD_ResetBoss()
 
 #include "hvd_stores"
 #include "hvd_refraction"
+#include "kxh_study_gas"
 
 void HVD_NewRun()
 {
@@ -947,6 +948,7 @@ void HVD_NewRun()
     HVD_ResetGate();
     HVD_TurnOptics();
     HVD_ResetOpticalDoors();
+    KXH_ResetStudyDoor();
     HVD_RefreshSecretCovers();
     HVD_RefreshThresholds();
     HVD_ResetBoss();

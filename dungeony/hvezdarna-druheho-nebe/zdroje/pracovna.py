@@ -24,6 +24,7 @@ ROOMS = (
     (12, 150, 18, 153.8), (13.86, 153.8, 16.14, 157.6), (12, 157.6, 18, 160),
 )
 ENTRY_DOOR = (14.7, 33.1)
+GAS_LEVER = (16.57, 34.32)
 EXIT_DOOR = (15., 155.15)
 # Flush with the fixed talus on the south side of the movable rock.
 KEYHOLE = (86.297, 22.867, 1.17)
@@ -57,8 +58,7 @@ def assets(tiles, placeables):
         resources.update(as_tile(name, model, mesh))
         resources[f"mi_{name}.tga"] = minimap(cells)
 
-    # Three small silhouettes. The lock is sized to the rock face and the
-    # vents and plates have no raised collision across the walking surface.
+    # The lock fits flush with the rock. The vents and plates sit clear of foot traffic.
     shadow = Material((.048, .05, .048), "hvd_stone")
     keyhole = Mesh()
     keyhole.box(BASALT, 0., 0., -.095, .15, .105, .19)
@@ -74,6 +74,12 @@ def assets(tiles, placeables):
     for x in (-.12, 0., .12):
         vent.box(shadow, x, -.066, .048, .043, .018, .162)
 
+    lever = Mesh()
+    lever.box(BASALT, 0., .08, -.02, .38, .19, .42)
+    lever.box(BRASS, 0., -.026, 0., .24, .08, .25)
+    lever.tube(BRASS, (0., -.08, -.04), (0., -.28, .24), .038, sides=8)
+    lever.box(MASONRY, 0., -.28, .24, .20, .092, .088)
+
     sill = Mesh()
     for x in (-1.87, -.62, .62, 1.87):
         sill.box(MASONRY, x, 0., -.020, 1.22, .34, .044)
@@ -82,7 +88,7 @@ def assets(tiles, placeables):
     cols, rows = table(placeables)
     ids = {}
     for index, (name, mesh) in enumerate((
-        ("kxh_keyhole", keyhole), ("kxh_plate", plate), ("kxh_vent", vent),
+        ("kxh_keyhole", keyhole), ("kxh_plate", plate), ("kxh_vent", vent), ("kxh_gas_lever", lever),
     ), max(rows) + 1):
         ids[name] = index
         resources[f"{name}.mdl"] = mesh.mdl(name)
@@ -161,6 +167,9 @@ def refurnish(scene, looks, ids):
     sconce(5.31, 43.01, 90)
     sconce(23.5, 42.5, 270)
     sconce(10.8, 34.33, 180)
+    scene.prop(ids["kxh_gas_lever"], "", *GAS_LEVER, bearing=180, z=1.20,
+               tag="kxh_study_lever", action="study_gas")
+    scene.places[-1].fields["OnUsed"] = ref("kxh_study_lever")
     prop("hvd_drawers", "Archiv vyřazených map", 11.77, 52.79, 270)
     prop("hvd_planrail", "Výkresy nad přihrádkami", 12.24, 52.79, 270, z=.34)
     scene.stash(7, "Pouzdro soukromých map", 6.58, 54.84, "hvd_study_cache", bearing=0,
@@ -168,7 +177,7 @@ def refurnish(scene, looks, ids):
     sconce(8.72, 55.34, 0)
 
     for x, y, angle in ((18.87, 52, 90), (25.76, 62.5, 270), (20.23, 75.55, 90),
-                       (12.74, 88.77, 0), (10.23, 96.0, 90), (15.76, 110, 270),
+                       (10.23, 88.12, 90), (10.23, 96.0, 90), (15.76, 110, 270),
                        (20.3, 117.23, 180), (17.24, 130.06, 90), (22.76, 142.1, 270),
                        (12.24, 148, 90), (17.76, 151.65, 270)):
         sconce(x, y, angle, False)
@@ -202,6 +211,7 @@ def update(combined, looks, ids):
                                TrapType=bite(27), TrapOneShot=bite(0), TrapDetectable=bite(1),
                                TrapDetectDC=bite(23), TrapDisarmable=bite(1), DisarmDC=bite(18),
                                OnClick=ref("kxh_study_door"), OnFailToOpen=ref("kxh_study_door"),
+                               OnUnlock=ref("kxh_study_unlk"), OnClosed=ref("kxh_study_close"),
                                Description=loc("Mosazné štěrbiny vedle zárubně nesou nazelenalou usazeninu."))
             scene.door("kxh_walks_door", "Dveře k ochozům", *EXIT_DOOR, key="", generic=1)
             scene.doors[-1].fields.update(Locked=bite(0), Lockable=bite(0), KeyRequired=bite(0),

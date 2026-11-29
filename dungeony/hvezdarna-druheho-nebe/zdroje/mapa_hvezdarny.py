@@ -68,7 +68,7 @@ BOOK_SITES = (
     "Dílny · zápisový pult u brusírny",
     "Dílny · tentýž zápisový pult",
     "Kopule · výklenek u západní stěny",
-    "Schody · stolek u paty",
+    "Schody · volná hrana stolku u paty",
     "Předbraní · stůl písaře",
     "Pracovna · přihrádka psacího stolu",
     "Poslední stupeň · stůl stráže",

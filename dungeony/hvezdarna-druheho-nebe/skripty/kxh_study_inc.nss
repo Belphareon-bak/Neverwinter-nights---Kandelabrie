@@ -8,6 +8,12 @@ int KXH_StudyHasKey(object pc)
     return GetIsObjectValid(key) && GetResRef(key) == "hvd_workkey";
 }
 
+int KXH_StudyInside(object pc, object door)
+{
+    return HVD_IsPlayer(pc) && GetIsObjectValid(door) && GetArea(pc) == GetArea(door)
+        && GetPosition(pc).y > GetPosition(door).y + 0.35;
+}
+
 void KXH_OpenStudy(object lock, object pc, string message)
 {
     if (GetLocalInt(HVD_Module(), "hvd_secret_rim")) return;

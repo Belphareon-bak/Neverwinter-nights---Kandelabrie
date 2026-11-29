@@ -20,7 +20,7 @@ Sněhové Sedlo leží v atlasu jihovýchodně od Sněhového Údolí. Z **horn�
 
 ## Pracovna správkyně
 
-Vlevo je celý průchod od římsy po Visuté ochozy. Zvětšený výřez ukazuje předsíň, dva pásy pastí, dveře a jejich plynovou past, pracovní stůl se zápisem a klíčem i sejf v mapovém archivu. Orientace výřezu odpovídá atlasu Kandelábrie. [Mechanismy pracovny a sejfu](../pruvodce.md#odbočky-a-odměny)
+Vlevo je celý průchod od římsy po Visuté ochozy. Zvětšený výřez ukazuje předsíň, dva pásy pastí, dveře s plynovou pastí a vnitřní pákou, pracovní stůl s klíčem i sejf v mapovém archivu. Orientace výřezu odpovídá atlasu Kandelábrie. [Mechanismy pracovny a sejfu](../pruvodce.md#odbočky-a-odměny)
 
 [![Detail pracovny s popisky, pastmi, stolem a sejfem](pudorys-pracovny.png)](pudorys-pracovny.png)
 
