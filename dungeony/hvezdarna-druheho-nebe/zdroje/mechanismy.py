@@ -55,9 +55,9 @@ def five_mark_console():
     return mesh
 
 
-def optical_trace(west, east):
+def optical_trace(west, east, source=LAB_SOURCE):
     mesh = Mesh()
-    x, y = LAB_SOURCE
+    x, y = source
     mx, my = LAB_MIRROR
     sx, sy = LAB_SCREEN
     mirror = (mx - x, my - y, 1.72)

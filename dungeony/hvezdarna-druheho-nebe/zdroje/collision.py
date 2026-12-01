@@ -171,9 +171,11 @@ USE_POINTS = {
 }
 
 
-def walkmesh(name):
+def walkmesh(name, footprint=None):
     vertices, faces = [], []
-    for polygon in FOOTPRINTS[name]:
+    if footprint is None:
+        footprint = FOOTPRINTS[name]
+    for polygon in footprint:
         offset = len(vertices)
         vertices.extend(polygon)
         faces.extend((offset,offset+i,offset+i+1) for i in range(1,len(polygon)-1))

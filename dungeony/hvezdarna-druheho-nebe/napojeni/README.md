@@ -1,6 +1,6 @@
 # Hvězdná hora v Kandelábrii I
 
-Napojení přidává Hvězdárnu s jedenácti oblastmi a výstup Rozsedlinou pod ledopádem. Zachovává původní místo nástupu do Kandelábrie I. Horní stezka je ověřená od horního nástupu. Z původních dolních příchodů v Sedle a Údolí na ni ještě chybí schůdný svah. [Mapa přístupu a popisky](../podklady/README.md#přístup-z-kandelábrie-i)
+Napojení přidává Hvězdárnu s jedenácti oblastmi a horský výstup. Přístup vede přes **Hvězdná hora - Rozsedlina** a **Hvězdná hora - Tábor**. Oblasti dungeonu začínají předponou **Hvězdárna -**. Horní stezka je ověřená od horního nástupu. Z původních dolních příchodů v Sedle a Údolí na ni ještě chybí schůdný svah. [Mapa přístupu a popisky](../podklady/README.md#přístup-z-kandelábrie-i)
 
 ## Potřebné soubory
 
