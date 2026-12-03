@@ -23,4 +23,4 @@ Samostatný modul pro tvorbu a zkoušení postav. Nabízí nastavení zkušenost
 | Samostatná Hvězdárna | NWN:EE, modul a jeden přiložený HAK | [Instalace a sestavení](dungeony/hvezdarna-druheho-nebe/moduly/README.md) |
 | Kandelábrie · Hvězdná hora | Odpovídající Kandelábrie I, její HAKy včetně CEP 2, český TLK a čtyři přiložené HAKy | [Napojení a úplný soupis závislostí](dungeony/hvezdarna-druheho-nebe/napojeni/README.md) |
 
-[Oba balíčky ke stažení](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/latest) · [Pravidla pro stavbu světa v NWN:EE](AGENTS.md) · [Společné podklady](spolecne/README.md)
+[Oba balíčky ke stažení](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/latest) · [Společné podklady](spolecne/README.md)
