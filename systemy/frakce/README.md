@@ -28,7 +28,7 @@ Držba jednoho nebo více otisků dává členům +1 ke všem záchranným hodů
 | Bojovník | Fighter 12 / Weapon Master 25 / Rogue 3 | Přední linie s dlouhým mečem a štítem |
 | Zabiják rodu Olath | Rogue 7 / Assassin 23 / Shadowdancer 10 | Skrývání za boje a smrtící útok |
 
-Po náboru stojí posílená stráž u původního nástupu obránců a žoldnéř hlásí službu v sídle. Rozhovor dovolí přijmout NPC do družiny, nechat ho hlídat zvolené místo, znovu ho zavolat a poslat na stanoviště. Společník v družině získává zkušenosti z hrací odměny K1, když je živý a poblíž. Po dosažení prahu se po boji automaticky použije další předepsaná úroveň včetně povolání, výbavy, schopností a kouzel.
+Po náboru stojí posílená stráž u původního nástupu obránců a žoldnéř hlásí službu v sídle. Oslov najaté NPC přímo ve světě jako běžného obchodníka. V nativním rozhovoru uvidíš jeho úroveň a zkušenosti. Podle stavu družiny se může přidat, hlídat na místě, znovu tě následovat nebo se vrátit na stanoviště. Společník v družině získává zkušenosti z hrací odměny K1, když je živý a poblíž. Po dosažení prahu se po boji automaticky použije další předepsaná úroveň včetně povolání, výbavy, schopností a kouzel.
 
 Mág a klerik mají před bojem v rozhovoru příkaz k seslání dostupných posil na družinu. V boji útočí na spatřené nepřátele a používají připravená kouzla nebo třídní schopnosti. Při povoleném odpočinku u postavy spí a při dokončení odpočinku obnoví kouzla.
 

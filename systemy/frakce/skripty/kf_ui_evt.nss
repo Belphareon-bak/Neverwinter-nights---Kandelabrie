@@ -72,38 +72,6 @@ int KfTravel(object pc, string button, int token, int local)
     return TRUE;
 }
 
-void KfPaidDialogue(object pc, object unit, string button)
-{
-    if (!KfPaidControl(pc, unit)) return;
-    if (button == "buff")
-    {
-        if (GetMaster(unit) == pc) KfPaidBuff(unit, pc);
-        return;
-    }
-    if (GetLocalInt(unit, "kf_paid_front") || GetIsInCombat(unit)) return;
-    if (button == "follow" || button == "stay")
-    {
-        KfTakePaidXP(pc, 0);
-        SetLocalObject(unit, "kf_handler", pc);
-        SetLocalInt(unit, "kf_stay", button == "stay");
-        SetLocalLocation(unit, "kf_hold_post", GetLocation(unit));
-        SetCommandable(TRUE, unit);
-        KfAttach(unit, pc);
-        AssignCommand(unit, ClearAllActions(TRUE));
-        if (button == "stay") SetCommandable(FALSE, unit);
-        PrintString("KFWAR|ORDER|" + KfNum(GetLocalInt(unit, "kf_paid_id")) + "|" + button);
-    }
-    else if (button == "post" && GetMaster(unit) == pc)
-    {
-        KfTakePaidXP(pc, 0);
-        DeleteLocalObject(unit, "kf_handler");
-        DeleteLocalInt(unit, "kf_stay");
-        SetCommandable(TRUE, unit);
-        KfAttach(unit, OBJECT_INVALID);
-        AssignCommand(unit, ClearAllActions(TRUE));
-    }
-}
-
 void KfEndSale(object master)
 {
     DeleteLocalInt(master, "kf_sale");
@@ -158,12 +126,6 @@ void main()
     if (token <= 0 || token != NuiFindWindow(pc, KF_WINDOW) || !KfLiving(pc)
         || !KfNear(pc, station, 5.0) || !GetLocalInt(GetModule(), "kf_enabled")) return;
     string button = NuiGetEventElement();
-    if (GetLocalInt(station, "kf_paid_id"))
-    {
-        KfPaidDialogue(pc, station, button);
-        KfPanel(pc, 0);
-        return;
-    }
     int local = GetLocalInt(station, "kf_guildmaster");
     if (KfTravel(pc, button, token, local)) return;
     if (local && button == "join")

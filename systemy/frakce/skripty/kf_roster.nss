@@ -94,7 +94,7 @@ object KfPaidSpawn(struct KfRecruit row, location spot)
 object KfPaidLevelUp(struct KfRecruit row, object unit)
 {
     int level = KfPaidLevel(row.xp);
-    if (GetHitDice(unit) >= level || GetIsInCombat(unit) || GetLocalInt(unit, "kf_sleep")
+    if (GetHitDice(unit) >= level || GetIsInCombat(unit) || IsInConversation(unit) || GetLocalInt(unit, "kf_sleep")
         || GetCurrentAction(unit) == ACTION_CASTSPELL || GetLocalInt(unit, "kf_buff_until") > KfNow()) return unit;
     object master = GetMaster(unit);
     object handler = GetLocalObject(unit, "kf_handler");
@@ -264,7 +264,7 @@ void KfPaidThink(object unit, object follow, location home)
         return;
     }
     int currentAction = GetCurrentAction(unit);
-    if (currentAction == ACTION_CASTSPELL || GetLocalInt(unit, "kf_buff_until") > KfNow()) return;
+    if (IsInConversation(unit) || currentAction == ACTION_CASTSPELL || GetLocalInt(unit, "kf_buff_until") > KfNow()) return;
     int holding = GetLocalInt(unit, "kf_stay") && !GetLocalInt(unit, "kf_paid_front");
     if (!holding && !GetCommandable(unit)) SetCommandable(TRUE, unit);
     if (GetIsObjectValid(follow))

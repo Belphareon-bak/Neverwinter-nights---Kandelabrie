@@ -133,54 +133,19 @@ json KfRosterPage(int side)
     return rows;
 }
 
-int KfPaidControl(object pc, object unit)
-{
-    int side = GetLocalInt(unit, "kf_side");
-    if (!side || KfMember(pc) != side) return FALSE;
-    object owner = GetMaster(unit);
-    return !GetIsObjectValid(owner) || owner == pc;
-}
-
-json KfPaidPage(object pc, object unit)
-{
-    struct KfRecruit row = KfReadRecruit(GetLocalInt(unit, "kf_paid_id"));
-    json rows = JsonArrayInsert(JsonArray(), KfLabel(KfPaidName(row.role) + " · " + KfName(row.side)));
-    int level = KfPaidLevel(row.xp);
-    rows = JsonArrayInsert(rows, KfLabel("Úroveň " + KfNum(level) + " · XP " + KfNum(row.xp)));
-    if (level < KF_PAID_MAX_LEVEL)
-        rows = JsonArrayInsert(rows, KfLabel("Další úroveň při " + KfNum(KfPaidXP(level + 1)) + " XP"));
-    object owner = GetMaster(unit);
-    if (GetIsObjectValid(owner)) rows = JsonArrayInsert(rows, KfLabel("Družina · " + GetName(owner)));
-    if (!KfPaidControl(pc, unit)) return rows;
-    if (!GetLocalInt(unit, "kf_paid_front"))
-    {
-        rows = JsonArrayInsert(rows, KfPair("follow", "Přidej se a následuj", "stay", "Hlídej tady"));
-        if (owner == pc) rows = JsonArrayInsert(rows, KfButton("post", "Vrať se na stanoviště"));
-    }
-    else rows = JsonArrayInsert(rows, KfLabel("Oddíl má rozkaz držet bojovou formaci."));
-    if ((row.role == 1 || row.role == 3) && owner == pc)
-        rows = JsonArrayInsert(rows, KfButton("buff", "Sešli posilovací kouzla na družinu"));
-    return rows;
-}
-
 void KfPanel(object pc, int page)
 {
     object station = GetLocalObject(pc, "kf_console");
     int side = KfMember(pc);
     int local = GetLocalInt(station, "kf_guildmaster");
-    string title = GetName(station);
+    struct KfWar war = KfReadWar();
+    if (side != local || !side || (page && page != 4 && !KfCommander(pc))) page = 0;
     json rows;
-    if (GetLocalInt(station, "kf_paid_id")) rows = KfPaidPage(pc, station);
-    else
-    {
-        struct KfWar war = KfReadWar();
-        if (side != local || !side || (page && page != 4 && !KfCommander(pc))) page = 0;
-        if (page == 1) rows = KfCommandPage(pc, side, war);
-        else if (page == 2 || page == 3) rows = KfContractPage(pc, side, page - 1);
-        else if (page == 4) rows = KfRosterPage(side);
-        else rows = KfStatus(pc, local, war);
-        if (page) rows = JsonArrayInsert(rows, KfButton("status", "Zpět k přehledu"));
-    }
+    if (page == 1) rows = KfCommandPage(pc, side, war);
+    else if (page == 2 || page == 3) rows = KfContractPage(pc, side, page - 1);
+    else if (page == 4) rows = KfRosterPage(side);
+    else rows = KfStatus(pc, local, war);
+    if (page) rows = JsonArrayInsert(rows, KfButton("status", "Zpět k přehledu"));
     int token = NuiFindWindow(pc, KF_WINDOW);
     if (token > 0) NuiSetGroupLayout(pc, token, "kf_body", NuiCol(rows));
     else
@@ -190,5 +155,5 @@ void KfPanel(object pc, int page)
             JSON_TRUE, JSON_FALSE, JSON_TRUE, JSON_FALSE, JSON_TRUE);
         token = NuiCreate(pc, window, KF_WINDOW, "kf_ui_evt");
     }
-    if (token > 0) NuiSetBind(pc, token, "title", JsonString(title));
+    if (token > 0) NuiSetBind(pc, token, "title", JsonString(GetName(station)));
 }

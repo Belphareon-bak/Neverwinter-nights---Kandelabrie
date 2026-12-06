@@ -167,7 +167,7 @@ def configure(unit, rules, role, level, drow):
         SkillList=lst([Record(0, Rank=bite(wanted.get(i, 0))) for i in range(28)]),
         Equip_ItemList=lst([Record(slot, EquippedRes=ref(item)) for slot, item in EQUIPMENT[role - 1].items()]),
         HitPoints=(SHORT, hp), MaxHitPoints=(SHORT, hp), CurrentHitPoints=(SHORT, hp),
-        Plot=bite(0),
+        Plot=bite(0), Conversation=ref("kf_paid_dlg"),
         LawfulChaotic=bite(50), GoodEvil=bite(15 if role in (1, 5) else 50),
         NaturalAC=bite(min(7, level // 5)), ChallengeRating=flt(float(level)),
         ScriptDeath=ref("kf_paid_death"), ScriptDialogue=ref("kf_talk"),

@@ -117,7 +117,7 @@ def scripts(records, game, compiler, sources=None):
             raw = script.encode(ENCODING)
             write_source(name, raw)
             put(records, Path(name).stem, "nss", raw)
-            if "void main()" in script:
+            if "void main()" in script or "int StartingConditional()" in script:
                 mains.append(source / name)
         subprocess.run(
             [str(compiler), "--root", str(game), "--userdirectory", str(work),
@@ -158,6 +158,35 @@ def waypoint(key, point, title=""):
         XPosition=flt(x), YPosition=flt(y), ZPosition=flt(z),
         XOrientation=flt(cos(radians(angle))), YOrientation=flt(sin(radians(angle))),
     )
+
+
+def paid_dialogue():
+    def line(text, script=""):
+        return Record(0, Text=loc(text), Script=ref(script), Delay=dword(0xFFFFFFFF),
+                      Animation=dword(0), AnimLoop=bite(1), Comment=string(""),
+                      Sound=ref(""), Quest=string(""))
+
+    replies = []
+    links = []
+    for order, text in (
+        ("follow", "Pojď se mnou."),
+        ("stay", "Hlídej tady."),
+        ("post", "Vrať se na stanoviště."),
+        ("buff", "Sešli posilovací kouzla na družinu."),
+        ("", "To je vše."),
+    ):
+        params = lst([Record(0, Key=string("order"), Value=string(order))] if order else [])
+        links.append(Record(0, Index=dword(len(replies)), IsChild=bite(0),
+                            Active=ref("kf_paid_can" if order else ""), ConditionParams=params))
+        reply = line(text, "kf_paid_reply" if order else "")
+        reply.fields.update(ActionParams=params, EntriesList=lst([]))
+        replies.append(reply)
+    greeting = line("<CUSTOM9740>")
+    greeting.fields.update(Speaker=string(""), RepliesList=lst(links))
+    return Record(DelayEntry=dword(0), DelayReply=dword(0), NumWords=dword(0),
+                  EndConversation=ref(""), EndConverAbort=ref(""), PreventZoomIn=bite(0),
+                  EntryList=lst([greeting]), ReplyList=lst(replies),
+                  StartingList=lst([Record(0, Index=dword(0), Active=ref(""))]))
 
 
 def populate(records):
@@ -292,6 +321,7 @@ def assemble(base, game, compiler, output):
                       ("kf_dmaster", drow_creature("kf_dmaster", 0, 5, 2, olath_priestess))):
         unit.fields["ScriptDialogue"] = ref("kf_talk")
         put(records, key, "utc", gff_encode("UTC", unit))
+    put(records, "kf_paid_dlg", "dlg", gff_encode("DLG", paid_dialogue()))
     rules = buildy.Rules(stock)
     for equipment in buildy.EQUIPMENT:
         for item in equipment.values():
