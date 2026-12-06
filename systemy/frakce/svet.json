@@ -1,0 +1,86 @@
+{
+  "intro": ["kandelabrie", 18.1, 10.1, 0.0, 180],
+  "notices": [
+    ["bobrihorymest001", 112.6, 43.4, 0.0, 90],
+    ["vetrov002", 55.0, 183.5, 0.0, 180]
+  ],
+  "factions": [
+    {
+      "name": "Strážci Kandaháru",
+      "pgs": 2,
+      "area": "doustrkam2",
+      "places": {
+        "desk": [14.2, 30.0, 0.0, 0],
+        "entry": [17.0, 29.0, 0.0, 0],
+        "attack": [16.0, 36.0, 0.0, 0],
+        "defend": [34.0, 27.5, 0.0, 180],
+        "claim": [36.0, 34.0, 0.0, 180],
+        "goal": [33.5, 34.0, 0.0, 0],
+        "cage": [13.4, 16.0, 0.0, 0],
+        "prison": [16.5, 20.0, 0.0, 180],
+        "scribe": [23.0, 15.0, 0.0, 90]
+      }
+    },
+    {
+      "name": "Žoldáci",
+      "pgs": 5,
+      "area": "vetr_jednm",
+      "places": {
+        "desk": [35.0, 44.0, 0.0, 0],
+        "entry": [37.0, 42.0, 0.0, 0],
+        "attack": [36.9, 48.8, 0.0, 25],
+        "defend": [50.5, 48.8, 0.0, 180],
+        "claim": [50.5, 53.0, 0.0, 180],
+        "goal": [47.9, 54.0, 0.0, 45],
+        "cage": [54.5, 36.0, 0.0, 180],
+        "prison": [51.0, 37.5, 0.0, 180],
+        "scribe": [36.5, 51.0, 0.0, 270]
+      }
+    },
+    {
+      "name": "Odpadlíci",
+      "pgs": 0,
+      "area": "doupstrkam1",
+      "places": {
+        "desk": [89.0, 16.8, 0.4, 0],
+        "entry": [90.0, 18.9, 0.4, 0],
+        "attack": [90.0, 22.1, 0.4, 0],
+        "defend": [105.0, 23.8, 0.4, 180],
+        "claim": [109.0, 22.0, 0.4, 180],
+        "goal": [106.5, 21.0, 0.4, 0],
+        "cage": [109.0, 28.0, 0.4, 180],
+        "prison": [106.0, 27.0, 0.4, 180],
+        "scribe": [96.0, 16.0, 0.4, 90]
+      }
+    }
+  ],
+  "patrol": {
+    "area": "cesvetrov",
+    "places": {
+      "desk": [6.8, 90.5, 0.0, 0],
+      "entry": [8.8, 88.8, 0.0, 0],
+      "attack": [22.0, 91.0, 0.0, 180],
+      "loot": [24.0, 91.5, 0.0, 180]
+    }
+  },
+  "relics": ["Otisk Perly nebeské moci", "Otisk Safíru nebeské moci", "Otisk Opálu nebeské moci"],
+  "roles": ["Štítonoš", "Střelec", "Ranhojič"],
+  "levels": [5, 10, 15, 20, 25, 30],
+  "balance": {
+    "initial_supply": 28,
+    "max_supply": 40,
+    "watch_cost": 7,
+    "max_watch": 2,
+    "resolution_supply": 4,
+    "rescue_supply": 5,
+    "patrol_supply": 3,
+    "muster_seconds": 36,
+    "battle_seconds": 240,
+    "capture_seconds": 900,
+    "first_raid_seconds": 150,
+    "raid_pause_seconds": 100,
+    "first_patrol_seconds": 185,
+    "patrol_seconds": 300,
+    "patrol_pause_seconds": 160
+  }
+}

@@ -1,6 +1,6 @@
 # Kandelábrie
 
-Rozšíření světa Kandelábrie pro **Neverwinter Nights: Enhanced Edition**. Repozitář obsahuje dobrodružství **Hvězdárna druhého nebe** pro úrovně **35–40** a samostatnou **Zkušebnu dobrodruhů**.
+Rozšíření světa Kandelábrie pro **Neverwinter Nights: Enhanced Edition**. Repozitář obsahuje dobrodružství **Hvězdárna druhého nebe** pro úrovně **35–40**, **Frakční války** pro Kandelábrii I a samostatnou **Zkušebnu dobrodruhů**.
 
 ## Hvězdárna druhého nebe
 
@@ -12,6 +12,10 @@ Na opuštěné horské observatoři zůstalo světlo, které i po letech volá o
 - [Půdorysy, přechody a popisky](dungeony/hvezdarna-druheho-nebe/podklady/README.md)
 - [Mechanismy a protivníci](dungeony/hvezdarna-druheho-nebe/pruvodce.md)
 
+## Frakční války
+
+Strážci Kandaháru, Žoldáci a Odpadlíci bojují o otisky Nebeské koruny. Prototyp využívá původní systém spolků PGS, přidává výpady posádek, smluvní žoldnéře, obranu schrán a záchranu zajatých komisařů. [Návrh, sestavení a pravidla](systemy/frakce/README.md)
+
 ## Zkušebna dobrodruhů
 
 Samostatný modul pro tvorbu a zkoušení postav. Nabízí nastavení zkušeností a přesvědčení, zbrojnici, kolbiště s bestiářem a deset připravených postav na 40. úrovni. [Modul Zkušebny a návod](nastroje/xp-maker/README.md)
@@ -22,5 +26,6 @@ Samostatný modul pro tvorbu a zkoušení postav. Nabízí nastavení zkušenost
 | --- | --- | --- |
 | Samostatná Hvězdárna | NWN:EE, modul a jeden přiložený HAK | [Instalace a sestavení](dungeony/hvezdarna-druheho-nebe/moduly/README.md) |
 | Kandelábrie · Hvězdná hora | Odpovídající Kandelábrie I, její HAKy včetně CEP 2, český TLK a čtyři přiložené HAKy | [Napojení a úplný soupis závislostí](dungeony/hvezdarna-druheho-nebe/napojeni/README.md) |
+| Kandelábrie · Frakční války | Odpovídající Kandelábrie I, její původní HAKy a český TLK | [Frakční války](systemy/frakce/README.md#stavba) |
 
 [Oba balíčky ke stažení](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/latest) · [Společné podklady](spolecne/README.md)

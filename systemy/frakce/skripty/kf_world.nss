@@ -1,0 +1,551 @@
+#include "kf_store"
+
+const int KF_SLOTS = 8;
+
+int KfMember(object pc)
+{
+    if (!GetIsPC(pc) || GetIsDM(pc) || GetIsDMPossessed(pc)) return 0;
+    int side;
+    for (side = 1; side <= 2; side++)
+        if (GetLocalInt(pc, "Player_Guild_Number") == KfGuild(side)
+            && GetLocalString(pc, "Player_Guild_Name") == KfName(side)
+            && GetLocalInt(pc, "Player_Guild_Rank") > 0) return side;
+    return 0;
+}
+
+int KfCommander(object pc)
+{
+    return KfMember(pc) != 0 && GetLocalInt(pc, "Player_Guild_Rank") >= 5;
+}
+
+int KfLiving(object actor)
+{
+    return GetIsObjectValid(actor) && !GetIsDead(actor) && GetCurrentHitPoints(actor) > 0;
+}
+
+string KfPlayerKey(object pc)
+{
+    return GetPCPublicCDKey(pc, TRUE) + "|" + GetPCPlayerName(pc) + "|" + GetName(pc, TRUE);
+}
+
+int KfLevel(object pc)
+{
+    return KfMin(KfMaxLevel(), KfMax(5, (GetHitDice(pc) + 2) / 5 * 5));
+}
+
+object KfSite(string label, int side)
+{
+    return GetObjectByTag("kf_" + label + KfNum(side));
+}
+
+int KfNear(object source, object destination, float distance)
+{
+    return GetIsObjectValid(source) && GetIsObjectValid(destination)
+        && GetArea(source) == GetArea(destination)
+        && GetDistanceBetween(source, destination) <= distance;
+}
+
+void KfMessage(string message)
+{
+    object pc;
+    for (pc = GetFirstPC(); GetIsObjectValid(pc); pc = GetNextPC())
+        if (KfMember(pc)) SendMessageToPC(pc, "[Frakce] " + message);
+}
+
+void KfGo(object pc, object destination)
+{
+    if (!GetIsObjectValid(destination) || !KfLiving(pc)) return;
+    AssignCommand(pc, ClearAllActions(TRUE));
+    AssignCommand(pc, ActionJumpToLocation(GetLocation(destination)));
+}
+
+string KfRuntime(int kind, int slot)
+{
+    return "kf_scene_" + KfNum(kind) + "_" + KfNum(slot);
+}
+
+object KfUnit(int kind, int slot)
+{
+    return GetLocalObject(GetModule(), KfRuntime(kind, slot));
+}
+
+int KfScene(int kind)
+{
+    return GetLocalInt(GetModule(), KfRuntime(kind, 0));
+}
+
+void KfClean(int kind)
+{
+    object module = GetModule();
+    int slot;
+    for (slot = 1; slot <= KF_SLOTS; slot++)
+    {
+        object unit = KfUnit(kind, slot);
+        if (GetIsObjectValid(unit)) DestroyObject(unit);
+        DeleteLocalObject(module, KfRuntime(kind, slot));
+    }
+    DeleteLocalInt(module, KfRuntime(kind, 0));
+}
+
+object KfSpawn(int kind, int id, int slot, int side, int role, int level, object anchor, int offset)
+{
+    if (KfIsLoss(kind, id, slot)) return OBJECT_INVALID;
+    object unit = KfUnit(kind, slot);
+    if (GetIsObjectValid(unit)) return unit;
+    if (!GetIsObjectValid(anchor)) return OBJECT_INVALID;
+    vector point = GetPosition(anchor);
+    point.x += IntToFloat(offset / 2) * 1.7;
+    point.y += IntToFloat(offset % 2) * 1.7;
+    location position = Location(GetArea(anchor), point, GetFacing(anchor));
+    point.z = GetGroundHeight(position);
+    position = Location(GetArea(anchor), point, GetFacing(anchor));
+    string template = "kf_unit";
+    if (kind == KF_SIEGE && slot >= 5) template = "kf_raid";
+    unit = CreateObject(OBJECT_TYPE_CREATURE, template + KfNum(role) + "_" + KfNum(level), position);
+    if (!GetIsObjectValid(unit))
+    {
+        PrintString("KFWAR|SPAWN_ERROR|" + KfNum(kind) + "|" + KfNum(slot));
+        return unit;
+    }
+    SetLocalInt(unit, "kf_kind", kind);
+    SetLocalInt(unit, "kf_event", id);
+    SetLocalInt(unit, "kf_slot", slot);
+    SetLocalInt(unit, "kf_side", side);
+    SetLocalInt(unit, "kf_role", role);
+    SetLocalObject(unit, "kf_anchor", anchor);
+    SetLocalObject(GetModule(), KfRuntime(kind, slot), unit);
+    SetAILevel(unit, AI_LEVEL_NORMAL);
+    SetName(unit, KfRole(role) + " • " + KfName(side));
+    object arrows = GetItemInSlot(INVENTORY_SLOT_ARROWS, unit);
+    if (GetIsObjectValid(arrows)) SetItemStackSize(arrows, 99);
+    int itemSlot;
+    for (itemSlot = 0; itemSlot < NUM_INVENTORY_SLOTS; itemSlot++)
+    {
+        object item = GetItemInSlot(itemSlot, unit);
+        if (GetIsObjectValid(item)) SetDroppableFlag(item, FALSE);
+    }
+    return unit;
+}
+
+int KfPlaced(int kind, int id, int slot, int side, int role, int level, object anchor, int offset)
+{
+    if (KfIsLoss(kind, id, slot)) return TRUE;
+    return GetIsObjectValid(KfSpawn(kind, id, slot, side, role, level, anchor, offset));
+}
+
+int KfCountAlive(int kind, int first, int last)
+{
+    int total = 0;
+    int slot;
+    for (slot = first; slot <= last; slot++)
+        if (KfLiving(KfUnit(kind, slot))) total++;
+    return total;
+}
+
+void KfCreateBattle(struct KfWar war)
+{
+    object attack = KfSite("attack", war.defender);
+    object guard = KfSite("defend", war.defender);
+    int okay = TRUE;
+    int watch = KfWatch(war.defender);
+    if (war.leader == "" && KfHoldings(war.defender) >= 2 && watch == 0) watch = 1;
+    int n;
+    for (n = 0; n < 2 + watch; n++)
+    {
+        int role = 1;
+        if (n == 1) role = 2;
+        if (n == 3) role = 3;
+        if (!KfPlaced(KF_SIEGE, war.id, n + 1, war.defender, role, war.level, guard, n)) okay = FALSE;
+    }
+    if (war.leader == "")
+    {
+        int count = 3;
+        if (KfHoldings(war.defender) - KfHoldings(war.attacker) > 1 || war.relic == 0) count = 4;
+        int a;
+        for (a = 0; a < count; a++)
+        {
+            int kind = 1;
+            if (a == 2) kind = 2;
+            if (a == 3) kind = 3;
+            if (!KfPlaced(KF_SIEGE, war.id, a + 5, war.attacker, kind, war.level, attack, a)) okay = FALSE;
+        }
+    }
+    else if (war.hired)
+    {
+        sqlquery query = KfQuery("SELECT role,level FROM deployment ORDER BY role");
+        while (SqlStep(query))
+        {
+            int roleInContract = SqlGetInt(query, 0);
+            if (!KfPlaced(KF_SIEGE, war.id, 4 + roleInContract, war.attacker,
+                roleInContract, SqlGetInt(query, 1), attack, roleInContract - 1)) okay = FALSE;
+        }
+    }
+    if (okay)
+    {
+        SetLocalInt(GetModule(), KfRuntime(KF_SIEGE, 0), war.id);
+        PrintString("KFWAR|FIELD|" + KfNum(war.id) + "|" + KfNum(war.attacker) + "|" + KfNum(war.defender));
+    }
+}
+
+int KfOpposes(object pc, object unit, struct KfWar war, struct KfCaptive captive, struct KfPatrol patrol)
+{
+    int faction = KfMember(pc);
+    if (!faction || !KfLiving(pc) || !KfNear(pc, unit, 23.0)
+        || !KfNear(pc, GetLocalObject(unit, "kf_anchor"), 27.0)) return FALSE;
+    int side = GetLocalInt(unit, "kf_side");
+    int kind = GetLocalInt(unit, "kf_kind");
+    if (kind == KF_SIEGE)
+        return GetLocalInt(pc, "kf_front") == war.id && faction != side
+            && (faction == war.attacker || faction == war.defender);
+    if (kind == KF_PRISON)
+        return GetLocalInt(pc, "kf_prison") == captive.id && faction != side;
+    return GetLocalInt(pc, "kf_patrol") == patrol.id && faction != side;
+}
+
+void KfFight(int kind, struct KfWar war, struct KfCaptive captive, struct KfPatrol patrol)
+{
+    int slot;
+    for (slot = 1; slot <= KF_SLOTS; slot++)
+    {
+        object unit = KfUnit(kind, slot);
+        if (!KfLiving(unit)) continue;
+        int side = GetLocalInt(unit, "kf_side");
+        object target = OBJECT_INVALID;
+        float distance = 25.0;
+        int rival;
+        for (rival = 1; rival <= KF_SLOTS; rival++)
+        {
+            object other = KfUnit(kind, rival);
+            if (!KfLiving(other) || other == unit) continue;
+            if (side == GetLocalInt(other, "kf_side"))
+            {
+                if (GetLocalInt(unit, "kf_role") == 3 && !GetLocalInt(unit, "kf_heal")
+                    && KfNear(unit, other, 11.0) && GetCurrentHitPoints(other) * 2 < GetMaxHitPoints(other))
+                {
+                    SetLocalInt(unit, "kf_heal", TRUE);
+                    ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectHeal(5 + GetHitDice(unit)), other);
+                    ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectVisualEffect(VFX_IMP_HEALING_S), other);
+                }
+                continue;
+            }
+            if (KfNear(unit, other, distance))
+            {
+                target = other;
+                distance = GetDistanceBetween(unit, other);
+            }
+        }
+        object pc;
+        for (pc = GetFirstPC(); GetIsObjectValid(pc); pc = GetNextPC())
+        {
+            if (!KfOpposes(pc, unit, war, captive, patrol)) continue;
+            SetIsTemporaryEnemy(pc, unit, TRUE, 60.0);
+            SetIsTemporaryEnemy(unit, pc, TRUE, 60.0);
+            if (KfNear(unit, pc, distance))
+            {
+                target = pc;
+                distance = GetDistanceBetween(unit, pc);
+            }
+        }
+        if (GetIsObjectValid(target))
+        {
+            if (GetLocalObject(unit, "kf_target") != target || GetCurrentAction(unit) != ACTION_ATTACKOBJECT)
+            {
+                SetLocalObject(unit, "kf_target", target);
+                AssignCommand(unit, ClearAllActions());
+                AssignCommand(unit, ActionAttack(target));
+            }
+            continue;
+        }
+        if (GetIsObjectValid(GetLocalObject(unit, "kf_target")))
+            AssignCommand(unit, ClearAllActions());
+        DeleteLocalObject(unit, "kf_target");
+        object goal = GetLocalObject(unit, "kf_anchor");
+        if (kind == KF_SIEGE && side == war.attacker && war.leader == "")
+        {
+            if (war.relic == 0) goal = KfSite("scribe", war.defender);
+            else goal = KfSite("goal", war.defender);
+        }
+        else if (kind == KF_SIEGE && side == war.attacker)
+        {
+            object caller;
+            for (caller = GetFirstPC(); GetIsObjectValid(caller); caller = GetNextPC())
+                if (KfLiving(caller) && GetArea(caller) == GetArea(unit) && KfPlayerKey(caller) == war.leader)
+                    goal = caller;
+        }
+        if (!KfNear(unit, goal, 2.5) && GetIsObjectValid(goal)
+            && GetCurrentAction(unit) != ACTION_MOVETOPOINT)
+        {
+            AssignCommand(unit, ClearAllActions());
+            AssignCommand(unit, ActionMoveToLocation(GetLocation(goal), TRUE));
+        }
+    }
+}
+
+void KfShowHoldings()
+{
+    int side;
+    for (side = 1; side <= 3; side++)
+    {
+        object claim = KfSite("claim", side);
+        string title = "Schrána otisků";
+        string description = "";
+        int relic;
+        for (relic = 1; relic <= 3; relic++)
+            if (KfOwner(relic) == side) description += "\n" + KfRelic(relic);
+        if (description == "") description = "\nSchrána je prázdná.";
+        SetName(claim, title + " • " + KfName(side));
+        SetDescription(claim, title + " drží " + KfName(side) + "." + description);
+    }
+}
+
+void KfSettle(struct KfWar war, int result)
+{
+    if (!KfFinish(war, result)) return;
+    KfClean(KF_SIEGE);
+    KfShowHoldings();
+    PrintString("KFWAR|RESULT|" + KfNum(war.id) + "|" + KfNum(result) + "|" + KfNum(war.relic));
+    if (result == 1 && war.relic > 0)
+        KfMessage(KfName(war.attacker) + " drží " + KfRelic(war.relic) + ".");
+    else if (result == 1)
+        KfMessage(KfName(war.attacker) + " zajali komisaře " + KfName(war.defender) + ".");
+    else if (result == 0)
+        KfMessage(KfName(war.defender) + " uhájili stanoviště.");
+    else if (result == -2)
+        KfMessage("Výpad přerušila chyba při nástupu. Smluvní oddíl má pokus vrácený.");
+    else
+        KfMessage("Výpad skončil před nástupem výpravy.");
+}
+
+int KfLeaderReady(struct KfWar war)
+{
+    object pc;
+    for (pc = GetFirstPC(); GetIsObjectValid(pc); pc = GetNextPC())
+        if (KfCommander(pc) && KfMember(pc) == war.attacker && KfLiving(pc)
+            && KfPlayerKey(pc) == war.leader && GetLocalInt(pc, "kf_front") == war.id
+            && GetArea(pc) == GetArea(KfSite("entry", war.defender))) return TRUE;
+    return FALSE;
+}
+
+void KfRaiseBanner(int from, int to, int relic)
+{
+    string objective = "přepad komisaře";
+    if (relic) objective = KfRelic(relic);
+    KfMessage(KfName(from) + " svolávají výpad. Cíl je " + KfName(to) + " / " + objective + ".");
+}
+
+void KfAuto(struct KfWar previous)
+{
+    int available = 7;
+    object pc;
+    for (pc = GetFirstPC(); GetIsObjectValid(pc); pc = GetNextPC())
+    {
+        if (!KfCommander(pc)) continue;
+        if (KfMember(pc) == 1) available = available & 6;
+        else available = available & 5;
+    }
+    struct KfCaptive captive = KfReadCaptive();
+    int best = -999;
+    int attacker = 0;
+    int defender = 0;
+    int from;
+    for (from = 1; from <= 3; from++)
+    {
+        if (!(available & (1 << (from - 1)))) continue;
+        int to;
+        for (to = 1; to <= 3; to++)
+        {
+            if (from == to) continue;
+            int holdings = KfHoldings(to);
+            if (!holdings && captive.id) continue;
+            int score = 5 * holdings - 5 * KfHoldings(from) + Random(13);
+            if (from == previous.attacker) score -= 5;
+            if (to == previous.defender) score -= 3;
+            if (from == 3 && Random(3) == 0) score += 4;
+            if (score <= best) continue;
+            attacker = from;
+            defender = to;
+            best = score;
+        }
+    }
+    if (!attacker) return;
+    int relic = KfFirstRelic(defender);
+    if (!captive.id && (attacker == 3 && Random(2) == 0 || Random(4) == 0)) relic = 0;
+    if (KfDeclare(attacker, defender, relic, "", FALSE, 10)) KfRaiseBanner(attacker, defender, relic);
+}
+
+void KfScribes(struct KfCaptive captive)
+{
+    object module = GetModule();
+    int side;
+    for (side = 1; side <= 3; side++)
+    {
+        string key = "kf_commissioner" + KfNum(side);
+        object npc = GetLocalObject(module, key);
+        int inJail = captive.id != 0 && captive.faction == side;
+        object anchor = KfSite("scribe", side);
+        if (inJail) anchor = KfSite("cage", captive.captor);
+        if (GetIsObjectValid(npc) && GetLocalInt(npc, "kf_jailed") != inJail)
+        {
+            DestroyObject(npc);
+            npc = OBJECT_INVALID;
+        }
+        if (!GetIsObjectValid(npc) && GetIsObjectValid(anchor))
+        {
+            vector point = GetPosition(anchor);
+            if (inJail) point.z += 0.1;
+            npc = CreateObject(OBJECT_TYPE_CREATURE, "kf_scribe", Location(GetArea(anchor), point, GetFacing(anchor)));
+            if (!GetIsObjectValid(npc)) continue;
+            SetPlotFlag(npc, TRUE);
+            SetLocalInt(npc, "kf_jailed", inJail);
+            SetLocalObject(module, key, npc);
+            string title = "Válečný komisař";
+            if (inJail) title = "Zajatý komisař";
+            SetName(npc, title + " • " + KfName(side));
+        }
+    }
+}
+
+void KfPrison(struct KfCaptive captive, int now)
+{
+    if (captive.id && now >= captive.deadline && KfLiberate(captive, FALSE))
+    {
+        KfMessage("Zajatý komisař unikl při střídání stráží.");
+        captive = KfReadCaptive();
+    }
+    if (!captive.id && KfScene(KF_PRISON)) KfClean(KF_PRISON);
+    if (captive.id && KfScene(KF_PRISON) != captive.id)
+    {
+        if (KfScene(KF_PRISON)) KfClean(KF_PRISON);
+        object marker = KfSite("prison", captive.captor);
+        object cage = KfSite("cage", captive.captor);
+        AssignCommand(cage, PlayAnimation(ANIMATION_PLACEABLE_CLOSE));
+        if (KfPlaced(KF_PRISON, captive.id, 1, captive.captor, 1, 10, marker, 0)
+            && KfPlaced(KF_PRISON, captive.id, 2, captive.captor, 2, 10, marker, 1))
+            SetLocalInt(GetModule(), KfRuntime(KF_PRISON, 0), captive.id);
+    }
+    KfScribes(captive);
+}
+
+void KfPatrolScene(struct KfPatrol patrol, int now)
+{
+    object cache = GetObjectByTag("kf_cache");
+    if (!patrol.faction)
+    {
+        if (now < patrol.nextPatrol) return;
+        int side = 1 + Random(3);
+        if (Random(4) == 0)
+        {
+            KfExec("UPDATE patrol SET next_patrol=" + KfNum(now + 35) + " WHERE faction=0");
+            return;
+        }
+        if (KfExec("UPDATE patrol SET id=id+1,faction=" + KfNum(side) + ",deadline="
+            + KfNum(now + KF_PATROL_SECONDS) + ",looted=0 WHERE faction=0"))
+            KfMessage("Zvědové hlásí hlídku spolku " + KfName(side) + " na Cestě do Větrova.");
+        return;
+    }
+    if (now >= patrol.deadline)
+    {
+        if (!KfExec("UPDATE patrol SET faction=0,next_patrol="
+            + KfNum(now + KF_PATROL_PAUSE_SECONDS + Random(80)) + " WHERE id=" + KfNum(patrol.id))) return;
+        KfClean(KF_PATROL);
+        object item;
+        for (item = GetFirstItemInInventory(cache); GetIsObjectValid(item); item = GetNextItemInInventory(cache))
+            DestroyObject(item);
+        AssignCommand(cache, PlayAnimation(ANIMATION_PLACEABLE_CLOSE));
+        SetLocked(cache, TRUE);
+        KfExec("DELETE FROM casualty WHERE kind=3 AND id=" + KfNum(patrol.id));
+        return;
+    }
+    if (KfScene(KF_PATROL) != patrol.id)
+    {
+        object point = GetObjectByTag("kf_patattack");
+        if (KfPlaced(KF_PATROL, patrol.id, 1, patrol.faction, 1, 10, point, 0)
+            && KfPlaced(KF_PATROL, patrol.id, 2, patrol.faction, 2, 10, point, 1))
+            SetLocalInt(GetModule(), KfRuntime(KF_PATROL, 0), patrol.id);
+    }
+    if (KfScene(KF_PATROL) == patrol.id && KfCountAlive(KF_PATROL, 1, 2) == 0)
+        SetLocked(cache, FALSE);
+}
+
+void KfBonuses()
+{
+    int first = KfHoldings(1);
+    int second = KfHoldings(2);
+    object pc;
+    for (pc = GetFirstPC(); GetIsObjectValid(pc); pc = GetNextPC())
+    {
+        int side = KfMember(pc);
+        int active = (side == 1 && first > 0) || (side == 2 && second > 0);
+        int current;
+        effect item;
+        for (item = GetFirstEffect(pc); GetIsEffectValid(item); item = GetNextEffect(pc))
+        {
+            if (GetEffectTag(item) != "kf_relic") continue;
+            if (active && GetEffectDurationRemaining(item) >= 7 && !current) current = TRUE;
+            else RemoveEffect(pc, item);
+        }
+        if (active && !current)
+        {
+            effect blessing = TagEffect(SupernaturalEffect(EffectSavingThrowIncrease(SAVING_THROW_ALL, 1)), "kf_relic");
+            ApplyEffectToObject(DURATION_TYPE_TEMPORARY, blessing, pc, 16.0);
+        }
+    }
+}
+
+void KfUpdate()
+{
+    if (!GetLocalInt(GetModule(), "kf_enabled")) return;
+    int now = KfNow();
+    if (now <= 0) return;
+    struct KfWar war = KfReadWar();
+    struct KfCaptive captive = KfReadCaptive();
+    struct KfPatrol patrol = KfReadPatrol();
+    KfPrison(captive, now);
+    KfPatrolScene(patrol, now);
+    if (KfScene(KF_PRISON)) KfFight(KF_PRISON, war, captive, patrol);
+    if (KfScene(KF_PATROL)) KfFight(KF_PATROL, war, captive, patrol);
+    KfBonuses();
+    if (!war.phase)
+    {
+        if (now >= war.nextRaid) KfAuto(war);
+        return;
+    }
+    if (war.phase == KF_MUSTER)
+    {
+        if (now < war.deadline) return;
+        if (war.leader != "" && !KfLeaderReady(war))
+        {
+            if (now >= war.deadline + 60) KfSettle(war, -1);
+            return;
+        }
+        if (!KfArm(war)) return;
+        war = KfReadWar();
+        KfMessage("Výpad začal. O výsledku rozhodne boj na stanovišti.");
+    }
+    if (now >= war.deadline)
+    {
+        if (KfScene(KF_SIEGE) != war.id)
+            KfSettle(war, -2);
+        else KfSettle(war, 0);
+        return;
+    }
+    if (KfScene(KF_SIEGE) != war.id) KfCreateBattle(war);
+    if (KfScene(KF_SIEGE) != war.id) return;
+    KfFight(KF_SIEGE, war, captive, patrol);
+    if (war.leader != "") return;
+    if (KfCountAlive(KF_SIEGE, 5, 8) == 0)
+    {
+        KfSettle(war, 0);
+        return;
+    }
+    if (KfCountAlive(KF_SIEGE, 1, 4) != 0) return;
+    object goal = KfSite("goal", war.defender);
+    if (war.relic == 0) goal = KfSite("scribe", war.defender);
+    int i;
+    for (i = 5; i <= 8; i++)
+        if (KfLiving(KfUnit(KF_SIEGE, i)) && KfNear(KfUnit(KF_SIEGE, i), goal, 4.0))
+        {
+            KfSettle(war, 1);
+            return;
+        }
+}

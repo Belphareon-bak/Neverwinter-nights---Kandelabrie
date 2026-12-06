@@ -1,0 +1,296 @@
+#include "kf_config"
+
+const string KF_DATABASE = "k1_war_v1";
+const int KF_SIEGE = 1;
+const int KF_PRISON = 2;
+const int KF_PATROL = 3;
+const int KF_MUSTER = 1;
+const int KF_BATTLE = 2;
+
+struct KfWar
+{
+    int id;
+    int phase;
+    int attacker;
+    int defender;
+    int relic;
+    string leader;
+    int hired;
+    int level;
+    int deadline;
+    int nextRaid;
+};
+
+struct KfCaptive
+{
+    int id;
+    int faction;
+    int captor;
+    int deadline;
+};
+
+struct KfPatrol
+{
+    int id;
+    int faction;
+    int deadline;
+    int nextPatrol;
+    int looted;
+};
+
+int KfMin(int a, int b) { if (a < b) return a; return b; }
+int KfMax(int a, int b) { if (a > b) return a; return b; }
+string KfNum(int value) { return IntToString(value); }
+
+sqlquery KfQuery(string query)
+{
+    return SqlPrepareQueryCampaign(KF_DATABASE, query);
+}
+
+int KfDone(sqlquery query)
+{
+    SqlStep(query);
+    string error = SqlGetError(query);
+    if (error == "") return TRUE;
+    PrintString("KFWAR|SQL|" + error);
+    return FALSE;
+}
+
+int KfExec(string query) { return KfDone(KfQuery(query)); }
+
+int KfScalar(sqlquery query)
+{
+    if (SqlStep(query)) return SqlGetInt(query, 0);
+    string error = SqlGetError(query);
+    if (error != "") PrintString("KFWAR|SQL|" + error);
+    return 0;
+}
+
+int KfNow() { return KfScalar(KfQuery("SELECT CAST(strftime('%s','now') AS INTEGER)")); }
+
+int KfCommit(int okay)
+{
+    if (okay && KfExec("COMMIT")) return TRUE;
+    KfExec("ROLLBACK");
+    return FALSE;
+}
+
+int KfInit()
+{
+    if (!KfExec("CREATE TABLE IF NOT EXISTS faction(id INTEGER PRIMARY KEY CHECK(id BETWEEN 1 AND 3), supply INTEGER NOT NULL CHECK(supply>=0), watch INTEGER NOT NULL DEFAULT 0 CHECK(watch BETWEEN 0 AND 2))")) return FALSE;
+    if (!KfExec("CREATE TABLE IF NOT EXISTS relic(id INTEGER PRIMARY KEY CHECK(id BETWEEN 1 AND 3), owner INTEGER NOT NULL CHECK(owner BETWEEN 1 AND 3))")) return FALSE;
+    if (!KfExec("CREATE TABLE IF NOT EXISTS war(id INTEGER NOT NULL, phase INTEGER NOT NULL CHECK(phase BETWEEN 0 AND 2), attacker INTEGER NOT NULL, defender INTEGER NOT NULL, relic INTEGER NOT NULL, leader TEXT NOT NULL, hired INTEGER NOT NULL, level INTEGER NOT NULL, deadline INTEGER NOT NULL, next_raid INTEGER NOT NULL)")) return FALSE;
+    if (!KfExec("CREATE TABLE IF NOT EXISTS captive(id INTEGER PRIMARY KEY, faction INTEGER NOT NULL, captor INTEGER NOT NULL, deadline INTEGER NOT NULL)")) return FALSE;
+    if (!KfExec("CREATE TABLE IF NOT EXISTS contract(faction INTEGER NOT NULL, role INTEGER NOT NULL CHECK(role BETWEEN 1 AND 3), level INTEGER NOT NULL CHECK(level BETWEEN 5 AND 30 AND level%5=0), tries INTEGER NOT NULL CHECK(tries BETWEEN 0 AND 2), PRIMARY KEY(faction,role))")) return FALSE;
+    if (!KfExec("CREATE TABLE IF NOT EXISTS deployment(role INTEGER PRIMARY KEY, level INTEGER NOT NULL)")) return FALSE;
+    if (!KfExec("CREATE TABLE IF NOT EXISTS casualty(kind INTEGER NOT NULL, id INTEGER NOT NULL, slot INTEGER NOT NULL, PRIMARY KEY(kind,id,slot))")) return FALSE;
+    if (!KfExec("CREATE TABLE IF NOT EXISTS patrol(id INTEGER NOT NULL,faction INTEGER NOT NULL,deadline INTEGER NOT NULL,next_patrol INTEGER NOT NULL,looted INTEGER NOT NULL)")) return FALSE;
+    if (!KfExec("CREATE TABLE IF NOT EXISTS history(id INTEGER PRIMARY KEY, attacker INTEGER NOT NULL, defender INTEGER NOT NULL, relic INTEGER NOT NULL, result INTEGER NOT NULL, ended INTEGER NOT NULL)")) return FALSE;
+    int now = KfNow();
+    if (now <= 0 || !KfExec("BEGIN IMMEDIATE")) return FALSE;
+    return KfCommit(
+        KfExec("INSERT OR IGNORE INTO faction(id,supply) VALUES (1," + KfNum(KF_INITIAL_SUPPLY)
+            + "),(2," + KfNum(KF_INITIAL_SUPPLY) + "),(3," + KfNum(KF_INITIAL_SUPPLY) + ")")
+        && KfExec("INSERT OR IGNORE INTO relic VALUES (1,1),(2,2),(3,3)")
+        && KfExec("INSERT INTO war SELECT 0,0,0,0,0,'',0,10,0,"
+            + KfNum(now + KF_FIRST_RAID_SECONDS) + " WHERE NOT EXISTS(SELECT 1 FROM war)")
+        && KfExec("INSERT INTO patrol SELECT 0,0,0,"
+            + KfNum(now + KF_FIRST_PATROL_SECONDS) + ",0 WHERE NOT EXISTS(SELECT 1 FROM patrol)")
+    );
+}
+
+struct KfWar KfReadWar()
+{
+    struct KfWar war;
+    sqlquery query = KfQuery("SELECT id,phase,attacker,defender,relic,leader,hired,level,deadline,next_raid FROM war");
+    if (!SqlStep(query)) return war;
+    war.id = SqlGetInt(query, 0);
+    war.phase = SqlGetInt(query, 1);
+    war.attacker = SqlGetInt(query, 2);
+    war.defender = SqlGetInt(query, 3);
+    war.relic = SqlGetInt(query, 4);
+    war.leader = SqlGetString(query, 5);
+    war.hired = SqlGetInt(query, 6);
+    war.level = SqlGetInt(query, 7);
+    war.deadline = SqlGetInt(query, 8);
+    war.nextRaid = SqlGetInt(query, 9);
+    return war;
+}
+
+struct KfCaptive KfReadCaptive()
+{
+    struct KfCaptive captive;
+    sqlquery query = KfQuery("SELECT id,faction,captor,deadline FROM captive LIMIT 1");
+    if (!SqlStep(query)) return captive;
+    captive.id = SqlGetInt(query, 0);
+    captive.faction = SqlGetInt(query, 1);
+    captive.captor = SqlGetInt(query, 2);
+    captive.deadline = SqlGetInt(query, 3);
+    return captive;
+}
+
+struct KfPatrol KfReadPatrol()
+{
+    struct KfPatrol patrol;
+    sqlquery query = KfQuery("SELECT id,faction,deadline,next_patrol,looted FROM patrol");
+    if (!SqlStep(query)) return patrol;
+    patrol.id = SqlGetInt(query, 0);
+    patrol.faction = SqlGetInt(query, 1);
+    patrol.deadline = SqlGetInt(query, 2);
+    patrol.nextPatrol = SqlGetInt(query, 3);
+    patrol.looted = SqlGetInt(query, 4);
+    return patrol;
+}
+
+int KfSupplies(int side)
+{
+    return KfScalar(KfQuery("SELECT supply FROM faction WHERE id=" + KfNum(side)));
+}
+
+int KfWatch(int side)
+{
+    return KfScalar(KfQuery("SELECT watch FROM faction WHERE id=" + KfNum(side)));
+}
+
+int KfOwner(int relic)
+{
+    return KfScalar(KfQuery("SELECT owner FROM relic WHERE id=" + KfNum(relic)));
+}
+
+int KfHoldings(int side)
+{
+    return KfScalar(KfQuery("SELECT COUNT(*) FROM relic WHERE owner=" + KfNum(side)));
+}
+
+int KfFirstRelic(int side)
+{
+    return KfScalar(KfQuery("SELECT id FROM relic WHERE owner=" + KfNum(side) + " ORDER BY id LIMIT 1"));
+}
+
+int KfReinforce(int side)
+{
+    if (!KfExec("UPDATE faction SET supply=supply-" + KfNum(KF_WATCH_COST) + ",watch=watch+1 WHERE id="
+        + KfNum(side) + " AND supply>=" + KfNum(KF_WATCH_COST) + " AND watch<" + KfNum(KF_MAX_WATCH)
+        + " AND NOT EXISTS(SELECT 1 FROM captive WHERE faction=" + KfNum(side) + ")"))
+        return FALSE;
+    return KfScalar(KfQuery("SELECT changes()")) == 1;
+}
+
+int KfCost(int level) { return 2 + level / 5; }
+
+int KfHire(int side, int role, int level)
+{
+    if (role < 1 || role > 3 || level < 5 || level > KfMaxLevel() || level % 5) return FALSE;
+    if (!KfExec("BEGIN IMMEDIATE")) return FALSE;
+    string faction = KfNum(side);
+    string price = KfNum(KfCost(level));
+    int okay = KfExec("UPDATE faction SET supply=supply-" + price + " WHERE id=" + faction
+        + " AND supply>=" + price + " AND (SELECT COUNT(*) FROM contract WHERE tries>0 AND faction=" + faction
+        + ")<2 AND NOT EXISTS(SELECT 1 FROM contract WHERE faction=" + faction + " AND tries>0 AND role=" + KfNum(role)
+        + ") AND NOT EXISTS(SELECT 1 FROM captive WHERE faction=" + faction + ")");
+    if (okay) okay = KfScalar(KfQuery("SELECT changes()")) == 1;
+    return KfCommit(okay && KfExec("INSERT OR REPLACE INTO contract VALUES ("
+        + faction + "," + KfNum(role) + "," + KfNum(level) + ",2)"));
+}
+
+int KfDeclare(int attacker, int defender, int relic, string leader, int hired, int level)
+{
+    if (attacker < 1 || attacker > 3 || defender < 1 || defender > 3 || attacker == defender) return FALSE;
+    if (relic != 0 && KfOwner(relic) != defender) return FALSE;
+    if (relic == 0 && KfReadCaptive().id != 0) return FALSE;
+    sqlquery query = KfQuery("UPDATE war SET id=id+1,phase=1,attacker=@a,defender=@d,relic=@o,leader=@l,hired=@h,level=@v,deadline=@t WHERE phase=0");
+    SqlBindInt(query, "@a", attacker);
+    SqlBindInt(query, "@d", defender);
+    SqlBindInt(query, "@o", relic);
+    SqlBindString(query, "@l", leader);
+    SqlBindInt(query, "@h", hired);
+    SqlBindInt(query, "@v", level);
+    SqlBindInt(query, "@t", KfNow() + KF_MUSTER_SECONDS);
+    return KfDone(query) && KfScalar(KfQuery("SELECT changes()")) == 1;
+}
+
+int KfArm(struct KfWar war)
+{
+    if (!KfExec("BEGIN IMMEDIATE")) return FALSE;
+    int okay = KfExec("UPDATE war SET phase=2,deadline=" + KfNum(KfNow() + KF_BATTLE_SECONDS)
+        + " WHERE phase=1 AND id=" + KfNum(war.id)) && KfScalar(KfQuery("SELECT changes()")) == 1;
+    if (okay) okay = KfExec("DELETE FROM deployment") && KfExec("DELETE FROM casualty WHERE kind=1");
+    if (okay && war.hired)
+    {
+        string selection = " WHERE tries>0 AND faction=" + KfNum(war.attacker);
+        okay = KfExec("INSERT INTO deployment SELECT role,level FROM contract" + selection)
+            && KfExec("UPDATE contract SET tries=tries-1" + selection);
+    }
+    return KfCommit(okay);
+}
+
+int KfFinish(struct KfWar war, int result)
+{
+    if ((war.phase != KF_BATTLE && result != -1) || war.phase == 0) return FALSE;
+    if (!KfExec("BEGIN IMMEDIATE")) return FALSE;
+    string id = KfNum(war.id);
+    string attacker = KfNum(war.attacker);
+    string defender = KfNum(war.defender);
+    int now = KfNow();
+    int okay = KfExec("UPDATE war SET phase=0,deadline=0,next_raid="
+        + KfNum(now + KF_RAID_PAUSE_SECONDS) + " WHERE id=" + id + " AND phase=" + KfNum(war.phase))
+        && KfScalar(KfQuery("SELECT changes()")) == 1;
+    if (okay && result == 1)
+    {
+        if (war.relic > 0)
+            okay = KfExec("UPDATE relic SET owner=" + attacker + " WHERE owner=" + defender
+                + " AND id=" + KfNum(war.relic)) && KfScalar(KfQuery("SELECT changes()")) == 1;
+        else
+            okay = KfExec("INSERT INTO captive SELECT " + id + "," + defender + "," + attacker + ","
+                + KfNum(now + KF_CAPTURE_SECONDS) + " WHERE NOT EXISTS(SELECT 1 FROM captive)")
+                && KfScalar(KfQuery("SELECT changes()")) == 1;
+    }
+    if (okay && war.phase == KF_BATTLE && war.hired)
+    {
+        if (result == -2)
+            okay = KfExec("UPDATE contract SET tries=tries+1 WHERE faction=" + attacker
+                + " AND tries<2 AND role IN(SELECT role FROM deployment)");
+        else
+            okay = KfExec("UPDATE contract SET level=MIN(" + KfNum(KfMaxLevel()) + ",level+5) WHERE faction="
+                + attacker + " AND tries=1 AND role IN(SELECT role FROM deployment)");
+    }
+    if (okay && result >= 0)
+        okay = KfExec("UPDATE faction SET supply=MIN(" + KfNum(KF_MAX_SUPPLY) + ",supply+"
+            + KfNum(KF_RESOLUTION_SUPPLY) + ") WHERE id IN (" + attacker + "," + defender + ")");
+    if (okay && result == 1)
+        okay = KfExec("UPDATE faction SET watch=MAX(0,watch-1) WHERE id=" + defender);
+    return KfCommit(okay && KfExec("INSERT INTO history VALUES (" + id + "," + attacker + "," + defender
+        + "," + KfNum(war.relic) + "," + KfNum(result) + "," + KfNum(now) + ")"));
+}
+
+int KfLiberate(struct KfCaptive captive, int rescued)
+{
+    if (!captive.id || !KfExec("BEGIN IMMEDIATE")) return FALSE;
+    int okay = KfExec("DELETE FROM captive WHERE id=" + KfNum(captive.id))
+        && KfScalar(KfQuery("SELECT changes()")) == 1;
+    if (okay) okay = KfExec("DELETE FROM casualty WHERE kind=2 AND id=" + KfNum(captive.id));
+    if (okay && rescued)
+        okay = KfExec("UPDATE faction SET supply=MIN(" + KfNum(KF_MAX_SUPPLY) + ",supply+"
+            + KfNum(KF_RESCUE_SUPPLY) + ") WHERE id=" + KfNum(captive.faction));
+    return KfCommit(okay);
+}
+
+int KfIsLoss(int kind, int id, int slot)
+{
+    return KfScalar(KfQuery("SELECT 1 FROM casualty WHERE kind=" + KfNum(kind)
+        + " AND id=" + KfNum(id) + " AND slot=" + KfNum(slot)));
+}
+
+void KfSaveLoss(int kind, int id, int slot)
+{
+    KfExec("INSERT OR IGNORE INTO casualty VALUES (" + KfNum(kind) + "," + KfNum(id) + "," + KfNum(slot) + ")");
+}
+
+int KfPatrolLoot(int id, int side)
+{
+    if (!KfExec("BEGIN IMMEDIATE")) return FALSE;
+    int okay = KfExec("UPDATE patrol SET looted=1 WHERE looted=0 AND faction>0 AND id=" + KfNum(id))
+        && KfScalar(KfQuery("SELECT changes()")) == 1;
+    return KfCommit(okay && KfExec("UPDATE faction SET supply=MIN(" + KfNum(KF_MAX_SUPPLY) + ",supply+"
+        + KfNum(KF_PATROL_SUPPLY) + ") WHERE id=" + KfNum(side)));
+}
