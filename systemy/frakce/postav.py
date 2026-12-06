@@ -18,6 +18,7 @@ sys.path[:0] = [str(OBSERVATORY / "zdroje"), str(OBSERVATORY / "napojeni")]
 from aurora import (SHORT, TYPE, GameResources, Record, bite, dword, flt, gff_decode,
                     gff_encode, integer, loc, lst, ref, string, word)
 from sestav_k1 import digest, read_archive, write_archive
+import buildy
 
 CONFIG = json.loads((HERE / "svet.json").read_text())
 BASE_SHA = "c9eea0f0f8d5bbb5205c7787a9ce2aea5741d1cf7ffe8367503f374f64da1b66"
@@ -43,7 +44,7 @@ def put(records, name, ext, raw):
     records[key] = name, raw
 
 
-def config_script():
+def config_script(rules):
     def lookup(function, values):
         body = [f"string {function}(int id)", "{"]
         body.extend(f'    if (id == {i}) return "{value}";' for i, value in enumerate(values, 1))
@@ -60,7 +61,23 @@ def config_script():
         "int KfMaxLevel() { return " + str(max(CONFIG["levels"])) + "; }",
         f"const int KF_FACTION_COUNT = {len(factions)};",
         f"const int KF_RELIC_COUNT = {len(CONFIG['relics'])};",
+        f"const int KF_PAID_MAX_LEVEL = {buildy.MAX_LEVEL};",
+        lookup("KfPaidName", buildy.NAMES),
     ]
+    for function, entries in (("KfPaidPrice", buildy.PRICES), ("KfPaidTier", buildy.TIERS)):
+        if function == "KfPaidPrice":
+            body = " ".join(f"if (level == {i}) return {value};" for i, value in entries.items())
+            parts.append(f"int {function}(int level) {{ {body} return 0; }}")
+        else:
+            body = " ".join(f'if (level == {i}) return "{value}";' for i, value in entries.items())
+            parts.append(f'string {function}(int level) {{ {body} return ""; }}')
+    for name, spells in (
+        ("MageBuff", buildy.MAGE_BUFFS), ("ClericBuff", buildy.CLERIC_BUFFS),
+        ("MageAttack", buildy.MAGE_ATTACK), ("ClericAttack", buildy.CLERIC_ATTACK),
+        ("ClericHeal", buildy.CLERIC_HEAL),
+    ):
+        array = json.dumps([rules.id("SPELL", spell) for spell in spells], separators=(",", ":"))
+        parts.append(f'json Kf{name}() {{ return JsonParse("{array}"); }}')
     parts.extend(f"const int KF_{key.upper()} = {value};" for key, value in CONFIG["balance"].items())
     return "\n\n".join(parts) + "\n"
 
@@ -68,7 +85,15 @@ def config_script():
 def scripts(records, game, compiler, sources=None):
     if sources is None:
         sources = {p.name: p.read_text() for p in (HERE / "skripty").glob("*.nss")}
-        sources["kf_config.nss"] = config_script()
+        sources["kf_config.nss"] = config_script(buildy.Rules(GameResources(game)))
+        previous = records["pwfxp", TYPE["nss"]][1].decode(ENCODING)
+        end = "    GiveXPToCreature(oPC, nXP);"
+        if previous.count(end) != 1:
+            raise ValueError("Chybí jednoznačný bod výplaty PWFXP.")
+        sources["pwfxp.nss"] = previous.replace(end, end + '\n  SetLocalInt(oPC, "kf_xp_award", nXP);'
+                                                   '\n  ExecuteScript("kf_xp", oPC);')
+        # Kompilátor vloží novou verzi obou prostředků pod původní jméno.
+        del records["pwfxp", TYPE["nss"]], records["pwfxp", TYPE["ncs"]]
     with TemporaryDirectory(prefix="kf-compile-") as directory:
         work = Path(directory)
         source, compiled = work / "source", work / "compiled"
@@ -154,21 +179,11 @@ def populate(records):
         placed.fields.update(X=flt(x), Y=flt(y), Z=flt(z), Bearing=flt(radians(angle)))
         git(area).value("Placeable List").append(placed)
 
-    area, *point = CONFIG["intro"]
-    add_object(area, "kf_intro", point, "Válečný registr", REGISTER_APPEARANCE, REGISTER)
-    add_point(area, "kf_return", [19.0, 15.0, 0.0, 180])
-    for i, (area, *point) in enumerate(CONFIG["notices"], 1):
-        add_object(area, f"kf_notice{i}", point, "Válečný registr", REGISTER_APPEARANCE, REGISTER, i)
-        x, y, z, angle = point
-        add_point(area, f"kf_city{i}", [x + 1.8, y + 1.2, z, angle])
-
     for side, faction in enumerate(CONFIG["factions"], 1):
         area = faction["area"]
         for key, point in faction["places"].items():
             tag = f"kf_{key}{side}"
-            if key == "desk":
-                add_object(area, tag, point, "Válečný registr", REGISTER_APPEARANCE, REGISTER, side)
-            elif key == "claim":
+            if key == "claim":
                 add_object(area, tag, point, "Schrána otisků", faction.get("claim_appearance", 76), RELIQUARY, side)
             elif key == "cage":
                 add_object(area, tag, point, "Klec pro zajatce", 71, CAGE, side)
@@ -273,11 +288,31 @@ def assemble(base, game, compiler, output):
                 key = f"kf_{prefix}{role}_{level}"
                 put(records, key, "utc", gff_encode("UTC", drow_creature(key, role, level, faction, appearance)))
     put(records, "kf_dscribe", "utc", gff_encode("UTC", drow_creature("kf_dscribe", 0, 5, 2, olath_guard)))
+    for key, unit in (("kf_master", creature("kf_master", 0, 5, 2)),
+                      ("kf_dmaster", drow_creature("kf_dmaster", 0, 5, 2, olath_priestess))):
+        unit.fields["ScriptDialogue"] = ref("kf_talk")
+        put(records, key, "utc", gff_encode("UTC", unit))
+    rules = buildy.Rules(stock)
+    for equipment in buildy.EQUIPMENT:
+        for item in equipment.values():
+            if (item, TYPE["uti"]) not in records:
+                stock.read(item, "uti")
+    for suffix in ("", "d"):
+        for role in range(1, len(buildy.NAMES) + 1):
+            if role == 5 and not suffix:
+                continue
+            for level in range(min(buildy.PRICES), buildy.MAX_LEVEL + 1):
+                key = f"kf_p{suffix}{role}_{level}"
+                unit = (drow_creature(key, 0, level, 2, olath_priestess if role == 3 else olath_guard)
+                        if suffix else creature(key, 0, level, 2))
+                put(records, key, "utc", gff_encode("UTC", buildy.configure(unit, rules, role, level, bool(suffix))))
 
     info = gff_decode(records["module", TYPE["ifo"]][1], "latin1")
     for event, previous, wrapper in (
         ("Mod_OnModLoad", "_ev_onmodload", "kf_load"),
         ("Mod_OnHeartbeat", "_ev_onheartbeat", "kf_tick"),
+        ("Mod_OnPlrRest", "_ev_onrest", "kf_rest"),
+        ("Mod_OnClientLeav", "_ev_onleave", "kf_leave"),
     ):
         if info.value(event) != previous:
             raise ValueError(f"Vstupní {event} má odlišné zapojení.")
@@ -286,7 +321,8 @@ def assemble(base, game, compiler, output):
     records["module", TYPE["ifo"]] = "module", gff_encode("IFO", info, "latin1")
     scripts(records, game, compiler)
     changed = {key for key, value in before.items() if records[key] != value}
-    if changed != {("module", TYPE["ifo"]), ("repute", TYPE["fac"]), *((area, TYPE["git"]) for area in areas)}:
+    if changed != {("module", TYPE["ifo"]), ("repute", TYPE["fac"]),
+                    ("pwfxp", TYPE["nss"]), ("pwfxp", TYPE["ncs"]), *((area, TYPE["git"]) for area in areas)}:
         raise ValueError(f"Neočekávané změny vstupních prostředků {changed}")
     if any(not key.startswith("kf_") for key, _ in records.keys() - before.keys()):
         raise ValueError("Nový prostředek mimo jmenný prostor kf_.")

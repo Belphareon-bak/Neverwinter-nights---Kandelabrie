@@ -7,6 +7,7 @@ const int KF_PRISON = 2;
 const int KF_PATROL = 3;
 const int KF_MUSTER = 1;
 const int KF_BATTLE = 2;
+const int KF_OLATH = 4;
 
 struct KfWar
 {
@@ -76,6 +77,8 @@ int KfCommit(int okay)
     return FALSE;
 }
 
+#include "kf_roster_db"
+
 int KfMigrateHoldings()
 {
     if (!KfExec("CREATE TABLE IF NOT EXISTS schema_version(id INTEGER PRIMARY KEY CHECK(id=1), version INTEGER NOT NULL)"))
@@ -131,7 +134,7 @@ int KfInit()
 {
     int now = KfNow();
     if (now <= 0 || !KfExec("BEGIN IMMEDIATE")) return FALSE;
-    return KfCommit(KfMigrateHoldings() && KfCreateTables() && KfSeedHoldings(now));
+    return KfCommit(KfMigrateHoldings() && KfCreateTables() && KfSeedHoldings(now) && KfInitRoster());
 }
 
 struct KfWar KfReadWar()
@@ -251,11 +254,14 @@ int KfArm(struct KfWar war)
     int okay = KfExec("UPDATE war SET phase=2,deadline=" + KfNum(KfNow() + KF_BATTLE_SECONDS)
         + " WHERE phase=1 AND id=" + KfNum(war.id)) && KfScalar(KfQuery("SELECT changes()")) == 1;
     if (okay) okay = KfExec("DELETE FROM deployment") && KfExec("DELETE FROM casualty WHERE kind=1");
-    if (okay && war.hired)
+    if (okay && war.hired == KF_ROSTER_RAID) okay = KfArmRoster(war);
+    else if (okay && war.hired)
     {
         string selection = " WHERE tries>0 AND faction=" + KfNum(war.attacker);
         okay = KfExec("INSERT INTO deployment SELECT role,level FROM contract" + selection)
-            && KfExec("UPDATE contract SET tries=tries-1" + selection);
+            && KfExec("UPDATE contract SET tries=tries-1" + selection)
+            && KfExec("UPDATE recruit SET tries=tries-1 WHERE legacy_role>0 AND tries>0 AND faction="
+                + KfNum(war.attacker));
     }
     return KfCommit(okay);
 }
@@ -281,11 +287,14 @@ int KfFinish(struct KfWar war, int result)
                 + KfNum(now + KF_CAPTURE_SECONDS) + " WHERE NOT EXISTS(SELECT 1 FROM captive)")
                 && KfScalar(KfQuery("SELECT changes()")) == 1;
     }
-    if (okay && war.phase == KF_BATTLE && war.hired)
+    if (okay && war.phase == KF_BATTLE && war.hired == KF_ROSTER_RAID) okay = KfFinishRoster(result);
+    else if (okay && war.phase == KF_BATTLE && war.hired)
     {
         if (result == -2)
             okay = KfExec("UPDATE contract SET tries=tries+1 WHERE faction=" + attacker
-                + " AND tries<2 AND role IN(SELECT role FROM deployment)");
+                + " AND tries<2 AND role IN(SELECT role FROM deployment)")
+                && KfExec("UPDATE recruit SET tries=tries+1 WHERE faction=" + attacker
+                    + " AND legacy_role IN (SELECT role FROM deployment) AND tries<2");
         else
             okay = KfExec("UPDATE contract SET level=MIN(" + KfNum(KfMaxLevel()) + ",level+5) WHERE faction="
                 + attacker + " AND tries=1 AND role IN(SELECT role FROM deployment)");

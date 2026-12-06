@@ -1,43 +1,48 @@
-# Kandelábrie I · Válka o Nebeskou korunu
+# Kandelábrie I · Frakční války
 
-Strážci Kandaháru, Žoldáci z Větrova, Odpadlíci a rod Olath soupeří o relikvie. Hráči se zapisují ke Strážcům nebo Žoldákům v původním systému spolků PGS. Velitel nebo důstojník volí cíl, platí obranu a vede výpravu se smluvní družinou nebo s hráči. Když za spolek nikdo nevelí, zvedne výpad jeho posádka. Odpadlíky a Olathy řídí hra.
+Čtyři spolky soupeří o otisky kamenů Nebeské koruny. Vstupní síň s Oprah používá původní obsah Kandelábrie. Držbu, zápis, nábor a velení řeší místní gildmistr. Každý gildmistr zapisuje pouze do svého spolku v původním systému PGS. První člen dosud neobsazeného spolku získá velení. Velitel nebo důstojník platí nábor a vyhlašuje výpady.
 
-## Podklady a příběh
+| Spolek | Sídlo gildmistra | Původní přístup | Počáteční držba |
+| --- | --- | --- | --- |
+| Strážci Kandaháru | Síň slávy v Kandaháru | Dvoje dveře z Kandaháru | Perla |
+| Žoldáci | Hlavní komnaty Větrovského hradu | Dveře z hradu | Safír |
+| Odpadlíci | Doupě zla | Dveře z oblasti Odpadlíci | Opál |
+| Rod Olath | Spodní síň v Sídle Olath – Chrámu Lloth | Yueathindry´nn a sousední chrám Lloth | Topaz |
 
-| Doloženo v instalované K1 | Rozhodnutí pro prototyp |
-| --- | --- |
-| Nebeská koruna vzniká spojením korpusu a čtyř kamenů. Původní listina umí díly i rozpojit. | Otisky Perly, Safíru, Opálu a Topazu jsou předmětem bojů. Jsou vedené ve válečném registru a vyvolávají účinek u příslušníků gildy, která je právě drží. |
-| Artefaktové skripty přiřazují strážný kámen Odpadlíkům (1), Strážcům Kandaháru (2), slotu 3 s kamenem Olathů a Žoldákům (5). Samostatná šablona existuje také pro kámen Vypovězených. | Zápis hráčů používá sloty 2 a 5. Olath má vlastní stranu ve válečném registru a rozhoduje se automaticky. |
-| Podstavce existují v Síni slávy Kandaháru, Hlavních komnatách Větrovského hradu, Doupěti zla a Sídle Olath – Chrámu Lloth. Na několika místech jsou i body původních strážců nebo věštců. | Písaři mají vlastní schrány ve čtyřech stanovištích. Po vyhraném útoku se otisk přesune do schrány vítěze. Komisař cílové strany může zmizet do zajetí. |
+Držba jednoho nebo více otisků dává členům +1 ke všem záchranným hodům. NPC plánovač zahajuje výpady i bez hráčů. Odpadlíci a Olathové častěji přepadají komisaře. Zajatého komisaře lze vysvobodit z klece. Cestovní hlídky lze přemoci a vybrat kořist z jejich truhly. Gildmistr nabízí přesun na aktivní bojiště, k zajatci i na hlídku. Z cizího sídla se člen přes jeho gildmistra vrátí domů.
 
-První zvědové donesli písařům zprávu, že původní podstavce udrží také ozvěny jednotlivých kamenů. Kandahár chce jejich vliv držet pod dohledem, Větrov nabízí smlouvu na obranu cest a Odpadlíci využívají rozdělené posádky. Kněžky Olathů uložily Topaz na oltář ve spodní síni chrámu Lloth. Olathové vysílají na povrch střelce a při přepadech s sebou berou kněžku. Písaři vedou společný soupis a vypisují protiútoky i záchranné výpravy.
+## Nábor a výcvik
 
-Doklady ve vstupním MODu jsou `art_inc_fnc.nss`, `art_nebkor_dlg.dlg`, `art_guardian.dlg`, šablony `art_nebkor_[a-e]_res`, `repute.fac`, `inc_gsystem.nss` a vlastní instance podstavců v `doustrkam2.git`, `vetr_jednm.git`, `doupstrkam1.git` a `lyc_chramlloth.git`. Dvojice Chrám Lloth a Vypovězení vyžaduje při rekonstrukci živé historie vlastní potvrzení. Vzhled nových drowů vychází z místních šablon `lyc_drowucitel` a `lyc_prvnidcera`. Do sestavy vstupuje instalovaný `Kandelabrie201126.mod` s SHA-256 `c9eea0f0f8d5bbb5205c7787a9ce2aea5741d1cf7ffe8367503f374f64da1b66`.
+| Stupeň | Nástupní úroveň | Cena za stráž i žoldnéře |
+| --- | ---: | ---: |
+| Řadový | 15 | 10 000 zl. |
+| Silný | 20 | 20 000 zl. |
+| Elitní | 25 | 30 000 zl. |
+| Profesionální | 30 | 40 000 zl. |
 
-V chrámu je registr při jižním vstupu, oltář se schránou na východní straně spodní síně a klec na západě. Výprava z registru dorazí ke vstupu do síně a vrací se přes tamní registr. Starý podstavec na vyvýšeném kruhu patří k původnímu úkolu. Jižní dveře spojují sídlo s Yueathindry´nnem. Dvoje severní dveře vedou do sousedního chrámu Lloth.
+| Build | Povolání při 40. úrovni | Úloha |
+| --- | --- | --- |
+| Mág | Sorcerer 38 / Blackguard 2 | Ochrany, zrychlení družiny a útočná magie |
+| Střelec | Fighter 6 / Wizard 1 / Arcane Archer 33 | Dálková palba a schopnosti arkánového střelce |
+| Klerik | Fighter 4 / Cleric 36 | Ochranná kouzla, léčení a boj zblízka |
+| Bojovník | Fighter 12 / Weapon Master 25 / Rogue 3 | Přední linie s dlouhým mečem a štítem |
+| Zabiják rodu Olath | Rogue 7 / Assassin 23 / Shadowdancer 10 | Skrývání za boje a smrtící útok |
 
-## Jak se hraje
+Po náboru stojí posílená stráž u původního nástupu obránců a žoldnéř hlásí službu v sídle. Rozhovor dovolí přijmout NPC do družiny, nechat ho hlídat zvolené místo, znovu ho zavolat a poslat na stanoviště. Společník v družině získává zkušenosti z hrací odměny K1, když je živý a poblíž. Po dosažení prahu se po boji automaticky použije další předepsaná úroveň včetně povolání, výbavy, schopností a kouzel.
 
-1. Ve vstupní síni Kandelábrie, u kandahárského náměstí nebo ve Větrově otevři **Válečný registr**. Od 5. úrovně se můžeš zapsat ke Strážcům nebo Žoldákům. První člen nově obsazené gildy dostane velení, další členové dostanou základní hodnost. Povýšení a pozvánky používají Kroniku spolku.
-2. Na kartě velení lze utrácet zásoby za dva obranné oddíly a až dva žoldnéře v různých rolích. Štítonoš drží přímý boj, střelec kryje prostor z dálky a ranhojič jednou za střet ošetří zraněného spojence. Cena v zásobách roste s úrovní. Skutečné úrovně NPC jsou v pětiúrovňových krocích od 5 do 30. Po prvním dokončeném nasazení se smluvní žoldnéř ve druhém pokusu vrátí o pět úrovní silnější, nejvýš na 30.
-3. Na kartě velení vyber cizí schránu s otiskem a způsob útoku. Svolání otevře čas na přesun. Přes registr přejdi na bojiště a vstup do boje. Obránci i další útočníci ze stejné gildy používají stejný vstup. Po porážce stráže musí útočník použít schránu. NPC útočníci k ní po porážce obrany sami dojdou.
-4. V registru je vidět držba, výjezd a stav komisaře. Po úspěšném přepadu se přes registr vydej k vězení, přemoz stráž a otevři klec. Osvobozený komisař se vrátí na původní stanoviště, obnoví nábor a přinese spolku zásoby.
-5. Zvědové se občas potkají u západní cesty do Větrova. Registr hlásí aktivní hlídku. Po její porážce lze z truhly vzít nalezené zásoby a spotřební předměty. Každá hlídka má vlastní kořist.
+Mág a klerik mají před bojem v rozhovoru příkaz k seslání dostupných posil na družinu. V boji útočí na spatřené nepřátele a používají připravená kouzla nebo třídní schopnosti. Při povoleném odpočinku u postavy spí a při dokončení odpočinku obnoví kouzla.
 
-## Pravidla vyvážení
+## Výprava a obrana
 
-- Čtyři otisky začínají po jednom v každé schráně. Spolek může držet všechny čtyři. U každého člena dává samotná držba jediný bonus +1 ke všem záchranným hodům. Po změně držby se účinek přepočítá na serveru. Další otisk zvyšuje prestiž a počet cílů, které musí vlastník bránit.
-- NPC plánovač upřednostňuje útočníky s menší držbou a vybírá mezi bojem o otisk a přepadem komisaře. Odpadlíci a Olathové volí přepad častěji. Olathové nasazují dva střelce, štítonoše a při rozšířeném výpadu i kněžku. Poražená posádka ztrácí jeden koupený obranný oddíl. Smluvní jednotky se spotřebovávají v hráčských výpadech. Rozpočet obou stran se doplňuje po vyhodnocení a má horní mez.
-- V daný čas je jeden výpad. Svolání trvá 36 sekund, živý střet nejvýš čtyři minuty a po boji přichází krátká přestávka. Zajetí má vlastní lhůtu. Hodiny běží na serveru i při prázdném seznamu hráčů, pokud server zpracovává modul.
-- Vstup na bojiště je výslovný. Aktéři posádek vyhledávají zapojené postavy a protivníky. Velení a výsledky určuje server. Posádky jsou dočasné a jejich inventář se nerozdává jako opakovatelná odměna.
+- V hráčském výpadu nastoupí všichni dostupní najatí žoldnéři a vedou se podle postavy, která výpad vyhlásila. Smlouva zahrnuje dvě ostrá nasazení.
+- Při obraně zůstane polovina najatých stráží v linii u původní posádky a druhá následuje přítomnou postavu obránce. Při lichém počtu má linie o jednoho navíc. Bez přítomné postavy drží linii všichni.
+- Po porážce obránců musí útočník ve lhůtě použít schránu. Dobytý otisk přejde do schrány útočníka. U NPC výpadu rozhoduje porážka obrany a příchod k cíli.
 
-## Další etapa
+## Podklady a sestavení
 
-Přirozené rozšíření vede do **Hvězdárny druhého nebe**. Její výprava na úrovních 35–40 může dodat otisk Korpusu do veřejného oběhu. Před zavedením nové plné Koruny je potřeba rozhodnout, zda se otisky sbírají k jedné korunovaci, nebo dál slouží několika hratelným ohniskům. Při živé hře lze vyzkoušet také přenos relikvie kurýrem po cestě domů, případně držbu s vypsanými časy bitev.
+Původní artefakt, podstavce a reálie dokládají `art_inc_fnc.nss`, `art_nebkor_dlg.dlg` a příslušné oblasti v instalovaném `Kandelabrie201126.mod`. Ve válečném systému se bojuje o čtyři otisky. Původní podstavec Olathů stojí na vyvýšeném kruhu, nová schrána je na východě spodní síně. Návrh pro Hvězdárnu počítá s možným otiskem Korpusu.
 
-## Stavba
-
-Sestavení vyžaduje uvedený základní MOD, NWN:EE a `nwn_script_comp`. Program `postav.py` změny připojuje k původnímu archivu, překládá NWScript a ověřuje, které záznamy v modulu upravil. Existující `_ev_onmodload` a `_ev_onheartbeat` se spouštějí z nových obalů. SQLite `k1_war_v1.sqlite3` je samostatná kampaňová DB pro držbu, rozpočet, smlouvy a rozpracované výpady. První start sestavy s Podtemnem přidá Rod Olath a Topaz jedním převodem v transakci. Hra obnoví rozpracovanou bitvu se stejnou držbou, rozpočty, smlouvami a už zaznamenanými ztrátami. PGS používá svou původní kampaň. Sestava má samostatný herní profil pro prototyp.
+Sestavení vychází z instalovaného základu s SHA-256 `c9eea0f0f8d5bbb5205c7787a9ce2aea5741d1cf7ffe8367503f374f64da1b66`. Do původní výplaty PWFXP přidává předání skutečně vypočtené odměny družině. Ostatní zdroje, role a postupy jsou v `svet.json`, `buildy.py` a ve NWScriptu. Převod dříve koupených stráží a dostupných smluv do soupisu proběhne při startu společně s načtením stávající držby a historie.
 
 ```bash
 python3 systemy/frakce/postav.py --base "/cesta/Kandelabrie201126.mod" \
@@ -45,4 +50,4 @@ python3 systemy/frakce/postav.py --base "/cesta/Kandelabrie201126.mod" \
   --compiler "/cesta/nwn_script_comp" --output "/cesta/Kandelabrie - Frakcni valky.mod"
 ```
 
-Engine rozhraní popisuje [dokumentace NWN:EE od Beamdogu](https://nwn.beamdog.net/docs/) a dodaný `lang/en/docs/SQLite_README.txt`.
+[Zkoušky a postup](testy/README.md) · [Engine rozhraní NWN:EE](https://nwn.beamdog.net/docs/)

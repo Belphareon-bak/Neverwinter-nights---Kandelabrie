@@ -11,7 +11,7 @@ void KfClaim(object pc, object station)
         SendMessageToPC(pc, GetDescription(station));
         return;
     }
-    if (KfCountAlive(KF_SIEGE, 1, 4))
+    if (KfCountAlive(KF_SIEGE, 1, 4) || KfLivingPaidGuard(war))
     {
         SendMessageToPC(pc, "Schránu stále brání živá posádka.");
         return;

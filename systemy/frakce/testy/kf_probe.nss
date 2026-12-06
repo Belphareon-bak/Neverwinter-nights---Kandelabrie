@@ -77,7 +77,7 @@ void ContractAndIdentity()
     Check("initial-holdings", KfOwner(1) == 1 && KfOwner(2) == 2 && KfOwner(3) == 3 && KfOwner(4) == KF_OLATH);
     Check("olath-temple", GetTag(GetArea(KfSite("entry", KF_OLATH))) == "ol_artefakt"
         && KfNear(KfSite("entry", KF_OLATH), KfSite("desk", KF_OLATH), 4.0));
-    Check("olath-ai-guild", KfName(KF_OLATH) == "Rod Olath" && KfGuild(KF_OLATH) == 0
+    Check("olath-local-guild", KfName(KF_OLATH) == "Rod Olath" && KfGuild(KF_OLATH) == 3
         && KfSupplies(KF_OLATH) == KF_INITIAL_SUPPLY);
     Check("initial-budget", KfSupplies(1) == KF_INITIAL_SUPPLY);
     Check("watch-one", KfReinforce(1));
@@ -148,6 +148,67 @@ void SetupRestart()
     KfSaveLoss(KF_SIEGE, KfReadWar().id, 1);
 }
 
+void CheckPaidArmor(object unit, int role)
+{
+    Check("paid-armor-" + KfNum(role), GetIsObjectValid(GetItemInSlot(INVENTORY_SLOT_CHEST, unit)));
+    KfPaidRemove(unit);
+}
+
+void CheckBuilds()
+{
+    int role;
+    for (role = 1; role <= 5; role++)
+    {
+        int level;
+        int valid = TRUE;
+        for (level = 15; level <= 40; level++)
+        {
+            struct KfRecruit row;
+            row.id = 800 + role;
+            row.side = 4;
+            row.kind = KF_GUARD;
+            row.role = role;
+            row.xp = KfPaidXP(level);
+            object unit = KfPaidSpawn(row, GetLocation(KfSite("entry", 4)));
+            if (GetHitDice(unit) != level || GetPlotFlag(unit)) valid = FALSE;
+            if (role == 1 && (!GetLevelByClass(CLASS_TYPE_SORCERER, unit)
+                || GetLevelByClass(CLASS_TYPE_BLACKGUARD, unit) != 2 || !GetHasSpell(SPELL_HASTE, unit)
+                || !GetHasFeat(FEAT_PRESTIGE_DARK_BLESSING, unit))) valid = FALSE;
+            if (role == 2 && (GetLevelByClass(CLASS_TYPE_ARCANE_ARCHER, unit) != level - 7
+                || GetItemStackSize(GetItemInSlot(INVENTORY_SLOT_ARROWS, unit)) != 99
+                || !GetHasFeat(FEAT_PRESTIGE_SEEKER_ARROW_1, unit))) valid = FALSE;
+            if (role == 3 && (GetLevelByClass(CLASS_TYPE_FIGHTER, unit) != 4
+                || GetLevelByClass(CLASS_TYPE_CLERIC, unit) != level - 4
+                || !GetHasSpell(SPELL_DEATH_WARD, unit))) valid = FALSE;
+            if (role == 4 && (!GetLevelByClass(CLASS_TYPE_WEAPON_MASTER, unit)
+                || !GetLevelByClass(CLASS_TYPE_ROGUE, unit) || !GetHasFeat(FEAT_KI_CRITICAL, unit))) valid = FALSE;
+            if (role == 5 && (!GetLevelByClass(CLASS_TYPE_ASSASSIN, unit)
+                || !GetLevelByClass(CLASS_TYPE_SHADOWDANCER, unit)
+                || !GetHasFeat(FEAT_HIDE_IN_PLAIN_SIGHT, unit))) valid = FALSE;
+            if (level == 40) DelayCommand(3.0, CheckPaidArmor(unit, role));
+            else KfPaidRemove(unit);
+        }
+        Check("paid-build-" + KfNum(role), valid);
+    }
+    Check("gold-tiers", KfPaidPrice(15) == 10000 && KfPaidPrice(20) == 20000
+        && KfPaidPrice(25) == 30000 && KfPaidPrice(30) == 40000 && !KfPaidPrice(40));
+    Check("assassin-only-olath", !KfPaidRoleAllowed(1,5) && !KfPaidRoleAllowed(2,5)
+        && !KfPaidRoleAllowed(3,5) && KfPaidRoleAllowed(4,5));
+    Check("xp-threshold-and-cap", KfPaidLevel(KfPaidXP(16)-1) == 15
+        && KfPaidLevel(KfPaidXP(16)) == 16 && KfPaidLevel(KfPaidXP(40)+100) == 40);
+    int side;
+    int masters = 0;
+    for (side = 1; side <= KF_FACTION_COUNT; side++)
+    {
+        object guildmaster = GetLocalObject(GetModule(), "kf_master_" + KfNum(side));
+        if (GetLocalInt(guildmaster, "kf_guildmaster") == side && KfNear(guildmaster,KfSite("desk",side),1.0))
+            masters++;
+    }
+    Check("four-local-guildmasters", masters == 4);
+    Check("oprah-no-guild-objects", !GetIsObjectValid(GetObjectByTag("kf_intro"))
+        && !GetIsObjectValid(GetObjectByTag("kf_return")));
+}
+
 void Run()
 {
     int completed = KfScalar(KfQuery("SELECT COUNT(*) FROM history"));
@@ -167,6 +228,7 @@ void Run()
         return;
     }
     ContractAndIdentity();
+    DelayCommand(8.0, CheckBuilds());
     int side;
     for (side = 1; side <= KF_FACTION_COUNT; side++)
     {

@@ -1,9 +1,4 @@
 {
-  "intro": ["kandelabrie", 18.1, 10.1, 0.0, 180],
-  "notices": [
-    ["bobrihorymest001", 112.6, 43.4, 0.0, 90],
-    ["vetrov002", 55.0, 183.5, 0.0, 180]
-  ],
   "factions": [
     {
       "name": "Strážci Kandaháru",
@@ -39,7 +34,7 @@
     },
     {
       "name": "Odpadlíci",
-      "pgs": 0,
+      "pgs": 1,
       "area": "doupstrkam1",
       "places": {
         "desk": [89.0, 16.8, 0.4, 0],
@@ -55,7 +50,7 @@
     },
     {
       "name": "Rod Olath",
-      "pgs": 0,
+      "pgs": 3,
       "area": "lyc_chramlloth",
       "claim_appearance": 471,
       "places": {

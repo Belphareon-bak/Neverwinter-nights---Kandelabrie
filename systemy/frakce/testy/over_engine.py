@@ -112,6 +112,9 @@ def verify_upgrade(previous, module, game, dependencies, root, evidence):
         "SELECT attacker,defender,relic,result FROM history": [(2, 1, 1, 1)],
         "SELECT id,phase,attacker,defender,relic FROM war": [(2, 2, 1, 2, 1)],
         "SELECT version FROM schema_version": [(2,)],
+        "SELECT faction,kind,role,xp,tries FROM recruit ORDER BY kind": [
+            (2, 1, 4, 105000, -1), (1, 2, 4, 105000, 1),
+        ],
     }
     for name in ("migration", "restart"):
         boot_log = root / f"{name}.txt"
@@ -129,7 +132,7 @@ def verify_upgrade(previous, module, game, dependencies, root, evidence):
                         raise RuntimeError(f"{name}: {sql}: {actual!r}, očekáváno {rows!r}")
                     findings.append(f"PASS {sql} → {actual!r}")
     (evidence / "prechod-databaze.txt").write_text("\n".join(findings) + "\n")
-    print("Zachování stavu ze tří frakcí, přidání Olathů a následný restart prošly.")
+    print("Zachování rozehraného stavu, převod soupisu a následný restart prošly.")
 
 
 def main():

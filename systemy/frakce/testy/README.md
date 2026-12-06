@@ -4,10 +4,11 @@
 | --- | --- |
 | Čistý NWN:EE server, režim `--autonomy` | `READY`, sestavení bojové scény, skutečné pády jednotek a zapsaný výsledek. Autonomii projdi i s prázdným seznamem hráčů. |
 | Soukromý server s měřicím skriptem, běžný režim `over_engine.py` | Členění výsledků `KFTEST`, rozpočet, smlouvy, skutečné úrovně a vybavení, přesné koncové polohy tras a obnova rozestavěného výpadu po restartu. |
-| Klient s postavou alespoň 5. úrovně | Klikni na Válečný registr, zapiš se do spolku a zkontroluj Kroniku spolku. Velení otevři jako velitel. Najmi stráž a dvě různé role, ověř cenu, dostupné úrovně a dva výpady na smlouvu. |
-| Výprava s hráčem | Vyber cizí otisk, svolej výpad a přejdi přímo na bojiště. Schránu zkus se živou stráží a po jejím pádu. Ověř držbu v registru i po restartu. Zkoušku zopakuj s výpravou bez smluv. |
+| Klient s postavou alespoň 5. úrovně | Přijď k místnímu gildmistrovi. Zkontroluj čtyři držitele a jedinou volbu zápisu. Ověř Kroniku spolku a jako velitel najmi stráž nebo žoldnéře. Porovnej počáteční zlato, zaúčtovanou cenu a soupis po nákupu. |
+| Výprava s hráčem | Vyber cizí otisk, svolej výpad a přejdi na bojiště. Zkontroluj nástup všech smluvních jednotek ve své družině. Při obraně ověř, že dvě ze čtyř posil drží linii a dvě provázejí postavu. Schránu zkus se živou posádkou a po jejím pádu. |
+| Kariéra a družina | V nativním serveru načti všech 26 úrovní každého buildu. V klientu přidej verbovaného společníka rozhovorem, vyzkoušej hlídání na místě i druhé přivolání a ověř postup přes hranici XP. S mágem nebo klerikem vyzkoušej posilu před bojem a společný povolený odpočinek. |
 | Záchrana a náhodná hlídka | Přijmi přesun v registru, projdi normální boj, použij klec nebo truhlu. Opakované otevření má stav i odměnu ponechat podle aktuálního zápisu. Jednou zkus přijít s dalším členem druhé gildy. |
-| Podtemno | Zvol Otisk Topazu a nastup do jižní síně chrámu Lloth. Ověř drowí posádku, převzetí otisku na oltáři a zpáteční registr. Zkouška enginu ověřuje i drowí střelce a kněžku při ofenzivě, stráž klece, hlídku a pěší trasy v obou směrech. |
+| Podtemno | Zvol Otisk Topazu a nastup do jižní síně chrámu Lloth. Ověř drowí posádku, převzetí otisku na oltáři a návrat přes gildmistra. Zkouška enginu ověřuje i drowí střelce a kněžku při ofenzivě, stráž klece, hlídku a pěší trasy v obou směrech. |
 | Převod rozehraného stavu, režim `--legacy-module` | Server nejprve založí DB ze sestavy se třemi frakcemi. Zkouška do její dočasné kopie připraví rozehraný výpad a ověří jeho nástup po převodu a restartu. Kontroluje držbu, rozpočet, smlouvu, historii, ztráty i čtvrtý otisk. |
 | Model s daným seedem | `python3 testy/simulace.py` vypíše 19 200 kol v každém ze tří režimů stráží. Model sleduje distribuci cílů, změnu držby, zajetí a udržitelnost rozpočtu. Pravděpodobnost výhry je parametr modelu. |
 
@@ -21,6 +22,6 @@ Zkoušky na serveru počítají s proměnnou `CODEX_SCRATCH_DIR` pro dočasný p
   --dependencies "$DEPENDENCIES" --evidence "$EVIDENCE"
 ```
 
-Pro převod přidej `--legacy-module "$LEGACY_MODULE"` s modulem sestaveným před přidáním Olathů. Pro běh s běžným plánováním přidej `--autonomy`.
+Pro převod přidej `--legacy-module "$LEGACY_MODULE"` s předchozí sestavou. Pro běh s běžným plánováním přidej `--autonomy`.
 
 Přímé PvP se řídí původním nastavením oblasti. Vyvážení družin s běžnou výbavou a současný vstup dvou skutečných klientů jsou vlastní zkoušky před nasazením na veřejný server.

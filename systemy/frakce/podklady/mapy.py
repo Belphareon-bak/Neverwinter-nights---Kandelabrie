@@ -12,7 +12,7 @@ from postav import CONFIG, TYPE, gff_decode, gff_encode, lst, read_archive, writ
 
 
 LABELS = {
-    "desk": ("Registr", "point"),
+    "desk": ("Místní gildmistr", "point"),
     "entry": ("Příchod výpravy", "point"),
     "attack": ("Nástup útočníků", "point"),
     "defend": ("Nástup stráže", "point"),
@@ -24,17 +24,17 @@ LABELS = {
     "loot": ("Truhla hlídky", "point"),
 }
 TEMPLE = "lyc_chramlloth"
-NEIGHBORS = ("lyc_yueathindryn", "lyc_drowstraz")
+NEIGHBORS = {
+    "bobrihorymest001": "doustrkam2",
+    "vetr_hrad": "vetr_jednm",
+    "odpadlici": "doupstrkam1",
+    "lyc_yueathindryn": TEMPLE,
+    "lyc_drowstraz": TEMPLE,
+}
 
 
 def points():
-    intro, *register = CONFIG["intro"]
-    areas = {intro: {"desk": register, "entry": [19.0, 15.0, 0.0, 180]}}
-    for area, *point in CONFIG["notices"]:
-        x, y, z, direction = point
-        areas[area] = {"desk": point, "entry": [x + 1.8, y + 1.2, z, direction]}
-    for faction in CONFIG["factions"]:
-        areas[faction["area"]] = faction["places"]
+    areas = {faction["area"]: faction["places"] for faction in CONFIG["factions"]}
     patrol = CONFIG["patrol"]
     areas[patrol["area"]] = patrol["places"]
     return areas
@@ -72,27 +72,29 @@ def main():
         subset = Path(directory) / args.module.name
         extract(args.module, subset, included)
         project, _ = import_module(subset, args.game, args.profile, tile_details=False)
-    intro = CONFIG["intro"][0]
+    road = CONFIG["patrol"]["area"]
     for key, area in project.areas.items():
         for label, (x, y, z, direction) in placements.get(key, {}).items():
             title, style = LABELS[label]
+            if key == road and label == "desk":
+                title = "Hlášení zvědů a návrat"
             where = x / 10.0, area.rows - y / 10.0
             note = f"{x:.1f}, {y:.1f}, {z:.1f} m · natočení {direction}°"
             add_mark(area, locate(area, where), "label", Mark(style, name=title, note=note))
-    event_destinations = {CONFIG["patrol"]["area"], *(row["area"] for row in CONFIG["factions"] if not row["pgs"])}
-    for dest in placements:
-        if dest == intro:
-            continue
-        for source, target in ((intro, dest), (dest, intro)):
+    for source in placements:
+        for target in placements:
+            if source == target:
+                continue
             from_area, to_area = project.areas[source], project.areas[target]
             x, y, _, _ = placements[source]["desk"]
             tx, ty, _, _ = placements[target]["entry"]
             origin = x / 10.0, from_area.rows - y / 10.0
             arrival = tx / 10.0, to_area.rows - ty / 10.0
-            if target in event_destinations:
-                condition = "Aktivní výpad, záchrana nebo hlídka podle registru."
-            else:
-                condition = "Přesun přes registr."
+            condition = "Přesun přes gildmistra během výpadu nebo záchrany. Cesta zpět vede k vlastní gildě."
+            if target == road:
+                condition = "Přesun na aktivní hlídku od vlastního gildmistra."
+            elif source == road:
+                condition = "Návrat k vlastnímu gildmistrovi od hlášení zvědů."
             add_mark(from_area, locate(from_area, origin), "link",
                      Mark("exit", name=to_area.name, note=condition, target=Target(target, *locate(to_area, arrival)),
                           origin_xy=origin, arrival_xy=arrival))
@@ -107,18 +109,25 @@ def main():
         export_png(project, area, args.output / (key + ".png"), pixels=45, grid=True, legend=True)
         title = escape(area.name)
         toc.append(f'<a href="#{key}">{title}</a>')
-        rows = "\n".join(f"<tr><th>{LABELS[label][0]}</th><td>{x:.1f}, {y:.1f}, {z:.1f}</td><td>{direction}°</td></tr>"
-                         for label, (x, y, z, direction) in placements.get(key, {}).items())
+        rows = "\n".join(
+            f"<tr><th>{'Hlášení zvědů' if key == road and label == 'desk' else LABELS[label][0]}</th>"
+            f"<td>{x:.1f}, {y:.1f}, {z:.1f}</td><td>{direction}°</td></tr>"
+            for label, (x, y, z, direction) in placements.get(key, {}).items())
         detail = f"<table><tr><th>Bod</th><th>X, Y, Z (m)</th><th>Směr</th></tr>{rows}</table>" if rows else ""
         if key == TEMPLE:
             detail += ('<p>Jižní dveře K1 vedou do <a href="#lyc_yueathindryn">Yueathindry´nnu</a>. '
                        'Dvě dveře na severním schodišti ústí do sousedního '
                        '<a href="#lyc_drowstraz">chrámu Lloth</a>.</p>')
         if key in NEIGHBORS:
-            detail += f'<p>Zpět do <a href="#{TEMPLE}">sídla Olathů</a> původními dveřmi.</p>'
+            target = NEIGHBORS[key]
+            detail += f'<p>Původní dveře k sídlu <a href="#{target}">{escape(project.areas[target].name)}</a>.</p>'
+        elif key != TEMPLE:
+            for neighbor, target in NEIGHBORS.items():
+                if key == target:
+                    detail += f'<p>Původní přístup vede z oblasti <a href="#{neighbor}">{escape(project.areas[neighbor].name)}</a>.</p>'
         sections.append(f'<details id="{key}"><summary>{title}</summary>'
                         f'<img src="{key}.png" alt="Půdorys – {title}">'
-                        f'{detail}<p><a href="#{intro}">Zobrazit registr ve vstupní síni v mapě</a></p></details>')
+                        f'{detail}</details>')
     html = """<!doctype html><html lang="cs"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Napojení a půdorysy · Frakční války</title>
@@ -129,9 +138,9 @@ summary{cursor:pointer;font-size:1.15rem;font-weight:bold}img{display:block;max-
 td,th{text-align:left;padding:.4rem;border-bottom:1px solid #48545a}
 </style>
 <h1>Napojení a půdorysy</h1>
-<p>Válečné registry vedou na obě městské základny a vracejí do vstupní síně.
-Výpad, záchrana a hlídka zpřístupní odpovídající bojiště včetně sídla Olathů.
-Tabulky ukazují body frakčního systému a přesuny z registru. Původní dveře a přechody jsou vyznačené v půdorysech.
+<p>Gildmistr stojí v každém ze čtyř sídel. Přijímá do tamní gildy a členům otevírá přesun na aktivní výpad,
+záchranu nebo hlídku. Z cizího sídla se družina přes gildmistra vrátí domů.
+Tabulky ukazují body frakčního systému. Původní dveře a přechody jsou vyznačené v půdorysech.
 Jedno pole odpovídá 10 metrům. Sever je nahoře.</p>
 <nav>@TOC@</nav>
 @SECTIONS@

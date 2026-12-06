@@ -17,137 +17,176 @@ json KfButton(string id, string title, float width = 532.0)
 json KfPair(string key, string name, string second, string label)
 {
     json row = JsonArrayInsert(JsonArray(), KfButton(key, name, 262.0));
-    row = JsonArrayInsert(row, KfButton(second, label, 262.0));
-    return NuiRow(row);
+    return NuiRow(JsonArrayInsert(row, KfButton(second, label, 262.0)));
 }
 
-string KfContracts(int side)
+string KfGoldLabel(int gold)
 {
-    sqlquery query = KfQuery("SELECT role,level,tries FROM contract WHERE tries>0 AND faction=" + KfNum(side) + " ORDER BY role");
-    string text = "";
-    while (SqlStep(query))
-    {
-        if (text != "") text += "   |   ";
-        text += KfRole(SqlGetInt(query, 0)) + " " + KfNum(SqlGetInt(query, 1))
-            + ". úroveň · pokusy " + KfNum(SqlGetInt(query, 2));
-    }
-    if (text == "") return "Bez smluv";
-    return text;
+    if (gold < 1000) return KfNum(gold) + " zl.";
+    int tail = gold % 1000;
+    string end = KfNum(tail);
+    if (tail < 100) end = "0" + end;
+    if (tail < 10) end = "0" + end;
+    return KfNum(gold / 1000) + " " + end + " zl.";
 }
 
-json KfHeadline(json rows, object pc, struct KfWar war)
+json KfStatus(object pc, int station, struct KfWar war)
 {
+    json rows = JsonArray();
     int side = KfMember(pc);
-    if (side) rows = JsonArrayInsert(rows, KfLabel("Tvůj spolek  ·  " + KfName(side)));
-    else rows = JsonArrayInsert(rows, KfLabel("Zápis do spolku je od 5. úrovně."));
+    if (station) rows = JsonArrayInsert(rows, KfLabel("Místní gilda · " + KfName(station)));
+    if (side) rows = JsonArrayInsert(rows, KfLabel("Tvůj spolek · " + KfName(side)));
     int relic;
     for (relic = 1; relic <= KF_RELIC_COUNT; relic++)
-        rows = JsonArrayInsert(rows, KfLabel(KfRelic(relic) + "  ·  " + KfName(KfOwner(relic))));
-    if (!war.phase) return JsonArrayInsert(rows, KfLabel("Posádky jsou v pohotovosti."));
-    string goal = "Přepad komisaře";
-    if (war.relic > 0) goal = KfRelic(war.relic);
-    string phase = "Svolání";
-    if (war.phase == KF_BATTLE) phase = "Probíhá boj";
-    rows = JsonArrayInsert(rows, KfLabel(phase + "  ·  " + KfName(war.attacker) + " proti " + KfName(war.defender)));
-    return JsonArrayInsert(rows, KfLabel(goal + "  ·  " + KfNum(KfMax(0, war.deadline - KfNow())) + " s"));
-}
-
-json KfStatus(object pc, struct KfWar war)
-{
-    json rows = KfHeadline(JsonArray(), pc, war);
-    int side = KfMember(pc);
-    if (!side && !GetLocalInt(pc, "Player_Guild_Number"))
-        rows = JsonArrayInsert(rows, KfPair("join1", "Zapsat se ke Strážcům", "join2", "Zapsat se k Žoldákům"));
-    if (war.phase && side && (side == war.attacker || side == war.defender))
+        rows = JsonArrayInsert(rows, KfLabel(KfRelic(relic) + " · " + KfName(KfOwner(relic))));
+    if (war.phase)
+    {
+        string goal = "Přepad komisaře";
+        if (war.relic > 0) goal = KfRelic(war.relic);
+        string phase = "Svolání";
+        if (war.phase == KF_BATTLE) phase = "Probíhá boj";
+        rows = JsonArrayInsert(rows, KfLabel(phase + " · " + KfName(war.attacker) + " proti " + KfName(war.defender)));
+        rows = JsonArrayInsert(rows, KfLabel(goal + " · " + KfNum(KfMax(0, war.deadline - KfNow())) + " s"));
+    }
+    else rows = JsonArrayInsert(rows, KfLabel("Posádky jsou v pohotovosti."));
+    if (station && !GetLocalInt(pc, "Player_Guild_Number"))
+        rows = JsonArrayInsert(rows, KfButton("join", "Vstoupit · " + KfName(station)));
+    if (side && side != station)
+        return JsonArrayInsert(rows, KfButton("home", "Návrat k vlastnímu gildmistrovi"));
+    if (!side || side != station) return rows;
+    if (war.phase && (side == war.attacker || side == war.defender))
         rows = JsonArrayInsert(rows, KfButton("front", "Přidat se k boji na stanovišti"));
     struct KfCaptive captive = KfReadCaptive();
-    if (captive.id)
-    {
-        rows = JsonArrayInsert(rows, KfLabel("V zajetí  ·  komisař spolku " + KfName(captive.faction)
-            + " u frakce " + KfName(captive.captor)));
-        if (side && side != captive.captor)
-            rows = JsonArrayInsert(rows, KfButton("rescue", "Vyrazit osvobodit komisaře"));
-    }
+    if (captive.id && side != captive.captor)
+        rows = JsonArrayInsert(rows, KfButton("rescue", "Vysvobodit komisaře · " + KfName(captive.faction)));
     struct KfPatrol patrol = KfReadPatrol();
-    if (side && patrol.faction && side != patrol.faction)
+    if (patrol.faction && side != patrol.faction)
         rows = JsonArrayInsert(rows, KfButton("patrol", "Vyrazit na hlídku · " + KfName(patrol.faction)));
     if (KfCommander(pc))
-        rows = JsonArrayInsert(rows, KfButton("command", "Velení a smlouvy"));
-    rows = JsonArrayInsert(rows, KfPair("home1", "Síň slávy v Kandaháru", "home2", "Větrovský hrad"));
-    return JsonArrayInsert(rows, KfPair("city1", "Náměstí Kandaháru", "city2", "Větrov"));
+    {
+        rows = JsonArrayInsert(rows, KfPair("guard", "Najmout obrannou stráž", "merc", "Najmout žoldnéře"));
+        rows = JsonArrayInsert(rows, KfButton("command", "Velení výpravě"));
+    }
+    return JsonArrayInsert(rows, KfButton("roster", "Soupis najatých oddílů"));
 }
 
-json KfCommandPage(object pc, struct KfWar war)
+json KfCommandPage(object pc, int side, struct KfWar war)
 {
-    int side = KfMember(pc);
-    json rows = JsonArrayInsert(JsonArray(), KfLabel(KfName(side) + "  ·  zásoby " + KfNum(KfSupplies(side))
-        + "  ·  přidaná stráž " + KfNum(KfWatch(side)) + "/" + KfNum(KF_MAX_WATCH)));
-    rows = JsonArrayInsert(rows, KfLabel(KfContracts(side)));
-    if (KfReadCaptive().faction == side)
-        rows = JsonArrayInsert(rows, KfLabel("Nábor se obnoví po návratu komisaře."));
-    else
-        rows = JsonArrayInsert(rows, KfPair("watch", "Najmout stráž · " + KfNum(KF_WATCH_COST) + " zásob",
-            "contracts", "Najmout žoldnéře"));
-    if (war.phase) return JsonArrayInsert(rows, KfLabel("Další výpad lze vypsat po skončení nynějšího."));
+    json rows = JsonArray();
+    if (war.phase) return JsonArrayInsert(rows, KfLabel("Další výpad lze svolat po skončení nynějšího."));
     int selected = GetLocalInt(pc, "kf_relic_choice");
-    int isEnemy = selected && KfOwner(selected) != side;
     int relic;
     for (relic = 1; relic <= KF_RELIC_COUNT; relic++)
         if (KfOwner(relic) != side)
-            rows = JsonArrayInsert(rows, KfButton("relic" + KfNum(relic), KfRelic(relic) + "  ·  " + KfName(KfOwner(relic))));
-    if (isEnemy)
+            rows = JsonArrayInsert(rows, KfButton("relic" + KfNum(relic), KfRelic(relic) + " · " + KfName(KfOwner(relic))));
+    if (selected && KfOwner(selected) != side)
     {
-        rows = JsonArrayInsert(rows, KfLabel("Vybraný cíl  ·  " + KfRelic(selected)));
-        rows = JsonArrayInsert(rows, KfPair("march0", "Svolat hráčskou výpravu",
-            "march1", "Svolat výpravu se smlouvami"));
+        rows = JsonArrayInsert(rows, KfLabel("Cíl · " + KfRelic(selected)));
+        rows = JsonArrayInsert(rows, KfButton("march", "Svolat výpad se všemi najatými žoldnéři"));
     }
-    else rows = JsonArrayInsert(rows, KfLabel("Vyber cizí otisk pro výpad."));
     return rows;
 }
 
-json KfContractPage(object pc)
+string KfTierLabel(int level)
 {
-    int side = KfMember(pc);
-    int role = GetLocalInt(pc, "kf_role_choice");
-    int level = GetLocalInt(pc, "kf_level_choice");
-    json rows = JsonArrayInsert(JsonArray(), KfLabel("Zásoby " + KfNum(KfSupplies(side))
-        + "  ·  až dvě různé role  ·  dva výpady na smlouvu"));
-    rows = JsonArrayInsert(rows, KfLabel(KfContracts(side)));
+    return KfPaidTier(level) + " · lvl " + KfNum(level) + " · " + KfGoldLabel(KfPaidPrice(level));
+}
+
+json KfContractPage(object pc, int side, int kind)
+{
+    json rows = JsonArrayInsert(JsonArray(), KfLabel("Tvoje zlato · " + KfGoldLabel(GetGold(pc))));
+    if (KfReadCaptive().faction == side)
+        return JsonArrayInsert(rows, KfLabel("Nábor se obnoví po návratu komisaře."));
+    if (kind == KF_MERC)
+        rows = JsonArrayInsert(rows, KfLabel("Smlouva zahrnuje dvě ostrá nasazení."));
     int i;
-    for (i = 1; i <= 3; i++)
-        rows = JsonArrayInsert(rows, KfButton("role" + KfNum(i), KfRole(i)));
-    rows = JsonArrayInsert(rows, KfPair("level5", "5. úroveň", "level10", "10. úroveň"));
-    rows = JsonArrayInsert(rows, KfPair("level15", "15. úroveň", "level20", "20. úroveň"));
-    rows = JsonArrayInsert(rows, KfPair("level25", "25. úroveň", "level30", "30. úroveň"));
-    if (role && level)
-        rows = JsonArrayInsert(rows, KfButton("hire", "Podepsat smlouvu  ·  " + KfRole(role)
-            + " " + KfNum(level) + ". úroveň  ·  " + KfNum(KfCost(level)) + " zásob"));
-    else if (role)
-        rows = JsonArrayInsert(rows, KfLabel(KfRole(role) + " · vyber úroveň."));
-    else if (level)
-        rows = JsonArrayInsert(rows, KfLabel(KfNum(level) + ". úroveň · vyber roli."));
-    else rows = JsonArrayInsert(rows, KfLabel("Vyber roli a úroveň."));
-    return JsonArrayInsert(rows, KfButton("command", "Zpět k velení"));
+    for (i = 1; i <= 5; i++)
+        if (KfPaidRoleAllowed(side, i))
+            rows = JsonArrayInsert(rows, KfButton("role" + KfNum(i), KfPaidName(i)));
+    int role = GetLocalInt(pc, "kf_paid_choice");
+    int level = GetLocalInt(pc, "kf_level_choice");
+    if (role)
+    {
+        rows = JsonArrayInsert(rows, KfLabel("Vybraný build · " + KfPaidName(role)));
+        rows = JsonArrayInsert(rows, KfPair("level15", KfTierLabel(15), "level20", KfTierLabel(20)));
+        rows = JsonArrayInsert(rows, KfPair("level25", KfTierLabel(25), "level30", KfTierLabel(30)));
+    }
+    if (role && KfPaidPrice(level))
+        rows = JsonArrayInsert(rows, KfButton("hire", "Zaplatit · " + KfGoldLabel(KfPaidPrice(level))
+            + " · " + KfPaidName(role) + " " + KfNum(level)));
+    return rows;
+}
+
+json KfRosterPage(int side)
+{
+    json rows = JsonArray();
+    sqlquery query = KfQuery(KfPaidColumns() + " WHERE dead=0 AND tries!=0 AND faction=" + KfNum(side) + " ORDER BY kind,id");
+    while (SqlStep(query))
+    {
+        struct KfRecruit row = KfPaidRow(query);
+        string title = "Stráž";
+        if (row.kind == KF_MERC) title = "Žoldnéř · pokusy " + KfNum(row.tries);
+        rows = JsonArrayInsert(rows, KfLabel("#" + KfNum(row.id) + " · " + KfPaidName(row.role) + " "
+            + KfNum(KfPaidLevel(row.xp)) + ". úroveň · " + title));
+    }
+    if (!JsonGetLength(rows)) rows = JsonArrayInsert(rows, KfLabel("Spolek zatím nikoho nenajal."));
+    return rows;
+}
+
+int KfPaidControl(object pc, object unit)
+{
+    int side = GetLocalInt(unit, "kf_side");
+    if (!side || KfMember(pc) != side) return FALSE;
+    object owner = GetMaster(unit);
+    return !GetIsObjectValid(owner) || owner == pc;
+}
+
+json KfPaidPage(object pc, object unit)
+{
+    struct KfRecruit row = KfReadRecruit(GetLocalInt(unit, "kf_paid_id"));
+    json rows = JsonArrayInsert(JsonArray(), KfLabel(KfPaidName(row.role) + " · " + KfName(row.side)));
+    int level = KfPaidLevel(row.xp);
+    rows = JsonArrayInsert(rows, KfLabel("Úroveň " + KfNum(level) + " · XP " + KfNum(row.xp)));
+    if (level < KF_PAID_MAX_LEVEL)
+        rows = JsonArrayInsert(rows, KfLabel("Další úroveň při " + KfNum(KfPaidXP(level + 1)) + " XP"));
+    object owner = GetMaster(unit);
+    if (GetIsObjectValid(owner)) rows = JsonArrayInsert(rows, KfLabel("Družina · " + GetName(owner)));
+    if (!KfPaidControl(pc, unit)) return rows;
+    if (!GetLocalInt(unit, "kf_paid_front"))
+    {
+        rows = JsonArrayInsert(rows, KfPair("follow", "Přidej se a následuj", "stay", "Hlídej tady"));
+        if (owner == pc) rows = JsonArrayInsert(rows, KfButton("post", "Vrať se na stanoviště"));
+    }
+    else rows = JsonArrayInsert(rows, KfLabel("Oddíl má rozkaz držet bojovou formaci."));
+    if ((row.role == 1 || row.role == 3) && owner == pc)
+        rows = JsonArrayInsert(rows, KfButton("buff", "Sešli posilovací kouzla na družinu"));
+    return rows;
 }
 
 void KfPanel(object pc, int page)
 {
-    if (page && !KfCommander(pc)) page = 0;
-    struct KfWar war = KfReadWar();
-    json rows = KfStatus(pc, war);
-    if (page == 1) rows = KfCommandPage(pc, war);
-    if (page == 2) rows = KfContractPage(pc);
-    rows = JsonArrayInsert(rows, KfPair("status", "Stav a přesuny", "return", "Vstupní síň Kandelábrie"));
-    string title = "Válečný registr";
-    if (page == 1) title = "Velení · " + KfName(KfMember(pc));
-    if (page == 2) title = "Smluvní žoldnéři";
+    object station = GetLocalObject(pc, "kf_console");
+    int side = KfMember(pc);
+    int local = GetLocalInt(station, "kf_guildmaster");
+    string title = GetName(station);
+    json rows;
+    if (GetLocalInt(station, "kf_paid_id")) rows = KfPaidPage(pc, station);
+    else
+    {
+        struct KfWar war = KfReadWar();
+        if (side != local || !side || (page && page != 4 && !KfCommander(pc))) page = 0;
+        if (page == 1) rows = KfCommandPage(pc, side, war);
+        else if (page == 2 || page == 3) rows = KfContractPage(pc, side, page - 1);
+        else if (page == 4) rows = KfRosterPage(side);
+        else rows = KfStatus(pc, local, war);
+        if (page) rows = JsonArrayInsert(rows, KfButton("status", "Zpět k přehledu"));
+    }
     int token = NuiFindWindow(pc, KF_WINDOW);
-    if (token > 0)
-        NuiSetGroupLayout(pc, token, "kf_body", NuiCol(rows));
+    if (token > 0) NuiSetGroupLayout(pc, token, "kf_body", NuiCol(rows));
     else
     {
         json layout = NuiId(NuiGroup(NuiCol(rows), FALSE), "kf_body");
-        json window = NuiWindow(layout, NuiBind("title"), NuiRect(-1.0, -1.0, 575.0, 465.0),
+        json window = NuiWindow(layout, NuiBind("title"), NuiRect(-1.0, -1.0, 575.0, 490.0),
             JSON_TRUE, JSON_FALSE, JSON_TRUE, JSON_FALSE, JSON_TRUE);
         token = NuiCreate(pc, window, KF_WINDOW, "kf_ui_evt");
     }

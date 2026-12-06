@@ -6,7 +6,9 @@ void main()
     object pc = OBJECT_SELF;
     int side = GetLocalInt(pc, "kf_enlist");
     DeleteLocalInt(pc, "kf_enlist");
-    if (!KfLiving(pc) || !GetIsPC(pc) || GetIsDM(pc) || (side != 1 && side != 2)) return;
+    object master = GetLocalObject(pc, "kf_console");
+    if (!KfLiving(pc) || !GetIsPC(pc) || GetIsDM(pc) || !KfGuild(side)
+        || GetLocalInt(master, "kf_guildmaster") != side || !KfNear(pc, master, 5.0)) return;
     if (GetHitDice(pc) < PGS_GUILD_JOINING_LEVEL_REQUIREMENT)
     {
         SendMessageToPC(pc, "Do spolku lze vstoupit od 5. úrovně.");

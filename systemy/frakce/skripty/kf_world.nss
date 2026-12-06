@@ -1,13 +1,12 @@
 #include "kf_store"
 
 const int KF_SLOTS = 8;
-const int KF_OLATH = 4;
 
 int KfMember(object pc)
 {
     if (!GetIsPC(pc) || GetIsDM(pc) || GetIsDMPossessed(pc)) return 0;
     int side;
-    for (side = 1; side <= 2; side++)
+    for (side = 1; side <= KF_FACTION_COUNT; side++)
         if (GetLocalInt(pc, "Player_Guild_Number") == KfGuild(side)
             && GetLocalString(pc, "Player_Guild_Name") == KfName(side)
             && GetLocalInt(pc, "Player_Guild_Rank") > 0) return side;
@@ -151,12 +150,34 @@ int KfCountAlive(int kind, int first, int last)
     return total;
 }
 
+#include "kf_roster"
+
+void KfMasters()
+{
+    int side;
+    for (side = 1; side <= KF_FACTION_COUNT; side++)
+    {
+        string key = "kf_master_" + KfNum(side);
+        if (GetIsObjectValid(GetLocalObject(GetModule(), key))) continue;
+        object mark = KfSite("desk", side);
+        if (!GetIsObjectValid(mark)) continue;
+        string template = "kf_master";
+        if (side == KF_OLATH) template = "kf_dmaster";
+        object master = CreateObject(OBJECT_TYPE_CREATURE, template, GetLocation(mark));
+        if (!GetIsObjectValid(master)) continue;
+        SetLocalInt(master, "kf_guildmaster", side);
+        SetLocalObject(GetModule(), key, master);
+        SetName(master, "Gildmistr • " + KfName(side));
+    }
+}
+
 void KfCreateBattle(struct KfWar war)
 {
     object attack = KfSite("attack", war.defender);
     object guard = KfSite("defend", war.defender);
     int okay = TRUE;
-    int watch = KfWatch(war.defender);
+    int watch = 0;
+    if (war.hired == 1) watch = KfWatch(war.defender);
     if (war.leader == "" && KfHoldings(war.defender) >= 2 && watch == 0) watch = 1;
     int n;
     for (n = 0; n < 2 + watch; n++)
@@ -179,7 +200,7 @@ void KfCreateBattle(struct KfWar war)
             if (!KfPlaced(KF_SIEGE, war.id, a + 5, war.attacker, kind, war.level, attack, a)) okay = FALSE;
         }
     }
-    else if (war.hired)
+    else if (war.hired == 1)
     {
         sqlquery query = KfQuery("SELECT role,level FROM deployment ORDER BY role");
         while (SqlStep(query))
@@ -254,6 +275,13 @@ void KfFight(int kind, struct KfWar war, struct KfCaptive captive, struct KfPatr
                 target = pc;
                 distance = GetDistanceBetween(unit, pc);
             }
+        }
+        object hired = KfPaidRival(unit, distance);
+        if (GetIsObjectValid(hired))
+        {
+            SetIsTemporaryEnemy(hired, unit, TRUE, 12.0);
+            SetIsTemporaryEnemy(unit, hired, TRUE, 12.0);
+            target = hired;
         }
         if (GetIsObjectValid(target))
         {
@@ -369,7 +397,7 @@ void KfAuto(struct KfWar previous)
             int score = 5 * holdings - 5 * KfHoldings(from) + Random(13);
             if (from == previous.attacker) score -= 5;
             if (to == previous.defender) score -= 3;
-            if (!KfGuild(from) && Random(3) == 0) score += 4;
+            if (from >= 3 && Random(3) == 0) score += 4;
             if (score <= best) continue;
             attacker = from;
             defender = to;
@@ -378,7 +406,7 @@ void KfAuto(struct KfWar previous)
     }
     if (!attacker) return;
     int relic = KfFirstRelic(defender);
-    if (!captive.id && ((!KfGuild(attacker) && Random(2) == 0) || Random(4) == 0)) relic = 0;
+    if (!captive.id && ((attacker >= 3 && Random(2) == 0) || Random(4) == 0)) relic = 0;
     if (KfDeclare(attacker, defender, relic, "", FALSE, 10)) KfRaiseBanner(attacker, defender, relic);
 }
 
@@ -480,13 +508,11 @@ void KfPatrolScene(struct KfPatrol patrol, int now)
 
 void KfBonuses()
 {
-    int first = KfHoldings(1);
-    int second = KfHoldings(2);
     object pc;
     for (pc = GetFirstPC(); GetIsObjectValid(pc); pc = GetNextPC())
     {
         int side = KfMember(pc);
-        int active = (side == 1 && first > 0) || (side == 2 && second > 0);
+        int active = side && KfHoldings(side) > 0;
         int current;
         effect item;
         for (item = GetFirstEffect(pc); GetIsEffectValid(item); item = GetNextEffect(pc))
@@ -509,6 +535,9 @@ void KfUpdate()
     int now = KfNow();
     if (now <= 0) return;
     struct KfWar war = KfReadWar();
+    object trainee;
+    for (trainee = GetFirstPC(); GetIsObjectValid(trainee); trainee = GetNextPC()) KfTakePaidXP(trainee, 0);
+    KfTickRoster(war);
     struct KfCaptive captive = KfReadCaptive();
     struct KfPatrol patrol = KfReadPatrol();
     KfPrison(captive, now);
@@ -531,6 +560,7 @@ void KfUpdate()
         }
         if (!KfArm(war)) return;
         war = KfReadWar();
+        KfTickRoster(war);
         KfMessage("Výpad začal. O výsledku rozhodne boj na stanovišti.");
     }
     if (now >= war.deadline)
@@ -549,7 +579,7 @@ void KfUpdate()
         KfSettle(war, 0);
         return;
     }
-    if (KfCountAlive(KF_SIEGE, 1, 4) != 0) return;
+    if (KfCountAlive(KF_SIEGE, 1, 4) != 0 || KfLivingPaidGuard(war)) return;
     object goal = KfSite("goal", war.defender);
     if (war.relic == 0) goal = KfSite("scribe", war.defender);
     int i;
