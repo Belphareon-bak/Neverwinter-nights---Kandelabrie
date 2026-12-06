@@ -83,15 +83,69 @@ def checks(report):
     return result
 
 
+def verify_upgrade(previous, module, game, dependencies, root, evidence):
+    profile = prepare(previous, dependencies, root / "server")
+    boot_log = root / "legacy.txt"
+    with running(game, profile, previous.stem, boot_log) as process:
+        wait(profile, boot_log, process, r"^KFWAR\|READY$", 45)
+
+    database = profile / "database/k1_war_v1.sqlite3"
+    now = int(time.time())
+    with sqlite3.connect(database) as db:
+        db.execute("UPDATE relic SET owner=2 WHERE id=1")
+        db.execute("UPDATE faction SET supply=13,watch=1 WHERE id=2")
+        db.execute("INSERT INTO contract VALUES (1,1,15,1)")
+        db.execute("INSERT INTO deployment VALUES (1,10)")
+        db.execute("INSERT INTO casualty VALUES (1,2,1)")
+        db.execute("INSERT INTO history VALUES (1,2,1,1,1,?)", (now - 100,))
+        db.execute("UPDATE war SET id=2,phase=2,attacker=1,defender=2,relic=1,"
+                   "leader='upgrade-fixture',hired=1,level=10,deadline=?", (now + 220,))
+
+    prepare(module, dependencies, profile)
+    findings = [f"Původní MOD SHA-256 {digest(previous)}", f"Nový MOD SHA-256 {digest(module)}"]
+    expected = {
+        "SELECT id,owner FROM relic ORDER BY id": [(1, 2), (2, 2), (3, 3), (4, 4)],
+        "SELECT supply,watch FROM faction WHERE id=2": [(13, 1)],
+        "SELECT faction,role,level,tries FROM contract": [(1, 1, 15, 1)],
+        "SELECT role,level FROM deployment": [(1, 10)],
+        "SELECT kind,id,slot FROM casualty WHERE kind=1": [(1, 2, 1)],
+        "SELECT attacker,defender,relic,result FROM history": [(2, 1, 1, 1)],
+        "SELECT id,phase,attacker,defender,relic FROM war": [(2, 2, 1, 2, 1)],
+        "SELECT version FROM schema_version": [(2,)],
+    }
+    for name in ("migration", "restart"):
+        boot_log = root / f"{name}.txt"
+        with running(game, profile, module.stem, boot_log) as process:
+            report = wait(profile, boot_log, process, r"^KFWAR\|(FIELD\|2\|1\|2|INIT_FAILED)$", 45)
+            lines = [line for line in report.splitlines() if line.startswith("KFWAR|")]
+            findings.extend([name, *lines])
+            (evidence / "prechod-databaze.txt").write_text("\n".join(findings) + "\n")
+            if "KFWAR|FIELD|2|1|2" not in lines or any(line.startswith("KFWAR|SQL|") for line in lines):
+                raise RuntimeError(f"{name} neobnovil rozběhnutou bitvu.")
+            with sqlite3.connect(database.as_uri() + "?mode=ro", uri=True) as db:
+                for sql, rows in expected.items():
+                    actual = db.execute(sql).fetchall()
+                    if actual != rows:
+                        raise RuntimeError(f"{name}: {sql}: {actual!r}, očekáváno {rows!r}")
+                    findings.append(f"PASS {sql} → {actual!r}")
+    (evidence / "prechod-databaze.txt").write_text("\n".join(findings) + "\n")
+    print("Zachování stavu ze tří frakcí, přidání Olathů a následný restart prošly.")
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     for field in ("module", "game", "compiler", "dependencies"):
         cli.add_argument(f"--{field}", required=True, type=Path)
-    cli.add_argument("--autonomy", action="store_true")
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--autonomy", action="store_true")
+    mode.add_argument("--legacy-module", type=Path)
     cli.add_argument("--evidence", required=True, type=Path)
     args = cli.parse_args()
     root = Path(os.environ["CODEX_SCRATCH_DIR"])
     args.evidence.mkdir(exist_ok=True, parents=True)
+    if args.legacy_module:
+        verify_upgrade(args.legacy_module, args.module, args.game, args.dependencies, root, args.evidence)
+        return
     profile = root / "server"
     prepare(args.module, args.dependencies, profile)
     module = args.module.stem

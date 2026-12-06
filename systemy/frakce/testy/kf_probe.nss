@@ -48,6 +48,8 @@ void CheckScene()
 {
     struct KfCaptive captive = KfReadCaptive();
     Check("prison-guards", KfScene(KF_PRISON) == captive.id && captive.id && KfCountAlive(KF_PRISON, 1, 2) == 2);
+    Check("olath-prison-guards", captive.captor == KF_OLATH
+        && GetRacialType(KfUnit(KF_PRISON, 1)) == RACIAL_TYPE_ELF);
     object captiveNPC = GetLocalObject(GetModule(), "kf_commissioner2");
     Check("prisoner-in-cell", captive.id && GetLocalInt(captiveNPC, "kf_jailed")
         && KfNear(captiveNPC, KfSite("cage", captive.captor), 2.5));
@@ -58,8 +60,8 @@ void CheckScene()
         && KfNear(GetLocalObject(GetModule(), "kf_commissioner2"), KfSite("scribe", 2), 2.5));
 
     struct KfPatrol patrol = KfReadPatrol();
-    Check("patrol-guards", patrol.faction == 3 && KfScene(KF_PATROL) == patrol.id
-        && KfCountAlive(KF_PATROL, 1, 2) == 2);
+    Check("patrol-guards", patrol.faction == KF_OLATH && KfScene(KF_PATROL) == patrol.id
+        && KfCountAlive(KF_PATROL, 1, 2) == 2 && GetRacialType(KfUnit(KF_PATROL, 2)) == RACIAL_TYPE_ELF);
     Check("native-cache-inventory", GetHasInventory(GetObjectByTag("kf_cache")));
     Check("patrol-loot-commit", KfPatrolLoot(patrol.id, 1));
     Check("patrol-loot-idempotent", !KfPatrolLoot(patrol.id, 1));
@@ -72,7 +74,11 @@ void CheckScene()
 void ContractAndIdentity()
 {
     struct KfWar war = KfReadWar();
-    Check("initial-holdings", KfOwner(1) == 1 && KfOwner(2) == 2 && KfOwner(3) == 3);
+    Check("initial-holdings", KfOwner(1) == 1 && KfOwner(2) == 2 && KfOwner(3) == 3 && KfOwner(4) == KF_OLATH);
+    Check("olath-temple", GetTag(GetArea(KfSite("entry", KF_OLATH))) == "ol_artefakt"
+        && KfNear(KfSite("entry", KF_OLATH), KfSite("desk", KF_OLATH), 4.0));
+    Check("olath-ai-guild", KfName(KF_OLATH) == "Rod Olath" && KfGuild(KF_OLATH) == 0
+        && KfSupplies(KF_OLATH) == KF_INITIAL_SUPPLY);
     Check("initial-budget", KfSupplies(1) == KF_INITIAL_SUPPLY);
     Check("watch-one", KfReinforce(1));
     Check("watch-two", KfReinforce(1));
@@ -102,8 +108,14 @@ void ContractAndIdentity()
     Check("relic-once", KfFinish(war, 1) && KfOwner(2) == 1 && !KfFinish(war, 1));
     KfClean(KF_SIEGE);
     Check("train-surviving-contract", Grade(1) == 15 && Grade(2) == 10 && Tries(1) == 1);
-    Check("deploy-again", KfDeclare(1, 3, 3, "qa", TRUE, 10) && KfArm(KfReadWar()));
+    Check("deploy-again", KfDeclare(1, KF_OLATH, 4, "qa", TRUE, 10) && KfArm(KfReadWar()));
+    KfCreateBattle(KfReadWar());
+    Check("olath-defends-topaz", KfCountAlive(KF_SIEGE, 1, 4) == 2
+        && GetRacialType(KfUnit(KF_SIEGE, 1)) == RACIAL_TYPE_ELF
+        && GetArea(KfUnit(KF_SIEGE, 1)) == GetArea(KfSite("claim", KF_OLATH))
+        && GetIsReactionTypeHostile(KfUnit(KF_SIEGE, 1), KfUnit(KF_SIEGE, 5)));
     Check("second-attempt-exhausted", Tries(1) == 0 && Tries(2) == 0 && KfFinish(KfReadWar(), 0));
+    KfClean(KF_SIEGE);
     Check("hire-at-30", KfHire(2, 3, 30) && KfDeclare(2, 1, 1, "qa", TRUE, 30) && KfArm(KfReadWar()));
     war = KfReadWar();
     KfCreateBattle(war);
@@ -113,12 +125,19 @@ void ContractAndIdentity()
     Check("refunded-technical-abort", KfFinish(war, -2)
         && KfScalar(KfQuery("SELECT tries FROM contract WHERE faction=2 AND role=3")) == 2);
     KfClean(KF_SIEGE);
-    Check("capture-commit", KfDeclare(3, 2, 0, "", FALSE, 10)
-        && KfArm(KfReadWar()) && KfFinish(KfReadWar(), 1));
+    Check("olath-declares-raid", KfDeclare(KF_OLATH, 2, 0, "", FALSE, 10) && KfArm(KfReadWar()));
+    KfCreateBattle(KfReadWar());
+    Check("olath-two-archers", KfCountAlive(KF_SIEGE, 5, 8) == 4
+        && GetLocalInt(KfUnit(KF_SIEGE, 6), "kf_role") == 2 && GetLocalInt(KfUnit(KF_SIEGE, 7), "kf_role") == 2);
+    Check("olath-priestess", GetClassByPosition(1, KfUnit(KF_SIEGE, 8)) == CLASS_TYPE_CLERIC
+        && GetGender(KfUnit(KF_SIEGE, 8)) == GENDER_FEMALE
+        && GetIsReactionTypeHostile(KfUnit(KF_SIEGE, 8), KfUnit(KF_SIEGE, 1)));
+    Check("capture-commit", KfFinish(KfReadWar(), 1));
+    KfClean(KF_SIEGE);
     Check("one-captive", !KfDeclare(3, 1, 0, "", FALSE, 10));
     Check("captivity-suspends-recruitment", !KfHire(2, 1, 5) && !KfReinforce(2));
     KfPrison(KfReadCaptive(), KfNow());
-    KfExec("UPDATE patrol SET id=1,faction=3,deadline=" + KfNum(KfNow() + 90) + ",looted=0");
+    KfExec("UPDATE patrol SET id=1,faction=" + KfNum(KF_OLATH) + ",deadline=" + KfNum(KfNow() + 90) + ",looted=0");
     KfPatrolScene(KfReadPatrol(), KfNow());
     DelayCommand(1.0, CheckScene());
 }
@@ -134,7 +153,7 @@ void Run()
     int completed = KfScalar(KfQuery("SELECT COUNT(*) FROM history"));
     if (completed)
     {
-        Check("restart-relic", KfOwner(2) == 1 && KfOwner(1) == 1 && KfOwner(3) == 3);
+        Check("restart-relic", KfOwner(2) == 1 && KfOwner(1) == 1 && KfOwner(3) == 3 && KfOwner(4) == KF_OLATH);
         Check("restart-contract", Grade(1) == 15 && Tries(1) == 0);
         Check("restart-capture-and-history", !KfReadCaptive().id && completed == 5);
         struct KfWar resumed = KfReadWar();
@@ -149,13 +168,14 @@ void Run()
     }
     ContractAndIdentity();
     int side;
-    for (side = 1; side <= 3; side++)
+    for (side = 1; side <= KF_FACTION_COUNT; side++)
     {
         WalkBoth(KfSite("attack", side), KfSite("goal", side), "claim-path-" + KfNum(side), 0.1);
         WalkBoth(KfSite("entry", side), KfSite("prison", side), "rescue-path-" + KfNum(side), 32.1);
         WalkBoth(KfSite("attack", side), KfSite("scribe", side), "capture-path-" + KfNum(side), 64.1);
     }
     WalkBoth(GetObjectByTag("kf_patentry"), GetObjectByTag("kf_patattack"), "patrol-path", 0.1);
+    WalkBoth(KfSite("entry", KF_OLATH), KfSite("attack", KF_OLATH), "olath-entry-path", 0.1);
     DelayCommand(94.0, SetupRestart());
     DelayCommand(96.0, PrintString("KFTEST|ALL_DONE"));
 }

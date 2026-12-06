@@ -1,6 +1,7 @@
 #include "kf_config"
 
 const string KF_DATABASE = "k1_war_v1";
+const int KF_SCHEMA_VERSION = 2;
 const int KF_SIEGE = 1;
 const int KF_PRISON = 2;
 const int KF_PATROL = 3;
@@ -75,28 +76,62 @@ int KfCommit(int okay)
     return FALSE;
 }
 
-int KfInit()
+int KfMigrateHoldings()
 {
-    if (!KfExec("CREATE TABLE IF NOT EXISTS faction(id INTEGER PRIMARY KEY CHECK(id BETWEEN 1 AND 3), supply INTEGER NOT NULL CHECK(supply>=0), watch INTEGER NOT NULL DEFAULT 0 CHECK(watch BETWEEN 0 AND 2))")) return FALSE;
-    if (!KfExec("CREATE TABLE IF NOT EXISTS relic(id INTEGER PRIMARY KEY CHECK(id BETWEEN 1 AND 3), owner INTEGER NOT NULL CHECK(owner BETWEEN 1 AND 3))")) return FALSE;
+    if (!KfExec("CREATE TABLE IF NOT EXISTS schema_version(id INTEGER PRIMARY KEY CHECK(id=1), version INTEGER NOT NULL)"))
+        return FALSE;
+    int version = KfScalar(KfQuery("SELECT version FROM schema_version WHERE id=1"));
+    if (version == KF_SCHEMA_VERSION) return TRUE;
+    if (version != 0)
+    {
+        PrintString("KFWAR|SCHEMA|" + KfNum(version));
+        return FALSE;
+    }
+    int previous = KfScalar(KfQuery("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='faction'"));
+    if (previous && !(KfExec("CREATE TABLE old_faction AS SELECT id,supply,watch FROM faction")
+        && KfExec("CREATE TABLE old_relic AS SELECT id,owner FROM relic")
+        && KfExec("DROP TABLE main.faction") && KfExec("DROP TABLE main.relic"))) return FALSE;
+    string sides = KfNum(KF_FACTION_COUNT);
+    if (!KfExec("CREATE TABLE faction(id INTEGER PRIMARY KEY CHECK(id BETWEEN 1 AND " + sides
+        + "), supply INTEGER NOT NULL CHECK(supply>=0), watch INTEGER NOT NULL DEFAULT 0 CHECK(watch BETWEEN 0 AND 2))")
+        || !KfExec("CREATE TABLE relic(id INTEGER PRIMARY KEY CHECK(id BETWEEN 1 AND " + KfNum(KF_RELIC_COUNT)
+        + "), owner INTEGER NOT NULL CHECK(owner BETWEEN 1 AND " + sides + "))")) return FALSE;
+    if (previous && !(KfExec("INSERT INTO faction SELECT id,supply,watch FROM old_faction")
+        && KfExec("INSERT INTO relic SELECT id,owner FROM old_relic")
+        && KfExec("DROP TABLE old_faction") && KfExec("DROP TABLE old_relic"))) return FALSE;
+    return KfExec("INSERT INTO schema_version VALUES (1," + KfNum(KF_SCHEMA_VERSION) + ")");
+}
+
+int KfCreateTables()
+{
     if (!KfExec("CREATE TABLE IF NOT EXISTS war(id INTEGER NOT NULL, phase INTEGER NOT NULL CHECK(phase BETWEEN 0 AND 2), attacker INTEGER NOT NULL, defender INTEGER NOT NULL, relic INTEGER NOT NULL, leader TEXT NOT NULL, hired INTEGER NOT NULL, level INTEGER NOT NULL, deadline INTEGER NOT NULL, next_raid INTEGER NOT NULL)")) return FALSE;
     if (!KfExec("CREATE TABLE IF NOT EXISTS captive(id INTEGER PRIMARY KEY, faction INTEGER NOT NULL, captor INTEGER NOT NULL, deadline INTEGER NOT NULL)")) return FALSE;
     if (!KfExec("CREATE TABLE IF NOT EXISTS contract(faction INTEGER NOT NULL, role INTEGER NOT NULL CHECK(role BETWEEN 1 AND 3), level INTEGER NOT NULL CHECK(level BETWEEN 5 AND 30 AND level%5=0), tries INTEGER NOT NULL CHECK(tries BETWEEN 0 AND 2), PRIMARY KEY(faction,role))")) return FALSE;
     if (!KfExec("CREATE TABLE IF NOT EXISTS deployment(role INTEGER PRIMARY KEY, level INTEGER NOT NULL)")) return FALSE;
     if (!KfExec("CREATE TABLE IF NOT EXISTS casualty(kind INTEGER NOT NULL, id INTEGER NOT NULL, slot INTEGER NOT NULL, PRIMARY KEY(kind,id,slot))")) return FALSE;
     if (!KfExec("CREATE TABLE IF NOT EXISTS patrol(id INTEGER NOT NULL,faction INTEGER NOT NULL,deadline INTEGER NOT NULL,next_patrol INTEGER NOT NULL,looted INTEGER NOT NULL)")) return FALSE;
-    if (!KfExec("CREATE TABLE IF NOT EXISTS history(id INTEGER PRIMARY KEY, attacker INTEGER NOT NULL, defender INTEGER NOT NULL, relic INTEGER NOT NULL, result INTEGER NOT NULL, ended INTEGER NOT NULL)")) return FALSE;
-    int now = KfNow();
-    if (now <= 0 || !KfExec("BEGIN IMMEDIATE")) return FALSE;
-    return KfCommit(
-        KfExec("INSERT OR IGNORE INTO faction(id,supply) VALUES (1," + KfNum(KF_INITIAL_SUPPLY)
-            + "),(2," + KfNum(KF_INITIAL_SUPPLY) + "),(3," + KfNum(KF_INITIAL_SUPPLY) + ")")
-        && KfExec("INSERT OR IGNORE INTO relic VALUES (1,1),(2,2),(3,3)")
-        && KfExec("INSERT INTO war SELECT 0,0,0,0,0,'',0,10,0,"
+    return KfExec("CREATE TABLE IF NOT EXISTS history(id INTEGER PRIMARY KEY, attacker INTEGER NOT NULL, defender INTEGER NOT NULL, relic INTEGER NOT NULL, result INTEGER NOT NULL, ended INTEGER NOT NULL)");
+}
+
+int KfSeedHoldings(int now)
+{
+    int n;
+    for (n = 1; n <= KF_FACTION_COUNT; n++)
+        if (!KfExec("INSERT OR IGNORE INTO faction(id,supply) VALUES (" + KfNum(n) + ","
+            + KfNum(KF_INITIAL_SUPPLY) + ")")) return FALSE;
+    for (n = 1; n <= KF_RELIC_COUNT; n++)
+        if (!KfExec("INSERT OR IGNORE INTO relic VALUES (" + KfNum(n) + "," + KfNum(n) + ")")) return FALSE;
+    return KfExec("INSERT INTO war SELECT 0,0,0,0,0,'',0,10,0,"
             + KfNum(now + KF_FIRST_RAID_SECONDS) + " WHERE NOT EXISTS(SELECT 1 FROM war)")
         && KfExec("INSERT INTO patrol SELECT 0,0,0,"
-            + KfNum(now + KF_FIRST_PATROL_SECONDS) + ",0 WHERE NOT EXISTS(SELECT 1 FROM patrol)")
-    );
+            + KfNum(now + KF_FIRST_PATROL_SECONDS) + ",0 WHERE NOT EXISTS(SELECT 1 FROM patrol)");
+}
+
+int KfInit()
+{
+    int now = KfNow();
+    if (now <= 0 || !KfExec("BEGIN IMMEDIATE")) return FALSE;
+    return KfCommit(KfMigrateHoldings() && KfCreateTables() && KfSeedHoldings(now));
 }
 
 struct KfWar KfReadWar()
@@ -195,7 +230,8 @@ int KfHire(int side, int role, int level)
 
 int KfDeclare(int attacker, int defender, int relic, string leader, int hired, int level)
 {
-    if (attacker < 1 || attacker > 3 || defender < 1 || defender > 3 || attacker == defender) return FALSE;
+    if (attacker < 1 || attacker > KF_FACTION_COUNT
+        || defender < 1 || defender > KF_FACTION_COUNT || attacker == defender) return FALSE;
     if (relic != 0 && KfOwner(relic) != defender) return FALSE;
     if (relic == 0 && KfReadCaptive().id != 0) return FALSE;
     sqlquery query = KfQuery("UPDATE war SET id=id+1,phase=1,attacker=@a,defender=@d,relic=@o,leader=@l,hired=@h,level=@v,deadline=@t WHERE phase=0");

@@ -50,12 +50,16 @@ def config_script():
         return "\n".join([*body, '    return "";', "}"])
 
     factions = CONFIG["factions"]
+    guilds = " ".join(f"if (side == {i}) return {row['pgs']};"
+                      for i, row in enumerate(factions, 1) if row["pgs"])
     parts = [
         lookup("KfName", [row["name"] for row in factions]),
         lookup("KfRelic", CONFIG["relics"]),
         lookup("KfRole", CONFIG["roles"]),
-        "int KfGuild(int side) { if (side == 1) return 2; if (side == 2) return 5; return 0; }",
+        "int KfGuild(int side) { " + guilds + " return 0; }",
         "int KfMaxLevel() { return " + str(max(CONFIG["levels"])) + "; }",
+        f"const int KF_FACTION_COUNT = {len(factions)};",
+        f"const int KF_RELIC_COUNT = {len(CONFIG['relics'])};",
     ]
     parts.extend(f"const int KF_{key.upper()} = {value};" for key, value in CONFIG["balance"].items())
     return "\n\n".join(parts) + "\n"
@@ -165,7 +169,7 @@ def populate(records):
             if key == "desk":
                 add_object(area, tag, point, "Válečný registr", REGISTER_APPEARANCE, REGISTER, side)
             elif key == "claim":
-                add_object(area, tag, point, "Schrána otisků", 76, RELIQUARY, side)
+                add_object(area, tag, point, "Schrána otisků", faction.get("claim_appearance", 76), RELIQUARY, side)
             elif key == "cage":
                 add_object(area, tag, point, "Klec pro zajatce", 71, CAGE, side)
             else:
@@ -212,6 +216,15 @@ def creature(key, role, level, faction):
     )
 
 
+def drow_creature(key, role, level, faction, model):
+    unit = creature(key, role, level, faction)
+    for field in ("Race", "Appearance_Type", "Appearance_Head", "Gender", "Phenotype",
+                  "Color_Skin", "Color_Hair", "Color_Tattoo1", "Color_Tattoo2"):
+        if field in model.fields:
+            unit.fields[field] = model.fields[field]
+    return unit
+
+
 def combat_factions(records):
     key = "repute", TYPE["fac"]
     table = gff_decode(records[key][1], "latin1")
@@ -251,6 +264,15 @@ def assemble(base, game, compiler, output):
                 key = f"kf_{prefix}{role}_{level}"
                 put(records, key, "utc", gff_encode("UTC", creature(key, role, level, faction)))
     put(records, "kf_scribe", "utc", gff_encode("UTC", creature("kf_scribe", 0, 5, 2)))
+    olath_guard = gff_decode(records["lyc_drowucitel", TYPE["utc"]][1], "latin1")
+    olath_priestess = gff_decode(records["lyc_prvnidcera", TYPE["utc"]][1], "latin1")
+    for prefix, faction in (("ddef", defenders), ("datk", invaders)):
+        for role in range(1, 4):
+            appearance = olath_priestess if role == 3 else olath_guard
+            for level in CONFIG["levels"]:
+                key = f"kf_{prefix}{role}_{level}"
+                put(records, key, "utc", gff_encode("UTC", drow_creature(key, role, level, faction, appearance)))
+    put(records, "kf_dscribe", "utc", gff_encode("UTC", drow_creature("kf_dscribe", 0, 5, 2, olath_guard)))
 
     info = gff_decode(records["module", TYPE["ifo"]][1], "latin1")
     for event, previous, wrapper in (

@@ -1,6 +1,7 @@
 #include "kf_store"
 
 const int KF_SLOTS = 8;
+const int KF_OLATH = 4;
 
 int KfMember(object pc)
 {
@@ -99,8 +100,14 @@ object KfSpawn(int kind, int id, int slot, int side, int role, int level, object
     location position = Location(GetArea(anchor), point, GetFacing(anchor));
     point.z = GetGroundHeight(position);
     position = Location(GetArea(anchor), point, GetFacing(anchor));
+    int attacking = kind == KF_SIEGE && slot >= 5;
     string template = "kf_unit";
-    if (kind == KF_SIEGE && slot >= 5) template = "kf_raid";
+    if (side == KF_OLATH)
+    {
+        template = "kf_ddef";
+        if (attacking) template = "kf_datk";
+    }
+    else if (attacking) template = "kf_raid";
     unit = CreateObject(OBJECT_TYPE_CREATURE, template + KfNum(role) + "_" + KfNum(level), position);
     if (!GetIsObjectValid(unit))
     {
@@ -115,7 +122,9 @@ object KfSpawn(int kind, int id, int slot, int side, int role, int level, object
     SetLocalObject(unit, "kf_anchor", anchor);
     SetLocalObject(GetModule(), KfRuntime(kind, slot), unit);
     SetAILevel(unit, AI_LEVEL_NORMAL);
-    SetName(unit, KfRole(role) + " • " + KfName(side));
+    string title = KfRole(role);
+    if (side == KF_OLATH && role == 3) title = "Kněžka";
+    SetName(unit, title + " • " + KfName(side));
     object arrows = GetItemInSlot(INVENTORY_SLOT_ARROWS, unit);
     if (GetIsObjectValid(arrows)) SetItemStackSize(arrows, 99);
     int itemSlot;
@@ -165,7 +174,7 @@ void KfCreateBattle(struct KfWar war)
         for (a = 0; a < count; a++)
         {
             int kind = 1;
-            if (a == 2) kind = 2;
+            if (a == 2 || (a == 1 && war.attacker == KF_OLATH)) kind = 2;
             if (a == 3) kind = 3;
             if (!KfPlaced(KF_SIEGE, war.id, a + 5, war.attacker, kind, war.level, attack, a)) okay = FALSE;
         }
@@ -284,13 +293,13 @@ void KfFight(int kind, struct KfWar war, struct KfCaptive captive, struct KfPatr
 void KfShowHoldings()
 {
     int side;
-    for (side = 1; side <= 3; side++)
+    for (side = 1; side <= KF_FACTION_COUNT; side++)
     {
         object claim = KfSite("claim", side);
         string title = "Schrána otisků";
         string description = "";
         int relic;
-        for (relic = 1; relic <= 3; relic++)
+        for (relic = 1; relic <= KF_RELIC_COUNT; relic++)
             if (KfOwner(relic) == side) description += "\n" + KfRelic(relic);
         if (description == "") description = "\nSchrána je prázdná.";
         SetName(claim, title + " • " + KfName(side));
@@ -335,24 +344,24 @@ void KfRaiseBanner(int from, int to, int relic)
 
 void KfAuto(struct KfWar previous)
 {
-    int available = 7;
+    int available = (1 << KF_FACTION_COUNT) - 1;
     object pc;
     for (pc = GetFirstPC(); GetIsObjectValid(pc); pc = GetNextPC())
     {
         if (!KfCommander(pc)) continue;
-        if (KfMember(pc) == 1) available = available & 6;
-        else available = available & 5;
+        int side = KfMember(pc);
+        available = available & ~(1 << (side - 1));
     }
     struct KfCaptive captive = KfReadCaptive();
     int best = -999;
     int attacker = 0;
     int defender = 0;
     int from;
-    for (from = 1; from <= 3; from++)
+    for (from = 1; from <= KF_FACTION_COUNT; from++)
     {
         if (!(available & (1 << (from - 1)))) continue;
         int to;
-        for (to = 1; to <= 3; to++)
+        for (to = 1; to <= KF_FACTION_COUNT; to++)
         {
             if (from == to) continue;
             int holdings = KfHoldings(to);
@@ -360,7 +369,7 @@ void KfAuto(struct KfWar previous)
             int score = 5 * holdings - 5 * KfHoldings(from) + Random(13);
             if (from == previous.attacker) score -= 5;
             if (to == previous.defender) score -= 3;
-            if (from == 3 && Random(3) == 0) score += 4;
+            if (!KfGuild(from) && Random(3) == 0) score += 4;
             if (score <= best) continue;
             attacker = from;
             defender = to;
@@ -369,7 +378,7 @@ void KfAuto(struct KfWar previous)
     }
     if (!attacker) return;
     int relic = KfFirstRelic(defender);
-    if (!captive.id && (attacker == 3 && Random(2) == 0 || Random(4) == 0)) relic = 0;
+    if (!captive.id && ((!KfGuild(attacker) && Random(2) == 0) || Random(4) == 0)) relic = 0;
     if (KfDeclare(attacker, defender, relic, "", FALSE, 10)) KfRaiseBanner(attacker, defender, relic);
 }
 
@@ -377,7 +386,7 @@ void KfScribes(struct KfCaptive captive)
 {
     object module = GetModule();
     int side;
-    for (side = 1; side <= 3; side++)
+    for (side = 1; side <= KF_FACTION_COUNT; side++)
     {
         string key = "kf_commissioner" + KfNum(side);
         object npc = GetLocalObject(module, key);
@@ -393,7 +402,9 @@ void KfScribes(struct KfCaptive captive)
         {
             vector point = GetPosition(anchor);
             if (inJail) point.z += 0.1;
-            npc = CreateObject(OBJECT_TYPE_CREATURE, "kf_scribe", Location(GetArea(anchor), point, GetFacing(anchor)));
+            string template = "kf_scribe";
+            if (side == KF_OLATH) template = "kf_dscribe";
+            npc = CreateObject(OBJECT_TYPE_CREATURE, template, Location(GetArea(anchor), point, GetFacing(anchor)));
             if (!GetIsObjectValid(npc)) continue;
             SetPlotFlag(npc, TRUE);
             SetLocalInt(npc, "kf_jailed", inJail);
@@ -432,7 +443,7 @@ void KfPatrolScene(struct KfPatrol patrol, int now)
     if (!patrol.faction)
     {
         if (now < patrol.nextPatrol) return;
-        int side = 1 + Random(3);
+        int side = 1 + Random(KF_FACTION_COUNT);
         if (Random(4) == 0)
         {
             KfExec("UPDATE patrol SET next_patrol=" + KfNum(now + 35) + " WHERE faction=0");

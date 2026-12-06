@@ -52,6 +52,23 @@
         "prison": [106.0, 27.0, 0.4, 180],
         "scribe": [96.0, 16.0, 0.4, 90]
       }
+    },
+    {
+      "name": "Rod Olath",
+      "pgs": 0,
+      "area": "lyc_chramlloth",
+      "claim_appearance": 471,
+      "places": {
+        "desk": [11.4, 8.0, 0.0, 0],
+        "entry": [14.5, 7.2, 0.0, 90],
+        "attack": [13.1, 10.1, 0.0, 65],
+        "defend": [19.0, 14.1, 0.0, 225],
+        "claim": [21.5, 12.7, 0.0, 180],
+        "goal": [18.2, 12.7, 0.0, 0],
+        "cage": [8.6, 13.2, 0.0, 0],
+        "prison": [10.6, 10.9, 0.0, 0],
+        "scribe": [9.6, 15.4, 0.0, 270]
+      }
     }
   ],
   "patrol": {
@@ -63,7 +80,7 @@
       "loot": [24.0, 91.5, 0.0, 180]
     }
   },
-  "relics": ["Otisk Perly nebeské moci", "Otisk Safíru nebeské moci", "Otisk Opálu nebeské moci"],
+  "relics": ["Otisk Perly nebeské moci", "Otisk Safíru nebeské moci", "Otisk Opálu nebeské moci", "Otisk Topazu nebeské moci"],
   "roles": ["Štítonoš", "Střelec", "Ranhojič"],
   "levels": [5, 10, 15, 20, 25, 30],
   "balance": {

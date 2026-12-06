@@ -8,7 +8,8 @@ from random import Random
 
 CONFIG = json.loads((Path(__file__).resolve().parents[1] / "svet.json").read_text())
 BALANCE = CONFIG["balance"]
-FACTIONS = range(1, 4)
+FACTIONS = range(1, len(CONFIG["factions"]) + 1)
+AUTONOMOUS = {side for side, faction in enumerate(CONFIG["factions"], 1) if not faction["pgs"]}
 
 
 def choose(rng, owners, previous, captive, commanders):
@@ -21,14 +22,14 @@ def choose(rng, owners, previous, captive, commanders):
                 continue
             score = 5 * (owners.count(defender) - owners.count(attacker)) + rng.randrange(13)
             score -= 5 * (attacker == previous[0]) + 3 * (defender == previous[1])
-            if attacker == 3 and rng.randrange(3) == 0:
+            if attacker in AUTONOMOUS and rng.randrange(3) == 0:
                 score += 4
             pairs.append((score, attacker, defender))
     if not pairs:
         return None
     _, attacker, defender = max(pairs, key=lambda pair: pair[0])
     relic = next((idx for idx, owner in enumerate(owners, 1) if owner == defender), 0)
-    if not captive and ((attacker == 3 and rng.randrange(2) == 0) or rng.randrange(4) == 0):
+    if not captive and ((attacker in AUTONOMOUS and rng.randrange(2) == 0) or rng.randrange(4) == 0):
         relic = 0
     return attacker, defender, relic
 
@@ -37,9 +38,9 @@ def run(salt, watch_policy):
     outcomes = Counter()
     for seed in range(120):
         rng = Random(seed + salt * 1000)
-        owners = [1, 2, 3]
-        supplies = [0] + [BALANCE["initial_supply"]] * 3
-        guards = [0, 0, 0, 0]
+        owners = list(FACTIONS)
+        supplies = [0] + [BALANCE["initial_supply"]] * len(FACTIONS)
+        guards = [0] * (len(FACTIONS) + 1)
         previous = (0, 0)
         capture_left = 0
         captive_side = 0
@@ -80,7 +81,7 @@ def run(salt, watch_policy):
                 supplies[side] = min(BALANCE["max_supply"], supplies[side] + BALANCE["resolution_supply"])
             previous = (attacker, defender)
             capture_left = max(0, capture_left - 1)
-            assert len(owners) == 3 and set(owners) <= set(FACTIONS)
+            assert len(owners) == len(CONFIG["relics"]) and set(owners) <= set(FACTIONS)
             assert all(0 <= supplies[i] <= BALANCE["max_supply"] for i in FACTIONS)
             assert all(0 <= guards[i] <= BALANCE["max_watch"] for i in FACTIONS)
             if len(set(owners)) == 1:

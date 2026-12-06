@@ -23,6 +23,8 @@ LABELS = {
     "scribe": ("Stanoviště komisaře", "point"),
     "loot": ("Truhla hlídky", "point"),
 }
+TEMPLE = "lyc_chramlloth"
+NEIGHBORS = ("lyc_yueathindryn", "lyc_drowstraz")
 
 
 def points():
@@ -64,19 +66,21 @@ def main():
 
     app = QApplication([])
     placements = points()
+    included = {*placements, *NEIGHBORS}
     args.output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix="kf-maps-") as directory:
         subset = Path(directory) / args.module.name
-        extract(args.module, subset, placements)
+        extract(args.module, subset, included)
         project, _ = import_module(subset, args.game, args.profile, tile_details=False)
     intro = CONFIG["intro"][0]
     for key, area in project.areas.items():
-        for label, (x, y, z, direction) in placements[key].items():
+        for label, (x, y, z, direction) in placements.get(key, {}).items():
             title, style = LABELS[label]
             where = x / 10.0, area.rows - y / 10.0
             note = f"{x:.1f}, {y:.1f}, {z:.1f} m · natočení {direction}°"
             add_mark(area, locate(area, where), "label", Mark(style, name=title, note=note))
-    for dest in project.areas:
+    event_destinations = {CONFIG["patrol"]["area"], *(row["area"] for row in CONFIG["factions"] if not row["pgs"])}
+    for dest in placements:
         if dest == intro:
             continue
         for source, target in ((intro, dest), (dest, intro)):
@@ -85,7 +89,7 @@ def main():
             tx, ty, _, _ = placements[target]["entry"]
             origin = x / 10.0, from_area.rows - y / 10.0
             arrival = tx / 10.0, to_area.rows - ty / 10.0
-            if target == CONFIG["patrol"]["area"] or target == CONFIG["factions"][2]["area"]:
+            if target in event_destinations:
                 condition = "Aktivní výpad, záchrana nebo hlídka podle registru."
             else:
                 condition = "Přesun přes registr."
@@ -95,7 +99,7 @@ def main():
     project.atlas = arrange(project, project.areas)
     path = args.output / "Frakcni valky.kartograf"
     save_project(project, path)
-    assert set(load_project(path).areas) == set(placements)
+    assert set(load_project(path).areas) == included
     export_pdf(project, list(project.areas.values()), args.output / "Pudorysy.pdf", grid=True, legend=True)
     sections = []
     toc = []
@@ -104,11 +108,17 @@ def main():
         title = escape(area.name)
         toc.append(f'<a href="#{key}">{title}</a>')
         rows = "\n".join(f"<tr><th>{LABELS[label][0]}</th><td>{x:.1f}, {y:.1f}, {z:.1f}</td><td>{direction}°</td></tr>"
-                         for label, (x, y, z, direction) in placements[key].items())
+                         for label, (x, y, z, direction) in placements.get(key, {}).items())
+        detail = f"<table><tr><th>Bod</th><th>X, Y, Z (m)</th><th>Směr</th></tr>{rows}</table>" if rows else ""
+        if key == TEMPLE:
+            detail += ('<p>Jižní dveře K1 vedou do <a href="#lyc_yueathindryn">Yueathindry´nnu</a>. '
+                       'Dvě dveře na severním schodišti ústí do sousedního '
+                       '<a href="#lyc_drowstraz">chrámu Lloth</a>.</p>')
+        if key in NEIGHBORS:
+            detail += f'<p>Zpět do <a href="#{TEMPLE}">sídla Olathů</a> původními dveřmi.</p>'
         sections.append(f'<details id="{key}"><summary>{title}</summary>'
                         f'<img src="{key}.png" alt="Půdorys – {title}">'
-                        f"<table><tr><th>Bod</th><th>X, Y, Z (m)</th><th>Směr</th></tr>{rows}</table>"
-                        f'<p><a href="#{intro}">Přejít na registr ve vstupní síni</a></p></details>')
+                        f'{detail}<p><a href="#{intro}">Zobrazit registr ve vstupní síni v mapě</a></p></details>')
     html = """<!doctype html><html lang="cs"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Napojení a půdorysy · Frakční války</title>
@@ -120,8 +130,8 @@ td,th{text-align:left;padding:.4rem;border-bottom:1px solid #48545a}
 </style>
 <h1>Napojení a půdorysy</h1>
 <p>Válečné registry vedou na obě městské základny a vracejí do vstupní síně.
-Výpad, záchrana a hlídka zpřístupní odpovídající bojiště. Uvedené prahy jsou skriptové přesuny z registru.
-Původní dveře a přechody jsou vyznačené v importovaných podkladech.
+Výpad, záchrana a hlídka zpřístupní odpovídající bojiště včetně sídla Olathů.
+Tabulky ukazují body frakčního systému a přesuny z registru. Původní dveře a přechody jsou vyznačené v půdorysech.
 Jedno pole odpovídá 10 metrům. Sever je nahoře.</p>
 <nav>@TOC@</nav>
 @SECTIONS@

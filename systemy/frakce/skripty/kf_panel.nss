@@ -41,7 +41,7 @@ json KfHeadline(json rows, object pc, struct KfWar war)
     if (side) rows = JsonArrayInsert(rows, KfLabel("Tvůj spolek  ·  " + KfName(side)));
     else rows = JsonArrayInsert(rows, KfLabel("Zápis do spolku je od 5. úrovně."));
     int relic;
-    for (relic = 1; relic <= 3; relic++)
+    for (relic = 1; relic <= KF_RELIC_COUNT; relic++)
         rows = JsonArrayInsert(rows, KfLabel(KfRelic(relic) + "  ·  " + KfName(KfOwner(relic))));
     if (!war.phase) return JsonArrayInsert(rows, KfLabel("Posádky jsou v pohotovosti."));
     string goal = "Přepad komisaře";
@@ -92,7 +92,7 @@ json KfCommandPage(object pc, struct KfWar war)
     int selected = GetLocalInt(pc, "kf_relic_choice");
     int isEnemy = selected && KfOwner(selected) != side;
     int relic;
-    for (relic = 1; relic <= 3; relic++)
+    for (relic = 1; relic <= KF_RELIC_COUNT; relic++)
         if (KfOwner(relic) != side)
             rows = JsonArrayInsert(rows, KfButton("relic" + KfNum(relic), KfRelic(relic) + "  ·  " + KfName(KfOwner(relic))));
     if (isEnemy)

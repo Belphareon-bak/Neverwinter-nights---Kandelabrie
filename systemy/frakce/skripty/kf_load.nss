@@ -10,5 +10,7 @@ void main()
     }
     SetLocalInt(GetModule(), "kf_enabled", TRUE);
     KfShowHoldings();
+    ApplyEffectToObject(DURATION_TYPE_PERMANENT, EffectVisualEffect(VFX_DUR_LIGHT_PURPLE_15),
+        KfSite("claim", KF_OLATH));
     PrintString("KFWAR|READY");
 }
