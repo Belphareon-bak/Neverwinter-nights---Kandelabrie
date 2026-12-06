@@ -60,6 +60,7 @@ void CheckScene()
     struct KfPatrol patrol = KfReadPatrol();
     Check("patrol-guards", patrol.faction == 3 && KfScene(KF_PATROL) == patrol.id
         && KfCountAlive(KF_PATROL, 1, 2) == 2);
+    Check("native-cache-inventory", GetHasInventory(GetObjectByTag("kf_cache")));
     Check("patrol-loot-commit", KfPatrolLoot(patrol.id, 1));
     Check("patrol-loot-idempotent", !KfPatrolLoot(patrol.id, 1));
     KfExec("UPDATE patrol SET deadline=0,next_patrol=0");

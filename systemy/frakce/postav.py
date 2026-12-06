@@ -104,13 +104,16 @@ def scripts(records, game, compiler, sources=None):
 
 
 def placeable(key, title, appearance, action, side=0, inventory=False):
+    on_click = "kf_click" if action else ""
+    if inventory:
+        on_click = "kf_cache_click"
     return Record(
         TemplateResRef=ref(key), Tag=string(key), LocName=loc(title.encode(ENCODING)),
         Description=loc("Válečná služba Kandelábrie.".encode(ENCODING)),
         Appearance=dword(appearance), Type=bite(0), Static=bite(0), Useable=bite(1), Plot=bite(1),
         Lockable=bite(inventory), Locked=bite(inventory), HasInventory=bite(inventory),
         Faction=dword(2), AnimationState=bite(0), HP=word(100), CurrentHP=word(100),
-        OnUsed=ref("kf_use" if action else ""), OnClick=ref("kf_click" if action else ""),
+        OnUsed=ref("kf_use" if action else ""), OnClick=ref(on_click),
         OnOpen=ref("kf_loot" if inventory else ""), OnClosed=ref(""), TrapFlag=bite(0),
         ItemList=lst([]), VarTable=variables(kf_station=side, kf_action=action),
     )
