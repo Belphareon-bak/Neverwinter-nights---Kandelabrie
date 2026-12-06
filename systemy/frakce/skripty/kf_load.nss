@@ -13,5 +13,6 @@ void main()
     KfShowHoldings();
     ApplyEffectToObject(DURATION_TYPE_PERMANENT, EffectVisualEffect(VFX_DUR_LIGHT_PURPLE_15),
         KfSite("claim", KF_OLATH));
+    if (KfReadWar().phase) KfStartRaidClock();
     PrintString("KFWAR|READY");
 }

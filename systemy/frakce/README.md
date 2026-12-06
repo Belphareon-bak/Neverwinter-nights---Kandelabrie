@@ -37,6 +37,7 @@ Mág a klerik mají před bojem v rozhovoru příkaz k seslání dostupných pos
 - V hráčském výpadu nastoupí všichni dostupní najatí žoldnéři a vedou se podle postavy, která výpad vyhlásila. Smlouva zahrnuje dvě ostrá nasazení.
 - Při obraně zůstane polovina najatých stráží v linii u původní posádky a druhá následuje přítomnou postavu obránce. Při lichém počtu má linie o jednoho navíc. Bez přítomné postavy drží linii všichni.
 - Po porážce obránců musí útočník ve lhůtě použít schránu. Dobytý otisk přejde do schrány útočníka. U NPC výpadu rozhoduje porážka obrany a příchod k cíli.
+- Svolání a boj se vyhodnocují každé dvě sekundy po dobu aktivního výpadu. Běžný heartbeat světa dál zajišťuje plánování výpadů, hlídek a záchran.
 
 ## Podklady a sestavení
 

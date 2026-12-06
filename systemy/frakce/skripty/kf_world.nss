@@ -363,11 +363,20 @@ int KfLeaderReady(struct KfWar war)
     return FALSE;
 }
 
+void KfStartRaidClock()
+{
+    object module = GetModule();
+    if (GetLocalInt(module, "kf_raid_clock")) return;
+    SetLocalInt(module, "kf_raid_clock", TRUE);
+    AssignCommand(module, DelayCommand(0.1, ExecuteScript("kf_raid_tick", module)));
+}
+
 void KfRaiseBanner(int from, int to, int relic)
 {
     string objective = "přepad komisaře";
     if (relic) objective = KfRelic(relic);
     KfMessage(KfName(from) + " svolávají výpad. Cíl je " + KfName(to) + " / " + objective + ".");
+    KfStartRaidClock();
 }
 
 void KfAuto(struct KfWar previous)
@@ -545,11 +554,12 @@ void KfUpdate()
     if (KfScene(KF_PRISON)) KfFight(KF_PRISON, war, captive, patrol);
     if (KfScene(KF_PATROL)) KfFight(KF_PATROL, war, captive, patrol);
     KfBonuses();
-    if (!war.phase)
-    {
-        if (now >= war.nextRaid) KfAuto(war);
-        return;
-    }
+    if (war.phase) KfStartRaidClock();
+    else if (now >= war.nextRaid) KfAuto(war);
+}
+
+void KfAdvanceRaid(struct KfWar war, int now)
+{
     if (war.phase == KF_MUSTER)
     {
         if (now < war.deadline) return;
@@ -560,7 +570,6 @@ void KfUpdate()
         }
         if (!KfArm(war)) return;
         war = KfReadWar();
-        KfTickRoster(war);
         KfMessage("Výpad začal. O výsledku rozhodne boj na stanovišti.");
     }
     if (now >= war.deadline)
@@ -572,6 +581,9 @@ void KfUpdate()
     }
     if (KfScene(KF_SIEGE) != war.id) KfCreateBattle(war);
     if (KfScene(KF_SIEGE) != war.id) return;
+    KfTickRoster(war, TRUE);
+    struct KfCaptive captive;
+    struct KfPatrol patrol;
     KfFight(KF_SIEGE, war, captive, patrol);
     if (war.leader != "") return;
     if (KfCountAlive(KF_SIEGE, 5, 8) == 0)

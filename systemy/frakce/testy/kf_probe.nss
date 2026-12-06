@@ -219,7 +219,7 @@ void Run()
         Check("restart-capture-and-history", !KfReadCaptive().id && completed == 5);
         struct KfWar resumed = KfReadWar();
         Check("restart-phase", resumed.phase == KF_BATTLE && resumed.id == 6);
-        KfCreateBattle(resumed);
+        Check("restart-field-automatically", KfScene(KF_SIEGE) == resumed.id);
         Check("restart-preserves-casualty", KfCountAlive(KF_SIEGE, 1, 4) == 3 && !KfLiving(KfUnit(KF_SIEGE, 1)));
         Check("restart-keeps-deployment", KfCountAlive(KF_SIEGE, 5, 8) == 1
             && GetHitDice(KfUnit(KF_SIEGE, 7)) == 30

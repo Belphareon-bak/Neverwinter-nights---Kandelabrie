@@ -302,7 +302,7 @@ void KfPaidThink(object unit, object follow, location home)
     }
 }
 
-void KfTickRoster(struct KfWar war)
+void KfTickRoster(struct KfWar war, int frontOnly = FALSE)
 {
     int battle = war.phase == KF_BATTLE;
     object defender = OBJECT_INVALID;
@@ -319,7 +319,11 @@ void KfTickRoster(struct KfWar war)
     }
     int i = 1;
     int assigned = 0;
-    sqlquery records = KfQuery(KfPaidColumns() + " WHERE dead=0 ORDER BY faction,kind,id");
+    string filter = "";
+    if (frontOnly)
+        filter = " AND ((kind=1 AND faction=" + KfNum(war.defender) + ") OR (kind=2 AND id IN "
+            + "(SELECT id FROM recruit_deployment WHERE war=" + KfNum(war.id) + ")))";
+    sqlquery records = KfQuery(KfPaidColumns() + " WHERE dead=0" + filter + " ORDER BY faction,kind,id");
     while (SqlStep(records))
     {
         struct KfRecruit row = KfPaidRow(records);
