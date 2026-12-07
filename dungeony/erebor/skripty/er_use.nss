@@ -55,17 +55,11 @@ void main()
         ERFlow(lift);
         PrintString("EREBOR|VALVE|"+ERName(lift)+"|"+ERId(ERGet("valve",lift)));
     }
-    else if (operation=="key")
-    {
-        if (!GetIsObjectValid(GetItemPossessedBy(pc,"er_royalkey")))
-            CreateItemOnObject("er_royalkey",pc);
-        SendMessageToPC(pc,"Na vnitřním háčku skříně je klíč k mříži královské pokladnice.");
-    }
     else if (operation=="vault")
     {
         if (!GetIsObjectValid(GetItemPossessedBy(pc,"er_royalkey")))
         {
-            SendMessageToPC(pc,"Mříž je zamčená. Znak ve štítku odpovídá skříni v královských komnatách.");
+            SendMessageToPC(pc,"Mříž je zamčená. Znak ve štítku odpovídá schráně v královských komnatách.");
             return;
         }
         SetLocalInt(GetModule(),"er_vault",TRUE);

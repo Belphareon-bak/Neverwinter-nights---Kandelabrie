@@ -188,8 +188,8 @@ def main_hall(zone):
 
 
 def royal(zone):
-    zone.place("crate","Skříň s klíčem v královských komnatách",(21.0,33.6),
-               tag="er_keybox",action="key",role="Železný klíč k boční pokladnici")
+    zone.place("chest","Uzavřená schrána s královským znakem",(21.0,33.6),
+               tag="er_keybox",inventory=True,role="Železný klíč k boční pokladnici")
     zone.place("gate","Mříž královské pokladnice",TREASURY,tag="er_vault",action="vault",
                secret=True,mark=True,role="Zámek je přístupný z královských komnat")
     secret(zone,False)

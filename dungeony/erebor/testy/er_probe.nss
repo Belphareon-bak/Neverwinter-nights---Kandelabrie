@@ -5,13 +5,26 @@ void Verdict(string check,int result)
     PrintString("ERTEST|"+check+"|"+ERId(result));
 }
 
+void CheckManual()
+{
+    Verdict("manual-recovery",!ERPowered(0) && !ERGet("remaining",0) &&
+            !ERGet("brake",0) && ERGet("current",0)==1);
+    PrintString("ERTEST|DONE");
+}
+
 void CheckArrival()
 {
     Verdict("freight-arrives",ERGet("current",0)==1 && !ERGet("remaining",0));
     Verdict("passenger-arrives",ERGet("current",1)==7 && !ERGet("remaining",1));
     object cage=GetLocalObject(GetModule(),"er_visible_a");
     Verdict("freight-cage-at-correct-stop",ERNear(cage,ERAt("cage",0,1),.2));
-    PrintString("ERTEST|DONE");
+    object rider=CreateObject(OBJECT_TYPE_CREATURE,"er_dagna",GetLocation(ERCabin(0)));
+    ERBegin(0,0);
+    ERSet("valve",0,FALSE);
+    ERFlow(0);
+    ERStep(0);
+    ERManual(rider,0);
+    DelayCommand(3.1,CheckManual());
 }
 
 void Restore(int pending)
@@ -41,6 +54,8 @@ void Run()
             GetIsObjectValid(ERAt("bell",0,i)) && GetIsObjectValid(ERAt("bell",1,i))) total++;
     }
     Verdict("eight-complete-stops",total==8);
+    object key=GetFirstItemInInventory(GetObjectByTag("er_keybox"));
+    Verdict("royal-key-in-chest",GetIsObjectValid(key) && GetTag(key)=="er_royalkey");
     int freight=ERBegin(0,1);
     int passenger=ERBegin(1,7);
     Verdict("both-depart",freight && passenger);

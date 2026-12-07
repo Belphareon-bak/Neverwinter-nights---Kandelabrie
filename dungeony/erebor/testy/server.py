@@ -18,7 +18,7 @@ from postav import digest
 EXPECTED={
     "enabled-at-entrance","eight-complete-stops","both-depart","reject-inflight-destination",
     "freight-brakes-and-holds","passenger-independent","common-intake-stops-both",
-    "freight-arrives","passenger-arrives","freight-cage-at-correct-stop",
+    "freight-arrives","passenger-arrives","freight-cage-at-correct-stop","manual-recovery","royal-key-in-chest",
 }
 
 

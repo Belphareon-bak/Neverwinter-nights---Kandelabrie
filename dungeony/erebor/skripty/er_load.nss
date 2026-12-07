@@ -10,6 +10,7 @@ void main()
         ERSet("valve",1,TRUE);
         ERSet("current",0,5);
         ERSet("current",1,5);
+        CreateItemOnObject("er_royalkey",GetObjectByTag("er_keybox"));
     }
     ERDock(0,ERGet("current",0));
     ERDock(1,ERGet("current",1));
