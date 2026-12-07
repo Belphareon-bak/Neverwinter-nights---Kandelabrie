@@ -14,7 +14,7 @@ Na opuštěné horské observatoři zůstalo světlo, které i po letech volá o
 
 ## Frakční války
 
-Strážci Kandaháru, Žoldáci a Odpadlíci bojují o otisky Nebeské koruny. Prototyp využívá původní systém spolků PGS, přidává výpady posádek, smluvní žoldnéře, obranu schrán a záchranu zajatých komisařů. [Návrh, sestavení a pravidla](systemy/frakce/README.md)
+Strážci Kandaháru, Žoldáci, Odpadlíci a Rod Olath bojují o čtyři otisky Nebeské koruny. Systém využívá původní Kroniku spolků a přidává výpravy od gildmistra přes městskou posádku až ke schráně, najímatelné oddíly, autonomní výpady a záchranu zajatců. [Dokumentace, katalog otisků a původní Koruna](systemy/frakce/README.md)
 
 ## Zkušebna dobrodruhů
 
