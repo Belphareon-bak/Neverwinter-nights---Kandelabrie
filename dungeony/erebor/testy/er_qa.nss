@@ -43,6 +43,25 @@ void main()
         AssignCommand(pc,ClearAllActions());
         AssignCommand(pc,ActionForceMoveToLocation(Location(GetArea(pc),Vector(x,y,z),90.0),TRUE,10.0));
     }
+    if (GetStringLeft(command,5)=="spot ")
+    {
+        string position=GetSubString(command,5,GetStringLength(command)-5);
+        int split=FindSubString(position," ");
+        float x=StringToFloat(GetStringLeft(position,split));
+        float y=StringToFloat(GetSubString(position,split+1,GetStringLength(position)-split-1));
+        AssignCommand(pc,JumpToLocation(Location(GetArea(pc),Vector(x,y,0.),90.)));
+    }
+    if (GetStringLeft(command,6)=="frame ")
+    {
+        string settings=GetSubString(command,6,GetStringLength(command)-6);
+        int split=FindSubString(settings," ");
+        float yaw=StringToFloat(GetStringLeft(settings,split));
+        settings=GetSubString(settings,split+1,GetStringLength(settings)-split-1);
+        split=FindSubString(settings," ");
+        float distance=StringToFloat(GetStringLeft(settings,split));
+        float pitch=StringToFloat(GetSubString(settings,split+1,GetStringLength(settings)-split-1));
+        AssignCommand(pc,SetCameraFacing(yaw,distance,pitch,CAMERA_TRANSITION_TYPE_FAST));
+    }
     if (GetStringLeft(command,5)=="jump ")
     {
         object point=GetWaypointByTag(ReadTag(GetSubString(command,5,GetStringLength(command)-5)));

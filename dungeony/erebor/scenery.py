@@ -8,7 +8,9 @@ from art import Material, Mesh
 from collision import rectangle, walkmesh
 from entrance import entrance
 from erebor_plan import SHAFT_INTERVAL
-from geometry import BRONZE, CINDERS, CUT, EMBER, FLOOR, FOAM, IRON, LEAVES, ORE, RED, ROUGH, SNOW, STONE, STONE_DARK, WATER, WOOD
+from geometry import BRONZE, CINDERS, CUT, EMBER, FLOOR, FOAM, IRON, LEAVES, LINEN, ORE, RED, ROUGH, SNOW, STONE, STONE_DARK, WATER, WOOD
+from materials import mapped_model
+from stonework import chain, chamfer, rivet, section, turn
 
 
 @dataclass(frozen=True)
@@ -16,6 +18,10 @@ class Prototype:
     model: Mesh
     bounds: tuple = ()
     lights: tuple = ()
+
+
+LAMP_GLASS = Material((.95,.90,.77),"er_lamp_glass",(.16,.095,.043),alpha=.32)
+WICK = Material((1.,.97,.78),"er_lamp_glass",(.95,.65,.27))
 
 
 def frame(m,y,opening,lower,rise,thick,depth,trim=False):
@@ -47,6 +53,8 @@ def portal(outside):
     if outside:
         lights+=tuple((side*x,y,4.78,10.,1.,.64,.32)
                       for x,y in ((7.46,2.5),(6.95,7.3),(6.38,12.45)) for side in (-1,1))
+    else:
+        lights+=((0.,2.55,5.1,13.,.58,.71,1.),)
     return Prototype(entrance(outside),tuple(rectangle(x,-1.,3.8,4.4) for x in (-12.35,12.35)),lights)
 
 
@@ -107,18 +115,28 @@ def pine():
 def brazier(floor=True):
     m=Mesh()
     if floor:
-        m.box(CUT,0,0,-.04,1.01,1.01,.34,tile_uv=.46)
-        m.tube(STONE,(0,0,.3),(0,0,1.2),.31,.24,sides=8)
+        chamfer(m,CUT,0,0,-.03,1.28,1.28,.19,.075)
+        chamfer(m,STONE,0,0,.14,1.04,1.04,.54,.07)
+        chamfer(m,CUT,0,0,.65,1.26,1.26,.17,.065)
     else:
-        m.box(IRON,0,.19,.51,.51,.44,.60,tile_uv=.45)
-    m.tube(IRON,(0,0,1.08),(0,0,1.52),.24,.65,sides=11)
-    m.tube(EMBER,(0,0,1.52),(0,0,1.65),.49,.43,sides=11)
-    for i in range(7):
-        a=tau*i/7
-        x,y=.34*cos(a),.34*sin(a)
-        m.tube(EMBER,(x,y,1.60),(x*.7+.09,y*.73,2.12+(.13*(i%3))),.13,.027,sides=5)
-    return Prototype(m,(rectangle(0,0,1.,1.),) if floor else (),
-                     ((0,0,1.96,10.5,1.0,.62,.27),))
+        m.tube(IRON,(0,0,-.02),(0,0,.85),.084,.055,sides=10)
+        for i in range(3):
+            a=tau*i/3
+            m.tube(IRON,(0,0,.24),(.22*cos(a),.22*sin(a),.02),.046,sides=6)
+    scale=1. if floor else .47
+    turn(m,IRON,0.,0.,[(.80+z,scale*r) for z,r in ((0,.17),(.07,.22),(.14,.41),(.31,.60),
+                                                   (.39,.64),(.42,.60),(.33,.555),(.17,.31))],22)
+    turn(m,BRONZE,0.,0.,((1.17,.640*scale),(1.205,.654*scale),(1.23,.613*scale)),22)
+    m.disc(CINDERS,(0,0,1.055),(0,0,1.075),.40*scale,sides=18)
+    for angle in range(12):
+        a=tau*angle/12
+        x,y=cos(a),sin(a)
+        rivet(m,BRONZE,(x*.615*scale,y*.615*scale,1.153),(x,y,0),radius=.036*scale)
+    for i in range(3):
+        m.tube(CINDERS,(-.27*scale,(i-1)*.14*scale,1.10),(.29*scale,(i-1)*.105*scale,1.136),
+               .056*scale,sides=6)
+    return Prototype(m,(rectangle(0,0,1.28,1.28),) if floor else (rectangle(0,0,.46,.46),),
+                     ((0,0,1.59,10.8 if floor else 6.7,1.0,.60,.32),))
 
 
 def table(long=False):
@@ -126,28 +144,53 @@ def table(long=False):
     w=3.55 if long else 2.13
     for x in (-w*.4,w*.4):
         for y in (-.51,.51):
-            m.box(WOOD,x,y,-.04,.21,.20,.88,tile_uv=.48)
-    m.box(WOOD,0,0,.81,w,1.47,.16,tile_uv=.52)
-    for z in (.08,.11):
-        m.box(IRON,0,-.739,.8+z,w,.034,.027)
+            chamfer(m,WOOD,x,y,-.04,.195,.20,.88,.034,uv=.52)
+    for y in (-.40,.40):
+        chamfer(m,WOOD,0,y,.70,w-.27,.16,.16,.025)
+    for j in range(4):
+        chamfer(m,WOOD,0,(-1.5+j)*.363,.82+(.004 if j%2 else 0),w,.361,.153,.022,uv=.63)
+    for x in (-w*.42,w*.42):
+        for y in (-.73,.73):
+            chamfer(m,IRON,x,y,.83,.16,.045,.128,.018)
+            rivet(m,BRONZE,(x,y+(.026 if y>0 else -.026),.907),(0,1 if y>0 else -1,0),.026)
     return m, w
 
 
 def book(m,x,y,z,open=True):
-    m.box(RED,x,y,z,.49,.35,.056,tile_uv=.57)
-    m.box(SNOW,x,y,z+.055,.45,.32,.052,tile_uv=.51)
+    chamfer(m,RED,x,y,z,.49,.35,.046,.017,uv=.66)
+    chamfer(m,LINEN,x,y,z+.043,.45,.32,.044,.014,uv=.69)
     if open:
+        for side in (-1,1):
+            m.polygon(LINEN,((x,y-.163,z+.078),(x+side*.238,y-.163,z+.104),
+                             (x+side*.238,y+.163,z+.104),(x,y+.163,z+.078))[::side])
         for u in (-.115,.115):
             for v in (-.09,-.045,0,.045,.09):
-                m.box(IRON,x+u,y+v,z+.109,.151,.009,.006)
+                m.box(IRON,x+u,y+v,z+.105,.141,.005,.004)
+
+
+def lantern(mesh, x, y, z, size=1.):
+    def profile(rows):
+        return [(z+h*size,r*size) for h,r in rows]
+    turn(mesh,BRONZE,x,y,profile(((0,.19),(.036,.202),(.075,.193),(.12,.128),(.17,.108))),14)
+    turn(mesh,LAMP_GLASS,x,y,profile(((.17,.105),(.22,.15),(.40,.117),(.50,.09))),14)
+    turn(mesh,WICK,x,y,profile(((.159,.022),(.196,.048),(.26,.044),(.347,.005))),10)
+    for i in range(4):
+        a=tau*i/4
+        u,v=cos(a)*size,sin(a)*size
+        mesh.tube(IRON,(x+.16*u,y+.16*v,z+.17*size),(x+.106*u,y+.106*v,z+.52*size),.013*size,sides=5)
+    turn(mesh,BRONZE,x,y,profile(((.49,.094),(.54,.155),(.581,.12),(.63,.039))),14)
+    chain(mesh,IRON,x,y,z+.68*size,1,.12*size)
 
 
 def workstation(kind):
     m,w=table(kind in ("feast","market"))
     if kind=="scribe":
-        book(m,.09,-.12,.969)
+        book(m,.03,-.12,.972)
+        book(m,-.67,.31,.975,False)
+        book(m,-.62,.29,1.071,False)
+        lantern(m,.70,.37,.975,.76)
         m.box(IRON,.62,-.09,.98,.18,.18,.11)
-        m.tube(SNOW,(.62,-.10,1.04),(.79,-.08,1.42),.038,.017,sides=5)
+        m.tube(LINEN,(.62,-.10,1.04),(.79,-.08,1.42),.038,.017,sides=5)
     elif kind=="tools":
         for i in range(4):
             x=-.71+i*.43
@@ -164,25 +207,35 @@ def workstation(kind):
             m.box(IRON,x,.025,.97,.54,.67,.085)
             for i in range(3):
                 m.tube(mat,(x+(i-1)*.144,.09-.09*i,1.05),(x+(i-1)*.11,.04,1.21),.09,.04,sides=5)
-    return Prototype(m,(rectangle(0,0,w,1.47),))
+    lights=((.70,.37,1.30,4.2,1.,.59,.31),) if kind=="scribe" else ()
+    return Prototype(m,(rectangle(0,0,w,1.47),),lights)
 
 
 def rack(archive):
     m=Mesh()
-    for x in (-1.20,1.20):
-        m.box(WOOD,x,0.,0,.18,.68,2.35,tile_uv=.45)
-    for i in range(4):
-        z=.12+i*.72
-        m.box(WOOD,0,0,z,2.50,.66,.13,tile_uv=.42)
-        if i==3:
-            continue
-        for j in range(7 if archive else 4):
-            x=-.95+j*(.30 if archive else .62)
+    h=2.85 if archive else 2.40
+    chamfer(m,WOOD,0,.31,0,2.55,.14,h,.046)
+    for x in (-1.20,0.,1.20):
+        chamfer(m,WOOD,x,0,0,.155,.75,h,.046)
+    chamfer(m,WOOD,0,0,.055,2.59,.79,.38,.066)
+    chamfer(m,WOOD,0,0,h-.10,2.71,.86,.165,.045)
+    for i in range(4 if archive else 3):
+        z=.46+i*.57
+        chamfer(m,WOOD,0,0,z,2.45,.70,.082,.021)
+        for j in range(14 if archive else 4):
+            x=-1.05+j*(.16 if archive else .67)
             if archive:
-                m.box((RED,STONE_DARK,BRONZE,IRON)[(i+j)%4],x,-.05,z+.13,.16,.38,.35+(j%3)*.10,tile_uv=.61)
+                if j==6 or (i*7+j)%9==3:
+                    continue
+                tone=(RED,WOOD,STONE_DARK,IRON)[(i+j*3)%4]
+                depth=.32+(j%3)*.027
+                high=.31+(i*3+j)%5*.034
+                chamfer(m,tone,x,-.085,z+.082,.133,depth,high,.025)
+                for off in (.12,high-.065):
+                    m.box(BRONZE,x,-.09-depth/2,z+.082+off,.116,.017,.021)
             else:
-                m.box(WOOD,x,.03,z+.13,.49,.48,.41,tile_uv=.54)
-    return Prototype(m,(rectangle(0,0,2.50,.69),))
+                chamfer(m,WOOD,x+.052,.03,z+.082,.45,.48,.39,.033)
+    return Prototype(m,(rectangle(0,0,2.71,.85),))
 
 
 def crate():
@@ -196,14 +249,25 @@ def crate():
 
 def bed(royal=False):
     m=Mesh()
-    w=1.82 if royal else 1.16
+    w=1.65 if royal else 1.24
     for x in (-w*.46,w*.46):
         for y in (-1.18,1.18):
-            m.box(WOOD,x,y,0,.14,.16,1.0 if royal else .51,tile_uv=.46)
-    m.box(WOOD,0,0,.31,w,2.68,.22,tile_uv=.46)
-    m.box(SNOW,0,0,.53,w-.15,2.46,.21,tile_uv=.42)
-    m.box(RED if royal else STONE_DARK,0,-.23,.74,w-.17,1.88,.078,tile_uv=.53)
-    m.box(SNOW,0,.89,.73,w*.64,.38,.135,tile_uv=.54)
+            high=1.34 if y>0 else .60
+            chamfer(m,WOOD,x,y,0,.16,.16,high,.032)
+            turn(m,BRONZE,x,y,[(high+a,b) for a,b in ((-.02,.060),(.03,.073),(.10,.027))],10)
+    chamfer(m,WOOD,0,1.19,.47,w,.13,.69,.052)
+    chamfer(m,WOOD,0,0,.30,w,2.68,.25,.055)
+    chamfer(m,LINEN,0,0,.52,w-.12,2.46,.23,.112,uv=.80)
+    points=[]
+    for i in range(9):
+        u=(w-.08)*(i/8-.5)
+        fold=.023*sin(i*1.65)
+        points.append(((u,.52,.756+fold),(u,-1.06,.772+fold),(u,-1.27,.534+2*fold)))
+    for a,b in zip(points,points[1:]):
+        for j in (0,1):
+            quad=(a[j],a[j+1],b[j+1],b[j])
+            m.polygon(RED if royal else LINEN,quad,[(u*1.4,v*.83+z) for u,v,z in quad])
+    chamfer(m,LINEN,0,.87,.738,w*.64,.39,.19,.086,uv=1.)
     return Prototype(m,(rectangle(0,0,w,2.68),))
 
 
@@ -241,15 +305,17 @@ def altar():
 
 def forge():
     m=Mesh()
-    m.box(STONE_DARK,0,.55,-.03,3.85,2.8,.76,tile_uv=.34)
+    chamfer(m,CUT,0,.55,-.03,3.85,2.8,.29,.09)
+    chamfer(m,STONE_DARK,0,.55,.24,3.70,2.62,.50,.10)
     for x in (-1.44,1.44):
-        m.box(STONE,x,1.14,.72,.99,1.86,2.14,tile_uv=.36)
-    m.box(STONE_DARK,0,1.42,2.65,3.85,2.09,.71,tile_uv=.32)
-    m.box(IRON,0,1.47,3.26,1.45,1.20,1.23,tile_uv=.45)
-    m.box(EMBER,0,.13,.725,2.1,1.61,.14,tile_uv=.39)
+        chamfer(m,STONE,x,1.14,.72,.99,1.86,1.26,.095)
+    section(m,STONE,1.15,1.84,1.94,.76,.35,y=1.14,steps=10)
+    chamfer(m,STONE_DARK,0,1.42,2.86,3.85,2.09,.37,.10)
+    chamfer(m,IRON,0,1.47,3.21,1.45,1.20,1.27,.12)
+    chamfer(m,CINDERS,0,.13,.725,2.10,1.61,.13,.056)
     for i in range(5):
         x=(i-2)*.38
-        m.tube(EMBER,(x,-.01,.86),(x+.08,.28,1.59+(i%2)*.25),.207,.021,sides=6)
+        m.tube(CINDERS,(x,-.18,.864),(x+.13,.52,.97),.11,.075,sides=7)
     return Prototype(m,(rectangle(0,.66,3.85,2.83),),((0.,-.35,1.5,14.,1.,.44,.14),))
 
 
@@ -277,14 +343,22 @@ def pitcart():
     m=Mesh()
     for x in (-.63,.63):
         for y in (-.74,.74):
-            m.disc(IRON,(x,y-.08,.37),(x,y+.08,.37),.32,sides=10)
-    m.box(WOOD,0,0,.51,1.83,1.43,.28,tile_uv=.5)
+            m.disc(IRON,(x,y-.09,.37),(x,y+.09,.37),.32,sides=16)
+            m.disc(BRONZE,(x,y-.13,.37),(x,y+.13,.37),.12,sides=12)
+    chamfer(m,WOOD,0,0,.51,1.83,1.43,.28,.068)
     for x in (-.83,.83):
         m.box(IRON,x,0,.74,.15,1.39,.69,tile_uv=.49)
     for y in (-.64,.64):
-        m.box(IRON,0,y,.74,1.55,.15,.69,tile_uv=.49)
-    for x in (-.45,.09,.43):
-        m.tube(ORE,(x,.04,.81),(x-.04,.04,1.28),.25,.12,sides=6)
+        chamfer(m,WOOD,0,y,.74,1.55,.15,.69,.039)
+        for x in (-.59,.59):
+            chamfer(m,IRON,x,y,.72,.12,.17,.73,.027)
+            for z in (.84,1.01,1.25,1.36):
+                rivet(m,BRONZE,(x,y*1.14,z),(0,1 if y>0 else -1,0),.038)
+    rng=random.Random(741)
+    for i in range(11):
+        x,y,rng_z=rng.uniform(-.62,.62),rng.uniform(-.37,.37),rng.uniform(1.04,1.47)
+        mat=ROUGH if i%4 else STONE_DARK
+        m.tube(mat,(x,y,.83),(x-.034,y+.03,rng_z),.17,.064,sides=6)
     return Prototype(m,(rectangle(0,0,1.83,1.47),))
 
 
@@ -304,39 +378,56 @@ def vein(mat=ORE):
 
 def control():
     m=Mesh()
-    m.box(CUT,0,0,-.03,.82,.71,.24,tile_uv=.54)
-    m.box(IRON,0,0,.19,.55,.52,1.01,tile_uv=.45)
-    m.box(BRONZE,0,0,1.17,.71,.71,.18,tile_uv=.51)
-    m.tube(IRON,(0,0,1.35),(.22,.03,1.81),.083,.062,sides=6)
-    m.tube(BRONZE,(.22,-.16,1.83),(.22,.19,1.83),.114,sides=8)
+    chamfer(m,CUT,0,0,-.03,.80,.71,.22,.076)
+    chamfer(m,STONE,0,0,.18,.55,.52,.94,.096)
+    chamfer(m,BRONZE,0,0,1.10,.66,.63,.104,.052)
+    m.disc(IRON,(-.13,0,1.20),(.13,0,1.20),.164,sides=14)
+    m.tube(IRON,(0,0,1.21),(.28,.03,1.72),.068,.048,sides=12)
+    m.tube(WOOD,(.28,-.16,1.75),(.28,.17,1.75),.101,sides=14)
+    for x in (-.22,.22):
+        for y in (-.22,.22):
+            rivet(m,IRON,(x,y,1.205),(0,0,1),.047)
+    rune(m,0.,-.267,.74,.21)
     return Prototype(m,(rectangle(0,0,.73,.69),))
 
 
 def grille(width=5.94):
     m=Mesh()
-    for i in range(11):
-        x=width*(i/10-.5)
-        m.box(IRON,x,0,.012,.122,.16,3.47,tile_uv=.53)
-    for z in (.29,1.39,3.21):
-        m.box(IRON,0,0,z,width+.18,.24,.135,tile_uv=.42)
+    for i in range(13):
+        x=width*(i/12-.5)
+        chamfer(m,IRON,x,0,.012,.084,.112,3.47,.022,uv=.61)
+        for z in (.27,1.45,3.24):
+            rivet(m,BRONZE,(x,-.10,z),(0,-1,0),.052)
+    for z in (.22,1.40,3.18):
+        chamfer(m,IRON,0,0,z,width+.18,.19,.13,.033)
     for x in (-width*.505,width*.505):
-        m.box(BRONZE,x,0.,0,.17,.35,3.52,tile_uv=.45)
+        chamfer(m,IRON,x,0,0,.16,.29,3.52,.045)
+        for z in (.41,2.96):
+            chamfer(m,BRONZE,x,0,z,.24,.30,.15,.035)
     return Prototype(m,(rectangle(0,0,width+.30,.34),))
 
 
 def rails_cage(width):
     m=Mesh()
     w,d=width/2,3.9
-    m.box(WOOD,0,0,-.24,width,2*d,.22,tile_uv=.43)
+    for i in range(15):
+        y=(i-7)*.519
+        chamfer(m,WOOD,0,y,-.235,width-.053,.515,.215,.024,uv=.60)
+    for y in (-d+.09,d-.09):
+        chamfer(m,IRON,0,y,-.185,width,.16,.20,.044)
     for x in (-w+.15,w-.15):
         for y in (-d+.19,d-.19):
-            m.box(IRON,x,y,-.02,.23,.24,4.1,tile_uv=.44)
-            m.tube(IRON,(x,y,4.00),(0,0,5.0),.064,sides=5)
-            m.box(BRONZE,x,y,3.58,.26,.27,.22,tile_uv=.46)
+            chamfer(m,WOOD,x,y,-.02,.27,.28,4.1,.053)
+            m.tube(IRON,(x,y,4.00),(0,0,5.0),.066,sides=8)
+            for z in (.11,1.06,3.81):
+                chamfer(m,IRON,x,y,z,.32,.32,.22,.041)
+                rivet(m,BRONZE,(x,y*1.05,z+.11),(0,1 if y>0 else -1,0),.040)
     for y in (-d+.14,d-.14):
-        for z in (.48,1.05,3.8):
-            m.box(IRON,0,y,z,width,.15,.19,tile_uv=.43)
-    m.tube(IRON,(0,0,4.88),(0,0,12.0),.09,sides=7)
+        for z,h in ((.05,.26),(.60,.105),(1.08,.14),(3.8,.24)):
+            chamfer(m,WOOD,0,y,z,width,.16,h,.036)
+        for x in (-w*.6,0,w*.6):
+            m.tube(IRON,(x,y,.15),(x,y,1.20),.053,sides=7)
+    chain(m,IRON,0.,0.,4.91,22,.242)
     return Prototype(m)
 
 
@@ -344,17 +435,24 @@ def cage_room():
     m=Mesh()
     for x in (-3.92,3.92):
         for y in (-3.91,3.91):
-            m.box(IRON,x,y,0,.29,.28,3.84,tile_uv=.42)
+            chamfer(m,WOOD,x,y,0,.30,.29,3.84,.052)
+            for z in (.09,.92,3.51):
+                chamfer(m,IRON,x,y,z,.35,.34,.19,.043)
+                rivet(m,BRONZE,(x*1.04,y,z+.09),(1 if x>0 else -1,0,0))
     for x in (-3.88,3.88):
-        for z in (.31,1.03,3.52):
-            m.box(IRON,x,0,z,.21,7.82,.15,tile_uv=.43)
+        for z,h in ((.02,.23),(.51,.095),(.97,.155),(3.52,.245)):
+            chamfer(m,WOOD,x,0,z,.21,7.82,h,.035)
+        for y in (-2.67,-1.34,0,1.34,2.67):
+            m.tube(IRON,(x,y,.08),(x,y,1.08),.049,sides=7)
     for z in (.31,1.03,3.52):
-        m.box(IRON,0,-3.87,z,7.78,.22,.15,tile_uv=.43)
+        chamfer(m,WOOD,0,-3.87,z,7.78,.22,.20,.041)
         for x in (-3.18,3.18):
-            m.box(IRON,x,3.87,z,1.40,.22,.15,tile_uv=.43)
+            chamfer(m,WOOD,x,3.87,z,1.40,.22,.17,.038)
     for x in (-3.25,3.25):
-        m.box(WOOD,x,0,3.59,.49,7.9,.26,tile_uv=.43)
-    return Prototype(m,(),((.2,.35,2.5,10.,1.,.83,.54),))
+        chamfer(m,WOOD,x,0,3.59,.49,7.9,.26,.06)
+        lantern(m,x,-2.61,2.36,.94)
+        chain(m,IRON,x,-2.61,2.96,5,.12)
+    return Prototype(m,(),((-3.25,-2.61,2.68,6.6,1.,.66,.35),(3.25,-2.61,2.68,6.6,1.,.66,.35)))
 
 
 def riding_gate():
@@ -362,6 +460,38 @@ def riding_gate():
     for x in (-2.28,2.28):
         m.box(IRON,x,-.06,.08,.19,.26,3.48,tile_uv=.56)
     return Prototype(m)
+
+
+def station_well(freight):
+    """Viditelná vyzdívka a ocelová vedení za klecí na nástupišti."""
+    m=Mesh()
+    half=4.91 if freight else 3.92
+    radius=5.91
+    z0,z1=-8.55,7.63
+    courses=(-radius,-2.8,0.,2.8,radius)
+    heights=(z0,-4.6,-.65,2.8,z1)
+    for i,(y,v) in enumerate(zip(courses,courses[1:])):
+        for j,(z,t) in enumerate(zip(heights,heights[1:])):
+            points=((-half+.13*sin(y*.62+z*.91),y,z),(-half+.13*sin(v*.62+z*.91),v,z),
+                    (-half+.13*sin(v*.62+t*.91),v,t),(-half+.13*sin(y*.62+t*.91),y,t))
+            # Líc směřuje do šachty. Hornina může zůstat vidět mezi vyzděnými pásy.
+            mat=STONE if (i+j)%3 else ROUGH
+            m.polygon(mat,points,[(a*.29,h*.31) for _,a,h in points])
+    for side in (-1,1):
+        y=side*radius
+        points=((-half,y,z0),(half-.26,y,z0),(half-.26,y,z1),(-half,y,z1))
+        points=points if side==1 else points[::-1]
+        m.polygon(ROUGH,points,[(x*.31,z*.30) for x,_,z in points])
+        guide=side*4.75
+        m.tube(IRON,(-half+.37,guide,z0),(-half+.37,guide,z1),.107,sides=8)
+        for z in (-6.5,-2.4,1.5,5.6):
+            chamfer(m,IRON,-half+.23,guide,z,.44,.47,.29,.052)
+            rivet(m,BRONZE,(-half+.47,guide,z+.148),(1,0,0),.062)
+        lantern(m,-half+.38,side*3.93,2.10,.83)
+    for z in (-4.2,-.63,3.6,6.45):
+        chamfer(m,STONE_DARK,-half+.10,0.,z,.61,2*radius,.36,.078)
+    lights=tuple((-half+.83,s*3.93,2.41,7.5,1.,.61,.35) for s in (-1,1))
+    return Prototype(m,(),lights)
 
 
 def riding_shaft(freight):
@@ -388,8 +518,7 @@ def riding_shaft(freight):
                     m.box(BRONZE,sign*(wall-.39),guide,z,.39,.39,.17,tile_uv=.45)
             m.box(finish,sign*(wall+2.42)/2,y,base-1.60,wall-2.42,.39,deck,tile_uv=.33)
             m.box(IRON if freight else CUT,sign*2.50,y-.16,base-.13,.34,.64,3.99,tile_uv=.41)
-            m.box(BRONZE,sign*2.55,y-.46,base+2.37,.35,.10,.46,tile_uv=.49)
-            m.tube(EMBER,(sign*2.55,y-.59,base+2.47),(sign*2.58,y-.58,base+2.89),.12,.025,sides=6)
+            lantern(m,sign*2.55,y-.49,base+2.28,.78)
         m.box(finish,0.,y,base+3.58,4.84,.46,deck-3.58-1.60,tile_uv=.34)
         m.box(finish,0.,y,base-1.60,4.84,.53,1.52,tile_uv=.31)
         m.box(WOOD if freight else CUT,0.,y+1.48,base-.24,4.88,4.18,.25,tile_uv=.41)
@@ -411,10 +540,21 @@ def riding_shaft(freight):
 def brake_frame():
     m=Mesh()
     for x in (-3.14,3.14):
-        m.box(CUT,x,0,-.04,.74,1.01,4.16,tile_uv=.35)
-        m.box(IRON,x,-.51,1.32,.42,.25,2.47,tile_uv=.37)
-    m.box(BRONZE,0,0,3.91,6.70,.96,.46,tile_uv=.34)
-    return Prototype(m,tuple(rectangle(x,0.,.78,1.05) for x in (-3.14,3.14)))
+        chamfer(m,CUT,x,0,-.047,1.01,1.26,.39,.095)
+        chamfer(m,STONE,x,0,.30,.79,1.06,3.27,.092)
+        chamfer(m,CUT,x,0,3.55,1.02,1.24,.39,.079)
+        chamfer(m,IRON,x,-.55,.72,.28,.18,2.64,.046)
+        for z in (.92,1.40,2.52,3.14):
+            rivet(m,BRONZE,(x,-.65,z),(0,-1,0))
+        lantern(m,x,-.84,1.86,.71)
+    section(m,CUT,2.89,1.07,3.64,1.32,.57,steps=13)
+    section(m,STONE,2.82,1.14,3.64,1.32,.148,steps=13)
+    for x in (-1.68,1.68):
+        chamfer(m,WOOD,x,0,4.22,1.92,.52,.28,.062)
+        m.disc(IRON,(x-.24,0,4.14),(x+.24,0,4.14),.41,sides=18)
+        m.disc(BRONZE,(x-.31,0,4.14),(x+.31,0,4.14),.16,sides=14)
+    return Prototype(m,tuple(rectangle(x,0.,1.02,1.26) for x in (-3.14,3.14)),
+                     ((-3.14,-.96,2.20,7.1,1.,.59,.30),(3.14,-.96,2.20,7.1,1.,.59,.30)))
 
 
 def wheel():
@@ -530,7 +670,7 @@ def light_node(model,index,x,y,z,radius,red,green,blue):
   orientation 0 0 1 0
   color {red} {green} {blue}
   radius {radius}
-  multiplier 0.88
+  multiplier 1.05
   ambientOnly 0
   ndynamictype 1
   affectDynamic 1
@@ -550,7 +690,8 @@ def assets(game,models):
         appearances[model]=n
         rows.append(f"{n} {model} 8932 {model} **** **** **** **** 0 1 0 **** **** 1")
         nodes=b"".join(light_node(model,i,*node) for i,node in enumerate(part.lights))
-        entries[model+".mdl"]=part.model.mdl(model).replace(b"endmodelgeom",nodes+b"endmodelgeom")
+        content=part.model.mdl(model).replace(b"endmodelgeom",nodes+b"endmodelgeom")
+        entries[model+".mdl"]=mapped_model(content)
         if part.bounds:
             entries[model+".pwk"]=walkmesh(model,list(part.bounds))
     entries["placeables.2da"]=(raw+"\r\n"+"\r\n".join(rows)+"\r\n").encode("latin-1")

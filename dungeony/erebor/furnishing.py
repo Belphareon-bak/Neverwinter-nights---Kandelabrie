@@ -65,7 +65,8 @@ LABELS = {
 }
 SIZES={"forge":1.95,"throne":2.07,"royalbed":1.23,"bunk":1.14,"feast":1.65,
        "market":1.65,"archive":1.25,"stores":1.24,"sort":1.03,"altar":1.55,
-       "cart":1.14,"chest":.69,"drum":1.39}
+       "cart":1.14,"chest":.69,"drum":1.39,"hearth":1.80,"register":1.18,
+       "light":.79,"chair":.48,"curtain":1.42}
 ANCHORS = ((.25,.78,0),(.72,.74,180),(.19,.27,90),(.80,.26,270),
            (.46,.83,0),(.77,.51,180),(.27,.53,90),(.54,.22,0))
 
@@ -80,7 +81,8 @@ def depot(zone, floor, lifts):
         protected.extend(((*TREASURY,3.8),(21.6,84.8,1.6),(21.0,33.6,1.6)))
     if floor.level==2:
         protected.extend(((*SECRET,2.3),(72.4,77.8,2.4),*((l.valve[0],l.valve[1],2.65) for l in lifts)))
-    occupied=list(protected)
+    occupied=[*protected, *((*p["xy"],SIZES.get(p["resref"][3:],.71)) for p in zone.props
+                         if p["resref"] not in {"er_rug","er_nave","er_archivebay"})]
 
     def safe(p,radius,clear_rails=True):
         x,y=p
@@ -102,6 +104,8 @@ def depot(zone, floor, lifts):
 
     for room in floor.rooms:
         if not room.name:
+            continue
+        if floor.level==1 and room.name in {"Archivy","Královské komnaty"}:
             continue
         x0,y0,x1,y1=room.bounds
         candidates=[center(p) for p in sorted(room.cells)]
@@ -173,14 +177,12 @@ def village(zone):
 
 def main_hall(zone):
     zone.place("introarch","Vnitřní ostění hlavní brány",PORTAL)
-    for y in (16.5,31.,45.):
-        for x in (61.8,85.8):
-            if zone.site.walk(x,y):
-                zone.place("pier","Žulový pilíř vstupní síně",(x,y))
-        zone.place("rib","Ozdobný oblouk vstupní síně",(73.8,y))
-    for x,y in ((64.5,14.),(83.,18.),(64.,32.6),(83.2,32.8)):
+    for y in (17.6,25.6,33.6,41.6):
+        zone.place("nave","Žebrová klenba vstupní síně",(73.8,y),role="Hlavní průchozí trakt")
+    zone.place("naveend","Koncový oblouk před schodištěm",(73.8,45.6))
+    for x,y in ((67.9,15.2),(79.7,15.2),(67.9,23.2),(79.7,23.2),(67.9,31.2),(79.7,31.2)):
         if zone.site.walk(x,y):
-            zone.place("light","Trpasličí ohniště u pilíře",(x,y))
+            zone.place("light","Kovaný koš na patce pilíře",(x,y))
     adjacent=zone.site.nearest(xy(36.5,34.8))
     zone.place("register","Rozdělení pater hory",adjacent,tag="er_directory",action="read",
                mark=True,role="S uprostřed. VA vlevo vozí rudu. VB vpravo vozí postavy. Nad síní je trůn a o další patro výš strojovny.")

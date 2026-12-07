@@ -4,6 +4,8 @@ Horská vesnice leží na břehu Celduinu pod jižní stěnou Ereboru. Vytesanou
 
 Půdorysy, názvy místností, rozložení šachet a rozvod vody vycházejí z dodaného `Erebor_8pater_DnD.zip` se SHA-256 `64f64bea65e835449a30545c1255a766b964304dcca489573fa492180f67dc4b`. Jedno pole má ve hře dva metry. Patra mají 15 × 11 dlaždic Aurora Toolsetu a vesnice s horským masivem 15 × 16. Bránu rámují klínové kameny, dva tesaní strážci a šest schodů. Na klenbu za průčelím navazuje osvětlený tunel. Práh načtení P0 leží 14 metrů za osou průčelí. Podesty, větve středového schodiště a nájezd koleje v třídírně jsou upravené pro pochozí plochu NWN. V jedné úzké spojce na P−5 je doplněné jedno dvoumetrové pole.
 
+Interiér vychází z dodaných referencí trpasličích síní, archivů, komnat a šachet. Vstupní trakt má skládané kamenné klenby s žebry, patkami a kovanými ohništi. V archivech přiléhají dubové police k bočnímu zdivu, v komnatách je krb, stropní rošt, lůžko a pracovní stůl. Klece používají dubová prkna, kované vodicí díly, skleněné lucerny a článková zavěšení. Řemeslná patra přecházejí od tesaného zdiva k hrubé hornině s výdřevou. Ohně využívají animaci a místní osvětlení NWN:EE.
+
 ## Spuštění
 
 Hra vyžaduje **Neverwinter Nights: Enhanced Edition**. Sestava má dva soubory.
@@ -41,7 +43,7 @@ Klece začínají v P0 a voda teče na obě kola. Nové otevření modulu bez ul
 
 ## Podklady
 
-Architekturu a mechaniku lze zkontrolovat proti exportovanému Kartografu a HTML atlasu. Zdroje stavby používají binární formáty a geometrii NWN:EE ze společných nástrojů Hvězdárny. Z nástrojů potřebuješ Python 3.12 a `nwn_script_comp`. Atlas navíc používá Kartograf, PyQt a Pillow.
+Architekturu a mechaniku lze zkontrolovat proti exportovanému Kartografu a HTML atlasu. Zdroje stavby používají binární formáty a geometrii NWN:EE ze společných nástrojů Hvězdárny. Z nástrojů potřebuješ Python 3.12, Pillow a `nwn_script_comp`. Atlas navíc používá Kartograf a PyQt. Difuzní textury, reliéf a odlesky se balí do HAKu z uložených podkladů. [Zdrojové atlasy a způsob zpracování](textury/README.md)
 
 ```bash
 python3 -B postav.py --plan "$plan" --game "$game" --compiler "$compiler" --output "$output"

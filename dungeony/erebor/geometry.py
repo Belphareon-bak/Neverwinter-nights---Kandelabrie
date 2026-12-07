@@ -9,28 +9,31 @@ from art import Material, Mesh, texture
 from aurora import Record, bite, integer
 from flights import floor_node, set_row
 from erebor_plan import COLS, ROWS, GATE_X, VILLAGE_ROWS, WALK, cell, village_height, village_kind
+from materials import mapped_model
+from stonework import chamfer
 
 
-STONE = Material((.89,.88,.86),"er_stone",(.043,.038,.033),shadow=0)
-STONE_DARK = Material((.80,.81,.82),"er_slate",(.027,.030,.034),shadow=0)
-CUT = Material((.91,.89,.83),"er_cut",(.045,.037,.028),shadow=0)
-FLOOR = Material((.91,.88,.86),"er_flags",(.032,.026,.022),shadow=0)
-ROUGH = Material((.87,.86,.83),"er_grit",(.028,.026,.025),shadow=0)
+STONE = Material((.94,.94,.93),"er_stone",(.025,.022,.021))
+STONE_DARK = Material((.87,.89,.92),"er_slate",(.023,.026,.031))
+CUT = Material((.97,.94,.90),"er_cut",(.031,.025,.022))
+FLOOR = Material((.96,.95,.94),"er_flags",(.024,.022,.025))
+ROUGH = Material((.89,.92,.95),"er_grit",(.017,.020,.025))
 ORE = Material((.80,.93,1.),"er_silver",(.16,.27,.36),shadow=0)
-BRONZE = Material((.92,.82,.64),"er_bronze",(.092,.061,.027),shadow=0)
-IRON = Material((.86,.89,.91),"er_iron",(.043,.048,.045),shadow=0)
-WOOD = Material((.93,.89,.79),"er_oak",(.026,.017,.012),shadow=0)
+BRONZE = Material((1.,.92,.81),"er_bronze",(.054,.034,.018))
+IRON = Material((.98,.96,.93),"er_iron",(.031,.029,.026))
+WOOD = Material((.97,.92,.87),"er_oak",(.027,.021,.015))
 WATER = Material((.93,1.,1.),"er_water",(.06,.14,.18),shadow=0)
 FOAM = Material((.91,.98,1.),"er_foam",(.18,.26,.28),alpha=.85,shadow=0)
 GRASS = Material((.90,.92,.84),"er_grass",shadow=0)
 SNOW = Material((.97,.99,1.),"er_snow",(.058,.067,.088),shadow=0)
 RED = Material((.95,.85,.82),"er_red",(.030,.009,.006),shadow=0)
+LINEN = Material((.98,.93,.84),"er_linen",(.039,.032,.024))
 EMBER = Material((1.,1.,.89),"er_ember",(.62,.27,.07),shadow=0)
 LEAVES = Material((.75,.87,.82),"er_pine",shadow=0)
 CINDERS = Material((.88,.75,.73),"er_cinder",(.037,.022,.017),shadow=0)
 TUNNEL_FLOOR = Material((.62,.56,.47),"er_flags",(.037,.026,.015))
 
-HEIGHT = {2:6.7,1:10.4,0:15.6,-1:8.1,-2:7.7,-3:5.1,-4:6.0,-5:3.6}
+HEIGHT = {2:6.7,1:8.5,0:9.1,-1:7.7,-2:7.2,-3:5.7,-4:6.3,-5:4.15}
 WALLS = {"mine","cave","mithril"}
 QUAD = ((0,0),(2,0),(2,2),(0,2))
 EDGES = ((0,-1),(1,0),(0,1),(-1,0))
@@ -86,8 +89,10 @@ def kind_at(site,x,y):
     return site.kind(*cell(x,y)) if hasattr(site,"cells") else site.kind_at(x,y)
 
 
-def face(mesh,mat,points,wall=False,back=False):
-    uv=[(.26*(x+y),.24*z) if wall else (.268*x,.268*y) for x,y,z in points]
+def face(mesh,mat,points,wall=False,back=False,offset=(0.,0.)):
+    ox,oy=offset
+    u,v=(.58,.22) if mat==WOOD else (.257,.242)
+    uv=[(.292*(x+y+ox+oy),.270*z) if wall else (u*(x+ox),v*(y+oy)) for x,y,z in points]
     mesh.polygon(mat,points,uv)
     if back:
         mesh.polygon(mat,points[::-1],uv[::-1])
@@ -108,9 +113,11 @@ def surface(site,kind):
 def wall_height(site,kind,x,y):
     high=HEIGHT[site.level]
     if kind=="path":
-        return min(high,5.15) + .28*math.sin(x*.31-y*.21)
+        return min(high,5.6)
     if kind in WALLS:
-        return high * .89 + .42*math.sin(x*.38+y*.22)
+        return high*.88 + .48*math.sin(x*.16-y*.12) + .33*math.sin(x*.42+y*.24)
+    if kind in {"room","treasure"}:
+        return min(high,5.6)
     return high
 
 
@@ -132,6 +139,9 @@ class TileGeometry:
 
     def local(self,x,y,z):
         return x-self.x0-5.,y-self.y0-5.,z
+
+    def skin(self,mat,points,wall=False,back=False):
+        face(self.mesh,mat,points,wall,back,(self.x0+5.,self.y0+5.))
 
     def walk_surface(self,points,number):
         ids=[]
@@ -170,20 +180,20 @@ class TileGeometry:
             floor=TUNNEL_FLOOR if isinstance(f,Village) and y>=96 else surface(f,k)
             if f.key=="er_village" and 82<=y<94 and abs(x+1-GATE_X)<11.:
                 flat=tuple(self.local(x+u,y+v,f.z(x,y)) for u,v in QUAD)
-                face(self.mesh,floor,flat)
-                face(self.mesh,CUT,(flat[3],flat[2],quad[2],quad[3]),wall=True,back=True)
+                self.skin(floor,flat)
+                self.skin(CUT,(flat[3],flat[2],quad[2],quad[3]),wall=True,back=True)
                 if abs(x+1-GATE_X)==9.:
                     side=(0,3) if x<GATE_X else (1,2)
                     a,b=side
-                    face(self.mesh,CUT,(flat[a],flat[b],quad[b]),wall=True,back=True)
+                    self.skin(CUT,(flat[a],flat[b],quad[b]),wall=True,back=True)
             else:
-                face(self.mesh,floor,quad)
+                self.skin(floor,quad)
             if k=="bridge":
                 for off in (.08,.68,1.28):
                     self.mesh.trace(IRON,self.local(x,y+off,.02),self.local(x+2.,y+off,.02),.044)
         elif k in {"water","shaft","rock"}:
             if not isinstance(f,Cabin):
-                face(self.mesh,WATER if k=="water" else STONE_DARK,quad)
+                self.skin(WATER if k=="water" else STONE_DARK,quad)
             if k=="water" and math.sin(x*.23+y*1.14)>.48:
                 self.mesh.trace(FOAM,self.local(x+.1,y+.27,z+.029),self.local(x+1.86,y+1.03,z+.029),.043)
         elif k in {"pillar","core"}:
@@ -216,50 +226,71 @@ class TileGeometry:
             a,b=y+i*.5,y+(i+1)*.5
             z=f.z(x+.5,a if east else b,pos)
             p=tuple(self.local(u,v,z) for u,v in ((x,a),(x+2,a),(x+2,b),(x,b)))
-            face(self.mesh,FLOOR,p)
+            self.skin(FLOOR,p)
             yface=b if east else a
-            face(self.mesh,CUT,tuple(self.local(u,yface,z+h) for u,h in ((x,0),(x+2,0),(x+2,.2),(x,.2))),
-                 wall=True,back=True)
+            self.skin(CUT,tuple(self.local(u,yface,z+h) for u,h in ((x,0),(x+2,0),(x+2,.2),(x,.2))),
+                      wall=True,back=True)
+            center=self.local(x+1,yface+(.019 if east else -.019),z+.168)
+            chamfer(self.mesh,CUT,*center,1.999,.076,.044,.014)
 
     def edge(self,a,b,other,open_rail):
         up=2.2 if other=="water" and self.site.level==2 else None
         bottom=up if up is not None else -11.8 if other=="shaft" else -1.08 if other=="water" else min(a[2],b[2])-1.
-        face(self.mesh,CUT,(a,b,(*b[:2],bottom),(*a[:2],bottom)),wall=True,back=True)
+        self.skin(CUT,(a,b,(*b[:2],bottom),(*a[:2],bottom)),wall=True,back=True)
         if open_rail:
             return
         if self.site.level is None and (other=="water" and min(a[2],b[2])<.7):
             return
         shelf=2.27 if up is not None else None
-        for h in (.48,1.02):
-            self.mesh.tube(IRON,(a[0],a[1],shelf or a[2]+h),(b[0],b[1],shelf or b[2]+h),.055,sides=4)
+        for h,radius in ((.43,.049),(.89,.056),(1.05,.076)):
+            self.mesh.tube(IRON,(a[0],a[1],shelf or a[2]+h),(b[0],b[1],shelf or b[2]+h),radius,sides=7)
         if up is None:
             x,y,z=((a[n]+b[n])/2 for n in range(3))
-            self.mesh.box(CUT,x,y,z-.04,.24,.23,1.14,tile_uv=.34)
+            chamfer(self.mesh,CUT,x,y,z-.055,.31,.31,.99,.065)
+            chamfer(self.mesh,BRONZE,x,y,z+.92,.32,.32,.095,.023)
+            chamfer(self.mesh,CUT,x,y,z+1.01,.36,.36,.18,.07)
 
     def wall(self,a,b,k,x,y):
-        rough=k in WALLS or self.site.level<=-3
+        rough=k in WALLS or self.site.level==-5
         high=wall_height(self.site,k,x,y)
         nx,ny=(a[1]-b[1])*.5,(b[0]-a[0])*.5
-        mid=((a[0]+b[0])*.5,(a[1]+b[1])*.5,(a[2]+b[2])*.5)
-        tiers=(0,.14,.37,.67,1.) if rough else (0,.12,.87,1.)
-        bump=.32*math.sin(x*.55+y*.43)
-        for left,right in ((a,mid),(mid,b)):
+        ledge = .37 if not rough else 0.
+        # Linie vrstev se řídí světovými souřadnicemi také na švech dlaždic.
+        rock_band = rough or (k in {"path","room","hall"} and math.sin(x*.208+y*.116)>.76)
+        tiers=(0,.13,.31,.54,.76,1.) if rock_band else (0,ledge/high,.89,1.)
+
+        def at(along, t):
+            u,v,z=(a[i]+along*(b[i]-a[i]) for i in range(3))
+            gx,gy = u+self.x0+5., v+self.y0+5.
+            ripple = math.sin(gx*.61+gy*.53+5*t)*.49 + math.sin(gx*1.04-gy*.78+13*t)*.25
+            cut = math.sin(math.pi*t)*(.12+ripple) if rock_band else .0
+            if not rough and t <= ledge/high:
+                cut += .115
+            return u+nx*cut, v+ny*cut, z+t*(high-z)
+
+        rows=(0.,.39,.72,1.) if rock_band else (0.,1.)
+        for left,right in zip(rows,rows[1:]):
             for j,(lo,hi) in enumerate(zip(tiers,tiers[1:])):
-                def at(p,t):
-                    q=bump*math.sin(math.pi*t) if rough and p==mid else 0.
-                    return (p[0]+nx*q,p[1]+ny*q,p[2]+t*(high-p[2]))
-                mat=(STONE if (x+y+j)%3 else STONE_DARK) if rough else (CUT if j!=1 else STONE)
-                face(self.mesh,mat,(at(right,lo),at(left,lo),at(left,hi),at(right,hi)),wall=True,back=True)
+                points=(at(right,lo),at(left,lo),at(left,hi),at(right,hi))
+                if rock_band:
+                    material=ROUGH if (x//2+y//2+j)%5 else STONE_DARK
+                    self.skin(material,points[:3],wall=True)
+                    self.skin(material,(points[0],points[2],points[3]),wall=True)
+                else:
+                    self.skin(CUT if j!=1 else STONE,points,wall=True)
+        u,v=at(0.,1.),at(1.,1.)
+        self.skin(STONE_DARK,(u,v,(v[0]-nx*.55,v[1]-ny*.55,v[2]+.06),
+                              (u[0]-nx*.55,u[1]-ny*.55,u[2]+.06)),back=True)
 
     def pillar(self,x,y):
         xx,yy,_=self.local(x+1,y+1,0)
         high=HEIGHT[self.site.level]
-        self.mesh.box(CUT,xx,yy,-.05,2.,2.,.57,tile_uv=.42)
-        self.mesh.box(STONE,xx,yy,.52,1.76,1.76,high-.94,tile_uv=.40)
-        self.mesh.box(CUT,xx,yy,high-.43,2.0,2.0,.38,tile_uv=.38)
+        chamfer(self.mesh,CUT,xx,yy,-.05,2.,2.,.57,.14)
+        chamfer(self.mesh,CUT,xx,yy,.49,1.88,1.88,.27,.12)
+        chamfer(self.mesh,STONE,xx,yy,.73,1.65,1.65,high-1.18,.12)
+        chamfer(self.mesh,CUT,xx,yy,high-.45,1.98,1.98,.41,.13)
         if self.site.level>=0:
-            for u in (-.87,.87):
-                self.mesh.box(BRONZE,xx+u,yy,.64,.065,1.80,high-.94,tile_uv=.27)
+            chamfer(self.mesh,BRONZE,xx,yy,high-.49,1.82,1.82,.095,.018)
 
     def track(self,a,b,i):
         dx,dy=b[0]-a[0],b[1]-a[1]
@@ -322,7 +353,7 @@ def assets(game,site,width=COLS,height=ROWS):
             if not mesh.faces:
                 blank=index
             node=floor_node(model,*foot).encode("ascii")
-            modeldata=mesh.mdl(model).replace(b"classification Other",b"classification Tile")
+            modeldata=mapped_model(mesh.mdl(model)).replace(b"classification Other",b"classification Tile")
             entries[model+".mdl"]=modeldata.replace(b"endmodelgeom",node+b"endmodelgeom",1)
             entries[model+".wok"]=f"#MAXWALKMESH ASCII\nbeginwalkmeshgeom {model}\n".encode()+node+f"endwalkmeshgeom {model}\n".encode()
             entries[f"mi_{model}.tga"]=minimap(site,x,y)

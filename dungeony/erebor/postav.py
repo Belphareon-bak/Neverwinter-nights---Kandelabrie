@@ -5,6 +5,7 @@ import argparse
 from copy import deepcopy
 from hashlib import file_digest
 import json
+from math import cos, radians, sin
 import os
 from pathlib import Path
 from shutil import copy2
@@ -26,16 +27,22 @@ from world import Area, color, coordinates, object_fields, variables
 from furnishing import depot, main_hall, royal, village, water_sections, waterways, waterworks
 from geometry import Cabin, Village, assets as terrain_assets, surfaces
 from entrance import massif, textures as rock_textures
+from materials import material_textures
 from erebor_plan import (CABIN_ENTRY, CABIN_GATE, CABIN_POSITION, COLS, ENTRANCE_FROM_VILLAGE,
                          EXIT_TO_VILLAGE, EXTERIOR_PASSAGE_WIDTH, FLOORS, GATE_X, HALL_PASSAGE_WIDTH,
                          NORTH_STAIR, ROWS, SHAFT_INTERVAL, SOUTH_STAIR, VILLAGE_RETURN, lifts,
                          load_plan, name)
-from scenery import Prototype, assets as prop_assets, channel, riding_gate, riding_shaft, roster
+from scenery import Prototype, assets as prop_assets, channel, riding_gate, riding_shaft, roster, station_well
+from erebor_rooms import assets as interior_assets, dress
 
 
 HAK="erebor_mithril"
 FILE="Erebor - Mithrilove doly.mod"
 TITLE="Erebor · Mithrilové doly"
+FIRE = {
+    "er_light": (333, 0., 1.06), "er_walllamp": (230, 0., 1.05),
+    "er_hearth": (333, -.11, .38), "er_forge": (332, -.06, .83),
+}
 
 
 def digest(path):
@@ -91,6 +98,11 @@ class Zone:
         fields=object_data(appearance,tag or res,title,role,action=action,inventory=inventory,items=items,
                            dynamic=dynamic,**settings)
         self.area.places.append(Record(9,**fields,**coordinates(x,y,z,bearing)))
+        if res in FIRE:
+            fire, offset, rise=FIRE[res]
+            angle=radians(bearing)
+            ember=object_data(fire,"er_flame","Živý oheň")
+            self.area.places.append(Record(9,**ember,**coordinates(x-offset*sin(angle),y+offset*cos(angle),z+rise,bearing)))
         self.props.append({"resref":res,"name":title,"xy":[x,y],"z":z,"bearing":bearing,"role":role,
                            "tag":tag or res,"mark":mark,"secret":secret,"action":action})
 
@@ -111,9 +123,9 @@ class Zone:
         fields=records["are"].fields
         fields.update(Flags=dword(0 if exterior else 1),OnEnter=ref("er_enter"),OnExit=ref(""),OnHeartbeat=ref(""),
                       FogClipDist=flt(151. if exterior else 82.),
-                      IsNight=bite(not exterior),MoonAmbientColor=color(75,77,83) if deep else color(96,89,82),
-                      MoonDiffuseColor=color(158,149,140),MoonFogColor=color(17,19,23) if deep or not exterior else color(81,104,155),
-                      MoonFogAmount=bite(0),MoonShadows=bite(0),
+                      IsNight=bite(not exterior),MoonAmbientColor=color(66,69,76) if deep else color(87,82,79),
+                      MoonDiffuseColor=color(125,122,126),MoonFogColor=color(14,15,18) if not exterior else color(81,104,155),
+                      MoonFogAmount=bite(3 if not exterior else 0),MoonShadows=bite(0),
                       SunAmbientColor=color(172,177,177),SunDiffuseColor=color(236,223,194),
                       SunFogAmount=bite(0),SunFogColor=color(169,182,193),
                       SunShadows=bite(1),ChanceSnow=integer(0),WindPower=integer(2 if exterior else 0),
@@ -151,6 +163,7 @@ def stations(zone,level,specs):
         angle=0 if i==0 else 180
         zone.point("er_cage_"+suffix,lift.cabin,bearing=angle)
         zone.point("er_landing_"+suffix,lift.landing,bearing=angle)
+        zone.place("well_"+lift.key,"Kamenná vyzdívka šachty "+lift.title,lift.cabin,bearing=angle,z=0.)
         zone.area.trigger("Nástup do klece "+lift.title,"er_board_"+suffix,lift.boarding_bounds,
                           "er_board",er_lift=i,er_floor=level+5)
         zone.place("brake","Brzdový rám "+lift.title,lift.sill,bearing=90,role="Přístup k nástupišti")
@@ -263,10 +276,14 @@ def assemble(plan_path,game_path,compiler,output):
     templates["er_shaft_a"]=riding_shaft(freight=True)
     templates["er_shaft_b"]=riding_shaft(freight=False)
     templates["er_cgate"]=riding_gate()
+    templates.update(interior_assets())
+    templates["er_well_a"]=station_well(freight=True)
+    templates["er_well_b"]=station_well(freight=False)
     hak,appearances=prop_assets(game,templates)
     appearances["er_chest"]=7
     hak.update(surfaces())
     hak.update(rock_textures())
+    hak.update(material_textures())
     resources={}
     village_zone=Zone(Village(),appearances)
     levels={floor.level:Zone(floor,appearances) for floor in floors}
@@ -274,10 +291,11 @@ def assemble(plan_path,game_path,compiler,output):
     zones=[village_zone,*levels.values(),*cabins]
     village(village_zone)
     links(village_zone,levels)
+    main_hall(levels[0])
     for level,zone in levels.items():
         stations(zone,level,specs)
+        dress(zone)
         depot(zone,zone.site,specs)
-    main_hall(levels[0])
     royal(levels[1])
     waterworks(levels[2],specs,origin,streams,bypasses)
     for i,(zone,lift) in enumerate(zip(cabins,specs,strict=True)):
