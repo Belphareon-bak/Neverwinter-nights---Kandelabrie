@@ -95,6 +95,9 @@ def verify_upgrade(previous, module, game, dependencies, root, evidence):
         db.execute("UPDATE relic SET owner=2 WHERE id=1")
         db.execute("UPDATE faction SET supply=13,watch=1 WHERE id=2")
         db.execute("INSERT INTO contract VALUES (1,1,15,1)")
+        if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='recruit'").fetchone():
+            db.executemany("INSERT INTO recruit (faction,kind,role,xp,tries,legacy_role) VALUES (?,?,?,?,?,?)",
+                           [(2, 1, 4, 105000, -1, -1), (1, 2, 4, 105000, 1, 1)])
         db.execute("INSERT INTO deployment VALUES (1,10)")
         db.execute("INSERT INTO casualty VALUES (1,2,1)")
         db.execute("INSERT INTO history VALUES (1,2,1,1,1,?)", (now - 100,))
@@ -112,6 +115,7 @@ def verify_upgrade(previous, module, game, dependencies, root, evidence):
         "SELECT attacker,defender,relic,result FROM history": [(2, 1, 1, 1)],
         "SELECT id,phase,attacker,defender,relic FROM war": [(2, 2, 1, 2, 1)],
         "SELECT version FROM schema_version": [(2,)],
+        "SELECT raid,stage,gate FROM raid_route": [],
         "SELECT faction,kind,role,xp,tries FROM recruit ORDER BY kind": [
             (2, 1, 4, 105000, -1), (1, 2, 4, 105000, 1),
         ],

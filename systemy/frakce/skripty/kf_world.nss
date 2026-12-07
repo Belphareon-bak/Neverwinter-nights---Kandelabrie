@@ -107,7 +107,9 @@ object KfSpawn(int kind, int id, int slot, int side, int role, int level, object
         if (attacking) template = "kf_datk";
     }
     else if (attacking) template = "kf_raid";
-    unit = CreateObject(OBJECT_TYPE_CREATURE, template + KfNum(role) + "_" + KfNum(level), position);
+    template += KfNum(role);
+    if (kind == KF_CITY_GUARD) template = "kf_city" + KfNum(side);
+    unit = CreateObject(OBJECT_TYPE_CREATURE, template + "_" + KfNum(level), position);
     if (!GetIsObjectValid(unit))
     {
         PrintString("KFWAR|SPAWN_ERROR|" + KfNum(kind) + "|" + KfNum(slot));
@@ -123,7 +125,7 @@ object KfSpawn(int kind, int id, int slot, int side, int role, int level, object
     SetAILevel(unit, AI_LEVEL_NORMAL);
     string title = KfRole(role);
     if (side == KF_OLATH && role == 3) title = "Kněžka";
-    SetName(unit, title + " • " + KfName(side));
+    if (kind != KF_CITY_GUARD) SetName(unit, title + " • " + KfName(side));
     object arrows = GetItemInSlot(INVENTORY_SLOT_ARROWS, unit);
     if (GetIsObjectValid(arrows)) SetItemStackSize(arrows, 99);
     int itemSlot;
@@ -224,7 +226,7 @@ int KfOpposes(object pc, object unit, struct KfWar war, struct KfCaptive captive
         || !KfNear(pc, GetLocalObject(unit, "kf_anchor"), 27.0)) return FALSE;
     int side = GetLocalInt(unit, "kf_side");
     int kind = GetLocalInt(unit, "kf_kind");
-    if (kind == KF_SIEGE)
+    if (kind == KF_SIEGE || kind == KF_CITY_GUARD)
         return GetLocalInt(pc, "kf_front") == war.id && faction != side
             && (faction == war.attacker || faction == war.defender);
     if (kind == KF_PRISON)
@@ -339,12 +341,19 @@ void KfSettle(struct KfWar war, int result)
 {
     if (!KfFinish(war, result)) return;
     KfClean(KF_SIEGE);
+    if (war.stage)
+    {
+        KfClean(KF_CITY_GUARD);
+        KfTickRoster(KfReadWar());
+    }
     KfShowHoldings();
     PrintString("KFWAR|RESULT|" + KfNum(war.id) + "|" + KfNum(result) + "|" + KfNum(war.relic));
     if (result == 1 && war.relic > 0)
         KfMessage(KfName(war.attacker) + " drží " + KfRelic(war.relic) + ".");
     else if (result == 1)
         KfMessage(KfName(war.attacker) + " zajali komisaře " + KfName(war.defender) + ".");
+    else if (result == 0 && (war.stage == KF_MARCHING || war.stage == KF_TO_STRONGHOLD))
+        KfMessage("Výprava nedorazila k cíli včas.");
     else if (result == 0)
         KfMessage(KfName(war.defender) + " uhájili stanoviště.");
     else if (result == -2)
@@ -558,8 +567,15 @@ void KfUpdate()
     else if (now >= war.nextRaid) KfAuto(war);
 }
 
+#include "kf_route"
+
 void KfAdvanceRaid(struct KfWar war, int now)
 {
+    if (war.stage && war.stage != KF_STRONGHOLD_FIGHT)
+    {
+        KfAdvanceRoute(war, now);
+        return;
+    }
     if (war.phase == KF_MUSTER)
     {
         if (now < war.deadline) return;

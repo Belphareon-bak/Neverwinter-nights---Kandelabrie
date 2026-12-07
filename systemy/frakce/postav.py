@@ -4,7 +4,7 @@
 import argparse
 from copy import deepcopy
 import json
-from math import cos, radians, sin
+from math import atan2, cos, degrees, radians, sin
 from pathlib import Path
 import re
 import subprocess
@@ -57,10 +57,14 @@ def config_script(rules):
         lookup("KfName", [row["name"] for row in factions]),
         lookup("KfRelic", CONFIG["relics"]),
         lookup("KfRole", CONFIG["roles"]),
+        lookup("KfStronghold", [row["stronghold"] for row in factions]),
+        lookup("KfGateHint", [" / ".join(gate["name"] for gate in row["city"]["gates"]) for row in factions]),
+        lookup("KfGateLabel", [gate["name"] for row in factions for gate in row["city"]["gates"]]),
         "int KfGuild(int side) { " + guilds + " return 0; }",
         "int KfMaxLevel() { return " + str(max(CONFIG["levels"])) + "; }",
         f"const int KF_FACTION_COUNT = {len(factions)};",
         f"const int KF_RELIC_COUNT = {len(CONFIG['relics'])};",
+        f"const int KF_GATE_COUNT = {sum(len(row['city']['gates']) for row in factions)};",
         f"const int KF_PAID_MAX_LEVEL = {buildy.MAX_LEVEL};",
         lookup("KfPaidName", buildy.NAMES),
     ]
@@ -191,6 +195,7 @@ def paid_dialogue():
 
 def populate(records):
     areas = {}
+    raid_entries = set()
 
     def git(area):
         if area not in areas:
@@ -218,6 +223,45 @@ def populate(records):
                 add_object(area, tag, point, "Klec pro zajatce", 71, CAGE, side)
             else:
                 add_point(area, tag, point)
+        raid_entries.add(area)
+
+    gate_id = 0
+    for side, faction in enumerate(CONFIG["factions"], 1):
+        city = faction["city"]
+        raid_entries.add(city["area"])
+        for gate in city["gates"]:
+            gate_id += 1
+            add_point(gate["from"], f"kf_gout{gate_id}", gate["outside"])
+            arrival = gate.get("arrival")
+            if "waypoint" in gate:
+                ends = [node for node in git(city["area"]).value("WaypointList")
+                        if node.value("Tag", "").lower() == gate["waypoint"]]
+                if len(ends) != 1:
+                    raise ValueError(f"Vstup {gate['name']} nemá jednoznačný původní cíl.")
+                end = ends[0]
+                facing = degrees(atan2(end.value("YOrientation", 0.0), end.value("XOrientation", 1.0)))
+                native = [end.value(axis) for axis in ("XPosition", "YPosition", "ZPosition")] + [facing]
+                if arrival is None:
+                    arrival = native
+                else:
+                    add_point(city["area"], f"kf_gnat{gate_id}", native)
+            git(city["area"]).value("WaypointList").append(Record(
+                5, **waypoint(f"kf_gin{gate_id}", arrival).fields, VarTable=variables(kf_gate_side=side)))
+            for slot, pos in enumerate(gate["guards"], 1):
+                add_point(city["area"], f"kf_gg{gate_id}_{slot}", pos)
+
+    for area in raid_entries:
+        key = area, TYPE["are"]
+        original = gff_decode(records[key][1], "latin1")
+        previous = original.value("OnEnter", "")
+        area_objects = git(area)
+        variables_on_area = area_objects.value("VarTable", [])
+        if any(node.value("Name") == "kf_previous_enter" for node in variables_on_area):
+            raise ValueError(f"Kolize vstupního skriptu oblasti {area}.")
+        area_objects.fields["VarTable"] = lst([*variables_on_area,
+            Record(0, Name=string("kf_previous_enter"), Type=dword(3), Value=string(previous))])
+        original.fields["OnEnter"] = ref("kf_raid_enter")
+        records[key] = area, gff_encode("ARE", original, "latin1")
 
     patrol = CONFIG["patrol"]
     for key, point in patrol["places"].items():
@@ -229,7 +273,7 @@ def populate(records):
             add_point(patrol["area"], f"kf_pat{key}", point)
     for area, entry in areas.items():
         records[area, TYPE["git"]] = area, gff_encode("GIT", entry, "latin1")
-    return set(areas)
+    return set(areas), raid_entries
 
 
 def creature(key, role, level, faction):
@@ -269,6 +313,20 @@ def drow_creature(key, role, level, faction, model):
     return unit
 
 
+def city_creature(key, level, faction, model, name):
+    unit = drow_creature(key, 1, level, faction, model)
+    for field in ("BodyPart_LFoot", "BodyPart_RFoot", "BodyPart_LShin", "BodyPart_RShin",
+                  "BodyPart_LThigh", "BodyPart_RThigh", "BodyPart_Pelvis", "BodyPart_Torso",
+                  "BodyPart_Neck", "BodyPart_LFArm", "BodyPart_RFArm", "BodyPart_LBicep",
+                  "BodyPart_RBicep", "BodyPart_LHand", "BodyPart_RHand"):
+        unit.fields[field] = model.fields.get(field, bite(1))
+    unit.fields["FirstName"] = loc(name)
+    items = [item for item in model.value("Equip_ItemList", []) if item.ident in (2, 4, 16, 32)]
+    if items:
+        unit.fields["Equip_ItemList"] = lst(items)
+    return unit
+
+
 def combat_factions(records):
     key = "repute", TYPE["fac"]
     table = gff_decode(records[key][1], "latin1")
@@ -296,7 +354,7 @@ def assemble(base, game, compiler, output):
         raise ValueError("Vstupní MOD má jiný otisk než ověřená Kandelábrie I.")
     header, local, records = read_archive(base)
     before = records.copy()
-    areas = populate(records)
+    areas, raid_entries = populate(records)
     defenders, invaders = combat_factions(records)
     stock = GameResources(game)
     for item in {*[item for role in EQUIPMENT for item in role.values()], "nw_it_mpotion001", "nw_it_mpotion002"}:
@@ -307,6 +365,12 @@ def assemble(base, game, compiler, output):
             for level in CONFIG["levels"]:
                 key = f"kf_{prefix}{role}_{level}"
                 put(records, key, "utc", gff_encode("UTC", creature(key, role, level, faction)))
+    for side, faction in enumerate(CONFIG["factions"], 1):
+        city = faction["city"]
+        model = gff_decode(records[city["guard"], TYPE["utc"]][1], "latin1")
+        for level in (5, 10, 15, 20):
+            key = f"kf_city{side}_{level}"
+            put(records, key, "utc", gff_encode("UTC", city_creature(key, level, defenders, model, city["name"])))
     put(records, "kf_scribe", "utc", gff_encode("UTC", creature("kf_scribe", 0, 5, 2)))
     olath_guard = gff_decode(records["lyc_drowucitel", TYPE["utc"]][1], "latin1")
     olath_priestess = gff_decode(records["lyc_prvnidcera", TYPE["utc"]][1], "latin1")
@@ -352,7 +416,8 @@ def assemble(base, game, compiler, output):
     scripts(records, game, compiler)
     changed = {key for key, value in before.items() if records[key] != value}
     if changed != {("module", TYPE["ifo"]), ("repute", TYPE["fac"]),
-                    ("pwfxp", TYPE["nss"]), ("pwfxp", TYPE["ncs"]), *((area, TYPE["git"]) for area in areas)}:
+                    ("pwfxp", TYPE["nss"]), ("pwfxp", TYPE["ncs"]),
+                    *((area, TYPE["git"]) for area in areas), *((area, TYPE["are"]) for area in raid_entries)}:
         raise ValueError(f"Neočekávané změny vstupních prostředků {changed}")
     if any(not key.startswith("kf_") for key, _ in records.keys() - before.keys()):
         raise ValueError("Nový prostředek mimo jmenný prostor kf_.")

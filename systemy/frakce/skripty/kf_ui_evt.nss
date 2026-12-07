@@ -15,10 +15,13 @@ void KfMarch(object pc, struct KfWar war)
         SendMessageToPC(pc, "Obě posádky po boji sbírají síly. Výpad půjde svolat za chvíli.");
         return;
     }
-    if (!KfDeclare(side, defender, relic, KfPlayerKey(pc), KF_ROSTER_RAID, KfLevel(pc))) return;
+    if (!KfDeclareMarch(side, defender, relic, KfPlayerKey(pc), KfLevel(pc))) return;
+    war = KfReadWar();
+    SetLocalInt(pc, "kf_front", war.id);
+    KfTickRoster(war, TRUE);
     KfRaiseBanner(side, defender, relic);
-    SendMessageToPC(pc, "Přesuň se přes gildmistra na stanoviště. Svolání potrvá "
-        + KfNum(KF_MUSTER_SECONDS) + " sekund.");
+    SendMessageToPC(pc, "Veď najatý oddíl pěšky k cílovému vstupu · " + KfGateHint(defender) + ".");
+    PrintString("KFWAR|MARCH|" + KfNum(war.id) + "|" + KfNum(side) + "|" + KfNum(defender));
 }
 
 int KfTravel(object pc, string button, int token, int local)
@@ -34,6 +37,15 @@ int KfTravel(object pc, string button, int token, int local)
         struct KfWar war = KfReadWar();
         if (war.phase && (side == war.attacker || side == war.defender))
         {
+            if (war.stage)
+            {
+                SetLocalInt(pc, "kf_front", war.id);
+                if (side == war.attacker)
+                    SendMessageToPC(pc, "Jsi členem výpravy. Pokračuj po cestě s velitelem.");
+                else SendMessageToPC(pc, "Jsi přihlášen k obraně. Připoj se k posádce v obraně schrány.");
+                NuiDestroy(pc, token);
+                return TRUE;
+            }
             participation = "kf_front";
             recordId = war.id;
             destination = KfSite("entry", war.defender);

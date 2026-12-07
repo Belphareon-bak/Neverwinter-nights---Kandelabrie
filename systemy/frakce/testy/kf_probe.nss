@@ -209,6 +209,47 @@ void CheckBuilds()
         && !GetIsObjectValid(GetObjectByTag("kf_return")));
 }
 
+void CheckMarch()
+{
+    int fighter = KfRecordRecruit(4, KF_MERC, 4, 25);
+    int mage = KfRecordRecruit(4, KF_MERC, 1, 25);
+    Check("march-declared", KfDeclareMarch(4, 1, 1, "qa-route", 30));
+    struct KfWar war = KfReadWar();
+    Check("march-activated-at-once", war.phase == KF_BATTLE && war.stage == KF_MARCHING && !war.gate);
+    Check("march-deploys-all-contracts", KfScalar(KfQuery("SELECT COUNT(*) FROM recruit_deployment WHERE war="
+        + KfNum(war.id))) == 2 && KfReadRecruit(fighter).tries == 1
+        && KfReadRecruit(mage).tries == 1);
+    Check("march-no-early-claim", !KfFinish(war, 1) && KfOwner(1) == 1
+        && !KfAdvanceStage(war, KF_STRONGHOLD_FIGHT, 1, KF_BATTLE_SECONDS));
+    Check("march-expired-gate", KfExec("UPDATE war SET deadline=" + KfNum(KfNow() - 1))
+        && !KfAdvanceStage(war, KF_CITY_FIGHT, 1, KF_CITY_SECONDS) && KfReadWar().stage == KF_MARCHING);
+    KfExec("UPDATE war SET deadline=" + KfNum(KfNow() + KF_MARCH_SECONDS));
+    Check("march-city-stage", KfAdvanceStage(war, KF_CITY_FIGHT, 1, KF_CITY_SECONDS));
+    war = KfReadWar();
+    KfAdvanceRoute(war, KfNow());
+    Check("march-city-guards-hold", KfReadWar().stage == KF_CITY_FIGHT && KfScene(KF_CITY_GUARD) == war.id
+        && KfCountAlive(KF_CITY_GUARD, 1, KF_CITY_GUARDS) == 2 && !KfScene(KF_SIEGE)
+        && !KfFinish(war, 1) && !KfAdvanceStage(war, KF_TO_STRONGHOLD, 2, KF_APPROACH_SECONDS));
+    int slot;
+    for (slot = 1; slot <= KF_CITY_GUARDS; slot++)
+    {
+        KfSaveLoss(KF_CITY_GUARD, war.id, slot);
+        DestroyObject(KfUnit(KF_CITY_GUARD, slot));
+        DeleteLocalObject(GetModule(), KfRuntime(KF_CITY_GUARD, slot));
+    }
+    KfAdvanceRoute(war, KfNow());
+    war = KfReadWar();
+    Check("march-city-clear-before-stronghold", war.stage == KF_TO_STRONGHOLD && war.gate == 1
+        && !KfScene(KF_CITY_GUARD) && !KfScene(KF_SIEGE) && !KfFinish(war, 1));
+    Check("march-stronghold-stage", KfAdvanceStage(war, KF_STRONGHOLD_FIGHT, 1, KF_BATTLE_SECONDS));
+    war = KfReadWar();
+    KfAdvanceRaid(war, KfNow());
+    Check("march-stronghold-defenders", KfScene(KF_SIEGE) == war.id && KfCountAlive(KF_SIEGE, 1, 4) == 2);
+    KfSettle(war, 0);
+    Check("march-clears-route-after-result", !KfReadWar().stage && KfOwner(1) == 1
+        && !KfScalar(KfQuery("SELECT COUNT(*) FROM raid_route")) && !KfScene(KF_SIEGE));
+}
+
 void Run()
 {
     int completed = KfScalar(KfQuery("SELECT COUNT(*) FROM history"));
@@ -224,6 +265,8 @@ void Run()
         Check("restart-keeps-deployment", KfCountAlive(KF_SIEGE, 5, 8) == 1
             && GetHitDice(KfUnit(KF_SIEGE, 7)) == 30
             && KfScalar(KfQuery("SELECT tries FROM contract WHERE faction=2 AND role=3")) == 1);
+        KfSettle(resumed, -2);
+        CheckMarch();
         PrintString("KFTEST|RESTART_DONE");
         return;
     }
@@ -238,6 +281,16 @@ void Run()
     }
     WalkBoth(GetObjectByTag("kf_patentry"), GetObjectByTag("kf_patattack"), "patrol-path", 0.1);
     WalkBoth(KfSite("entry", KF_OLATH), KfSite("attack", KF_OLATH), "olath-entry-path", 0.1);
+    int gate;
+    for (gate = 1; gate <= KF_GATE_COUNT; gate++)
+    {
+        string id = KfNum(gate);
+        object arrival = KfSite("gin", gate);
+        Check("gate-" + id + "-entry", GetLocalInt(arrival, "kf_gate_side") > 0
+            && GetIsObjectValid(GetArea(KfSite("gout", gate))) && GetArea(arrival) != GetArea(KfSite("gout", gate)));
+        Walk(arrival, GetObjectByTag("kf_gg" + id + "_1"), "gate-" + id + "-first-guard");
+        DelayCommand(18.0, Walk(arrival, GetObjectByTag("kf_gg" + id + "_2"), "gate-" + id + "-second-guard"));
+    }
     DelayCommand(94.0, SetupRestart());
     DelayCommand(96.0, PrintString("KFTEST|ALL_DONE"));
 }

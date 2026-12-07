@@ -3,7 +3,7 @@
 void KfClaim(object pc, object station)
 {
     struct KfWar war = KfReadWar();
-    if (war.phase != KF_BATTLE || war.leader == "" || war.relic == 0
+    if (!KfStrongholdBattle(war) || war.leader == "" || war.relic == 0
         || KfNow() >= war.deadline || war.defender != GetLocalInt(station, "kf_station")
         || KfScene(KF_SIEGE) != war.id || KfMember(pc) != war.attacker
         || GetLocalInt(pc, "kf_front") != war.id)

@@ -9,7 +9,7 @@
 | Odpadlíci | Doupě zla | Dveře z oblasti Odpadlíci | Opál |
 | Rod Olath | Spodní síň v Sídle Olath – Chrámu Lloth | Yueathindry´nn a sousední chrám Lloth | Topaz |
 
-Držba jednoho nebo více otisků dává členům +1 ke všem záchranným hodům. NPC plánovač zahajuje výpady i bez hráčů. Odpadlíci a Olathové častěji přepadají komisaře. Zajatého komisaře lze vysvobodit z klece. Cestovní hlídky lze přemoci a vybrat kořist z jejich truhly. Gildmistr nabízí přesun na aktivní bojiště, k zajatci i na hlídku. Z cizího sídla se člen přes jeho gildmistra vrátí domů.
+Držba jednoho nebo více otisků dává členům +1 ke všem záchranným hodům. NPC plánovač zahajuje výpady i bez hráčů. Odpadlíci a Olathové častěji přepadají komisaře. Zajatého komisaře lze vysvobodit z klece. Cestovní hlídky lze přemoci a vybrat kořist z jejich truhly. Gildmistr nabízí přesun k zajatci, na hlídku nebo k autonomnímu střetu. Z cizího sídla se člen přes jeho gildmistra vrátí domů.
 
 ## Nábor a výcvik
 
@@ -34,10 +34,21 @@ Mág a klerik mají před bojem v rozhovoru příkaz k seslání dostupných pos
 
 ## Výprava a obrana
 
-- V hráčském výpadu nastoupí všichni dostupní najatí žoldnéři a vedou se podle postavy, která výpad vyhlásila. Smlouva zahrnuje dvě ostrá nasazení.
+- Velitel u vlastního gildmistra vybere cizí otisk a svolá výpad. Všichni dostupní najatí žoldnéři se ihned přidají do jeho družiny a následují ho mezi oblastmi. Smlouva zahrnuje dvě ostrá nasazení.
+- Výprava jde po cestách K1 k podporovanému vstupu cílového města. Jakmile velitel dojde k bráně či portálu, družina přejde na místní nástupní bod. Porazí tam dvojici strážných podle původní místní předlohy se silou do 20. úrovně.
+- Po pádu městské stráže pokračuje výprava pěšky původními přechody ke schráně. Obránci nastoupí po vstupu vedoucí postavy do sídla. Další účastníci se zapíšou do výpravy či obrany u gildmistra a přijdou po svých. Průchod a stav stráže jsou uložené v databázi.
 - Při obraně zůstane polovina najatých stráží v linii u původní posádky a druhá následuje přítomnou postavu obránce. Při lichém počtu má linie o jednoho navíc. Bez přítomné postavy drží linii všichni.
 - Po porážce obránců musí útočník ve lhůtě použít schránu. Dobytý otisk přejde do schrány útočníka. U NPC výpadu rozhoduje porážka obrany a příchod k cíli.
 - Svolání a boj se vyhodnocují každé dvě sekundy po dobu aktivního výpadu. Běžný heartbeat světa dál zajišťuje plánování výpadů, hlídek a záchran.
+
+| Cíl | Vstupy výpravy | Odtud ke schráně |
+| --- | --- | --- |
+| Kandahár | Starý Kandahár nebo Kandahárský přístav | Dveře na západní straně města vedou do Síně slávy. |
+| Větrov | Západní brána z Cesty do Větrova | Přejdi nádvoří a hrad do Hlavních komnat. |
+| Tábor Odpadlíků | Brána z Temného lesa | Dveře v táboře vedou do Doupěte zla. |
+| Yueathindry´nn | Portál v Temné jeskyni nebo brána z předměstí | Dveře z města vedou do spodní síně chrámu Lloth. |
+
+Na pochod je 45 minut, na stráž 10 minut, na cestu od brány do sídla 20 minut a na střet u schrány 4 minuty. Čas posledního střetu začíná po vstupu velitele do oblasti se schránou.
 
 ## Podklady a sestavení
 

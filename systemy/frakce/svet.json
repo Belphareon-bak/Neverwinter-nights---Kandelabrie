@@ -4,6 +4,21 @@
       "name": "Strážci Kandaháru",
       "pgs": 2,
       "area": "doustrkam2",
+      "stronghold": "Síň slávy v Kandaháru",
+      "city": {
+        "area": "bobrihorymest001",
+        "guard": "kand_straz_1",
+        "name": "Strážce Kandaháru",
+        "gates": [
+          {"name": "brána ze Starého Kandaháru", "from": "area002",
+           "outside": [96.0, 55.0, 0.0, 0], "waypoint": "kandahar1",
+           "guards": [[7.8, 49.2, 4.0, 180], [9.35, 50.82, 4.0, 180]]},
+          {"name": "brána z Kandahárského přístavu", "from": "oblast002",
+           "outside": [4.57, 105.03, 0.0, 180], "waypoint": "kandoky01",
+           "arrival": [152.5, 35.0, 0.0, 180],
+           "guards": [[145.66, 29.87, 0.0, 0], [146.2, 40.26, 0.0, 0]]}
+        ]
+      },
       "places": {
         "desk": [14.2, 30.0, 0.0, 0],
         "entry": [17.0, 29.0, 0.0, 0],
@@ -20,6 +35,17 @@
       "name": "Žoldáci",
       "pgs": 5,
       "area": "vetr_jednm",
+      "stronghold": "Hlavní komnaty Větrovského hradu",
+      "city": {
+        "area": "vetrov002",
+        "guard": "vtrovskstraz",
+        "name": "Větrovská hradní stráž",
+        "gates": [
+          {"name": "západní brána z Cesty do Větrova", "from": "cesvetrov",
+           "outside": [232.5, 115.5, 0.0, 0], "waypoint": "vetro_zapad",
+           "guards": [[12.5, 204.7, 0.0, 180], [15.0, 207.1, 0.0, 180]]}
+        ]
+      },
       "places": {
         "desk": [35.0, 44.0, 0.0, 0],
         "entry": [37.0, 42.0, 0.0, 0],
@@ -36,6 +62,17 @@
       "name": "Odpadlíci",
       "pgs": 1,
       "area": "doupstrkam1",
+      "stronghold": "Doupě zla v táboře Odpadlíků",
+      "city": {
+        "area": "odpadlici",
+        "guard": "arn_npc_odpad_02",
+        "name": "Stráž Odpadlíků",
+        "gates": [
+          {"name": "brána z Temného lesa", "from": "area028",
+           "outside": [153.5, 185.0, 0.0, 0], "arrival": [7.9, 85.0, 1.62, 0],
+           "guards": [[25.03, 91.19, 1.62, 180], [23.6, 84.8, 1.62, 180]]}
+        ]
+      },
       "places": {
         "desk": [89.0, 16.8, 0.4, 0],
         "entry": [90.0, 18.9, 0.4, 0],
@@ -52,6 +89,20 @@
       "name": "Rod Olath",
       "pgs": 3,
       "area": "lyc_chramlloth",
+      "stronghold": "spodní síň chrámu Lloth",
+      "city": {
+        "area": "lyc_yueathindryn",
+        "guard": "arn_npc_olath_02",
+        "name": "Městský S´argt",
+        "gates": [
+          {"name": "portál v Temné jeskyni", "from": "lyc_temnajeskyne",
+           "outside": [126.8, 95.3, 16.2, 180], "waypoint": "lyc_podtemno",
+           "guards": [[67.7, 86.0, 6.0, 0], [67.7, 83.8, 6.0, 0]]},
+          {"name": "brána z drowího předměstí", "from": "lyc_yueatpredmes",
+           "outside": [74.0, 5.3, 1.0, 270], "waypoint": "wp_lyc_yueatpredmesti",
+           "guards": [[86.52, 132.48, 1.0, 90], [83.7, 132.5, 1.0, 90]]}
+        ]
+      },
       "claim_appearance": 471,
       "places": {
         "desk": [11.4, 8.0, 0.0, 0],
@@ -87,6 +138,9 @@
     "rescue_supply": 5,
     "patrol_supply": 3,
     "muster_seconds": 36,
+    "march_seconds": 2700,
+    "city_seconds": 600,
+    "approach_seconds": 1200,
     "battle_seconds": 240,
     "capture_seconds": 900,
     "first_raid_seconds": 150,

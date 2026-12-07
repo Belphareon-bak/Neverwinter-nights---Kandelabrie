@@ -45,8 +45,14 @@ json KfStatus(object pc, int station, struct KfWar war)
         if (war.relic > 0) goal = KfRelic(war.relic);
         string phase = "Svolání";
         if (war.phase == KF_BATTLE) phase = "Probíhá boj";
+        if (war.stage == KF_MARCHING) phase = "Pochod k bráně";
+        if (war.stage == KF_CITY_FIGHT) phase = "Boj s městskou stráží";
+        if (war.stage == KF_TO_STRONGHOLD) phase = "Pochod ke schráně";
+        if (war.stage == KF_STRONGHOLD_FIGHT) phase = "Boj o otisk";
         rows = JsonArrayInsert(rows, KfLabel(phase + " · " + KfName(war.attacker) + " proti " + KfName(war.defender)));
         rows = JsonArrayInsert(rows, KfLabel(goal + " · " + KfNum(KfMax(0, war.deadline - KfNow())) + " s"));
+        if (war.stage == KF_MARCHING) rows = JsonArrayInsert(rows, KfLabel("Vstup · " + KfGateHint(war.defender)));
+        if (war.stage == KF_TO_STRONGHOLD) rows = JsonArrayInsert(rows, KfLabel("Sídlo · " + KfStronghold(war.defender)));
     }
     else rows = JsonArrayInsert(rows, KfLabel("Posádky jsou v pohotovosti."));
     if (station && !GetLocalInt(pc, "Player_Guild_Number"))
@@ -55,7 +61,12 @@ json KfStatus(object pc, int station, struct KfWar war)
         return JsonArrayInsert(rows, KfButton("home", "Návrat k vlastnímu gildmistrovi"));
     if (!side || side != station) return rows;
     if (war.phase && (side == war.attacker || side == war.defender))
-        rows = JsonArrayInsert(rows, KfButton("front", "Přidat se k boji na stanovišti"));
+    {
+        string join = "Přidat se k boji na stanovišti";
+        if (war.stage && side == war.attacker) join = "Připojit se k pochodující výpravě";
+        if (war.stage && side == war.defender) join = "Připravit se k obraně";
+        rows = JsonArrayInsert(rows, KfButton("front", join));
+    }
     struct KfCaptive captive = KfReadCaptive();
     if (captive.id && side != captive.captor)
         rows = JsonArrayInsert(rows, KfButton("rescue", "Vysvobodit komisaře · " + KfName(captive.faction)));
@@ -82,7 +93,7 @@ json KfCommandPage(object pc, int side, struct KfWar war)
     if (selected && KfOwner(selected) != side)
     {
         rows = JsonArrayInsert(rows, KfLabel("Cíl · " + KfRelic(selected)));
-        rows = JsonArrayInsert(rows, KfButton("march", "Svolat výpad se všemi najatými žoldnéři"));
+        rows = JsonArrayInsert(rows, KfButton("march", "Vyrazit od gildy se všemi žoldnéři"));
     }
     return rows;
 }

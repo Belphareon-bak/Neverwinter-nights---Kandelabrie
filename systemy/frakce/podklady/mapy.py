@@ -13,9 +13,9 @@ from postav import CONFIG, TYPE, gff_decode, gff_encode, lst, read_archive, writ
 
 LABELS = {
     "desk": ("Místní gildmistr", "point"),
-    "entry": ("Příchod výpravy", "point"),
-    "attack": ("Nástup útočníků", "point"),
-    "defend": ("Nástup stráže", "point"),
+    "entry": ("Příchod přes gildmistra", "point"),
+    "attack": ("Nástup NPC a stanoviště žoldáků", "point"),
+    "defend": ("Nástup obránců schrány", "point"),
     "claim": ("Schrána otisků", "point"),
     "goal": ("Místo obsazení schrány NPC", "point"),
     "cage": ("Klec komisaře", "point"),
@@ -26,6 +26,8 @@ LABELS = {
 TEMPLE = "lyc_chramlloth"
 NEIGHBORS = {
     "bobrihorymest001": "doustrkam2",
+    "vetrov002": "ar_vetrov_dvur",
+    "ar_vetrov_dvur": "vetr_hrad",
     "vetr_hrad": "vetr_jednm",
     "odpadlici": "doupstrkam1",
     "lyc_yueathindryn": TEMPLE,
@@ -38,6 +40,23 @@ def points():
     patrol = CONFIG["patrol"]
     areas[patrol["area"]] = patrol["places"]
     return areas
+
+
+def raid_gates(module, placements):
+    _, _, entries = read_archive(module)
+    gates = []
+    for faction in CONFIG["factions"]:
+        city = faction["city"]
+        rows = gff_decode(entries[city["area"], TYPE["git"]][1], "latin1").value("WaypointList")
+        for gate in city["gates"]:
+            tag = f"kf_gin{len(gates) + 1}"
+            arrival = next(row for row in rows if row.value("Tag") == tag)
+            end = tuple(arrival.value(axis) for axis in ("XPosition", "YPosition", "ZPosition"))
+            gates.append((gate, city["area"], end))
+            for slot, pos in enumerate(gate["guards"], 1):
+                label = f"{city['name']} {slot} · {gate['name']}"
+                placements.setdefault(city["area"], {})[label] = pos
+    return gates
 
 
 def extract(module, subset, areas):
@@ -66,7 +85,9 @@ def main():
 
     app = QApplication([])
     placements = points()
-    included = {*placements, *NEIGHBORS}
+    guilds = {faction["area"]: faction["places"] for faction in CONFIG["factions"]}
+    gates = raid_gates(args.module, placements)
+    included = {*placements, *NEIGHBORS, *(gate["from"] for gate, _, _ in gates)}
     args.output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix="kf-maps-") as directory:
         subset = Path(directory) / args.module.name
@@ -75,14 +96,27 @@ def main():
     road = CONFIG["patrol"]["area"]
     for key, area in project.areas.items():
         for label, (x, y, z, direction) in placements.get(key, {}).items():
-            title, style = LABELS[label]
+            title, style = LABELS.get(label, (label, "point"))
             if key == road and label == "desk":
                 title = "Hlášení zvědů a návrat"
             where = x / 10.0, area.rows - y / 10.0
             note = f"{x:.1f}, {y:.1f}, {z:.1f} m · natočení {direction}°"
             add_mark(area, locate(area, where), "label", Mark(style, name=title, note=note))
-    for source in placements:
-        for target in placements:
+    for gate, city, end in gates:
+        source = project.areas[gate["from"]]
+        target = project.areas[city]
+        x, y, z, _ = gate["outside"]
+        origin = x / 10.0, source.rows - y / 10.0
+        arrival = end[0] / 10.0, target.rows - end[1] / 10.0
+        note = f"Vstup hráčského výpadu · {gate['name']} · {x:.1f}, {y:.1f}, {z:.1f} m"
+        add_mark(source, locate(source, origin), "link",
+                 Mark("exit", name=gate["name"], note=note, target=Target(city, *locate(target, arrival)),
+                      origin_xy=origin, arrival_xy=arrival))
+        add_mark(target, locate(target, arrival), "label",
+                 Mark("point", name=f"Nástup družiny · {gate['name']}",
+                      note=f"{end[0]:.1f}, {end[1]:.1f}, {end[2]:.1f} m"))
+    for source in [*guilds, road]:
+        for target in [*guilds, road]:
             if source == target:
                 continue
             from_area, to_area = project.areas[source], project.areas[target]
@@ -90,7 +124,7 @@ def main():
             tx, ty, _, _ = placements[target]["entry"]
             origin = x / 10.0, from_area.rows - y / 10.0
             arrival = tx / 10.0, to_area.rows - ty / 10.0
-            condition = "Přesun přes gildmistra během výpadu nebo záchrany. Cesta zpět vede k vlastní gildě."
+            condition = "Přesun na záchranu zajatce nebo zpět přes gildmistra."
             if target == road:
                 condition = "Přesun na aktivní hlídku od vlastního gildmistra."
             elif source == road:
@@ -110,17 +144,24 @@ def main():
         title = escape(area.name)
         toc.append(f'<a href="#{key}">{title}</a>')
         rows = "\n".join(
-            f"<tr><th>{'Hlášení zvědů' if key == road and label == 'desk' else LABELS[label][0]}</th>"
+            f"<tr><th>{escape('Hlášení zvědů' if key == road and label == 'desk' else LABELS.get(label, (label,))[0])}</th>"
             f"<td>{x:.1f}, {y:.1f}, {z:.1f}</td><td>{direction}°</td></tr>"
             for label, (x, y, z, direction) in placements.get(key, {}).items())
         detail = f"<table><tr><th>Bod</th><th>X, Y, Z (m)</th><th>Směr</th></tr>{rows}</table>" if rows else ""
+        for gate, city, end in gates:
+            title_gate = escape(gate["name"])
+            if key == gate["from"]:
+                detail += f'<p>Výpad · {title_gate} → <a href="#{city}">{escape(project.areas[city].name)}</a>.</p>'
+            elif key == city:
+                detail += (f'<p>Nástup · <a href="#{gate["from"]}">{title_gate}</a>'
+                           f' · {end[0]:.1f}, {end[1]:.1f}, {end[2]:.1f} m.</p>')
         if key == TEMPLE:
             detail += ('<p>Jižní dveře K1 vedou do <a href="#lyc_yueathindryn">Yueathindry´nnu</a>. '
                        'Dvě dveře na severním schodišti ústí do sousedního '
                        '<a href="#lyc_drowstraz">chrámu Lloth</a>.</p>')
         if key in NEIGHBORS:
             target = NEIGHBORS[key]
-            detail += f'<p>Původní dveře k sídlu <a href="#{target}">{escape(project.areas[target].name)}</a>.</p>'
+            detail += f'<p>Původní cesta ke schráně pokračuje do <a href="#{target}">{escape(project.areas[target].name)}</a>.</p>'
         elif key != TEMPLE:
             for neighbor, target in NEIGHBORS.items():
                 if key == target:
@@ -138,9 +179,9 @@ summary{cursor:pointer;font-size:1.15rem;font-weight:bold}img{display:block;max-
 td,th{text-align:left;padding:.4rem;border-bottom:1px solid #48545a}
 </style>
 <h1>Napojení a půdorysy</h1>
-<p>Gildmistr stojí v každém ze čtyř sídel. Přijímá do tamní gildy a členům otevírá přesun na aktivní výpad,
-záchranu nebo hlídku. Z cizího sídla se družina přes gildmistra vrátí domů.
-Tabulky ukazují body frakčního systému. Původní dveře a přechody jsou vyznačené v půdorysech.
+<p>V každém ze čtyř sídel lze zahájit výpad u místního gildmistra. Družina jde po cestách K1 k jedné z bran
+držitele otisku a projde přes městskou stráž. Od brány ke schráně pokračuje původními přechody.
+Tabulky ukazují příchody, stráže i cíle výpadu.
 Jedno pole odpovídá 10 metrům. Sever je nahoře.</p>
 <nav>@TOC@</nav>
 @SECTIONS@

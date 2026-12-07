@@ -5,9 +5,14 @@ const int KF_SCHEMA_VERSION = 2;
 const int KF_SIEGE = 1;
 const int KF_PRISON = 2;
 const int KF_PATROL = 3;
+const int KF_CITY_GUARD = 4;
 const int KF_MUSTER = 1;
 const int KF_BATTLE = 2;
 const int KF_OLATH = 4;
+const int KF_MARCHING = 1;
+const int KF_CITY_FIGHT = 2;
+const int KF_TO_STRONGHOLD = 3;
+const int KF_STRONGHOLD_FIGHT = 4;
 
 struct KfWar
 {
@@ -21,6 +26,8 @@ struct KfWar
     int level;
     int deadline;
     int nextRaid;
+    int stage;
+    int gate;
 };
 
 struct KfCaptive
@@ -108,6 +115,7 @@ int KfMigrateHoldings()
 int KfCreateTables()
 {
     if (!KfExec("CREATE TABLE IF NOT EXISTS war(id INTEGER NOT NULL, phase INTEGER NOT NULL CHECK(phase BETWEEN 0 AND 2), attacker INTEGER NOT NULL, defender INTEGER NOT NULL, relic INTEGER NOT NULL, leader TEXT NOT NULL, hired INTEGER NOT NULL, level INTEGER NOT NULL, deadline INTEGER NOT NULL, next_raid INTEGER NOT NULL)")) return FALSE;
+    if (!KfExec("CREATE TABLE IF NOT EXISTS raid_route(raid INTEGER PRIMARY KEY, stage INTEGER NOT NULL CHECK(stage BETWEEN 1 AND 4), gate INTEGER NOT NULL)")) return FALSE;
     if (!KfExec("CREATE TABLE IF NOT EXISTS captive(id INTEGER PRIMARY KEY, faction INTEGER NOT NULL, captor INTEGER NOT NULL, deadline INTEGER NOT NULL)")) return FALSE;
     if (!KfExec("CREATE TABLE IF NOT EXISTS contract(faction INTEGER NOT NULL, role INTEGER NOT NULL CHECK(role BETWEEN 1 AND 3), level INTEGER NOT NULL CHECK(level BETWEEN 5 AND 30 AND level%5=0), tries INTEGER NOT NULL CHECK(tries BETWEEN 0 AND 2), PRIMARY KEY(faction,role))")) return FALSE;
     if (!KfExec("CREATE TABLE IF NOT EXISTS deployment(role INTEGER PRIMARY KEY, level INTEGER NOT NULL)")) return FALSE;
@@ -140,7 +148,8 @@ int KfInit()
 struct KfWar KfReadWar()
 {
     struct KfWar war;
-    sqlquery query = KfQuery("SELECT id,phase,attacker,defender,relic,leader,hired,level,deadline,next_raid FROM war");
+    sqlquery query = KfQuery("SELECT id,phase,attacker,defender,relic,leader,hired,level,deadline,next_raid,"
+        + "COALESCE(stage,0),COALESCE(gate,0) FROM war LEFT JOIN raid_route ON raid=id");
     if (!SqlStep(query)) return war;
     war.id = SqlGetInt(query, 0);
     war.phase = SqlGetInt(query, 1);
@@ -152,7 +161,14 @@ struct KfWar KfReadWar()
     war.level = SqlGetInt(query, 7);
     war.deadline = SqlGetInt(query, 8);
     war.nextRaid = SqlGetInt(query, 9);
+    war.stage = SqlGetInt(query, 10);
+    war.gate = SqlGetInt(query, 11);
     return war;
+}
+
+int KfStrongholdBattle(struct KfWar war)
+{
+    return war.phase == KF_BATTLE && (!war.stage || war.stage == KF_STRONGHOLD_FIGHT);
 }
 
 struct KfCaptive KfReadCaptive()
@@ -248,12 +264,12 @@ int KfDeclare(int attacker, int defender, int relic, string leader, int hired, i
     return KfDone(query) && KfScalar(KfQuery("SELECT changes()")) == 1;
 }
 
-int KfArm(struct KfWar war)
+int KfDeploy(struct KfWar war, int seconds)
 {
-    if (!KfExec("BEGIN IMMEDIATE")) return FALSE;
-    int okay = KfExec("UPDATE war SET phase=2,deadline=" + KfNum(KfNow() + KF_BATTLE_SECONDS)
+    int okay = KfExec("UPDATE war SET phase=2,deadline=" + KfNum(KfNow() + seconds)
         + " WHERE phase=1 AND id=" + KfNum(war.id)) && KfScalar(KfQuery("SELECT changes()")) == 1;
-    if (okay) okay = KfExec("DELETE FROM deployment") && KfExec("DELETE FROM casualty WHERE kind=1");
+    if (okay) okay = KfExec("DELETE FROM deployment")
+        && KfExec("DELETE FROM casualty WHERE kind IN (1,4)");
     if (okay && war.hired == KF_ROSTER_RAID) okay = KfArmRoster(war);
     else if (okay && war.hired)
     {
@@ -263,12 +279,48 @@ int KfArm(struct KfWar war)
             && KfExec("UPDATE recruit SET tries=tries-1 WHERE legacy_role>0 AND tries>0 AND faction="
                 + KfNum(war.attacker));
     }
+    return okay;
+}
+
+int KfArm(struct KfWar war)
+{
+    return KfExec("BEGIN IMMEDIATE") && KfCommit(KfDeploy(war, KF_BATTLE_SECONDS));
+}
+
+int KfDeclareMarch(int from, int to, int relic, string leader, int level)
+{
+    if (!relic || leader == "" || !KfExec("BEGIN IMMEDIATE")) return FALSE;
+    int okay = KfDeclare(from, to, relic, leader, KF_ROSTER_RAID, level);
+    if (okay)
+    {
+        struct KfWar war = KfReadWar();
+        okay = KfDeploy(war, KF_MARCH_SECONDS) && KfExec("INSERT INTO raid_route VALUES ("
+            + KfNum(war.id) + "," + KfNum(KF_MARCHING) + ",0)");
+    }
+    return KfCommit(okay);
+}
+
+int KfAdvanceStage(struct KfWar war, int next, int gate, int seconds)
+{
+    if (war.phase != KF_BATTLE || !war.stage || next != war.stage + 1 || next > KF_STRONGHOLD_FIGHT
+        || gate < 1 || gate > KF_GATE_COUNT || (war.gate && gate != war.gate)
+        || !KfExec("BEGIN IMMEDIATE")) return FALSE;
+    string id = KfNum(war.id);
+    int now = KfNow();
+    int okay = KfExec("UPDATE raid_route SET stage=" + KfNum(next) + ",gate=" + KfNum(gate)
+        + " WHERE raid=" + id + " AND stage=" + KfNum(war.stage))
+        && KfScalar(KfQuery("SELECT changes()")) == 1;
+    if (okay)
+        okay = KfExec("UPDATE war SET deadline=" + KfNum(now + seconds)
+            + " WHERE id=" + id + " AND phase=2 AND deadline>" + KfNum(now))
+            && KfScalar(KfQuery("SELECT changes()")) == 1;
     return KfCommit(okay);
 }
 
 int KfFinish(struct KfWar war, int result)
 {
-    if ((war.phase != KF_BATTLE && result != -1) || war.phase == 0) return FALSE;
+    if ((war.phase != KF_BATTLE && result != -1) || war.phase == 0
+        || (result == 1 && !KfStrongholdBattle(war))) return FALSE;
     if (!KfExec("BEGIN IMMEDIATE")) return FALSE;
     string id = KfNum(war.id);
     string attacker = KfNum(war.attacker);
@@ -304,6 +356,7 @@ int KfFinish(struct KfWar war, int result)
             + KfNum(KF_RESOLUTION_SUPPLY) + ") WHERE id IN (" + attacker + "," + defender + ")");
     if (okay && result == 1)
         okay = KfExec("UPDATE faction SET watch=MAX(0,watch-1) WHERE id=" + defender);
+    if (okay && war.stage) okay = KfExec("DELETE FROM raid_route WHERE raid=" + id);
     return KfCommit(okay && KfExec("INSERT INTO history VALUES (" + id + "," + attacker + "," + defender
         + "," + KfNum(war.relic) + "," + KfNum(result) + "," + KfNum(now) + ")"));
 }

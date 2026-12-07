@@ -127,8 +127,19 @@ void KfPaidJump(object unit, location spot)
     AssignCommand(unit, JumpToLocation(spot));
 }
 
+object KfRaidLeader(struct KfWar war)
+{
+    if (war.leader == "") return OBJECT_INVALID;
+    object pc;
+    for (pc = GetFirstPC(); GetIsObjectValid(pc); pc = GetNextPC())
+        if (KfLiving(pc) && KfCommander(pc) && KfMember(pc) == war.attacker
+            && KfPlayerKey(pc) == war.leader) return pc;
+    return OBJECT_INVALID;
+}
+
 object KfFrontPC(struct KfWar war, int side)
 {
+    if (war.stage && side == war.attacker) return KfRaidLeader(war);
     object pc;
     object member = OBJECT_INVALID;
     for (pc = GetFirstPC(); GetIsObjectValid(pc); pc = GetNextPC())
@@ -167,8 +178,9 @@ int KfPaidHostile(object unit, object candidate)
     if (enemy)
     {
         int warId = GetLocalInt(unit, "kf_paid_front");
+        int kind = GetLocalInt(candidate, "kf_kind");
         if (warId && enemy != side && (GetLocalInt(candidate, "kf_paid_front") == warId
-            || (GetLocalInt(candidate, "kf_kind") == KF_SIEGE && GetLocalInt(candidate, "kf_event") == warId)))
+            || ((kind == KF_SIEGE || kind == KF_CITY_GUARD) && GetLocalInt(candidate, "kf_event") == warId)))
             return TRUE;
         if (enemy == side) return FALSE;
     }
@@ -305,13 +317,14 @@ void KfPaidThink(object unit, object follow, location home)
 void KfTickRoster(struct KfWar war, int frontOnly = FALSE)
 {
     int battle = war.phase == KF_BATTLE;
+    int defense = KfStrongholdBattle(war);
     object defender = OBJECT_INVALID;
     object attacker = OBJECT_INVALID;
     int lineCount = 0;
-    if (battle)
+    if (battle) attacker = KfFrontPC(war, war.attacker);
+    if (defense)
     {
         defender = KfFrontPC(war, war.defender);
-        attacker = KfFrontPC(war, war.attacker);
         string filter = "";
         if (war.hired == 1) filter = " AND legacy_role>=0";
         lineCount = (KfScalar(KfQuery("SELECT COUNT(*) FROM recruit WHERE dead=0 AND kind=1 AND faction="
@@ -321,8 +334,11 @@ void KfTickRoster(struct KfWar war, int frontOnly = FALSE)
     int assigned = 0;
     string filter = "";
     if (frontOnly)
-        filter = " AND ((kind=1 AND faction=" + KfNum(war.defender) + ") OR (kind=2 AND id IN "
-            + "(SELECT id FROM recruit_deployment WHERE war=" + KfNum(war.id) + ")))";
+    {
+        string deployed = "(kind=2 AND id IN (SELECT id FROM recruit_deployment WHERE war=" + KfNum(war.id) + "))";
+        if (defense) deployed += " OR (kind=1 AND faction=" + KfNum(war.defender) + ")";
+        filter = " AND (" + deployed + ")";
+    }
     sqlquery records = KfQuery(KfPaidColumns() + " WHERE dead=0" + filter + " ORDER BY faction,kind,id");
     while (SqlStep(records))
     {
@@ -330,7 +346,7 @@ void KfTickRoster(struct KfWar war, int frontOnly = FALSE)
         object unit = KfPaidObject(row.id);
         int march = battle && row.kind == KF_MERC && row.side == war.attacker && war.hired == KF_ROSTER_RAID
             && KfScalar(KfQuery("SELECT 1 FROM recruit_deployment WHERE id=" + KfNum(row.id) + " AND war=" + KfNum(war.id)));
-        int guard = battle && row.kind == KF_GUARD && row.side == war.defender;
+        int guard = defense && row.kind == KF_GUARD && row.side == war.defender;
         if ((guard && war.hired == 1 && row.legacyRole < 0)
             || (row.kind == KF_MERC && row.tries == 0 && !march) || (row.fell == war.id && row.fell != 0 && march))
         {
@@ -345,6 +361,11 @@ void KfTickRoster(struct KfWar war, int frontOnly = FALSE)
         unit = KfPaidLevelUp(row, unit);
         if (march)
         {
+            if (war.stage && !GetIsObjectValid(attacker))
+            {
+                KfAttach(unit, OBJECT_INVALID);
+                continue;
+            }
             object start = KfSite("attack", war.defender);
             if (GetIsObjectValid(attacker)) start = attacker;
             KfPaidOrderAtFront(unit, war.id, FALSE, attacker, KfRosterSpot(start, i, FALSE));
@@ -383,7 +404,8 @@ int KfLivingPaidGuard(struct KfWar war)
 
 object KfPaidRival(object enemy, float limit)
 {
-    if (GetLocalInt(enemy, "kf_kind") != KF_SIEGE) return OBJECT_INVALID;
+    int kind = GetLocalInt(enemy, "kf_kind");
+    if (kind != KF_SIEGE && kind != KF_CITY_GUARD) return OBJECT_INVALID;
     int warId = GetLocalInt(enemy, "kf_event");
     int side = GetLocalInt(enemy, "kf_side");
     object area = GetArea(enemy);
