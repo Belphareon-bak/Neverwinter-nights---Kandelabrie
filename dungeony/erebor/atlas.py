@@ -82,6 +82,7 @@ def project(root, floors, output, tool, fittings):
     for key,title in CABINS.items():
         land[key]=(title,3,3,lambda x,y:"bridge" if abs(x-15)<4 and abs(y-15)<4 else "shaft",
                    (),(),[((15.,15.),"Klec","Volí patra P+2 až P−5",False)])
+    landmarks={"er_naveend","er_archivend","er_hearth","er_well_a","er_well_b"}
     for floor in floors:
         pins=[(room.center,room.name,room.kind,room.name=="Tajný vstup")
               for room in floor.rooms if room.name]
@@ -91,7 +92,7 @@ def project(root, floors, output, tool, fittings):
                 for point,direction in ((SOUTH_STAIR,"Dolů"),(NORTH_STAIR,"Nahoru"))
                 if floor.kind(*cell(*point))=="stairs"]
         pins += [(tuple(row["xy"]),row["name"],row.get("role",""),row.get("secret",False))
-                 for row in fittings.get(floor.key,()) if row.get("mark")]
+                 for row in fittings.get(floor.key,()) if row.get("mark") or row.get("resref") in landmarks]
         land[floor.key]=(floor.title,COLS,ROWS,lambda x,y,f=floor:f.kind(*cell(x,y)),floor.tracks,floor.veins,pins)
     pairings=[]
     by_level={f.level:f.key for f in floors}

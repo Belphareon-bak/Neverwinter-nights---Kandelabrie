@@ -188,6 +188,10 @@ class TileGeometry:
                     self.skin(CUT,(flat[a],flat[b],quad[b]),wall=True,back=True)
             else:
                 self.skin(floor,quad)
+            if f.level is not None and f.level<=-3 and k in WALLS | {"path"}:
+                # Líc je vidět ze štoly a při pohledu shora uvolní hráčskou kameru.
+                roof=tuple(self.local(x+u,y+v,wall_height(f,k,x+u,y+v)) for u,v in reversed(QUAD))
+                self.skin(ROUGH,roof)
             if k=="bridge":
                 for off in (.08,.68,1.28):
                     self.mesh.trace(IRON,self.local(x,y+off,.02),self.local(x+2.,y+off,.02),.044)
@@ -252,30 +256,34 @@ class TileGeometry:
 
     def wall(self,a,b,k,x,y):
         rough=k in WALLS or self.site.level==-5
-        high=wall_height(self.site,k,x,y)
         nx,ny=(a[1]-b[1])*.5,(b[0]-a[0])*.5
         ledge = .37 if not rough else 0.
         # Linie vrstev se řídí světovými souřadnicemi také na švech dlaždic.
         rock_band = rough or (k in {"path","room","hall"} and math.sin(x*.208+y*.116)>.76)
+        high=wall_height(self.site,k,x,y)
         tiers=(0,.13,.31,.54,.76,1.) if rock_band else (0,ledge/high,.89,1.)
 
         def at(along, t):
             u,v,z=(a[i]+along*(b[i]-a[i]) for i in range(3))
             gx,gy = u+self.x0+5., v+self.y0+5.
-            ripple = math.sin(gx*.61+gy*.53+5*t)*.49 + math.sin(gx*1.04-gy*.78+13*t)*.25
-            cut = math.sin(math.pi*t)*(.12+ripple) if rock_band else .0
-            if not rough and t <= ledge/high:
-                cut += .115
-            return u+nx*cut, v+ny*cut, z+t*(high-z)
+            top=wall_height(self.site,k,gx,gy)
+            if rock_band:
+                phase=gx*.59+gy*.42
+                taper=math.sin(math.pi*t)
+                u+=taper*(.32*math.sin(phase+6*t)+.16*math.cos(1.63*phase-14*t))
+                v+=taper*(.36*math.cos(phase-5*t)+.13*math.sin(1.45*phase+14*t))
+            elif t<=ledge/high:
+                u+=nx*.115
+                v+=ny*.115
+            return u,v,z+t*(top-z)
 
         rows=(0.,.39,.72,1.) if rock_band else (0.,1.)
         for left,right in zip(rows,rows[1:]):
             for j,(lo,hi) in enumerate(zip(tiers,tiers[1:])):
                 points=(at(right,lo),at(left,lo),at(left,hi),at(right,hi))
                 if rock_band:
-                    material=ROUGH if (x//2+y//2+j)%5 else STONE_DARK
-                    self.skin(material,points[:3],wall=True)
-                    self.skin(material,(points[0],points[2],points[3]),wall=True)
+                    self.skin(ROUGH,points[:3],wall=True)
+                    self.skin(ROUGH,(points[0],points[2],points[3]),wall=True)
                 else:
                     self.skin(CUT if j!=1 else STONE,points,wall=True)
         u,v=at(0.,1.),at(1.,1.)

@@ -365,14 +365,19 @@ def pitcart():
 def vein(mat=ORE):
     m=Mesh()
     rng=random.Random(471)
-    m.tube(ROUGH,(0,0,-.04),(.12,0,.46),.75,.46,sides=7)
-    for _ in range(9):
-        x,y=rng.uniform(-.51,.51),rng.uniform(-.33,.33)
-        col=rng.uniform(.36,1.06)
-        r=rng.uniform(.067,.17)
-        b=x+rng.uniform(-.16,.19),y+rng.uniform(-.13,.13),col
-        m.tube(mat,(x,y,.18),b,r,r*.44,sides=5)
-        m.tube(mat,b,(b[0]+.03,b[1]+.024,col+.26),r*.44,.027,sides=5)
+    seams={ORE: Material((.93,.96,1.),"er_silver",(.040,.050,.059)), BRONZE: BRONZE, IRON: IRON}
+    metal=seams[mat]
+    # Rudné žilky sledují ložné plochy odkrytých kamenů.
+    for x,y,z,r in ((-.34,-.03,.47,.45),(.30,.16,.61,.41),(.31,-.34,.29,.27),(-.49,.21,.23,.27)):
+        tip=(x+rng.uniform(-.15,.16),y+.066,z)
+        m.tube(ROUGH,(x,y,-.04),tip,r,r*.51,sides=7)
+        m.tube(ROUGH,tip,(tip[0]-.08,tip[1]+.07,z+.13),r*.51,r*.27,sides=7)
+        for i in range(3):
+            from_x=x+(i-1)*r*.31
+            crack=((from_x,y-r*.85,z*.27),(from_x+r*.11,y-r*.746,z*.57),
+                   (tip[0]+(i-1)*r*.24,y-r*.50,z*.88))
+            for a,b in zip(crack,crack[1:]):
+                m.tube(metal,a,b,rng.uniform(.014,.034),sides=5)
     return Prototype(m,(rectangle(.08,0,1.32,1.05),))
 
 
@@ -635,9 +640,15 @@ def trim_wall(material):
 def shaft_support():
     m=Mesh()
     for x in (-1.83,1.83):
-        m.box(WOOD,x,0,-.03,.35,.49,3.0,tile_uv=.43)
-    m.box(WOOD,0,0,2.81,4.11,.54,.36,tile_uv=.43)
-    return Prototype(m,tuple(rectangle(x,0,.35,.49) for x in (-1.83,1.83)))
+        side=1 if x>0 else -1
+        chamfer(m,WOOD,x,0,-.03,.38,.49,3.08,.055)
+        chamfer(m,IRON,x,0,.04,.43,.54,.14,.037)
+        chamfer(m,IRON,x,0,2.68,.42,.55,.19,.038)
+        m.tube(WOOD,(x,-.011,2.03),(x-side*.74,-.011,2.87),.151,sides=4)
+        for z in (.12,2.78):
+            rivet(m,BRONZE,(x,-.291,z),(0,-1,0),.049)
+    chamfer(m,WOOD,0,0,2.81,4.11,.54,.36,.065)
+    return Prototype(m,tuple(rectangle(x,0,.43,.54) for x in (-1.83,1.83)))
 
 
 def roster():
