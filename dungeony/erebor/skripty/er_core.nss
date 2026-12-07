@@ -54,6 +54,52 @@ void ERMove(object pc,object target)
     AssignCommand(pc,JumpToLocation(GetLocation(target)));
 }
 
+int ERCanBoard(int lift,int floor)
+{
+    return !ERGet("remaining",lift) && ERGet("current",lift)==floor;
+}
+
+void ERBoard(object pc,int lift,int floor,string method)
+{
+    if (!GetIsPC(pc) || GetIsDead(pc) || !ERCanBoard(lift,floor) ||
+        GetArea(pc)!=GetArea(ERAt("landing",lift,floor))) return;
+    ERMove(pc,ERCabin(lift));
+    PrintString("EREBOR|BOARD|"+ERName(lift)+"|"+ERFloor(floor)+"|"+method);
+}
+
+int ERAtBoardingThreshold(object pc,object threshold)
+{
+    if (!GetIsObjectValid(threshold) || GetArea(pc)!=GetArea(threshold)) return FALSE;
+    vector feet=GetPosition(pc);
+    vector center=GetPosition(threshold);
+    return fabs(feet.z-center.z)<1.5 &&
+           feet.x>=GetLocalFloat(threshold,"x0") && feet.x<=GetLocalFloat(threshold,"x1") &&
+           feet.y>=GetLocalFloat(threshold,"y0") && feet.y<=GetLocalFloat(threshold,"y1");
+}
+
+void ERBoardThrough(object pc,object threshold,int tries)
+{
+    if (!GetIsPC(pc) || GetIsDead(pc) || !ERAtBoardingThreshold(pc,threshold)) return;
+    int lift=GetLocalInt(threshold,"er_lift");
+    int floor=GetLocalInt(threshold,"er_floor");
+    if (!ERCanBoard(lift,floor)) return;
+    ERBoard(pc,lift,floor,"walk");
+    if (tries>1) DelayCommand(.26,ERBoardThrough(pc,threshold,tries-1));
+}
+
+void ERBoardWaiters(int lift,int floor)
+{
+    if (!ERCanBoard(lift,floor)) return;
+    object threshold=ERAt("board",lift,floor);
+    object pc=GetFirstPC();
+    while (GetIsObjectValid(pc))
+    {
+        object next=GetNextPC();
+        ERBoardThrough(pc,threshold,2);
+        pc=next;
+    }
+}
+
 void ERRiders(int lift,string message)
 {
     object pc;
@@ -321,6 +367,7 @@ void ERStep(int lift)
     ERRiders(lift,ERName(lift)+" · přistaveno v "+ERFloor(floor)+".");
     PrintString("EREBOR|ARRIVE|"+ERName(lift)+"|"+ERFloor(floor));
     if (unload) ERUnload(lift,floor);
+    DelayCommand(1.1,ERBoardWaiters(lift,floor));
 }
 
 void ERManual(object pc,int lift)

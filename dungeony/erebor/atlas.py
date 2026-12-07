@@ -104,9 +104,11 @@ def project(root, floors, output, tool, fittings):
                      by_level[2],SECRET,(21.6,84.8),0,"Západka ukrytá za kamennou nikou",True))
     for f in floors:
         for lift in lift_specs:
-            pairings.append((f"V{lift.key.upper()} {name(f.level)}",f.key,lift.lever,lift.landing,0,
+            x0,y0,x1,y1=lift.boarding_bounds
+            threshold=((x0+x1)/2,(y0+y1)/2)
+            pairings.append((f"V{lift.key.upper()} {name(f.level)}",f.key,threshold,lift.landing,0,
                              f"er_v{lift.key}",(17.6,15.2),(15.,13.),90,
-                             "Použij přistavenou klec. Ovladač uvnitř vybírá patro.",False))
+                             "Pákou přivolej klec, potom projdi pod mříží. Ovladač uvnitř vybírá patro.",False))
 
     areas={}
     layouts={}

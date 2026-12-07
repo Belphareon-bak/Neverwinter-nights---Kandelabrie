@@ -156,6 +156,14 @@ class Lift:
     valve: tuple
     drum: tuple
 
+    @property
+    def boarding_bounds(self):
+        x,y=self.sill
+        # Spoušť leží na pochozí straně rámu, před hranou šachty.
+        direction=1. if self.landing[0]>x else -1.
+        a,b=sorted((x-.10*direction,x+1.65*direction))
+        return (a,y-1.95,b,y+1.95)
+
 
 def lifts(plan):
     hydraulics = plan["hydraulics"]

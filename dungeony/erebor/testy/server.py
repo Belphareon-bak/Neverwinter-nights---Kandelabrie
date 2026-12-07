@@ -20,6 +20,8 @@ EXPECTED={
     "freight-brakes-and-holds","passenger-independent","common-intake-stops-both",
     "freight-arrives","passenger-arrives","freight-cage-at-correct-stop","manual-recovery","royal-key-in-chest",
     "shaft-moves-before-loading","animation-aligns-at-dock","emergency-between-landings",
+    "closed-boarding-while-braked","walking-thresholds-on-all-stops",
+    "exits-outside-boarding-threshold","boarding-only-at-current-stop",
 }
 
 

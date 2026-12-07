@@ -14,10 +14,9 @@ void main()
             SendMessageToPC(pc,ERName(lift)+" · klec právě jede nebo ji drží brzda.");
             return;
         }
-        if (ERGet("current",lift)==floor)
+        if (ERCanBoard(lift,floor))
         {
-            ERMove(pc,ERCabin(lift));
-            PrintString("EREBOR|BOARD|"+ERName(lift)+"|"+ERFloor(floor));
+            ERBoard(pc,lift,floor,"lever");
             return;
         }
         if (EROccupied(lift))
@@ -25,7 +24,7 @@ void main()
             SendMessageToPC(pc,ERName(lift)+" · klec právě ovládá posádka uvnitř.");
             return;
         }
-        if (ERBegin(lift,floor)) SendMessageToPC(pc,ERName(lift)+" · klec jede pro tebe.");
+        if (ERBegin(lift,floor)) SendMessageToPC(pc,ERName(lift)+" · klec jede pro tebe. Po otevření mříže projdi přes práh.");
         else SendMessageToPC(pc,ERName(lift)+" · zkontroluj společný přítok a stavidlo v P+2.");
     }
     else if (operation=="panel")

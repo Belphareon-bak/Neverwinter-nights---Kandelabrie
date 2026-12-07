@@ -151,10 +151,13 @@ def stations(zone,level,specs):
         angle=0 if i==0 else 180
         zone.point("er_cage_"+suffix,lift.cabin,bearing=angle)
         zone.point("er_landing_"+suffix,lift.landing,bearing=angle)
+        zone.area.trigger("Nástup do klece "+lift.title,"er_board_"+suffix,lift.boarding_bounds,
+                          "er_board",er_lift=i,er_floor=level+5)
         zone.place("brake","Brzdový rám "+lift.title,lift.sill,bearing=90,role="Přístup k nástupišti")
         zone.place("shgate","Zábrana šachty "+lift.title,lift.sill,tag="er_grille_"+suffix,bearing=90,dynamic=True)
         zone.place("control",lift.title+" · Přivolání a nástup",lift.lever,tag="er_bell_"+suffix,action="bell",
-                   lift=i,floor=level+5,mark=True,role="Přivolej stojící klec. Druhým použitím nastoupíš.")
+                   lift=i,floor=level+5,mark=True,
+                   role="Přivolej klec. Po otevření mříže projdi přes práh nebo znovu použij páku.")
 
 
 def cabin(zone,lift,index):

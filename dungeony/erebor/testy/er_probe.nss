@@ -42,6 +42,7 @@ void Restore(int pending,float height)
 {
     Verdict("freight-brakes-and-holds",ERGet("brake",0) && ERGet("remaining",0)==pending &&
             fabs(ERRideHeight(0)-height)<.03);
+    Verdict("closed-boarding-while-braked",!ERCanBoard(0,5) && !ERCanBoard(0,1));
     Verdict("passenger-independent",!ERGet("brake",1) && ERRideHeight(1)>ERDeck(5)+.2);
     SetLocalInt(GetModule(),"er_cistern",FALSE);
     ERFlow(0);
@@ -71,13 +72,27 @@ void Run()
     Verdict("enabled-at-entrance",ERPowered(0) && ERPowered(1) &&
             ERGet("current",0)==5 && ERGet("current",1)==5);
     int total=0;
+    int triggers=0;
+    int unblockedExits=0;
     int i;
     for (i=0;i<8;i++)
     {
         if (GetIsObjectValid(ERAt("landing",0,i)) && GetIsObjectValid(ERAt("landing",1,i)) &&
             GetIsObjectValid(ERAt("bell",0,i)) && GetIsObjectValid(ERAt("bell",1,i))) total++;
+        int lift;
+        for (lift=0;lift<2;lift++)
+        {
+            object gate=ERAt("board",lift,i);
+            if (GetIsObjectValid(gate) && GetLocalInt(gate,"er_lift")==lift && GetLocalInt(gate,"er_floor")==i)
+                triggers++;
+            if (!ERAtBoardingThreshold(ERAt("landing",lift,i),gate)) unblockedExits++;
+        }
     }
     Verdict("eight-complete-stops",total==8);
+    Verdict("walking-thresholds-on-all-stops",triggers==16);
+    Verdict("exits-outside-boarding-threshold",triggers==16 && unblockedExits==16);
+    Verdict("boarding-only-at-current-stop",ERCanBoard(0,5) && ERCanBoard(1,5) &&
+            !ERCanBoard(0,6) && !ERCanBoard(0,7) && !ERCanBoard(1,6) && !ERCanBoard(1,7));
     object key=GetFirstItemInInventory(GetObjectByTag("er_keybox"));
     Verdict("royal-key-in-chest",GetIsObjectValid(key) && GetTag(key)=="er_royalkey");
     int freight=ERBegin(0,1);
