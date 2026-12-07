@@ -1,6 +1,6 @@
 # Kandelábrie
 
-Rozšíření světa Kandelábrie pro **Neverwinter Nights: Enhanced Edition**. Repozitář obsahuje dobrodružství **Hvězdárna druhého nebe** pro úrovně **35–40**, **Frakční války** pro Kandelábrii I a samostatnou **Zkušebnu dobrodruhů**.
+Rozšíření pro **Neverwinter Nights: Enhanced Edition**. Repozitář obsahuje dobrodružství **Hvězdárna druhého nebe** pro úrovně **35–40**, **Frakční války** pro Kandelábrii I a samostatné moduly **Erebor · Mithrilové doly** a **Zkušebna dobrodruhů**.
 
 ## Hvězdárna druhého nebe
 
@@ -15,6 +15,10 @@ Na opuštěné horské observatoři zůstalo světlo, které i po letech volá o
 ## Frakční války
 
 Strážci Kandaháru, Žoldáci, Odpadlíci a Rod Olath bojují o čtyři otisky Nebeské koruny. Systém využívá původní Kroniku spolků a přidává výpravy od gildmistra přes městskou posádku až ke schráně, najímatelné oddíly, autonomní výpady a záchranu zajatců. [Dokumentace, katalog otisků a původní Koruna](systemy/frakce/README.md)
+
+## Erebor · Mithrilové doly
+
+Horská cesta od vesnice a monumentální brány do osmi pater. Samostatný modul obsahuje trpasličí síně, kovárny, dvě mithrilové čelby a dva vodní zdvihy s vlastním řízením. [Patra, obsluha zdvihů a sestavení](dungeony/erebor/README.md)
 
 ## Zkušebna dobrodruhů
 
