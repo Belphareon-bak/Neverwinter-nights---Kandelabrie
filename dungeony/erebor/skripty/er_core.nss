@@ -1,4 +1,6 @@
 // Výtahy používají index 0 až 7 od P-5 k P+2.
+#include "er_measure"
+
 string ERId(int value) { return IntToString(value); }
 string ERKey(int lift) { if (lift==0) return "a"; return "b"; }
 string ERName(int lift) { if (lift==0) return "VA"; return "VB"; }
@@ -18,6 +20,11 @@ int ERGet(string key,int lift)
 void ERSet(string key,int lift,int value)
 {
     SetLocalInt(GetModule(),"er_"+key+"_"+ERKey(lift),value);
+}
+
+float ERRideHeight(int lift)
+{
+    return GetLocalFloat(GetModule(),"er_height_"+ERKey(lift));
 }
 
 object ERAt(string kind,int lift,int floor)
@@ -54,6 +61,24 @@ void ERRiders(int lift,string message)
         if (GetArea(pc)==GetArea(ERCabin(lift))) SendMessageToPC(pc,message);
 }
 
+int EROccupied(int lift)
+{
+    object cabin=GetArea(ERCabin(lift));
+    object pc;
+    for (pc=GetFirstPC();GetIsObjectValid(pc);pc=GetNextPC())
+        if (GetArea(pc)==cabin && !GetIsDead(pc)) return TRUE;
+    return FALSE;
+}
+
+void ERLookAlongShaft(int lift)
+{
+    object cabin=GetArea(ERCabin(lift));
+    object pc;
+    for (pc=GetFirstPC();GetIsObjectValid(pc);pc=GetNextPC())
+        if (GetArea(pc)==cabin && !GetIsDead(pc))
+            AssignCommand(pc,SetCameraFacing(90.,10.4,52.,CAMERA_TRANSITION_TYPE_FAST));
+}
+
 void ERPanel(int lift)
 {
     string label="připravená v "+ERFloor(ERGet("current",lift));
@@ -72,18 +97,64 @@ void ERPanel(int lift)
     SetName(GetObjectByTag("er_panel_"+ERKey(lift)),ERName(lift)+" · "+label);
 }
 
+void ERVertical(object objectToMove,float offset,float seconds=0.,int easing=OBJECT_VISUAL_TRANSFORM_LERP_LINEAR)
+{
+    if (!GetIsObjectValid(objectToMove)) return;
+    if (seconds>0.)
+        SetObjectVisualTransform(objectToMove,OBJECT_VISUAL_TRANSFORM_TRANSLATE_Z,offset,easing,seconds);
+    else SetObjectVisualTransform(objectToMove,OBJECT_VISUAL_TRANSFORM_TRANSLATE_Z,offset);
+}
+
+object ERSpawnCage(int lift,int floor)
+{
+    return CreateObject(OBJECT_TYPE_PLACEABLE,"er_"+ERKey(lift)+"_cage",GetLocation(ERAt("cage",lift,floor)));
+}
+
+void ERInsideGate(int lift,int open,float seconds)
+{
+    float position=0.;
+    if (open) position=3.48;
+    ERVertical(GetObjectByTag("er_cgate_"+ERKey(lift)),position,seconds,OBJECT_VISUAL_TRANSFORM_LERP_SMOOTHSTEP);
+}
+
+void ERClearApproach(int lift)
+{
+    string key="er_arriving_"+ERKey(lift);
+    object part=GetLocalObject(GetModule(),key);
+    if (GetIsObjectValid(part)) DestroyObject(part);
+    DeleteLocalObject(GetModule(),key);
+}
+
 void ERDock(int lift,int floor)
 {
     object module=GetModule();
     string key="er_visible_"+ERKey(lift);
     object old=GetLocalObject(module,key);
-    if (GetIsObjectValid(old)) DestroyObject(old);
-    object marker=ERAt("cage",lift,floor);
-    object part=CreateObject(OBJECT_TYPE_PLACEABLE,"er_"+ERKey(lift)+"_cage",GetLocation(marker));
+    string incomingKey="er_arriving_"+ERKey(lift);
+    object part=GetLocalObject(module,incomingKey);
+    DeleteLocalObject(module,incomingKey);
+    if (GetIsObjectValid(part) && !ERNear(part,ERAt("cage",lift,floor),.2))
+    {
+        DestroyObject(part);
+        part=OBJECT_INVALID;
+    }
+    if (!GetIsObjectValid(part))
+    {
+        if (ERNear(old,ERAt("cage",lift,floor),.2)) part=old;
+        else part=ERSpawnCage(lift,floor);
+    }
+    if (GetIsObjectValid(old) && old!=part) DestroyObject(old);
     SetLocalObject(module,key,part);
+    ERVertical(part,0.);
+    SetLocalFloat(module,"er_height_"+ERKey(lift),ERDeck(floor));
+    ERVertical(GetObjectByTag("er_shaft_"+ERKey(lift)),-ERDeck(floor));
+    ERInsideGate(lift,TRUE,0.);
     ERSet("current",lift,floor);
     ERSet("remaining",lift,0);
     ERSet("brake",lift,0);
+    ERSet("manual",lift,0);
+    ERSet("unload",lift,0);
+    SoundObjectStop(GetObjectByTag("er_drive_"+ERKey(lift)));
     ERPanel(lift);
 }
 
@@ -119,61 +190,145 @@ void ERFlow(int lift)
     ERPanel(lift);
 }
 
-int ERBegin(int lift,int target)
+void ERTrip(int lift,int target,int steps,int unload,int manual)
+{
+    SetLocalFloat(GetModule(),"er_origin_"+ERKey(lift),ERRideHeight(lift));
+    ERClearApproach(lift);
+    ERSet("target",lift,target);
+    ERSet("steps",lift,steps);
+    ERSet("remaining",lift,steps+7);
+    ERSet("brake",lift,0);
+    ERSet("manual",lift,manual);
+    ERSet("unload",lift,unload);
+    ERInsideGate(lift,FALSE,.69);
+    ERPanel(lift);
+    if (unload) ERLookAlongShaft(lift);
+}
+
+int ERBegin(int lift,int target,int unload=FALSE)
 {
     int current=ERGet("current",lift);
     if (!ERPowered(lift) || ERGet("remaining",lift)>0 || target==current || target<0 || target>7)
         return FALSE;
-    ERSet("target",lift,target);
-    ERSet("remaining",lift,4+abs(target-current)*3);
-    ERSet("brake",lift,0);
-    object cage=GetLocalObject(GetModule(),"er_visible_"+ERKey(lift));
-    float offset=-11.;
-    if (target>current) offset=10.5;
-    SetObjectVisualTransform(cage,OBJECT_VISUAL_TRANSFORM_TRANSLATE_Z,offset,1,2.1);
-    ERPanel(lift);
-    ERRiders(lift,ERName(lift)+" · naviják zabral. Směr "+ERFloor(target)+".");
+    ERTrip(lift,target,5+abs(target-current)*4,unload,FALSE);
+    ERRiders(lift,ERName(lift)+" · mříž se zavírá. Cíl "+ERFloor(target)+".");
     PrintString("EREBOR|DEPART|"+ERName(lift)+"|"+ERFloor(current)+"|"+ERFloor(target));
     return TRUE;
+}
+
+void ERRideFrame(int lift,float height)
+{
+    object module=GetModule();
+    string key=ERKey(lift);
+    float last=ERRideHeight(lift);
+    SetLocalFloat(module,"er_height_"+key,height);
+    ERVertical(GetObjectByTag("er_shaft_"+key),-height,.30);
+    int current=ERGet("current",lift);
+    int target=ERGet("target",lift);
+    string sourceKey="er_visible_"+key;
+    object source=GetLocalObject(module,sourceKey);
+    if (GetIsObjectValid(source))
+    {
+        float shift=height-ERDeck(current);
+        ERVertical(source,shift,.30);
+        if (fabs(shift)>9.7)
+        {
+            DestroyObject(source,.32);
+            DeleteLocalObject(module,sourceKey);
+            source=OBJECT_INVALID;
+        }
+    }
+    float offset=height-ERDeck(target);
+    if ((target!=current || !GetIsObjectValid(source)) && fabs(offset)<=9.7)
+    {
+        string destKey="er_arriving_"+key;
+        object approaching=GetLocalObject(module,destKey);
+        if (!GetIsObjectValid(approaching))
+        {
+            approaching=ERSpawnCage(lift,target);
+            SetLocalObject(module,destKey,approaching);
+            ERVertical(approaching,last-ERDeck(target));
+        }
+        ERVertical(approaching,offset,.30);
+    }
+}
+
+void ERUnload(int lift,int floor)
+{
+    object room=GetArea(ERCabin(lift));
+    object landing=ERAt("landing",lift,floor);
+    object pc=GetFirstPC();
+    while (GetIsObjectValid(pc))
+    {
+        object next=GetNextPC();
+        if (GetArea(pc)==room && !GetIsDead(pc))
+        {
+            ERMove(pc,landing);
+            PrintString("EREBOR|EXIT|"+ERName(lift)+"|"+ERFloor(floor)+"|auto");
+        }
+        pc=next;
+    }
 }
 
 void ERStep(int lift)
 {
     int pending=ERGet("remaining",lift);
     if (pending<=0) return;
-    if (!ERPowered(lift) && !ERGet("manual",lift))
+    object sound=GetObjectByTag("er_drive_"+ERKey(lift));
+    int steps=ERGet("steps",lift);
+    if (pending>4 && !ERPowered(lift) && !ERGet("manual",lift))
     {
         if (ERGet("brake",lift)) return;
         ERSet("brake",lift,1);
+        SoundObjectStop(sound);
         ERPanel(lift);
         ERRiders(lift,"Pohon se zastavil. Brzda drží klec. Na ovladači je nouzové srovnání.");
         PrintString("EREBOR|BRAKE|"+ERName(lift));
         return;
     }
-    if (ERGet("brake",lift))
+    int resume=ERGet("brake",lift);
+    if (resume)
     {
         ERSet("brake",lift,0);
         ERPanel(lift);
         ERRiders(lift,"Brzda povolila a klec pokračuje.");
+        PrintString("EREBOR|RESUME|"+ERName(lift));
+    }
+    int floor=ERGet("target",lift);
+    if (pending>4 && pending<=steps+4)
+    {
+        if (pending==steps+4 || resume) SoundObjectPlay(sound);
+        if (pending==steps+4) PrintString("EREBOR|MOTION|"+ERName(lift));
+        float progress=IntToFloat(steps+5-pending)/IntToFloat(steps);
+        float ramp=progress*progress*(3.-2.*progress);
+        float start=GetLocalFloat(GetModule(),"er_origin_"+ERKey(lift));
+        ERRideFrame(lift,start+(ERDeck(floor)-start)*ramp);
+    }
+    if (pending==4)
+    {
+        SoundObjectStop(sound);
+        SoundObjectPlay(GetObjectByTag("er_clunk_"+ERKey(lift)));
+        ERInsideGate(lift,TRUE,.72);
+        PrintString("EREBOR|LEVEL|"+ERName(lift)+"|"+ERFloor(floor));
     }
     if (pending>1)
     {
         ERSet("remaining",lift,pending-1);
         return;
     }
-    int floor=ERGet("target",lift);
-    ERSet("manual",lift,0);
+    int unload=ERGet("unload",lift);
     ERDock(lift,floor);
-    ERRiders(lift,ERName(lift)+" · přistaveno v "+ERFloor(floor)+". Použij výstup na podestu.");
+    ERRiders(lift,ERName(lift)+" · přistaveno v "+ERFloor(floor)+".");
     PrintString("EREBOR|ARRIVE|"+ERName(lift)+"|"+ERFloor(floor));
+    if (unload) ERUnload(lift,floor);
 }
 
 void ERManual(object pc,int lift)
 {
     if (GetArea(pc)!=GetArea(ERCabin(lift)) || ERPowered(lift) || !ERGet("brake",lift)) return;
-    ERSet("target",lift,ERGet("current",lift));
-    ERSet("manual",lift,1);
-    ERSet("remaining",lift,5);
+    int last=ERGet("current",lift);
+    int steps=5+FloatToInt(fabs(ERRideHeight(lift)-ERDeck(last))*.62);
+    ERTrip(lift,last,steps,TRUE,TRUE);
     ERRiders(lift,"Ruční převod srovná klec s poslední podestou.");
 }
 
@@ -181,7 +336,7 @@ void ERChoose(object pc,int target)
 {
     int lift=GetLocalInt(pc,"er_lift_choice");
     if (!GetIsPC(pc) || GetIsDead(pc) || GetArea(pc)!=GetArea(ERCabin(lift))) return;
-    if (ERBegin(lift,target)) return;
+    if (ERBegin(lift,target,TRUE)) return;
     if (ERGet("remaining",lift)) SendMessageToPC(pc,"Klec je právě na cestě.");
     else if (!ERPowered(lift)) SendMessageToPC(pc,"Stavidlo je mimo pohon. K dispozici je výstup na podestu.");
     else SendMessageToPC(pc,"Klec už stojí v "+ERFloor(target)+".");

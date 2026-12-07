@@ -23,7 +23,9 @@ def build(module, game, compiler, output, mode):
     ifo.fields[hook]=ref(script)
     with TemporaryDirectory(prefix="er-qa-nss-") as workdir:
         work=Path(workdir)
-        copy2(HERE.parent/"skripty/er_core.nss",work/"er_core.nss")
+        if mode=="server":
+            for include in ("er_core.nss","er_measure.nss"):
+                (work/include).write_text(resources[include].decode("cp1250"))
         copy2(HERE/(script+".nss"),work/(script+".nss"))
         compile_scripts(resources,game,compiler,work)
     resources["module.ifo"]=gff_encode("IFO",ifo)

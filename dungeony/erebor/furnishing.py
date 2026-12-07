@@ -3,7 +3,7 @@
 from math import hypot
 
 from erebor_plan import (GATE_X, HOMES, PORTAL, SECRET, SOUTH_STAIR, NORTH_STAIR, TREASURY,
-                  VILLAGE_BRIDGE, VILLAGE_GATE, VILLAGE_START, WALK, cell, center, xy)
+                  VILLAGE_BRIDGE, VILLAGE_GATE, VILLAGE_START, WALK, cell, center, mountain_foot, xy)
 
 
 THEMES = {
@@ -156,9 +156,9 @@ def village(zone):
     for i,(x,y) in enumerate(((15,17),(25,23),(33,33),(19,49),(28,65),(32,76),
                               (119,21),(120,48),(125,68),(134,75),(46,84),(104,93),(116,89),(15,82))):
         zone.place("pine","Smrk pod horou",(x,y),bearing=(i*41)%360)
-    for i,(x,y) in enumerate(((17,105),(34,103),(106,104),(130,104))):
-        zone.place("ridge_a" if i%2 else "ridge_b","Strmý horský masiv",(x,y),bearing=(i-1)*11)
-    zone.place("fall","Celduin vystupuje ze skály",(52.,100.5),bearing=-14)
+    zone.place("massif","Jižní stěna Ereboru",VILLAGE_GATE)
+    cascade=(48.,mountain_foot(48.)-.74)
+    zone.place("fall","Celduin vystupuje ze skály",cascade,bearing=-14,z=-1.0)
     zone.place("portal","Hlavní brána Ereboru",VILLAGE_GATE,mark=True,role="P0 · Vstupní síň")
     for x,y in ((56.,92.),(83.,91.),(64.,67.),(76.,66.),(64.,36.),(76.,37.)):
         zone.place("light","Cestovní ohniště",(x,y))
@@ -168,7 +168,7 @@ def village(zone):
     zone.place("tools","Příprava podkov",(47.,29.),bearing=90)
     for p,label in (((93,28),"Přijaté pytle mouky"),((57,24),"Bedny střídající se směny"),((101,35),"Dřevo na nosiče")):
         zone.place("crate",label,p,bearing=90)
-    zone.area.sound("er_celduin","Celduin tekoucí z hory","al_na_waterfall2",52.,92.,radius=27.,volume=61)
+    zone.area.sound("er_celduin","Celduin tekoucí z hory","al_na_waterfall2",*cascade,radius=27.,volume=61)
 
 
 def main_hall(zone):

@@ -20,6 +20,11 @@ void main()
             PrintString("EREBOR|BOARD|"+ERName(lift)+"|"+ERFloor(floor));
             return;
         }
+        if (EROccupied(lift))
+        {
+            SendMessageToPC(pc,ERName(lift)+" · klec právě ovládá posádka uvnitř.");
+            return;
+        }
         if (ERBegin(lift,floor)) SendMessageToPC(pc,ERName(lift)+" · klec jede pro tebe.");
         else SendMessageToPC(pc,ERName(lift)+" · zkontroluj společný přítok a stavidlo v P+2.");
     }
@@ -30,7 +35,7 @@ void main()
     }
     else if (operation=="exit")
     {
-        if (ERGet("remaining",lift)) SendMessageToPC(pc,"Výstup blokuje brzda. Nejdřív dojeď na podestu.");
+        if (ERGet("remaining",lift)) SendMessageToPC(pc,"Mříž výstupu se otevře při zastavení na podestě.");
         else
         {
             int current=ERGet("current",lift);

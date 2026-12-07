@@ -12,25 +12,37 @@ void CheckManual()
     PrintString("ERTEST|DONE");
 }
 
+void StartManual(object rider)
+{
+    Verdict("emergency-between-landings",ERRideHeight(0)<ERDeck(1)-.2);
+    ERSet("valve",0,FALSE);
+    ERFlow(0);
+    ERStep(0);
+    ERManual(rider,0);
+    DelayCommand(4.5,CheckManual());
+}
+
 void CheckArrival()
 {
     Verdict("freight-arrives",ERGet("current",0)==1 && !ERGet("remaining",0));
     Verdict("passenger-arrives",ERGet("current",1)==7 && !ERGet("remaining",1));
     object cage=GetLocalObject(GetModule(),"er_visible_a");
     Verdict("freight-cage-at-correct-stop",ERNear(cage,ERAt("cage",0,1),.2));
+    object shaft=GetObjectByTag("er_shaft_a");
+    object gate=GetObjectByTag("er_cgate_a");
+    Verdict("animation-aligns-at-dock",
+            fabs(GetObjectVisualTransform(shaft,OBJECT_VISUAL_TRANSFORM_TRANSLATE_Z)+ERDeck(1))<.03 &&
+            GetObjectVisualTransform(gate,OBJECT_VISUAL_TRANSFORM_TRANSLATE_Z)>3.4);
     object rider=CreateObject(OBJECT_TYPE_CREATURE,"er_dagna",GetLocation(ERCabin(0)));
     ERBegin(0,0);
-    ERSet("valve",0,FALSE);
-    ERFlow(0);
-    ERStep(0);
-    ERManual(rider,0);
-    DelayCommand(3.1,CheckManual());
+    DelayCommand(1.65,StartManual(rider));
 }
 
-void Restore(int pending)
+void Restore(int pending,float height)
 {
-    Verdict("freight-brakes-and-holds",ERGet("brake",0) && ERGet("remaining",0)==pending);
-    Verdict("passenger-independent",!ERGet("brake",1) && (ERGet("remaining",1)<10 || ERGet("current",1)==7));
+    Verdict("freight-brakes-and-holds",ERGet("brake",0) && ERGet("remaining",0)==pending &&
+            fabs(ERRideHeight(0)-height)<.03);
+    Verdict("passenger-independent",!ERGet("brake",1) && ERRideHeight(1)>ERDeck(5)+.2);
     SetLocalInt(GetModule(),"er_cistern",FALSE);
     ERFlow(0);
     ERFlow(1);
@@ -39,7 +51,19 @@ void Restore(int pending)
     ERSet("valve",0,TRUE);
     ERFlow(0);
     ERFlow(1);
-    DelayCommand(10.,CheckArrival());
+    DelayCommand(9.8,CheckArrival());
+}
+
+void Interrupt()
+{
+    float height=ERRideHeight(0);
+    Verdict("shaft-moves-before-loading",height<ERDeck(5)-.4 && ERGet("current",0)==5 &&
+            GetObjectVisualTransform(GetObjectByTag("er_cgate_a"),OBJECT_VISUAL_TRANSFORM_TRANSLATE_Z)<.01 &&
+            GetObjectVisualTransform(GetObjectByTag("er_shaft_a"),OBJECT_VISUAL_TRANSFORM_TRANSLATE_Z)>-ERDeck(5)+.4);
+    ERSet("valve",0,FALSE);
+    ERFlow(0);
+    int pending=ERGet("remaining",0);
+    DelayCommand(1.65,Restore(pending,height));
 }
 
 void Run()
@@ -60,10 +84,7 @@ void Run()
     int passenger=ERBegin(1,7);
     Verdict("both-depart",freight && passenger);
     Verdict("reject-inflight-destination",!ERBegin(0,6));
-    ERSet("valve",0,FALSE);
-    ERFlow(0);
-    int pending=ERGet("remaining",0);
-    DelayCommand(3.0,Restore(pending));
+    DelayCommand(2.40,Interrupt());
 }
 
 void main()

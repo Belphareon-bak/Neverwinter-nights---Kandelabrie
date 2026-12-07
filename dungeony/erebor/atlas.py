@@ -11,7 +11,9 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 from erebor_plan import (COLS, ROWS, SECRET, SOUTH_STAIR, NORTH_STAIR, GATE_X, VILLAGE_GATE, ENTRANCE_FROM_VILLAGE,
-                         EXIT_TO_VILLAGE, VILLAGE_START, VILLAGE_BRIDGE, HOMES, cell, xy, lifts, load_plan, name,
+                         EXIT_TO_VILLAGE, EXTERIOR_PASSAGE_WIDTH, HALL_PASSAGE_WIDTH, VILLAGE_START,
+                         VILLAGE_BRIDGE, VILLAGE_RETURN, VILLAGE_ROWS,
+                         HOMES, cell, xy, lifts, load_plan, name,
                          village_height, village_kind)
 
 
@@ -20,7 +22,7 @@ COLOR = {
     "royal": "#886b54", "treasure": "#a27a45", "room": "#726352", "path": "#666659",
     "market": "#84654f", "forge": "#925743", "machine": "#7b614c", "mine": "#655c57",
     "cave": "#565059", "mithril": "#5c7480", "shaft": "#223339", "stairs": "#7a9fa3",
-    "water": "#316472", "bridge": "#b08053", "grass": "#556c4f",
+    "water": "#316472", "bridge": "#b08053", "grass": "#556c4f", "rock": "#394950",
 }
 FONT = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
 SCALE = 7
@@ -70,10 +72,11 @@ def project(root, floors, output, tool, fittings):
 
     lift_specs=lifts(root)
     land={
-        "er_village": ("Horská vesnice",COLS,ROWS,village_kind,(),(),
+        "er_village": ("Horská vesnice",COLS,VILLAGE_ROWS,village_kind,(),(),
                         [(VILLAGE_START,"Začátek v horské vesnici","",False),
                          (VILLAGE_BRIDGE,"Most přes Celduin","Po mostě na sever k bráně",False),
-                         (VILLAGE_GATE,"Hlavní brána","Suchý severní průjezd do P0",False),
+                         (VILLAGE_GATE,"Hlavní brána","Vytesaná ve stěně hory",False),
+                         (ENTRANCE_FROM_VILLAGE,"Klenutý tunel","Průchod do P0",False),
                          *[((x,y),title,"",False) for x,y,title,_ in HOMES]]),
     }
     for key,title in CABINS.items():
@@ -92,7 +95,7 @@ def project(root, floors, output, tool, fittings):
         land[floor.key]=(floor.title,COLS,ROWS,lambda x,y,f=floor:f.kind(*cell(x,y)),floor.tracks,floor.veins,pins)
     pairings=[]
     by_level={f.level:f.key for f in floors}
-    pairings.append(("H","er_village",ENTRANCE_FROM_VILLAGE,(GATE_X,90.5),270,
+    pairings.append(("H","er_village",ENTRANCE_FROM_VILLAGE,VILLAGE_RETURN,270,
                      by_level[0],EXIT_TO_VILLAGE,(GATE_X,9.1),90,"Veřejný suchý průjezd",False))
     for low,high in zip(floors,floors[1:]):
         pairings.append((f"S{high.level+5}",low.key,NORTH_STAIR,(80.,57.7),270,
@@ -110,7 +113,7 @@ def project(root, floors, output, tool, fittings):
     arrivals={}
     for uid,(title,w,h,kind,tracks,veins,pins) in land.items():
         a = Area("Erebor · "+title,w,h,uid=uid,source_ref=uid,kind="outdoor" if uid=="er_village" else "underground")
-        tile_styles={"solid":"solid","water":"lake","shaft":"chasm","stairs":"stairs",
+        tile_styles={"solid":"solid","rock":"mountain","water":"lake","shaft":"chasm","stairs":"stairs",
                      "bridge":"bridge","mine":"cave","mithril":"cave","grass":"grass"}
         for x in range(w):
             for y in range(h):
@@ -139,7 +142,9 @@ def project(root, floors, output, tool, fittings):
                      Mark("exit",name=f"{code} · {other.name}",note=note,
                           target=Target(v,*map(int,arr)),origin_xy=pos,arrival_xy=arr,hidden=secret))
             mark=f"{u}-{len(layouts[u])+1}"
-            width=5.5 if code=="H" and u=="er_village" else 7.8 if code=="H" else 2.1 if code.startswith("S") else None
+            width=(EXTERIOR_PASSAGE_WIDTH if u=="er_village" else HALL_PASSAGE_WIDTH) if code=="H" else None
+            if code.startswith("S"):
+                width=2.1
             layouts[u].append((code,p,v,q,heading,note,secret,mark,width))
             if not secret:
                 arrivals[v].append((mark,q,"Příchod "+code+" z "+land[u][0]))

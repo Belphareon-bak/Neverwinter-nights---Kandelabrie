@@ -1,8 +1,8 @@
 # Erebor · Mithrilové doly
 
-Horská vesnice leží na břehu Celduinu pod trpasličí branou. Přes strážnici a vstupní síň se prochází do osmi pater. Horní patro zásobuje vodou dva zdvihy. V prostředních patrech se bydlí, obchoduje a zpracovává ruda. Dole navazují dobývky, třídírna mithrilu a úzké hlubinné štoly.
+Horská vesnice leží na břehu Celduinu pod jižní stěnou Ereboru. Vytesanou branou se vstupuje do klenutého tunelu a přes vstupní síň do osmi pater. Horní patro zásobuje vodou dva zdvihy. V prostředních patrech se bydlí, obchoduje a zpracovává ruda. Dole navazují dobývky, třídírna mithrilu a úzké hlubinné štoly.
 
-Půdorysy, názvy místností, rozložení šachet a rozvod vody vycházejí z dodaného `Erebor_8pater_DnD.zip` se SHA-256 `64f64bea65e835449a30545c1255a766b964304dcca489573fa492180f67dc4b`. Horské předpolí a vlastní provedení dekorací, ovladačů, brány a zázemí jsou úpravou pro NWN:EE. Jedno pole předlohy má ve hře dva metry. Dlaždice Aurořina Toolsetu zabírá pět těchto polí. Patra mají 15 × 11 dlaždic. Průčelí má šířku přibližně 40 m a šest schodů. Podesty, větve středového schodiště a nájezd koleje v třídírně jsou upravené pro pochozí plochu NWN. V jedné úzké spojce na P−5 je doplněné jedno dvoumetrové pole.
+Půdorysy, názvy místností, rozložení šachet a rozvod vody vycházejí z dodaného `Erebor_8pater_DnD.zip` se SHA-256 `64f64bea65e835449a30545c1255a766b964304dcca489573fa492180f67dc4b`. Jedno pole má ve hře dva metry. Patra mají 15 × 11 dlaždic Aurora Toolsetu a vesnice s horským masivem 15 × 16. Bránu rámují klínové kameny, dva tesaní strážci a šest schodů. Na klenbu za průčelím navazuje osvětlený tunel. Práh načtení P0 leží 14 metrů za osou průčelí. Podesty, větve středového schodiště a nájezd koleje v třídírně jsou upravené pro pochozí plochu NWN. V jedné úzké spojce na P−5 je doplněné jedno dvoumetrové pole.
 
 ## Spuštění
 
@@ -31,9 +31,9 @@ V menu NWN vyber **New Game → Other Modules → Erebor · Mithrilové doly**. 
 ## Provoz
 
 - **S** vede mezi sousedními patry. Západní rameno slouží k sestupu a východní k výstupu. V horním a dolním krajním patře je průchozí jen odpovídající rameno.
-- **VA** je nákladní zdvih s inventářem přepravní schrány. **VB** je osobní zdvih s lavicí. Na libovolném patře klikni na páku u šachty. Pokud je klec jinde, páka ji přivolá. Další použití po dojezdu tě přesune do klece. V kleci zvol patro v nativním dialogu na levém ovladači, vyčkej na hlášení a použij výstupní ovladač vpravo. Náklad cestuje ve stále stejné schráně.
-- Jízda trvá přibližně **2 sekundy + 1,5 sekundy za každé překonané patro**. Každá klec má vlastní stav pohybu, brzdu, náhon a mříže na všech podestách. NWN drží interiéry klecí jako dvě malé oblasti. Pohyb probíhá na časovači a viditelná klec v šachtě odjede ze zdrojové a objeví se na cílové podestě.
-- V **P+2** vede každé stavidlo vodu na příslušné kolo nebo do obtoku. Uzávěr nádrže odpojí oba pohony. Rozjetou klec drží brzda. Po obnovení vody dojede do zvoleného patra. Nouzová volba v ovladači vrací odpojenou klec na poslední podestu. Schodiště funguje i při úplné odstávce.
+- **VA** je nákladní zdvih s přepravní schránou. **VB** je osobní zdvih s lavicí. Na libovolném patře klikni na páku u šachty. Pokud je klec jinde, páka ji přivolá. Další použití po dojezdu tě přesune dovnitř. Levým ovladačem vybereš cílové patro. Náklad cestuje ve stále stejné schráně. Pro práci s nákladem lze v cíli z podesty opět nastoupit. Pravý ovladač umožňuje vystoupit ze stojící klece bez zahájení jízdy.
+- Po volbě patra se zavře mříž. Za ní v průběhu zrychlení, jízdy a brzdění míjejí vyústění šachty. Po srovnání s cílovou podestou se mříž otevře a NWN automaticky načte cílovou oblast. Jedno patro trvá kolem pěti sekund, celá šachta zhruba dvanáct. Interiéry jsou dvě malé technické oblasti se stálou pochozí podlahou klece. Šachta se vykresluje v odpovídající výšce a zvenku je vidět odjezd i příjezd klece.
+- V **P+2** vede každé stavidlo vodu na příslušné kolo nebo do obtoku. Uzávěr nádrže odpojí oba pohony. Když brzda drží klec mezi patry, stojí i animace šachty. Po obnovení vody jízda pokračuje ze stejné výšky. Nouzová volba v ovladači vrací klec na poslední podestu. Schodiště slouží i při odstávce.
 - V **P+1** vede cesta do pokladnice přes královské komnaty. Klíč je skutečný předmět. Odměna je v inventáři truhel. D mezi královskou a technickou částí se otevře odhalením kamenné niky.
 - V **P−4** a **P−5** lze kliknutím odštípnout vzorek z označené žíly. Každá žíla vydá téže postavě jeden vzorek za výpravu. Ruda jde uložit do schrány VA.
 

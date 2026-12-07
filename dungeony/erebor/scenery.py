@@ -4,8 +4,10 @@ from dataclasses import dataclass
 from math import cos, sin, tau
 import random
 
-from art import Mesh
+from art import Material, Mesh
 from collision import rectangle, walkmesh
+from entrance import entrance
+from erebor_plan import SHAFT_INTERVAL
 from geometry import BRONZE, CINDERS, CUT, EMBER, FLOOR, FOAM, IRON, LEAVES, ORE, RED, ROUGH, SNOW, STONE, STONE_DARK, WATER, WOOD
 
 
@@ -40,72 +42,12 @@ def rune(m,x,y,z,size):
         m.tube(BRONZE,(x+a[0]*size,y,z+a[1]*size),(x+b[0]*size,y,z+b[1]*size),size*.044,sides=4)
 
 
-def dwarf(m,x,y,size):
-    def box(mat,dx,dy,z,w,d,h):
-        m.box(mat,x+dx*size,y+dy*size,z*size,w*size,d*size,h*size,tile_uv=.34)
-    def tube(mat,a,b,ra,rb=None,sides=9):
-        m.tube(mat,(x+a[0]*size,y+a[1]*size,a[2]*size),(x+b[0]*size,y+b[1]*size,b[2]*size),
-               ra*size,None if rb is None else rb*size,sides=sides)
-    box(CUT,0,0,-.045,2.4,1.75,.31)
-    for d in (-1,1):
-        box(STONE_DARK,d*.37,-.081,.26,.61,1.01,.31)
-        box(STONE,d*.37,.02,.57,.60,.83,1.15)
-    tube(STONE_DARK,(0,0,1.43),(0,0,3.37),.92,1.07)
-    box(BRONZE,0,-.73,1.86,1.54,.20,.13)
-    tube(CUT,(0,0,3.24),(0,-.01,4.23),.57,.47)
-    tube(STONE_DARK,(0,0,3.94),(0,0,4.54),.65,.24,sides=8)
-    box(BRONZE,0,-.47,3.89,1.09,.21,.10)
-    box(CUT,0,-.55,3.51,.21,.24,.31)
-    for d in (-1,1):
-        box(STONE_DARK,d*.28,-.515,3.71,.19,.09,.078)
-        tube(STONE,(d*.64,.03,3.20),(d*1.03,-.21,2.70),.38,.29)
-        tube(CUT,(d*1.03,-.20,2.70),(d*.21,-.85,2.45),.285,.23)
-        box(CUT,d*.19,-.84,2.37,.27,.39,.33)
-    for i in range(-3,4):
-        d=i*.117
-        tube(STONE_DARK if i%2 else STONE,(d,-.49,3.57),(d*.75,-.66,2.79+abs(i)*.08),
-             .123,.068,sides=5)
-    tube(IRON,(0,-.91,.54),(0,-.91,2.98),.10,.10,sides=8)
-    box(CUT,0,-.91,2.96,1.09,.29,.45)
-    box(BRONZE,0,-1.092,3.14,.47,.06,.10)
-
-
 def portal(outside):
-    m=Mesh()
-    cap=15.0 if outside else 10.1
-    for x in (-15.3,15.3):
-        m.box(STONE_DARK,x,1.8,0,9.3,6.1,cap,tile_uv=.28)
-        for h,w in ((.05,9.7),(1.2,9.5),(cap-.62,9.8)):
-            m.box(CUT,x,1.65,h,w,6.4,.53,tile_uv=.26)
-        for d in (-1,1):
-            m.box(STONE,x+d*3.1,-1.44,.55,.91,.7,cap-.76,tile_uv=.37)
-            m.tube(BRONZE,(x+d*3.05,-1.86,2.1),(x+d*3.05,-1.86,cap-.75),.072,sides=4)
-        if outside:
-            dwarf(m,x,-2.62,3.04)
-            m.box(RED,x+(-4.11 if x<0 else 4.11),-1.60,6.8,1.3,.16,4.7,tile_uv=.29)
-            rune(m,x+(-4.11 if x<0 else 4.11),-1.71,9.4,.38)
-    for y,o,s,r,t in ((-3.1,9.45,7.8,9.05,2.47),(-1.45,9.18,7.57,8.65,1.22),(1.4,8.98,7.32,8.35,1.14),
-                       (4.8,8.85,7.1,8.1,.94)):
-        if outside or y<=1.4:
-            frame(m,y,o,s,r,t,1.14,True)
+    lights=((-7.8,-3.3,3.8,12.,1.,.72,.38),(7.8,-3.3,3.8,12.,1.,.72,.38))
     if outside:
-        # Otevřený portál ukazuje klenutou chodbu uvnitř masivu.
-        frame(m,7.9,8.22,6.9,7.75,1.35,1.10,True)
-        frame(m,10.,7.65,6.75,7.1,1.22,.95,True)
-        m.box(STONE_DARK,0.,12.5,-2.,22.,1.4,19.6,tile_uv=.28)
-        m.box(STONE_DARK,0.,9.1,15.2,22.,7.6,4.2,tile_uv=.26)
-        for x in (-9.3,9.3):
-            m.box(STONE_DARK,x,7.85,-.35,2.45,9.4,15.8,tile_uv=.28)
-        for x in (-6.6,6.6):
-            m.tube(BRONZE,(x,8.2,1.8),(x,8.2,4.9),.17,.08,sides=8)
-            m.tube(EMBER,(x,8.2,4.9),(x,8.2,5.55),.32,.08,sides=8)
-    m.box(STONE_DARK,0.,.83,18.05,8.7,2.9,1.38,tile_uv=.3)
-    m.box(CUT,0.,-.43,17.86,7.2,.48,2.19,tile_uv=.29)
-    rune(m,0.,-.694,18.89,1.61)
-    lights=((-8.5,-4.0,3.8,13.,1.,.69,.34),(8.5,-4.,3.8,13.,1.,.69,.34),
-            (-8.2,3.5,4.8,12.,1.,.62,.31),(8.2,3.5,4.8,12.,1.,.62,.31),
-            (-6.6,8.2,5.1,8.,1.,.62,.23),(6.6,8.2,5.1,8.,1.,.62,.23))
-    return Prototype(m,tuple(rectangle(x,1.3,9.26,6.1) for x in (-15.3,15.3)),lights)
+        lights+=tuple((side*x,y,4.78,10.,1.,.64,.32)
+                      for x,y in ((7.46,2.5),(6.95,7.3),(6.38,12.45)) for side in (-1,1))
+    return Prototype(entrance(outside),tuple(rectangle(x,-1.,3.8,4.4) for x in (-12.35,12.35)),lights)
 
 
 def ridge(seed):
@@ -406,12 +348,64 @@ def cage_room():
     for x in (-3.88,3.88):
         for z in (.31,1.03,3.52):
             m.box(IRON,x,0,z,.21,7.82,.15,tile_uv=.43)
-    for y in (-3.87,3.87):
-        for z in (.31,1.03,3.52):
-            m.box(IRON,0,y,z,7.78,.22,.15,tile_uv=.43)
+    for z in (.31,1.03,3.52):
+        m.box(IRON,0,-3.87,z,7.78,.22,.15,tile_uv=.43)
+        for x in (-3.18,3.18):
+            m.box(IRON,x,3.87,z,1.40,.22,.15,tile_uv=.43)
     for x in (-3.25,3.25):
         m.box(WOOD,x,0,3.59,.49,7.9,.26,tile_uv=.43)
     return Prototype(m,(),((.2,.35,2.5,10.,1.,.83,.54),))
+
+
+def riding_gate():
+    m=grille(4.49).model
+    for x in (-2.28,2.28):
+        m.box(IRON,x,-.06,.08,.19,.26,3.48,tile_uv=.56)
+    return Prototype(m)
+
+
+def riding_shaft(freight):
+    """Celý viditelný profil se míjí s klecí včetně rozdílných nástupišť."""
+    m=Mesh()
+    wall=5.38 if freight else 5.12
+    y=6.65
+    deck=SHAFT_INTERVAL
+    colors=(ROUGH,STONE_DARK,ROUGH,CINDERS,STONE,CUT,FLOOR,CINDERS)
+    for level,finish in enumerate(colors):
+        base=level*deck
+        # Ocelová vodítka mají vlastní kotvy mezi kamennými věnci.
+        for sign in (-1,1):
+            x=sign*wall
+            for u,v in ((-8.8,-1.),(-1.,2.8),(2.8,y)):
+                points=((x,u,base-1.6),(x,v,base-1.6),(x,v,base+deck-1.6),(x,u,base+deck-1.6))
+                uv=[(p[1]*.27,p[2]*.23) for p in points]
+                m.polygon(finish,points if sign<0 else points[::-1],uv if sign<0 else uv[::-1])
+            m.box(STONE_DARK,sign*(wall-.15),.40,base-.68,.54,11.8,.47,tile_uv=.35)
+            for guide in (1.50,5.02):
+                m.tube(IRON,(sign*(wall-.42),guide,base-1.60),
+                       (sign*(wall-.42),guide,base+deck-1.60),.070,sides=6,open_ends=True)
+                for z in (base-.58,base+3.66):
+                    m.box(BRONZE,sign*(wall-.39),guide,z,.39,.39,.17,tile_uv=.45)
+            m.box(finish,sign*(wall+2.42)/2,y,base-1.60,wall-2.42,.39,deck,tile_uv=.33)
+            m.box(IRON if freight else CUT,sign*2.50,y-.16,base-.13,.34,.64,3.99,tile_uv=.41)
+            m.box(BRONZE,sign*2.55,y-.46,base+2.37,.35,.10,.46,tile_uv=.49)
+            m.tube(EMBER,(sign*2.55,y-.59,base+2.47),(sign*2.58,y-.58,base+2.89),.12,.025,sides=6)
+        m.box(finish,0.,y,base+3.58,4.84,.46,deck-3.58-1.60,tile_uv=.34)
+        m.box(finish,0.,y,base-1.60,4.84,.53,1.52,tile_uv=.31)
+        m.box(WOOD if freight else CUT,0.,y+1.48,base-.24,4.88,4.18,.25,tile_uv=.41)
+        m.box(IRON if freight else CUT,0.,y-.03,base-.24,4.94,.83,.25,tile_uv=.37)
+        m.box(STONE_DARK,0.,y+3.55,base-.21,4.86,.47,3.95,tile_uv=.32)
+        m.box(STONE_DARK,0.,y+1.56,base+3.47,4.86,3.85,.24,tile_uv=.32)
+        rune(m,0.,y-.33,base+4.34,.40)
+        # Rozlišuje průmyslová podlaží od královského a hlubinného konce.
+        if level<=1:
+            for side in (-1,1):
+                m.tube(ORE,(side*3.7,y-.35,base+1.09),
+                       (side*4.22,y-.30,base+2.52),.12,.045,sides=5)
+        elif level in (5,6):
+            m.box(RED,0.,y+3.26,base+.30,1.10,.08,2.19,tile_uv=.46)
+    m.box(STONE_DARK,0.,2.50,-9.6,2*wall,16.,.48,tile_uv=.29)
+    return Prototype(m)
 
 
 def brake_frame():
@@ -475,10 +469,18 @@ def channel(points,wet=False,start=0,total=None):
 
 def waterfall():
     m=Mesh()
+    sheet=Material((.77,.91,.94),"er_water",(.10,.19,.22),alpha=.78)
+    points=((-.16,5.52,18.3,.27),(-.24,3.8,15.92,.49),(-.11,2.44,12.84,.56),
+            (.02,1.11,9.20,.62),(.20,.20,5.6,.67),(.31,-.6,2.5,.76),(.16,-1.26,.08,1.11))
+    for (x,y,z,r),(u,v,w,s) in zip(points,points[1:]):
+        surface=((x-r,y,z),(u-s,v,w),(u+s,v,w),(x+r,y,z))
+        m.polygon(sheet,surface,tuple((a*.53,c*.37) for a,b,c in surface))
+        for side in (-.72,-.16,.47):
+            m.tube(FOAM,(x+r*side,y-.025,z),(u+s*side,v-.025,w),
+                   .038,.052,sides=4,open_ends=True)
     for i in range(5):
-        x=(i-2)*.41
-        m.tube(WATER,(x,1.45,17.0+(i%2)),(x,-.57,.04),.19,.53,sides=6)
-        m.tube(FOAM,(x+.125,1.45,16.3),(x+.2,-.68,.82),.076,.22,sides=5)
+        x=(i-2)*.36
+        m.tube(FOAM,(x,-1.46,.06),(x*1.72,-2.14-.12*i,.24),.072,.026,sides=5)
     return Prototype(m)
 
 

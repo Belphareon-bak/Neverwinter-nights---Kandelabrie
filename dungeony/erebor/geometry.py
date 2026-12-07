@@ -8,7 +8,7 @@ from collections import defaultdict
 from art import Material, Mesh, texture
 from aurora import Record, bite, integer
 from flights import floor_node, set_row
-from erebor_plan import COLS, ROWS, GATE_X, WALK, cell, village_height, village_kind
+from erebor_plan import COLS, ROWS, GATE_X, VILLAGE_ROWS, WALK, cell, village_height, village_kind
 
 
 STONE = Material((.89,.88,.86),"er_stone",(.043,.038,.033),shadow=0)
@@ -28,6 +28,7 @@ RED = Material((.95,.85,.82),"er_red",(.030,.009,.006),shadow=0)
 EMBER = Material((1.,1.,.89),"er_ember",(.62,.27,.07),shadow=0)
 LEAVES = Material((.75,.87,.82),"er_pine",shadow=0)
 CINDERS = Material((.88,.75,.73),"er_cinder",(.037,.022,.017),shadow=0)
+TUNNEL_FLOOR = Material((.62,.56,.47),"er_flags",(.037,.026,.015))
 
 HEIGHT = {2:6.7,1:10.4,0:15.6,-1:8.1,-2:7.7,-3:5.1,-4:6.0,-5:3.6}
 WALLS = {"mine","cave","mithril"}
@@ -35,7 +36,7 @@ QUAD = ((0,0),(2,0),(2,2),(0,2))
 EDGES = ((0,-1),(1,0),(0,1),(-1,0))
 PALETTE={"water":(50,96,116),"shaft":(31,43,52),"solid":(15,18,21),"grass":(72,91,65),
          "bridge":(150,114,70),"stairs":(130,152,150),"core":(40,43,47),"pillar":(53,53,52),
-         "royal":(148,119,87),"mine":(91,83,81),"mithril":(99,123,136),"forge":(137,90,71)}
+         "royal":(148,119,87),"mine":(91,83,81),"mithril":(99,123,136),"forge":(137,90,71),"rock":(63,77,82)}
 
 
 def surfaces():
@@ -55,7 +56,7 @@ class Village:
     key="er_village"
     title="Horská vesnice"
     level=None
-    width,height=COLS,ROWS
+    width,height=COLS,VILLAGE_ROWS
     tracks=()
 
     def kind_at(self,x,y):
@@ -166,7 +167,7 @@ class TileGeometry:
         if k=="stairs":
             self.steps(x,y,pos)
         elif walk:
-            floor=surface(f,k)
+            floor=TUNNEL_FLOOR if isinstance(f,Village) and y>=96 else surface(f,k)
             if f.key=="er_village" and 82<=y<94 and abs(x+1-GATE_X)<11.:
                 flat=tuple(self.local(x+u,y+v,f.z(x,y)) for u,v in QUAD)
                 face(self.mesh,floor,flat)
@@ -180,10 +181,9 @@ class TileGeometry:
             if k=="bridge":
                 for off in (.08,.68,1.28):
                     self.mesh.trace(IRON,self.local(x,y+off,.02),self.local(x+2.,y+off,.02),.044)
-        elif k in {"water","shaft"}:
-            face(self.mesh,WATER if k=="water" else STONE_DARK,quad)
-            if isinstance(f,Cabin):
-                self.shaft_sides(x,y)
+        elif k in {"water","shaft","rock"}:
+            if not isinstance(f,Cabin):
+                face(self.mesh,WATER if k=="water" else STONE_DARK,quad)
             if k=="water" and math.sin(x*.23+y*1.14)>.48:
                 self.mesh.trace(FOAM,self.local(x+.1,y+.27,z+.029),self.local(x+1.86,y+1.03,z+.029),.043)
         elif k in {"pillar","core"}:
@@ -200,7 +200,7 @@ class TileGeometry:
                     continue
                 if f.level==0 and y==4 and dy==-1 and abs(x+1-GATE_X)<=10.:
                     continue
-            elif other in WALK|{"grass","solid"}:
+            elif other in WALK|{"grass","solid","rock"}:
                 continue
             a,b=quad[i],quad[(i+1)%4]
             if other in {"shaft","water","stairs"} or (k=="stairs" and other in WALK):
@@ -208,19 +208,6 @@ class TileGeometry:
                 self.edge(a,b,other,landing)
             else:
                 self.wall(a,b,k,x,y)
-
-    def shaft_sides(self,x,y):
-        sides=[]
-        if x==0:
-            sides.append(((1,y),(1,y+2)))
-        if x==28:
-            sides.append(((29,y+2),(29,y)))
-        if y==28:
-            sides.append(((x,29),(x+2,29)))
-        for a,b in sides:
-            points=tuple(self.local(u,v,z) for (u,v),z in ((a,-12.),(b,-12.),(b,14.),(a,14.)))
-            face(self.mesh,STONE_DARK if (x+y)%4 else ROUGH,points,wall=True,back=True)
-            self.mesh.tube(WOOD,self.local(*a,-12.),self.local(*a,14.),.075,sides=4)
 
     def steps(self,x,y,pos):
         f=self.site

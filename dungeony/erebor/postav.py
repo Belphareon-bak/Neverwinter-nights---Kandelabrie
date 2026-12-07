@@ -25,9 +25,12 @@ from world import Area, color, coordinates, object_fields, variables
 
 from furnishing import depot, main_hall, royal, village, water_sections, waterways, waterworks
 from geometry import Cabin, Village, assets as terrain_assets, surfaces
-from erebor_plan import (COLS, ENTRANCE_FROM_VILLAGE, EXIT_TO_VILLAGE, FLOORS, GATE_X, NORTH_STAIR,
-                         ROWS, SOUTH_STAIR, lifts, load_plan, name)
-from scenery import assets as prop_assets, channel, roster
+from entrance import massif, textures as rock_textures
+from erebor_plan import (CABIN_ENTRY, CABIN_GATE, CABIN_POSITION, COLS, ENTRANCE_FROM_VILLAGE,
+                         EXIT_TO_VILLAGE, EXTERIOR_PASSAGE_WIDTH, FLOORS, GATE_X, HALL_PASSAGE_WIDTH,
+                         NORTH_STAIR, ROWS, SHAFT_INTERVAL, SOUTH_STAIR, VILLAGE_RETURN, lifts,
+                         load_plan, name)
+from scenery import Prototype, assets as prop_assets, channel, riding_gate, riding_shaft, roster
 
 
 HAK="erebor_mithril"
@@ -107,7 +110,7 @@ class Zone:
         deep=self.site.level is not None and self.site.level<=-3
         fields=records["are"].fields
         fields.update(Flags=dword(0 if exterior else 1),OnEnter=ref("er_enter"),OnExit=ref(""),OnHeartbeat=ref(""),
-                      FogClipDist=flt(105. if exterior else 82.),
+                      FogClipDist=flt(151. if exterior else 82.),
                       IsNight=bite(not exterior),MoonAmbientColor=color(75,77,83) if deep else color(96,89,82),
                       MoonDiffuseColor=color(158,149,140),MoonFogColor=color(17,19,23) if deep or not exterior else color(81,104,155),
                       MoonFogAmount=bite(0),MoonShadows=bite(0),
@@ -126,10 +129,11 @@ class Zone:
 
 def links(village_zone,levels):
     ground=levels[0]
-    village_zone.point("er_return",(GATE_X,90.5),bearing=270,title="Před hlavní branou")
-    village_zone.passage("h_out",ENTRANCE_FROM_VILLAGE,5.5,"er_enter_p0","Do vstupní síně Ereboru")
+    village_zone.point("er_return",VILLAGE_RETURN,bearing=270,title="Pod klenbou ve skále")
+    village_zone.passage("h_out",ENTRANCE_FROM_VILLAGE,EXTERIOR_PASSAGE_WIDTH,
+                         "er_enter_p0","Do vstupní síně Ereboru")
     ground.point("er_enter_p0",(GATE_X,9.1),bearing=90,title="Vstupní síň")
-    ground.passage("h_in",EXIT_TO_VILLAGE,7.8,"er_return","Do horské vesnice")
+    ground.passage("h_in",EXIT_TO_VILLAGE,HALL_PASSAGE_WIDTH,"er_return","Do horské vesnice")
     for level in FLOORS:
         zone=levels[level]
         idx=level+5
@@ -154,8 +158,15 @@ def stations(zone,level,specs):
 
 
 def cabin(zone,lift,index):
-    zone.point("er_cabin_"+lift.key,(15.,13.),bearing=90)
-    zone.place("inside",lift.title,(15.,15.))
+    zone.point("er_cabin_"+lift.key,CABIN_ENTRY,bearing=90)
+    zone.place("inside",lift.title,CABIN_POSITION)
+    zone.place("shaft_"+lift.key,"Stěny šachty "+lift.title,CABIN_POSITION,
+               tag="er_shaft_"+lift.key,dynamic=True)
+    zone.place("cgate","Posuvná klecová mříž",CABIN_GATE,tag="er_cgate_"+lift.key,dynamic=True)
+    zone.area.sound("er_drive_"+lift.key,"Lano a dřevěné vedení","al_cv_millwheel1",
+                    *CABIN_POSITION,radius=17.,volume=51,active=False)
+    zone.area.sound("er_clunk_"+lift.key,"Dosazení klece","as_cv_woodcreak2",
+                    *CABIN_POSITION,radius=17.,volume=67,active=False,loop=False)
     zone.place("control","Volba patra v "+lift.title,(13.1,17.1),tag="er_panel_"+lift.key,
                action="panel",lift=index,mark=True,role="Výtahářský ovladač a nouzová brzda")
     zone.place("control","Výstup na přistavenou podestu",(17.6,15.2),tag="er_exit_"+lift.key,
@@ -245,9 +256,14 @@ def assemble(plan_path,game_path,compiler,output):
             for start,anchor,section in water_sections(path):
                 points=[(x-anchor[0],y-anchor[1]) for x,y in section]
                 templates[f"er_{kind}_{lift.key}{start//2}"]=channel(points,True,start,len(path)-1)
+    templates["er_massif"]=Prototype(massif())
+    templates["er_shaft_a"]=riding_shaft(freight=True)
+    templates["er_shaft_b"]=riding_shaft(freight=False)
+    templates["er_cgate"]=riding_gate()
     hak,appearances=prop_assets(game,templates)
     appearances["er_chest"]=7
     hak.update(surfaces())
+    hak.update(rock_textures())
     resources={}
     village_zone=Zone(Village(),appearances)
     levels={floor.level:Zone(floor,appearances) for floor in floors}
@@ -285,6 +301,7 @@ def assemble(plan_path,game_path,compiler,output):
     resources["repute.fac"]=gff_encode("FAC",factions())
     with TemporaryDirectory(prefix="er-nss-") as workdir:
         scripts=Path(workdir)
+        (scripts/"er_measure.nss").write_text(f"float ERDeck(int floor) {{ return IntToFloat(floor)*{SHAFT_INTERVAL:g}; }}\n")
         for script in (HERE/"skripty").glob("*.nss"):
             copy2(script,scripts/script.name)
         for i in range(8):

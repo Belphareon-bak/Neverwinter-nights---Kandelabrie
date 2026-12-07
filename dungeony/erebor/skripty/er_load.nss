@@ -16,6 +16,6 @@ void main()
     ERDock(1,ERGet("current",1));
     ERFlow(0);
     ERFlow(1);
-    DelayCommand(.5,ExecuteScript("er_clock",OBJECT_SELF));
+    DelayCommand(.30,ExecuteScript("er_clock",OBJECT_SELF));
     PrintString("EREBOR|READY");
 }

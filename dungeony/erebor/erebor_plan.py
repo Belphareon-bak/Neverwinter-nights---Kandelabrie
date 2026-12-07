@@ -8,15 +8,23 @@ from zipfile import ZipFile
 
 
 COLS, ROWS = 15, 11
+VILLAGE_ROWS = 16
 FLOORS = tuple(range(-5, 3))
+SHAFT_INTERVAL = 8.5
+CABIN_POSITION = (15., 15.)
+CABIN_ENTRY = (15., 13.)
+CABIN_GATE = (15., 18.83)
 WALK = {"hall", "room", "path", "royal", "treasure", "market", "forge", "mine",
         "mithril", "cave", "machine", "bridge", "stairs"}
 BORDERS = ((-1, 0), (1, 0), (0, -1), (0, 1))
 GATE_X = 70.0
 PORTAL = (GATE_X, 5.5)
 VILLAGE_GATE = (GATE_X, 97.0)
-ENTRANCE_FROM_VILLAGE = (GATE_X, 99.85)
+ENTRANCE_FROM_VILLAGE = (GATE_X, 111.0)
+VILLAGE_RETURN = (GATE_X, 105.5)
 EXIT_TO_VILLAGE = (GATE_X, 5.6)
+EXTERIOR_PASSAGE_WIDTH = 16.0
+HALL_PASSAGE_WIDTH = 16.0
 VILLAGE_START = (GATE_X, 19.0)
 SOUTH_STAIR = (72.0, 51.1)
 NORTH_STAIR = (80.0, 60.9)
@@ -39,9 +47,25 @@ def river_x(y):
     return outline[-1][1]
 
 
+def mountain_foot(x):
+    offset = abs(x-GATE_X)
+    if offset < 11.:
+        return 99.
+    ridge = 94.2 + 3.2*sin(x*.096) + 2.15*sin(x*.231)
+    if x > GATE_X:
+        ridge += .31*max(0.,x-97.)
+    else:
+        ridge += .23*max(0.,27.-x)
+    return ridge
+
+
 def village_kind(x,y):
-    if not (4. <= x <= 146. and 4. <= y <= 105.):
+    if not (4. <= x <= 146. and 4. <= y <= VILLAGE_ROWS*10.):
         return "solid"
+    if y >= 96. and abs(x-GATE_X) < 8.3:
+        return "hall" if y < 116. else "rock"
+    if y >= mountain_foot(x):
+        return "rock"
     if abs(x-river_x(y)) < 4.5:
         return "bridge" if 63. <= x <= 78. and 42. <= y <= 55. else "water"
     if abs(x-GATE_X) < (13. if y > 83. else 5.2) or (15. <= y <= 36. and 45. <= x <= 91.):
