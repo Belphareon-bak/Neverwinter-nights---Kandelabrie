@@ -43,6 +43,8 @@ Průvodce popisuje funkci zařízení a průběh střetů. [Přehled dungeonu](R
 
 **Stanoviště.** Elitní verze větrných protivníků číhají v horním okruhu. Vstup do pásu stanoviště spouští skupinu o 2–4 protivnících podle družiny v oblasti. Běžná stanoviště se obnovují po 450 sekundách souvisle prázdné oblasti. Jedineční strážci vydaných pečetí se obnoví s novou výpravou. [Šablony protivníků](zdroje/content.py) · [Bojové skripty](skripty/hvd_combat.nss) · [Pravidla výskytu](skripty/hvd_core.nss)
 
+Větrní protivníci včetně Bouřného víru mají 30% skrytí proti útokům zblízka i na dálku. [Skript vytvoření protivníka](skripty/hvd_cre_spawn.nss)
+
 **Zkušenosti.** V samostatné hře dává běžný protivník 45 XP, běžný protivník na Schodech nebo Visutých ochozech 65 XP a elitní protivník 95 XP. V Kandelábrii I vypočítává odměnu její systém zkušeností. [Přidělování zkušeností](skripty/hvd_cre_dead.nss)
 
 **Horský přístup z Kandelábrie.** V Rozsedlině žijí mraziví obři, obři Mrakové a prastaří vzdušní elementálové. Velikost jejich skupin určuje nativní encounter podle úrovně a složení družiny, do limitu 3–5 nepřátel podle stanoviště. Na jižní odbočce hlídají obři staré kotviště. Bílý drak má vlastní stanoviště výš ve svahu a přichází sám. U ohniště před kamenným stanovištěm v Táboře se odpočívá a peče maso podle pravidel Kandelábrie. [Mapa horského přístupu](podklady/README.md#přístup-z-kandelábrie-i)

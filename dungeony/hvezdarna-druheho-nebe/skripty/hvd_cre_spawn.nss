@@ -10,8 +10,11 @@ void main()
         return;
     }
     if (role >= 1 && role <= 4)
+    {
         ApplyEffectToObject(DURATION_TYPE_PERMANENT, TagEffect(ExtraordinaryEffect(EffectHaste()), "hvd_haste"),
                             OBJECT_SELF);
+        ApplyEffectToObject(DURATION_TYPE_PERMANENT, ExtraordinaryEffect(EffectConcealment(30)), OBJECT_SELF);
+    }
     if (role >= 1 && role <= 3)
         ApplyEffectToObject(DURATION_TYPE_PERMANENT,
             TagEffect(ExtraordinaryEffect(EffectSeeInvisible()), "hvd_see_invisible"), OBJECT_SELF);
