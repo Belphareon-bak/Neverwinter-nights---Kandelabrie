@@ -1,34 +1,36 @@
 # Kandelábrie I · Frakční války
 
-Čtyři spolky soupeří o otisky kamenů Nebeské koruny. Každý má v původním světě Kandelábrie vlastní sídlo, gildmistra a schránu. Hráči se zapisují do spolků přes systém PGS, cvičí najaté oddíly a vedou je do výpadů. Spolky bez přihlášeného velení mohou vysílat vlastní NPC oddíly. Místní gildmistři dávají přehled o držbě, bojích, zajatcích i hlídkách.
+Pět spolků soupeří o otisky dílů Nebeské koruny. Každý má v Kandelábrii vlastní sídlo, gildmistra a schránu. Hráči vstupují do spolků přes Kroniku PGS, cvičí najaté oddíly a vedou výpady. Spolky bez přihlášených členů podnikají vlastní nájezdy i výpravy za kořistí.
 
 [Spolky a zápis](#spolky-a-zápis) · [Otisky a jejich účinek](#otisky-nebeské-koruny) · [Výprava a obrana](#výprava-a-obrana) · [Nábor a výcvik](#nábor-a-výcvik) · [NPC výpady a další události](#npc-výpady-a-další-události) · [Původní Koruna](#původní-nebeská-koruna) · [Stavba](#stavba)
 
 ## Spolky a zápis
 
-| Spolek | Sídlo gildmistra a schrány | Číslo v Kronice spolku |
-| --- | --- | ---: |
-| Strážci Kandaháru | Síň slávy v Kandaháru | 2 |
-| Žoldáci | Hlavní komnaty Větrovského hradu | 5 |
-| Odpadlíci | Doupě zla v táboře Odpadlíků | 1 |
-| Rod Olath | Spodní síň chrámu Lloth v Podtemnu | 3 |
+| Spolek | Sídlo | Kronika | Cechovní přísaha |
+| --- | --- | ---: | --- |
+| Strážci Kandaháru | Síň slávy | 2 | Mistři nemrtvých (Pale Master) mají vstup zakázaný. |
+| Žoldáci | Hlavní komnaty Větrovského hradu | 5 | Spolek přijímá všechna povolání. |
+| Odpadlíci | Doupě zla v táboře Odpadlíků | 1 | Spolek přijímá všechna povolání. |
+| Rod Olath | Spodní síň chrámu Lloth v Podtemnu | 3 | Paladinové mají vstup zakázaný. |
+| Druidové | Gildmistr v Dílnách Hájku, schrána v Hlavním stanu | 4 | Přísahu může složit druid nebo hraničář. |
 
 Od 5. úrovně můžeš u gildmistra vstoupit do jeho místního spolku. První člen spolku bez členů a velitele získá hodnost **Velitel**. Další hráči vstupují jako **Člen**. Důstojník a velitel, tedy hodnosti 5 a 6, vyhlašují výpady a platí posily. Členové se mohou přihlásit k boji, ke záchraně nebo k přepadu hlídky. Změnu členství, pozvánky a přijetí do uzavřených či zpoplatněných gild řeší původní Kronika spolku.
 
-Každý gildmistr ukazuje aktuální majitele všech čtyř otisků a při výpadu také fázi, cíl a lhůtu. U vlastního gildmistra uvidíš soupis svých najatých oddílů. Gildmistr v cizím sídle nabízí členům spolku návrat do vlastního sídla po opuštění boje. [Konfigurace sídel](svet.json) · [Zápis do Kroniky](skripty/kf_pgs.nss) · [Přehled gildmistra](skripty/kf_panel.nss)
+Pravidla povolání platí při rozhovoru s gildmistrem i při přijetí pozvánky v Kronice. Kontrolují se i při použití spolkových oprávnění a bonusů. Každý gildmistr ukazuje držitele a účinky pěti otisků, výpady a zprávy o výpravách za kořistí. U vlastního gildmistra uvidíš soupis najatých oddílů. U cizího můžeš po opuštění boje požádat o návrat k vlastnímu gildmistrovi. [Konfigurace sídel](svet.json) · [Podmínky přijetí](skripty/kf_affil.nss) · [Zápis a pozvánky](skripty/kf_pgs.nss) · [Původní vstupy do Kroniky a ATS](nativni.py)
 
 ## Otisky Nebeské koruny
 
 | Dobývaný otisk | Kdo ho drží v nové hře | Kde ho zpočátku dobýt | Účinek při držbě |
 | --- | --- | --- | --- |
-| **Otisk Perly nebeské moci** | Strážci Kandaháru | Schrána v Síni slávy v Kandaháru | +1 ke všem záchranným hodům členů |
-| **Otisk Safíru nebeské moci** | Žoldáci | Schrána v Hlavních komnatách Větrovského hradu | +1 ke všem záchranným hodům členů |
-| **Otisk Opálu nebeské moci** | Odpadlíci | Schrána v Doupěti zla | +1 ke všem záchranným hodům členů |
-| **Otisk Topazu nebeské moci** | Rod Olath | Schrána ve spodní síni chrámu Lloth | +1 ke všem záchranným hodům členů |
+| **Otisk Korpusu nebeské moci** | Druidové | Hlavní stan v Hájku | +2 k úhybné obraně (Dodge AC) |
+| **Otisk Perly nebeské moci** | Strážci Kandaháru | Síň slávy v Kandaháru | +2 k hodům na útok (AB) |
+| **Otisk Safíru nebeské moci** | Žoldáci | Hlavní komnaty Větrovského hradu | +2 k Fortitude, Reflexu a Willu |
+| **Otisk Opálu nebeské moci** | Odpadlíci | Doupě zla | Automatické Prodloužení u podporovaných kouzel |
+| **Otisk Topazu nebeské moci** | Rod Olath | Spodní síň chrámu Lloth | +50 % získaných řemeslných bodů ATS |
 
-**Jeden nebo více otisků dává celému spolku stejný bonus +1.** Požehnání dostávají přihlášení hráčští členové podle zápisu v Kronice a platí i mimo sídlo. Vztahuje se na Fortitude, Reflex a Will. Systém ho obnovuje při aktualizaci světa. Při ztrátě posledního otisku požehnání skončí. [Přidělování bonusu](skripty/kf_world.nss#L527)
+**Spolek může držet nejvýš tři z pěti otisků.** Od všech získá jejich jednotlivé účinky každý přihlášený oprávněný člen i mimo sídlo. Po ztrátě otisku se jeho bojový bonus odebere při nejbližší aktualizaci a už seslaná kouzla doběhnou. Opál používá původní metamagii Prodloužení bez přípravy vyššího slotu u kouzel s příslušnou větví v jejich skriptu. Ručně vybraná metamagie má přednost. Topaz přičítá za dva jednotlivé získané body třetí bod a ukládá nedokončenou polovinu pro dané řemeslo. Platí pro běžné přírůstky ATS včetně přímé výrobní odměny. [Bojové účinky](skripty/kf_world.nss) · [Metamagie](skripty/kf_artifact.nss) · [Výplata ATS](nativni.py)
 
-Otisk má v každém okamžiku jediného majitele. Schrána držitele může obsahovat více otisků. Po úspěchu se přepíše vlastnictví vybraného otisku, schrány zobrazí nový stav a systém výsledek oznámí v chatu. **Místo dobývání vždy určuje současný držitel.** Kandahárský otisk Perly například po vítězství Olathů najdeš v chrámu Lloth. Členové Olathů mají +1 i s Perlou a Topazem. Ostatní spolky mohou držitele dál napadat i po dobytí čtvrtého otisku. [Přehled schrán a hlášení výsledku](skripty/kf_world.nss#L323) · [Zápis držby](skripty/kf_store.nss#L320)
+**Místo dobývání vždy určuje současný držitel.** Po vítězství Olathů nad Strážci najdeš Perlu v chrámu Lloth a členové Olathů získají její +2 k útoku. Gilda s plnou schránou může svolat další hráčský výpad po ztrátě jednoho otisku. Schrány zobrazují přepsanou držbu a systém výsledek hlásí v chatu. [Přehled schrán a výsledek výpadu](skripty/kf_world.nss) · [Zápis a kontrola kapacity](skripty/kf_store.nss)
 
 **Získání otisku hráčem** začíná volbou cizího otisku u vlastního gildmistra. Když výprava porazí městskou stráž a v sídle padnou základní obránci i najaté stráže, přihlášený člen útočícího spolku použije schránu v bojové lhůtě. Tím získá otisk pro celý spolek. NPC výprava může otisk získat porážkou posádky a dosažením cíle u schrány. [Pravidla převzetí](skripty/kf_interact.nss#L3) · [Vyhodnocení NPC výpadu](skripty/kf_world.nss#L572)
 
@@ -53,8 +55,9 @@ Při obraně s přihlášenou postavou v cílovém sídle drží polovina najat�
 | Větrov | Západní brána z Cesty do Větrova | Větrovská hradní stráž | Přejdi nádvoří a hrad do Hlavních komnat. |
 | Tábor Odpadlíků | Brána z Temného lesa | Stráž Odpadlíků | Dveře v táboře vedou do Doupěte zla. |
 | Yueathindry´nn | Portál v Temné jeskyni nebo brána z drowího předměstí | Městský S´argt | Dveře z města vedou do spodní síně chrámu Lloth. |
+| Druidský Hájek | Brána z jeskyně Starého Hvozdu | Strážce Hájku | Přes Hájek k cechovním dveřím a dál do Hlavního stanu. Po pádu brány se dveře otevřou účastníkům útoku. |
 
-Půdorysy v balíčku jsou v `podklady/napojeni-a-pudorysy.html`. Ukazují šest nástupů, stanoviště stráží a přechody mezi městem a schránou. [Souřadnice bran a stanovišť](svet.json)
+Půdorysy v balíčku jsou v `podklady/napojeni-a-pudorysy.html`. Ukazují sedm nástupů, jejich varianty, původní přechody, pozice raidových hlídek a rozmístění obránců u schrány. [Porovnání přístupů](trasy.md) · [Souřadnice bran a stanovišť](svet.json)
 
 ## Nábor a výcvik
 
@@ -85,13 +88,15 @@ Kliknutím na najatou postavu otevřeš běžný rozhovor NWN. Uvidíš její ú
 
 ## NPC výpady a další události
 
-**Autonomní výpady.** Plánovač mezi hlavními výpady vybírá útočící spolek z těch, které zrovna nemají přihlášeného velitele ani důstojníka. Zohledňuje držbu otisků, minulý útok a náhodu. Častěji vybere jako cíl bohatšího držitele a útočníka s menší držbou. Odpadlíci a Olathové častěji útočí na komisaře.
+**Autonomní nájezdy.** Plánovač vybírá útočící spolek z těch, které právě nemají žádného přihlášeného oprávněného člena. Zohledňuje rozdíl v držbě, poslední útok a náhodu. Zvyšuje šanci, že bohatšího držitele napadne slabší gilda. Odpadlíci, Olathové a druidové častěji míří na komisaře.
 
-Po krátkém svolání bojují vytvořené NPC skupiny přímo v cílovém sídle. Útočící oddíl má tři nebo čtyři jednotky na 10. úrovni. Podoba oddílu se mění podle cíle a spolku. Posádku mohou doplnit domácí najaté stráže. Přeživší útočník musí po porážce obrany dojít ke schráně nebo ke komisaři. Poražený útočný oddíl výpad prohraje. [Výběr útočníka a cíle](skripty/kf_world.nss#L391) · [Nástup a vyhodnocení NPC](skripty/kf_world.nss#L572)
+Po krátkém svolání bojují vytvořené NPC skupiny v cílovém sídle. Útočící oddíl má tři nebo čtyři jednotky. Bez přihlášených členů se použije 10. úroveň. Jinak vychází odhad z úrovní přihlášených členů ostatních spolků, zaokrouhlených po pěti s limitem 20. Posádku mohou doplnit domácí najaté stráže. Přeživší útočník musí po porážce obrany dojít ke schráně nebo komisaři. [Výběr útočníka a cíle](skripty/kf_world.nss)
 
 **Zajetí a záchrana komisaře.** Po úspěšném přepadu je komisař v kleci v sídle vítěze. Po dobu zajetí se spolku zastaví nábor posil. Kdokoliv z jiného zapojeného spolku než věznitel se může u vlastního gildmistra přihlásit k záchraně a přesunout se ke kleci. Porazí dva strážné a použije klec. Osvobozený komisař se vrátí domů a jeho spolek získá 5 bodů zásob. Bez zásahu po 15 minutách sám unikne při střídání stráží. Systém vede jednoho zajatce současně. [Zajetí a návrat](skripty/kf_world.nss#L431) · [Podmínky záchrany](skripty/kf_interact.nss#L23)
 
-**Cestovní hlídky a kořist.** Na Cestě do Větrova se objevuje hlídka některého ze čtyř spolků. Trvá pět minut a tvoří ji štítonoš a střelec na 10. úrovni. U vlastního gildmistra se můžeš zapsat k výpadu proti cizí hlídce. Po porážce obou si z truhly vyzvedni **dva lektvary léčení lehkých zranění** a **jeden lektvar léčení vážných zranění**. Spolek prvního oprávněného výběru získá 3 body zásob. Každá hlídka naplní svou kořist jednou a při skončení se truhla vyprázdní. [Načasování a obsazení hlídky](skripty/kf_world.nss#L486) · [Obsah truhly](skripty/kf_cache_inc.nss)
+**Výpravy za kořistí.** Každý spolek může při nepřítomnosti členů jednou za 24 hodin reálného času vyslat oddíl k jedné ze dvou náhodně vybraných skrýší v okolí. Strážci hledají ve Starém Kandaháru, žoldáci na Cestě do Větrova, Odpadlíci v Temném lese, Olathové na drowím předměstí a druidové v Hustém lese. Aktivní směr a oblast hlásí gildmistři.
+
+Jakmile se přiblíží první živá skupina hráčů, vzniknou 2 NPC proti jednomu hráči, 3 proti dvojici a nejvýš 4 proti větší skupině. Úroveň vychází z průměru hráčů v blízké družině a používá stupně 5 až 30. Oddíl jde k pokladu a vrací se. Zpočátku je neutrální a brání se při napadení. Kdo otevře plnou skrýš první, získá zlato. Když ji před hráčem vybere NPC oddíl, skrýš je prázdná a spolek dostane 3 zásoby, nejvýš do 40. V nepřítomnosti pozorovatelů se výprava vyhodnotí po čtyřech minutách a návrat trvá další tři. Odběr je jednorázový a stav přežije restart. [Cesty, časování a odměna](svet.json) · [NPC a skrýše](skripty/kf_expedition.nss)
 
 Zásoby jsou body ve válečném registru. Každý spolek začíná s 28 a může jich mít nejvýš 40. Po řádně vyhodnocené bitvě získají 4 body oba zúčastněné spolky. Nové jednotky se v nabídce gildmistra platí zlatem postavy. [Výchozí hodnoty](svet.json) · [Zápis odměn](skripty/kf_store.nss)
 
@@ -107,7 +112,7 @@ Původní artefakt K1 má podobu helmice složené z pěti předmětů. Jejich �
 | D | **Opál nebeské moci** | `art_nebkor_d_res` |
 | E | **Topaz nebeské moci** | `art_nebkor_e_res` |
 
-Předměty A až E tvoří fyzickou Korunu a mají popisné texty. Jejich šablony mají prázdný seznam předmětových vlastností. **Tajemný pergamen** (`art_nebkor_l_res`) otevírá návod ke spojení nebo rozpojení. Strážné kameny, například **Kámen Olathů**, slouží k aktivaci podstavce příslušného spolku. V prototypu Frakčních válek jsou cílem čtyři otisky kamenů B až E. Možný otisk Korpusu je námět pro rozšíření o Hvězdárnu.
+Předměty A až E tvoří fyzickou Korunu a mají popisné texty. Jejich šablony mají prázdný seznam předmětových vlastností. **Tajemný pergamen** (`art_nebkor_l_res`) otevírá návod ke spojení nebo rozpojení. Strážné kameny, například **Kámen Olathů**, slouží k aktivaci podstavce příslušného spolku. Ve Frakčních válkách mají všech pět dílů vlastní dobývaný otisk.
 
 ### Jak se původní Koruna získávala
 
@@ -126,11 +131,11 @@ Historická pravidla vycházejí z prohlídky původních předmětů, dialogů,
 
 ## Uložený stav a ověření
 
-V profilu hry se do `database/k1_war_v1.sqlite3` ukládá držba, zásoby, fáze a brána rozehraného výpadu, ztráty, historie, zajatec, stav hlídky i nasazení žoldnéřů, jejich XP a zbývající pokusy. Původní Kronika eviduje členství a hodnosti postav. Převod držby a výsledek výpadu se potvrzují ve stejné databázové transakci. Při aktualizaci se převezme existující držba a historie a jednorázově se doplní soupis starších stráží a dostupných smluv.
+V profilu hry se do `database/k1_war_v1.sqlite3` ukládá držba, zásoby, rozehraný výpad, výpravy za kořistí, ztráty, zajatec, historie a soupis najatých oddílů. Kronika eviduje příslušnost a hodnost postav. Převod držby a výsledek nájezdu se potvrzují ve stejné transakci. Aktualizace doplní druidy s Korpusem. Při staré držbě nad nový limit dostanou přednost domácí otisk a případný cíl rozběhnutého raidu. Přebytečný otisk se vrátí své domovské gildě, případně přejde ke gildě s nejnižší držbou, která má ve schráně místo.
 
-Po restartu se bojiště obnoví z uložené fáze a počítá s už padlými obránci. Časové lhůty používají skutečný čas. Aktivní výpad se vyhodnocuje každé dvě sekundy. Plánování, hlídky a záchrany používají běžnou aktualizaci světa. [Databáze](skripty/kf_store.nss) · [Soupis smluv](skripty/kf_roster_db.nss) · [Start modulu](skripty/kf_load.nss) · [Časování výpadu](skripty/kf_raid_tick.nss)
+Po restartu se bojiště obnoví z uložené fáze a počítá s padlými obránci. Časové lhůty používají skutečný čas. Aktivní hlavní výpad se vyhodnocuje každé dvě sekundy a výpravy za kořistí každé tři sekundy. [Databáze](skripty/kf_store.nss) · [Soupis smluv](skripty/kf_roster_db.nss) · [Start modulu](skripty/kf_load.nss)
 
-Ověřená hratelná sestava má SHA-256 `557cb5dcd3b0d30505c8791d70f9f0d2aa04b94ca45cd511b5fe9181a3c54cf9`. Prošlo **129 ze 129 serverových zkoušek**. Záznamy v balíčku pod `overeni/pochod/zprava.md` zachycují dobytí Perly i uhájení Topazu. Meziregionální úsek byl u obou zkoušek připraven příchodem na cestu před branou. Skutečný klient ověřil oba městské vstupy, střety a pěší pokračování původními dveřmi ke schráně. Výpad bez hráčů, přechod databáze a restart rozehrané městské fáze mají samostatné logy. [Postup zkoušek](testy/README.md)
+V balíčku jsou průchody předchozími nájezdy v `overeni/pochod` a nové snímky, srovnání tras a běhy pěti spolků v `overeni/pet-spolku`. [Postup zkoušek](testy/README.md)
 
 ## Stavba
 

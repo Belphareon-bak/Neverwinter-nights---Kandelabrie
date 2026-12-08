@@ -35,10 +35,12 @@ json KfStatus(object pc, int station, struct KfWar war)
     json rows = JsonArray();
     int side = KfMember(pc);
     if (station) rows = JsonArrayInsert(rows, KfLabel("Místní gilda · " + KfName(station)));
-    if (side) rows = JsonArrayInsert(rows, KfLabel("Tvůj spolek · " + KfName(side)));
+    if (side) rows = JsonArrayInsert(rows, KfLabel("Tvůj spolek · " + KfName(side)
+        + " · " + KfNum(KfHoldings(side)) + "/" + KfNum(KF_RELIC_CAP) + " otisků"));
     int relic;
     for (relic = 1; relic <= KF_RELIC_COUNT; relic++)
-        rows = JsonArrayInsert(rows, KfLabel(KfRelic(relic) + " · " + KfName(KfOwner(relic))));
+        rows = JsonArrayInsert(rows, KfLabel(KfRelic(relic) + " · " + KfName(KfOwner(relic))
+            + " · " + KfRelicBonus(relic)));
     if (war.phase)
     {
         string goal = "Přepad komisaře";
@@ -55,8 +57,24 @@ json KfStatus(object pc, int station, struct KfWar war)
         if (war.stage == KF_TO_STRONGHOLD) rows = JsonArrayInsert(rows, KfLabel("Sídlo · " + KfStronghold(war.defender)));
     }
     else rows = JsonArrayInsert(rows, KfLabel("Posádky jsou v pohotovosti."));
+    int reporting;
+    for (reporting = 1; reporting <= KF_FACTION_COUNT; reporting++)
+    {
+        struct KfExpedition trip = KfReadExpedition(reporting);
+        if (trip.phase)
+        {
+            string direction = "hledá kořist";
+            if (trip.phase == KF_RETURNING) direction = "se vrací";
+            rows = JsonArrayInsert(rows, KfLabel(KfName(reporting) + " · " + direction + " · "
+                + KfExpeditionRegion(reporting)));
+        }
+    }
     if (station && !GetLocalInt(pc, "Player_Guild_Number"))
-        rows = JsonArrayInsert(rows, KfButton("join", "Vstoupit · " + KfName(station)));
+    {
+        string oath = KfOath(station);
+        if (oath != "") rows = JsonArrayInsert(rows, KfLabel(oath));
+        if (KfMayJoin(pc, station)) rows = JsonArrayInsert(rows, KfButton("join", "Vstoupit · " + KfName(station)));
+    }
     if (side && side != station)
         return JsonArrayInsert(rows, KfButton("home", "Návrat k vlastnímu gildmistrovi"));
     if (!side || side != station) return rows;
@@ -85,6 +103,8 @@ json KfCommandPage(object pc, int side, struct KfWar war)
 {
     json rows = JsonArray();
     if (war.phase) return JsonArrayInsert(rows, KfLabel("Další výpad lze svolat po skončení nynějšího."));
+    if (KfHoldings(side) >= KF_RELIC_CAP)
+        return JsonArrayInsert(rows, KfLabel("Ve tvé schráně už jsou tři otisky."));
     int selected = GetLocalInt(pc, "kf_relic_choice");
     int relic;
     for (relic = 1; relic <= KF_RELIC_COUNT; relic++)

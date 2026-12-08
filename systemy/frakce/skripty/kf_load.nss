@@ -14,5 +14,6 @@ void main()
     ApplyEffectToObject(DURATION_TYPE_PERMANENT, EffectVisualEffect(VFX_DUR_LIGHT_PURPLE_15),
         KfSite("claim", KF_OLATH));
     if (KfReadWar().phase) KfStartRaidClock();
+    DelayCommand(3.0, ExecuteScript("kf_exp_tick", OBJECT_SELF));
     PrintString("KFWAR|READY");
 }

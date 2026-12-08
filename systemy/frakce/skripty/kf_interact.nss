@@ -59,4 +59,5 @@ void KfInteract(object pc, object station)
     }
     else if (operation == 2) KfClaim(pc, station);
     else if (operation == 3) KfRescue(pc, station);
+    else if (operation == 4) KfSearchCache(pc, station, GetLocalInt(station, "kf_station"));
 }

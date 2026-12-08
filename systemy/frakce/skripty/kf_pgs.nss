@@ -9,6 +9,11 @@ void main()
     object master = GetLocalObject(pc, "kf_console");
     if (!KfLiving(pc) || !GetIsPC(pc) || GetIsDM(pc) || !KfGuild(side)
         || GetLocalInt(master, "kf_guildmaster") != side || !KfNear(pc, master, 5.0)) return;
+    if (!KfMayJoin(pc, side))
+    {
+        SendMessageToPC(pc, KfOath(side));
+        return;
+    }
     if (GetHitDice(pc) < PGS_GUILD_JOINING_LEVEL_REQUIREMENT)
     {
         SendMessageToPC(pc, "Do spolku lze vstoupit od 5. úrovně.");

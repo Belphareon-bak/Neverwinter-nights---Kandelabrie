@@ -15,6 +15,20 @@ from Xlib.ext import xtest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from profil import prepare
+from postav import TYPE, gff_decode, gff_encode, read_archive, ref, scripts, write_archive
+
+
+def install_probe(module, profile, game, compiler):
+    header, local, resources = read_archive(module)
+    ifo = gff_decode(resources["module", TYPE["ifo"]][1], "latin1")
+    ifo.fields["Mod_OnPlrChat"] = ref("kf_client_probe")
+    resources["module", TYPE["ifo"]] = "module", gff_encode("IFO", ifo, "latin1")
+    probe = Path(__file__).with_name("kf_client_probe.nss")
+    scripts(resources, game, compiler, sources={probe.name: probe.read_text()})
+    target = profile / "modules" / "kf_client_probe.mod"
+    with target.open("xb") as stream:
+        write_archive(stream, header, local, resources)
+    return target.stem
 
 
 def stop(process):
@@ -32,7 +46,10 @@ def inputs(connection, screen, root, entries):
         if action == "quit":
             return False
         if action == "shot":
-            ImageGrab.grab(xdisplay=screen).save(root / (Path(args[0]).name + ".png"))
+            target = root / (Path(args[0]).name + ".png")
+            temporary = target.with_suffix(".tmp")
+            ImageGrab.grab(xdisplay=screen).save(temporary, format="PNG")
+            temporary.replace(target)
         elif action == "wait":
             time.sleep(args[0])
         elif action in {"click", "move"}:
@@ -45,10 +62,27 @@ def inputs(connection, screen, root, entries):
                 xtest.fake_input(connection, X.ButtonRelease, button)
         elif action == "key":
             key = connection.keysym_to_keycode(XK.string_to_keysym(args[0]))
+            modifier = connection.keysym_to_keycode(XK.string_to_keysym(args[2])) if len(args) > 2 else 0
+            if modifier:
+                xtest.fake_input(connection, X.KeyPress, modifier)
             xtest.fake_input(connection, X.KeyPress, key)
             connection.sync()
             time.sleep(args[1] if len(args) > 1 else 0.1)
             xtest.fake_input(connection, X.KeyRelease, key)
+            if modifier:
+                xtest.fake_input(connection, X.KeyRelease, modifier)
+        elif action == "chat":
+            def key_for(char):
+                if char == "_":
+                    return ["key", "minus", 0.045, "Shift_L"]
+                if char.isupper():
+                    return ["key", char.lower(), 0.045, "Shift_L"]
+                return ["key", "space" if char == " " else char, 0.045]
+
+            keys = [["key", "Return"], ["wait", 0.25],
+                    *map(key_for, args[0]),
+                    ["key", "Return"], ["wait", 0.3]]
+            inputs(connection, screen, root, keys)
         connection.sync()
     return True
 
@@ -57,9 +91,13 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     for field in ("module", "game", "xvfb", "dependencies", "character"):
         cli.add_argument(f"--{field}", required=True, type=Path)
+    cli.add_argument("--probe-compiler", type=Path)
     args = cli.parse_args()
     root = Path(os.environ["CODEX_SCRATCH_DIR"])
     home = prepare(args.module, args.dependencies, root / "client", player_key=True, character=args.character)
+    module = args.module.stem
+    if args.probe_compiler:
+        module = install_probe(args.module, home, args.game, args.probe_compiler)
     with (root / "xvfb.log").open("wb") as error:
         server = subprocess.Popen([str(args.xvfb), "-screen", "0", "1280x900x24", "-nolisten",
                                    "tcp", "-noreset", "-displayfd", "1"],
@@ -74,7 +112,7 @@ def main():
         env = dict(os.environ, DISPLAY=screen, SDL_AUDIODRIVER="dummy", LIBGL_ALWAYS_SOFTWARE="1", LP_NUM_THREADS="2")
         with (root / "client.log").open("wb") as log:
             client = subprocess.Popen(
-                [str(binary), "-userdirectory", str(home), "+LoadNewModule", args.module.stem],
+                [str(binary), "-userdirectory", str(home), "+LoadNewModule", module],
                 cwd=binary.parent, env=env, stdout=log, stderr=subprocess.STDOUT,
             )
         try:

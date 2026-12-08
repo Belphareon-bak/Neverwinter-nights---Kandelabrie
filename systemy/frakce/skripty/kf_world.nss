@@ -1,17 +1,7 @@
 #include "kf_store"
 
 const int KF_SLOTS = 8;
-
-int KfMember(object pc)
-{
-    if (!GetIsPC(pc) || GetIsDM(pc) || GetIsDMPossessed(pc)) return 0;
-    int side;
-    for (side = 1; side <= KF_FACTION_COUNT; side++)
-        if (GetLocalInt(pc, "Player_Guild_Number") == KfGuild(side)
-            && GetLocalString(pc, "Player_Guild_Name") == KfName(side)
-            && GetLocalInt(pc, "Player_Guild_Rank") > 0) return side;
-    return 0;
-}
+const int KF_EXPEDITION_FIRST = 11;
 
 int KfCommander(object pc)
 {
@@ -106,6 +96,11 @@ object KfSpawn(int kind, int id, int slot, int side, int role, int level, object
         template = "kf_ddef";
         if (attacking) template = "kf_datk";
     }
+    else if (side == KF_DRUIDS)
+    {
+        template = "kf_gdef";
+        if (attacking) template = "kf_gatk";
+    }
     else if (attacking) template = "kf_raid";
     template += KfNum(role);
     if (kind == KF_CITY_GUARD) template = "kf_city" + KfNum(side);
@@ -122,9 +117,16 @@ object KfSpawn(int kind, int id, int slot, int side, int role, int level, object
     SetLocalInt(unit, "kf_role", role);
     SetLocalObject(unit, "kf_anchor", anchor);
     SetLocalObject(GetModule(), KfRuntime(kind, slot), unit);
+    if (kind >= KF_EXPEDITION_FIRST)
+    {
+        SetEventScript(unit, EVENT_SCRIPT_CREATURE_ON_MELEE_ATTACKED, "kf_exp_attk");
+        SetEventScript(unit, EVENT_SCRIPT_CREATURE_ON_DAMAGED, "kf_exp_attk");
+    }
     SetAILevel(unit, AI_LEVEL_NORMAL);
     string title = KfRole(role);
     if (side == KF_OLATH && role == 3) title = "Kněžka";
+    if (side == KF_DRUIDS) title = "Hraničář";
+    if (side == KF_DRUIDS && role == 3) title = "Druid";
     if (kind != KF_CITY_GUARD) SetName(unit, title + " • " + KfName(side));
     object arrows = GetItemInSlot(INVENTORY_SLOT_ARROWS, unit);
     if (GetIsObjectValid(arrows)) SetItemStackSize(arrows, 99);
@@ -165,6 +167,7 @@ void KfMasters()
         if (!GetIsObjectValid(mark)) continue;
         string template = "kf_master";
         if (side == KF_OLATH) template = "kf_dmaster";
+        if (side == KF_DRUIDS) template = "kf_gmaster";
         object master = CreateObject(OBJECT_TYPE_CREATURE, template, GetLocation(mark));
         if (!GetIsObjectValid(master)) continue;
         SetLocalInt(master, "kf_guildmaster", side);
@@ -186,6 +189,7 @@ void KfCreateBattle(struct KfWar war)
     {
         int role = 1;
         if (n == 1) role = 2;
+        if (n == 1 && war.defender == KF_DRUIDS) role = 3;
         if (n == 3) role = 3;
         if (!KfPlaced(KF_SIEGE, war.id, n + 1, war.defender, role, war.level, guard, n)) okay = FALSE;
     }
@@ -198,7 +202,7 @@ void KfCreateBattle(struct KfWar war)
         {
             int kind = 1;
             if (a == 2 || (a == 1 && war.attacker == KF_OLATH)) kind = 2;
-            if (a == 3) kind = 3;
+            if (a == 3 || (a == 1 && war.attacker == KF_DRUIDS)) kind = 3;
             if (!KfPlaced(KF_SIEGE, war.id, a + 5, war.attacker, kind, war.level, attack, a)) okay = FALSE;
         }
     }
@@ -232,6 +236,17 @@ int KfOpposes(object pc, object unit, struct KfWar war, struct KfCaptive captive
     if (kind == KF_PRISON)
         return GetLocalInt(pc, "kf_prison") == captive.id && faction != side;
     return GetLocalInt(pc, "kf_patrol") == patrol.id && faction != side;
+}
+
+int KfDruidCast(object unit, object target)
+{
+    if (GetCurrentAction(unit) == ACTION_CASTSPELL) return TRUE;
+    if (GetLocalInt(unit, "kf_side") != KF_DRUIDS || GetLocalInt(unit, "kf_role") != 3
+        || GetLocalInt(unit, "kf_flame") || !KfNear(unit, target, 15.0)) return FALSE;
+    SetLocalInt(unit, "kf_flame", TRUE);
+    AssignCommand(unit, ClearAllActions());
+    AssignCommand(unit, ActionCastSpellAtObject(SPELL_FLAME_LASH, target, METAMAGIC_NONE, TRUE));
+    return TRUE;
 }
 
 void KfFight(int kind, struct KfWar war, struct KfCaptive captive, struct KfPatrol patrol)
@@ -287,6 +302,7 @@ void KfFight(int kind, struct KfWar war, struct KfCaptive captive, struct KfPatr
         }
         if (GetIsObjectValid(target))
         {
+            if (KfDruidCast(unit, target)) continue;
             if (GetLocalObject(unit, "kf_target") != target || GetCurrentAction(unit) != ACTION_ATTACKOBJECT)
             {
                 SetLocalObject(unit, "kf_target", target);
@@ -339,6 +355,8 @@ void KfShowHoldings()
 
 void KfSettle(struct KfWar war, int result)
 {
+    if (result == 1 && war.relic && KfHoldings(war.attacker) >= KF_RELIC_CAP)
+        result = 0;
     if (!KfFinish(war, result)) return;
     KfClean(KF_SIEGE);
     if (war.stage)
@@ -388,16 +406,21 @@ void KfRaiseBanner(int from, int to, int relic)
     KfStartRaidClock();
 }
 
-void KfAuto(struct KfWar previous)
+int KfPresence()
 {
-    int available = (1 << KF_FACTION_COUNT) - 1;
+    int presence;
     object pc;
     for (pc = GetFirstPC(); GetIsObjectValid(pc); pc = GetNextPC())
     {
-        if (!KfCommander(pc)) continue;
         int side = KfMember(pc);
-        available = available & ~(1 << (side - 1));
+        if (!side) continue;
+        presence = presence | (1 << (side - 1));
     }
+    return presence;
+}
+
+void KfAuto(struct KfWar previous, int presence)
+{
     struct KfCaptive captive = KfReadCaptive();
     int best = -999;
     int attacker = 0;
@@ -405,14 +428,15 @@ void KfAuto(struct KfWar previous)
     int from;
     for (from = 1; from <= KF_FACTION_COUNT; from++)
     {
-        if (!(available & (1 << (from - 1)))) continue;
+        if (presence & (1 << (from - 1))) continue;
         int to;
         for (to = 1; to <= KF_FACTION_COUNT; to++)
         {
             if (from == to) continue;
             int holdings = KfHoldings(to);
-            if (!holdings && captive.id) continue;
-            int score = 5 * holdings - 5 * KfHoldings(from) + Random(13);
+            int owned = KfHoldings(from);
+            if ((!holdings || owned >= KF_RELIC_CAP) && captive.id) continue;
+            int score = 5 * holdings - 5 * owned + Random(13);
             if (from == previous.attacker) score -= 5;
             if (to == previous.defender) score -= 3;
             if (from >= 3 && Random(3) == 0) score += 4;
@@ -424,8 +448,20 @@ void KfAuto(struct KfWar previous)
     }
     if (!attacker) return;
     int relic = KfFirstRelic(defender);
-    if (!captive.id && ((attacker >= 3 && Random(2) == 0) || Random(4) == 0)) relic = 0;
-    if (KfDeclare(attacker, defender, relic, "", FALSE, 10)) KfRaiseBanner(attacker, defender, relic);
+    if (KfHoldings(attacker) >= KF_RELIC_CAP
+        || (!captive.id && ((attacker >= 3 && Random(2) == 0) || Random(4) == 0))) relic = 0;
+    int total = 0;
+    int players = 0;
+    object pc;
+    for (pc = GetFirstPC(); GetIsObjectValid(pc); pc = GetNextPC())
+    {
+        if (!KfMember(pc)) continue;
+        total += KfLevel(pc);
+        players++;
+    }
+    int level = 10;
+    if (players) level = KfMin(20, KfMax(5, ((total / players + 2) / 5) * 5));
+    if (KfDeclare(attacker, defender, relic, "", FALSE, level)) KfRaiseBanner(attacker, defender, relic);
 }
 
 void KfScribes(struct KfCaptive captive)
@@ -450,6 +486,7 @@ void KfScribes(struct KfCaptive captive)
             if (inJail) point.z += 0.1;
             string template = "kf_scribe";
             if (side == KF_OLATH) template = "kf_dscribe";
+            if (side == KF_DRUIDS) template = "kf_gscribe";
             npc = CreateObject(OBJECT_TYPE_CREATURE, template, Location(GetArea(anchor), point, GetFacing(anchor)));
             if (!GetIsObjectValid(npc)) continue;
             SetPlotFlag(npc, TRUE);
@@ -486,20 +523,7 @@ void KfPrison(struct KfCaptive captive, int now)
 void KfPatrolScene(struct KfPatrol patrol, int now)
 {
     object cache = GetObjectByTag("kf_cache");
-    if (!patrol.faction)
-    {
-        if (now < patrol.nextPatrol) return;
-        int side = 1 + Random(KF_FACTION_COUNT);
-        if (Random(4) == 0)
-        {
-            KfExec("UPDATE patrol SET next_patrol=" + KfNum(now + 35) + " WHERE faction=0");
-            return;
-        }
-        if (KfExec("UPDATE patrol SET id=id+1,faction=" + KfNum(side) + ",deadline="
-            + KfNum(now + KF_PATROL_SECONDS) + ",looted=0 WHERE faction=0"))
-            KfMessage("Zvědové hlásí hlídku spolku " + KfName(side) + " na Cestě do Větrova.");
-        return;
-    }
+    if (!patrol.faction) return;
     if (now >= patrol.deadline)
     {
         if (!KfExec("UPDATE patrol SET faction=0,next_patrol="
@@ -524,28 +548,41 @@ void KfPatrolScene(struct KfPatrol patrol, int now)
         SetLocked(cache, FALSE);
 }
 
+void KfBonus(object pc, int relic, int side)
+{
+    string tag = "kf_relic_" + KfNum(relic);
+    int active = side && KfOwner(relic) == side;
+    int current = FALSE;
+    effect item;
+    for (item = GetFirstEffect(pc); GetIsEffectValid(item); item = GetNextEffect(pc))
+    {
+        string found = GetEffectTag(item);
+        if (found == "kf_relic") RemoveEffect(pc, item);
+        if (found != tag) continue;
+        if (active && GetEffectDurationRemaining(item) >= 7 && !current) current = TRUE;
+        else RemoveEffect(pc, item);
+    }
+    if (!active || current) return;
+    effect blessing;
+    if (relic == KF_PERLA) blessing = EffectAttackIncrease(2);
+    if (relic == KF_SAFIR) blessing = EffectSavingThrowIncrease(SAVING_THROW_ALL, 2);
+    if (relic == KF_KORPUS) blessing = EffectACIncrease(2, AC_DODGE_BONUS);
+    ApplyEffectToObject(DURATION_TYPE_TEMPORARY, TagEffect(SupernaturalEffect(blessing), tag), pc, 16.0);
+}
+
 void KfBonuses()
 {
     object pc;
     for (pc = GetFirstPC(); GetIsObjectValid(pc); pc = GetNextPC())
     {
         int side = KfMember(pc);
-        int active = side && KfHoldings(side) > 0;
-        int current;
-        effect item;
-        for (item = GetFirstEffect(pc); GetIsEffectValid(item); item = GetNextEffect(pc))
-        {
-            if (GetEffectTag(item) != "kf_relic") continue;
-            if (active && GetEffectDurationRemaining(item) >= 7 && !current) current = TRUE;
-            else RemoveEffect(pc, item);
-        }
-        if (active && !current)
-        {
-            effect blessing = TagEffect(SupernaturalEffect(EffectSavingThrowIncrease(SAVING_THROW_ALL, 1)), "kf_relic");
-            ApplyEffectToObject(DURATION_TYPE_TEMPORARY, blessing, pc, 16.0);
-        }
+        KfBonus(pc, KF_PERLA, side);
+        KfBonus(pc, KF_SAFIR, side);
+        KfBonus(pc, KF_KORPUS, side);
     }
 }
+
+#include "kf_expedition"
 
 void KfUpdate()
 {
@@ -563,8 +600,9 @@ void KfUpdate()
     if (KfScene(KF_PRISON)) KfFight(KF_PRISON, war, captive, patrol);
     if (KfScene(KF_PATROL)) KfFight(KF_PATROL, war, captive, patrol);
     KfBonuses();
+    int presence = KfPresence();
     if (war.phase) KfStartRaidClock();
-    else if (now >= war.nextRaid) KfAuto(war);
+    else if (now >= war.nextRaid) KfAuto(war, presence);
 }
 
 #include "kf_route"

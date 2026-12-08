@@ -15,8 +15,9 @@ int KfGateAt(object pc, int side, string point, float reach)
 int KfEnterCity(object leader, struct KfWar war)
 {
     int gate = KfGateAt(leader, war.defender, "gin", 8.0);
+    if (!gate) gate = KfGateAt(leader, war.defender, "gnat", 2.4);
     if (!gate || war.deadline <= KfNow()) return FALSE;
-    // Původní přístavní vstup je mezi hranou mapy a městskými vraty.
+    // V přístavu a v Hájku leží původní přechod vedle nástupní plochy.
     if (KfNear(leader, KfSite("gnat", gate), 2.4))
     {
         KfGo(leader, KfSite("gin", gate));

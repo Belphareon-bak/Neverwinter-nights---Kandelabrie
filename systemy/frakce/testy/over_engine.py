@@ -83,7 +83,7 @@ def checks(report):
     return result
 
 
-def verify_upgrade(previous, module, game, dependencies, root, evidence):
+def verify_upgrade(previous, module, game, dependencies, root, evidence, old_max=False):
     profile = prepare(previous, dependencies, root / "server")
     boot_log = root / "legacy.txt"
     with running(game, profile, previous.stem, boot_log) as process:
@@ -93,6 +93,8 @@ def verify_upgrade(previous, module, game, dependencies, root, evidence):
     now = int(time.time())
     with sqlite3.connect(database) as db:
         db.execute("UPDATE relic SET owner=2 WHERE id=1")
+        if old_max:
+            db.execute("UPDATE relic SET owner=2 WHERE id IN (3,4)")
         db.execute("UPDATE faction SET supply=13,watch=1 WHERE id=2")
         db.execute("INSERT INTO contract VALUES (1,1,15,1)")
         if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='recruit'").fetchone():
@@ -107,14 +109,14 @@ def verify_upgrade(previous, module, game, dependencies, root, evidence):
     prepare(module, dependencies, profile)
     findings = [f"Původní MOD SHA-256 {digest(previous)}", f"Nový MOD SHA-256 {digest(module)}"]
     expected = {
-        "SELECT id,owner FROM relic ORDER BY id": [(1, 2), (2, 2), (3, 3), (4, 4)],
+        "SELECT id,owner FROM relic ORDER BY id": [(1, 2), (2, 2), (3, 2 if old_max else 3), (4, 4), (5, 5)],
         "SELECT supply,watch FROM faction WHERE id=2": [(13, 1)],
         "SELECT faction,role,level,tries FROM contract": [(1, 1, 15, 1)],
         "SELECT role,level FROM deployment": [(1, 10)],
         "SELECT kind,id,slot FROM casualty WHERE kind=1": [(1, 2, 1)],
         "SELECT attacker,defender,relic,result FROM history": [(2, 1, 1, 1)],
         "SELECT id,phase,attacker,defender,relic FROM war": [(2, 2, 1, 2, 1)],
-        "SELECT version FROM schema_version": [(2,)],
+        "SELECT version FROM schema_version": [(3,)],
         "SELECT raid,stage,gate FROM raid_route": [],
         "SELECT faction,kind,role,xp,tries FROM recruit ORDER BY kind": [
             (2, 1, 4, 105000, -1), (1, 2, 4, 105000, 1),
@@ -146,12 +148,13 @@ def main():
     mode = cli.add_mutually_exclusive_group()
     mode.add_argument("--autonomy", action="store_true")
     mode.add_argument("--legacy-module", type=Path)
+    cli.add_argument("--old-max", action="store_true", help="Při převodu vyzkoušej držitele čtyř otisků.")
     cli.add_argument("--evidence", required=True, type=Path)
     args = cli.parse_args()
     root = Path(os.environ["CODEX_SCRATCH_DIR"])
     args.evidence.mkdir(exist_ok=True, parents=True)
     if args.legacy_module:
-        verify_upgrade(args.legacy_module, args.module, args.game, args.dependencies, root, args.evidence)
+        verify_upgrade(args.legacy_module, args.module, args.game, args.dependencies, root, args.evidence, args.old_max)
         return
     profile = root / "server"
     prepare(args.module, args.dependencies, profile)

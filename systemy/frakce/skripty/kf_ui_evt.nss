@@ -10,6 +10,11 @@ void KfMarch(object pc, struct KfWar war)
         SendMessageToPC(pc, "Zvol volný výpad a otisk v cizí schráně.");
         return;
     }
+    if (KfHoldings(side) >= KF_RELIC_CAP)
+    {
+        SendMessageToPC(pc, "Spolek už drží tři otisky.");
+        return;
+    }
     if (war.id && KfNow() < war.nextRaid - KF_RAID_PAUSE_SECONDS + 45)
     {
         SendMessageToPC(pc, "Obě posádky po boji sbírají síly. Výpad půjde svolat za chvíli.");
@@ -31,7 +36,11 @@ int KfTravel(object pc, string button, int token, int local)
     object destination = OBJECT_INVALID;
     string participation = "";
     int recordId = 0;
-    if (button == "home" && side != local) destination = KfSite("entry", side);
+    if (button == "home" && side != local)
+    {
+        destination = KfSite("home", side);
+        if (!GetIsObjectValid(destination)) destination = KfSite("entry", side);
+    }
     if (side == local && button == "front")
     {
         struct KfWar war = KfReadWar();

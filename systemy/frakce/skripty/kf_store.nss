@@ -1,14 +1,13 @@
-#include "kf_config"
+#include "kf_artifact"
 
-const string KF_DATABASE = "k1_war_v1";
-const int KF_SCHEMA_VERSION = 2;
+const int KF_SCHEMA_VERSION = 3;
+const int KF_RELIC_CAP = 3;
 const int KF_SIEGE = 1;
 const int KF_PRISON = 2;
 const int KF_PATROL = 3;
 const int KF_CITY_GUARD = 4;
 const int KF_MUSTER = 1;
 const int KF_BATTLE = 2;
-const int KF_OLATH = 4;
 const int KF_MARCHING = 1;
 const int KF_CITY_FIGHT = 2;
 const int KF_TO_STRONGHOLD = 3;
@@ -92,7 +91,7 @@ int KfMigrateHoldings()
         return FALSE;
     int version = KfScalar(KfQuery("SELECT version FROM schema_version WHERE id=1"));
     if (version == KF_SCHEMA_VERSION) return TRUE;
-    if (version != 0)
+    if (version != 0 && version != 2)
     {
         PrintString("KFWAR|SCHEMA|" + KfNum(version));
         return FALSE;
@@ -109,7 +108,7 @@ int KfMigrateHoldings()
     if (previous && !(KfExec("INSERT INTO faction SELECT id,supply,watch FROM old_faction")
         && KfExec("INSERT INTO relic SELECT id,owner FROM old_relic")
         && KfExec("DROP TABLE old_faction") && KfExec("DROP TABLE old_relic"))) return FALSE;
-    return KfExec("INSERT INTO schema_version VALUES (1," + KfNum(KF_SCHEMA_VERSION) + ")");
+    return KfExec("INSERT OR REPLACE INTO schema_version VALUES (1," + KfNum(KF_SCHEMA_VERSION) + ")");
 }
 
 int KfCreateTables()
@@ -121,6 +120,10 @@ int KfCreateTables()
     if (!KfExec("CREATE TABLE IF NOT EXISTS deployment(role INTEGER PRIMARY KEY, level INTEGER NOT NULL)")) return FALSE;
     if (!KfExec("CREATE TABLE IF NOT EXISTS casualty(kind INTEGER NOT NULL, id INTEGER NOT NULL, slot INTEGER NOT NULL, PRIMARY KEY(kind,id,slot))")) return FALSE;
     if (!KfExec("CREATE TABLE IF NOT EXISTS patrol(id INTEGER NOT NULL,faction INTEGER NOT NULL,deadline INTEGER NOT NULL,next_patrol INTEGER NOT NULL,looted INTEGER NOT NULL)")) return FALSE;
+    if (!KfExec("CREATE TABLE IF NOT EXISTS expedition(side INTEGER PRIMARY KEY, serial INTEGER NOT NULL DEFAULT 0, "
+        + "site INTEGER NOT NULL DEFAULT 0, phase INTEGER NOT NULL DEFAULT 0, deadline INTEGER NOT NULL DEFAULT 0, "
+        + "next_at INTEGER NOT NULL, taken INTEGER NOT NULL DEFAULT 0, level INTEGER NOT NULL DEFAULT 0, "
+        + "size INTEGER NOT NULL DEFAULT 0)")) return FALSE;
     return KfExec("CREATE TABLE IF NOT EXISTS history(id INTEGER PRIMARY KEY, attacker INTEGER NOT NULL, defender INTEGER NOT NULL, relic INTEGER NOT NULL, result INTEGER NOT NULL, ended INTEGER NOT NULL)");
 }
 
@@ -129,7 +132,8 @@ int KfSeedHoldings(int now)
     int n;
     for (n = 1; n <= KF_FACTION_COUNT; n++)
         if (!KfExec("INSERT OR IGNORE INTO faction(id,supply) VALUES (" + KfNum(n) + ","
-            + KfNum(KF_INITIAL_SUPPLY) + ")")) return FALSE;
+            + KfNum(KF_INITIAL_SUPPLY) + ")") || !KfExec("INSERT OR IGNORE INTO expedition(side,next_at) VALUES("
+                + KfNum(n) + "," + KfNum(now + 210 + 90 * (n - 1)) + ")")) return FALSE;
     for (n = 1; n <= KF_RELIC_COUNT; n++)
         if (!KfExec("INSERT OR IGNORE INTO relic VALUES (" + KfNum(n) + "," + KfNum(n) + ")")) return FALSE;
     return KfExec("INSERT INTO war SELECT 0,0,0,0,0,'',0,10,0,"
@@ -142,7 +146,19 @@ int KfInit()
 {
     int now = KfNow();
     if (now <= 0 || !KfExec("BEGIN IMMEDIATE")) return FALSE;
-    return KfCommit(KfMigrateHoldings() && KfCreateTables() && KfSeedHoldings(now) && KfInitRoster());
+    int okay = KfMigrateHoldings() && KfCreateTables() && KfSeedHoldings(now) && KfInitRoster();
+    // Při převodu staré držby dostane přednost otisk doma a rozběhnutý cíl raidu.
+    while (okay)
+    {
+        int excess = KfScalar(KfQuery("SELECT id FROM relic r WHERE (SELECT COUNT(*) FROM relic "
+            + "WHERE owner=r.owner)>" + KfNum(KF_RELIC_CAP)
+            + " ORDER BY (id=(SELECT relic FROM war WHERE phase>0)), (id=owner), id DESC LIMIT 1"));
+        if (!excess) break;
+        okay = KfExec("UPDATE relic SET owner=(SELECT f.id FROM faction f LEFT JOIN relic r "
+            + "ON r.owner=f.id GROUP BY f.id HAVING COUNT(r.id)<" + KfNum(KF_RELIC_CAP)
+            + " ORDER BY (f.id!=" + KfNum(excess) + "), COUNT(r.id), f.id LIMIT 1) WHERE id=" + KfNum(excess));
+    }
+    return KfCommit(okay);
 }
 
 struct KfWar KfReadWar()
@@ -251,7 +267,7 @@ int KfDeclare(int attacker, int defender, int relic, string leader, int hired, i
 {
     if (attacker < 1 || attacker > KF_FACTION_COUNT
         || defender < 1 || defender > KF_FACTION_COUNT || attacker == defender) return FALSE;
-    if (relic != 0 && KfOwner(relic) != defender) return FALSE;
+    if (relic != 0 && (KfOwner(relic) != defender || KfHoldings(attacker) >= KF_RELIC_CAP)) return FALSE;
     if (relic == 0 && KfReadCaptive().id != 0) return FALSE;
     sqlquery query = KfQuery("UPDATE war SET id=id+1,phase=1,attacker=@a,defender=@d,relic=@o,leader=@l,hired=@h,level=@v,deadline=@t WHERE phase=0");
     SqlBindInt(query, "@a", attacker);
@@ -332,7 +348,8 @@ int KfFinish(struct KfWar war, int result)
     if (okay && result == 1)
     {
         if (war.relic > 0)
-            okay = KfExec("UPDATE relic SET owner=" + attacker + " WHERE owner=" + defender
+            okay = KfHoldings(war.attacker) < KF_RELIC_CAP
+                && KfExec("UPDATE relic SET owner=" + attacker + " WHERE owner=" + defender
                 + " AND id=" + KfNum(war.relic)) && KfScalar(KfQuery("SELECT changes()")) == 1;
         else
             okay = KfExec("INSERT INTO captive SELECT " + id + "," + defender + "," + attacker + ","

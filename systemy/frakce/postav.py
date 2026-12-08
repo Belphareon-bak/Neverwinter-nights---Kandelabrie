@@ -4,7 +4,7 @@
 import argparse
 from copy import deepcopy
 import json
-from math import atan2, cos, degrees, radians, sin
+from math import atan2, cos, degrees, dist, radians, sin
 from pathlib import Path
 import re
 import subprocess
@@ -19,12 +19,13 @@ from aurora import (SHORT, TYPE, GameResources, Record, bite, dword, flt, gff_de
                     gff_encode, integer, loc, lst, ref, string, word)
 from sestav_k1 import digest, read_archive, write_archive
 import buildy
+import nativni
 
 CONFIG = json.loads((HERE / "svet.json").read_text())
 BASE_SHA = "c9eea0f0f8d5bbb5205c7787a9ce2aea5741d1cf7ffe8367503f374f64da1b66"
 ENCODING = "cp1250"
 REGISTER_APPEARANCE = 2972
-REGISTER, RELIQUARY, CAGE = range(1, 4)
+REGISTER, RELIQUARY, CAGE, CACHE = range(1, 5)
 EQUIPMENT = (
     {2: "nw_aarcl004", 16: "nw_wswls001", 32: "nw_ashsw001"},
     {2: "nw_aarcl001", 16: "nw_wbwsh001", 1 << 11: "nw_wamar001"},
@@ -55,9 +56,12 @@ def config_script(rules):
                       for i, row in enumerate(factions, 1) if row["pgs"])
     parts = [
         lookup("KfName", [row["name"] for row in factions]),
+        lookup("KfOath", [row.get("oath", "") for row in factions]),
         lookup("KfRelic", CONFIG["relics"]),
+        lookup("KfRelicBonus", CONFIG["relic_bonuses"]),
         lookup("KfRole", CONFIG["roles"]),
         lookup("KfStronghold", [row["stronghold"] for row in factions]),
+        lookup("KfExpeditionRegion", [row["region"] for row in CONFIG["expeditions"]]),
         lookup("KfGateHint", [" / ".join(gate["name"] for gate in row["city"]["gates"]) for row in factions]),
         lookup("KfGateLabel", [gate["name"] for row in factions for gate in row["city"]["gates"]]),
         "int KfGuild(int side) { " + guilds + " return 0; }",
@@ -87,53 +91,65 @@ def config_script(rules):
 
 
 def scripts(records, game, compiler, sources=None):
+    replacements = {}
+    recompile = {}
     if sources is None:
         sources = {p.name: p.read_text() for p in (HERE / "skripty").glob("*.nss")}
-        sources["kf_config.nss"] = config_script(buildy.Rules(GameResources(game)))
-        previous = records["pwfxp", TYPE["nss"]][1].decode(ENCODING)
-        end = "    GiveXPToCreature(oPC, nXP);"
-        if previous.count(end) != 1:
-            raise ValueError("Chybí jednoznačný bod výplaty PWFXP.")
-        sources["pwfxp.nss"] = previous.replace(end, end + '\n  SetLocalInt(oPC, "kf_xp_award", nXP);'
-                                                   '\n  ExecuteScript("kf_xp", oPC);')
-        # Kompilátor vloží novou verzi obou prostředků pod původní jméno.
-        del records["pwfxp", TYPE["nss"]], records["pwfxp", TYPE["ncs"]]
+        stock = GameResources(game)
+        sources["kf_config.nss"] = config_script(buildy.Rules(stock))
+        replacements = nativni.module_hooks(records)
+        spells = nativni.extend_hooks(records, stock)
+        replacements.update(spells)
+        recompile = nativni.craft_callers(records)
+        print(f"Prodloužení: {len(spells)} skriptů kouzel. Řemesla: {len(recompile)} hlavních skriptů.", flush=True)
+    raw_sources = {Path(name).stem: script.encode(ENCODING) for name, script in sources.items()}
+    raw_sources.update(recompile)
+    raw_sources.update(replacements)
     with TemporaryDirectory(prefix="kf-compile-") as directory:
         work = Path(directory)
         source, compiled = work / "source", work / "compiled"
         source.mkdir()
         compiled.mkdir()
-        include_pattern = re.compile(rb'^[ \t]*#include[ \t]+"([^"]+)"', re.M)
 
         def write_source(name, raw):
-            target = source / name
+            target = source / (name + ".nss")
             if target.exists():
                 return
             target.write_bytes(raw)
-            for entry in include_pattern.findall(raw):
+            for entry in nativni.INCLUDE.findall(raw):
                 include = entry.decode("ascii").lower()
                 old = records.get((include, TYPE["nss"]))
-                if old:
-                    write_source(include + ".nss", old[1])
+                if include in raw_sources:
+                    write_source(include, raw_sources[include])
+                elif old:
+                    write_source(include, old[1])
 
         mains = []
-        for name, script in sorted(sources.items()):
-            raw = script.encode(ENCODING)
+        allowed = set()
+        for name, raw in sorted(raw_sources.items()):
             write_source(name, raw)
-            put(records, Path(name).stem, "nss", raw)
-            if "void main()" in script or "int StartingConditional()" in script:
-                mains.append(source / name)
+            if name in replacements:
+                records.pop((name, TYPE["nss"]), None)
+                allowed.add((name, TYPE["nss"]))
+            if name in replacements or name not in recompile:
+                put(records, name, "nss", raw)
+            if nativni.MAIN.search(raw):
+                mains.append(source / (name + ".nss"))
         subprocess.run(
             [str(compiler), "--root", str(game), "--userdirectory", str(work),
              "--dirs", str(source), "--nwn-encoding", "windows-1250", "-j", "2",
              "-c", "-d", str(compiled), *map(str, mains)],
-            cwd=source, check=True, timeout=100,
+            cwd=source, check=True, timeout=300,
         )
         for main in mains:
             code = (compiled / (main.stem + ".ncs")).read_bytes()
             if not code.startswith(b"NCS V1.0"):
                 raise ValueError(f"Neplatný NCS pro {main.stem}")
+            if main.stem in replacements or main.stem in recompile:
+                records.pop((main.stem, TYPE["ncs"]), None)
+                allowed.add((main.stem, TYPE["ncs"]))
             put(records, main.stem, "ncs", code)
+    return allowed
 
 
 def placeable(key, title, appearance, action, side=0, inventory=False):
@@ -221,8 +237,16 @@ def populate(records):
                 add_object(area, tag, point, "Schrána otisků", faction.get("claim_appearance", 76), RELIQUARY, side)
             elif key == "cage":
                 add_object(area, tag, point, "Klec pro zajatce", 71, CAGE, side)
+            elif key in ("desk", "home"):
+                add_point(faction.get("master_area", area), tag, point)
             else:
                 add_point(area, tag, point)
+        if "door" in faction:
+            doors = [node for node in git(faction["city"]["area"]).value("Door List")
+                     if node.value("Tag") == faction["door"]]
+            if len(doors) != 1 or doors[0].value("OnFailToOpen") != "pgs_door_ofto":
+                raise ValueError(f"Vstupní dveře {faction['door']} mají jiné původní zapojení.")
+            doors[0].fields["OnFailToOpen"] = ref("kf_druid_door")
         raid_entries.add(area)
 
     gate_id = 0
@@ -271,6 +295,18 @@ def populate(records):
             add_object(patrol["area"], "kf_cache", point, "Zásoby hlídky", 8, 0, inventory=True)
         else:
             add_point(patrol["area"], f"kf_pat{key}", point)
+    if len(CONFIG["expeditions"]) != len(CONFIG["factions"]):
+        raise ValueError("Každý spolek potřebuje dvojici skrýší v okolí svého sídla.")
+    for side, route in enumerate(CONFIG["expeditions"], 1):
+        add_point(route["area"], f"kf_road{side}", route["origin"])
+        if len(route["sites"]) != 2:
+            raise ValueError(f"{route['region']} potřebuje dvě skrýše.")
+        for site, point in enumerate(route["sites"], 1):
+            if dist(point["trail"][:3], point["chest"][:3]) > 3.0:
+                raise ValueError(f"Skrýš u {route['region']} je příliš daleko od stezky.")
+            add_point(route["area"], f"kf_trail{side}_{site}", point["trail"])
+            add_object(route["area"], f"kf_find{side}_{site}", point["chest"], "Skrýš s kořistí", 8,
+                       CACHE, side * 10 + site)
     for area, entry in areas.items():
         records[area, TYPE["git"]] = area, gff_encode("GIT", entry, "latin1")
     return set(areas), raid_entries
@@ -374,15 +410,25 @@ def assemble(base, game, compiler, output):
     put(records, "kf_scribe", "utc", gff_encode("UTC", creature("kf_scribe", 0, 5, 2)))
     olath_guard = gff_decode(records["lyc_drowucitel", TYPE["utc"]][1], "latin1")
     olath_priestess = gff_decode(records["lyc_prvnidcera", TYPE["utc"]][1], "latin1")
+    druid = gff_decode(records["dr_skladnik", TYPE["utc"]][1], "latin1")
     for prefix, faction in (("ddef", defenders), ("datk", invaders)):
         for role in range(1, 4):
             appearance = olath_priestess if role == 3 else olath_guard
             for level in CONFIG["levels"]:
                 key = f"kf_{prefix}{role}_{level}"
                 put(records, key, "utc", gff_encode("UTC", drow_creature(key, role, level, faction, appearance)))
+    for prefix, allegiance in (("gdef", defenders), ("gatk", invaders)):
+        for role in range(1, 4):
+            for level in CONFIG["levels"]:
+                key = f"kf_{prefix}{role}_{level}"
+                unit = drow_creature(key, role, level, allegiance, druid)
+                unit.value("ClassList")[0].fields["Class"] = integer(3 if role == 3 else 7)
+                put(records, key, "utc", gff_encode("UTC", unit))
     put(records, "kf_dscribe", "utc", gff_encode("UTC", drow_creature("kf_dscribe", 0, 5, 2, olath_guard)))
+    put(records, "kf_gscribe", "utc", gff_encode("UTC", drow_creature("kf_gscribe", 0, 5, 2, druid)))
     for key, unit in (("kf_master", creature("kf_master", 0, 5, 2)),
-                      ("kf_dmaster", drow_creature("kf_dmaster", 0, 5, 2, olath_priestess))):
+                      ("kf_dmaster", drow_creature("kf_dmaster", 0, 5, 2, olath_priestess)),
+                      ("kf_gmaster", drow_creature("kf_gmaster", 0, 5, 2, druid))):
         unit.fields["ScriptDialogue"] = ref("kf_talk")
         put(records, key, "utc", gff_encode("UTC", unit))
     put(records, "kf_paid_dlg", "dlg", gff_encode("DLG", paid_dialogue()))
@@ -413,13 +459,13 @@ def assemble(base, game, compiler, output):
         info.fields[event] = ref(wrapper)
     info.fields["Mod_Name"] = loc("Kandelábrie I · Frakční války".encode(ENCODING))
     records["module", TYPE["ifo"]] = "module", gff_encode("IFO", info, "latin1")
-    scripts(records, game, compiler)
+    hooks = scripts(records, game, compiler)
     changed = {key for key, value in before.items() if records[key] != value}
-    if changed != {("module", TYPE["ifo"]), ("repute", TYPE["fac"]),
-                    ("pwfxp", TYPE["nss"]), ("pwfxp", TYPE["ncs"]),
-                    *((area, TYPE["git"]) for area in areas), *((area, TYPE["are"]) for area in raid_entries)}:
-        raise ValueError(f"Neočekávané změny vstupních prostředků {changed}")
-    if any(not key.startswith("kf_") for key, _ in records.keys() - before.keys()):
+    required = {("module", TYPE["ifo"]), ("repute", TYPE["fac"]),
+                *((area, TYPE["git"]) for area in areas), *((area, TYPE["are"]) for area in raid_entries)}
+    if not required <= changed <= required | hooks:
+        raise ValueError(f"Neočekávané změny vstupních prostředků {changed - (required | hooks)}")
+    if any(not key[0].startswith("kf_") and key not in hooks for key in records.keys() - before.keys()):
         raise ValueError("Nový prostředek mimo jmenný prostor kf_.")
     with NamedTemporaryFile(dir=output.parent, prefix=".kf-", delete=False) as stream:
         temporary = Path(stream.name)

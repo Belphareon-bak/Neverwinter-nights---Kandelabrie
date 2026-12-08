@@ -21,11 +21,12 @@ void CheckWalk(object unit, object goal, string name)
     vector actual = GetPosition(unit);
     vector target = GetPosition(goal);
     PrintString("KFPATH|" + name + "|" + FloatToString(actual.x, 6, 2) + "," + FloatToString(actual.y, 6, 2)
-        + "|" + FloatToString(target.x, 6, 2) + "," + FloatToString(target.y, 6, 2));
+        + "," + FloatToString(actual.z, 6, 2) + "|" + FloatToString(target.x, 6, 2) + ","
+        + FloatToString(target.y, 6, 2) + "," + FloatToString(target.z, 6, 2));
     DestroyObject(unit);
 }
 
-void Walk(object home, object goal, string name)
+void Walk(object home, object goal, string name, float seconds = 12.0)
 {
     object unit = CreateObject(OBJECT_TYPE_CREATURE, "kf_scribe", GetLocation(home));
     if (!GetIsObjectValid(unit) || !GetIsObjectValid(goal))
@@ -34,8 +35,8 @@ void Walk(object home, object goal, string name)
         return;
     }
     SetAILevel(unit, AI_LEVEL_NORMAL);
-    AssignCommand(unit, ActionForceMoveToLocation(GetLocation(goal), TRUE, 12.0));
-    DelayCommand(14.0, CheckWalk(unit, goal, name));
+    AssignCommand(unit, ActionForceMoveToLocation(GetLocation(goal), TRUE, seconds));
+    DelayCommand(seconds + 2.0, CheckWalk(unit, goal, name));
 }
 
 void WalkBoth(object a, object b, string name, float at)
@@ -74,7 +75,8 @@ void CheckScene()
 void ContractAndIdentity()
 {
     struct KfWar war = KfReadWar();
-    Check("initial-holdings", KfOwner(1) == 1 && KfOwner(2) == 2 && KfOwner(3) == 3 && KfOwner(4) == KF_OLATH);
+    Check("initial-holdings", KfOwner(1) == 1 && KfOwner(2) == 2 && KfOwner(3) == 3
+        && KfOwner(4) == KF_OLATH && KfOwner(5) == KF_DRUIDS);
     Check("olath-temple", GetTag(GetArea(KfSite("entry", KF_OLATH))) == "ol_artefakt"
         && KfNear(KfSite("entry", KF_OLATH), KfSite("desk", KF_OLATH), 4.0));
     Check("olath-local-guild", KfName(KF_OLATH) == "Rod Olath" && KfGuild(KF_OLATH) == 3
@@ -204,7 +206,7 @@ void CheckBuilds()
         if (GetLocalInt(guildmaster, "kf_guildmaster") == side && KfNear(guildmaster,KfSite("desk",side),1.0))
             masters++;
     }
-    Check("four-local-guildmasters", masters == 4);
+    Check("five-local-guildmasters", masters == KF_FACTION_COUNT);
     Check("oprah-no-guild-objects", !GetIsObjectValid(GetObjectByTag("kf_intro"))
         && !GetIsObjectValid(GetObjectByTag("kf_return")));
 }
@@ -250,12 +252,67 @@ void CheckMarch()
         && !KfScalar(KfQuery("SELECT COUNT(*) FROM raid_route")) && !KfScene(KF_SIEGE));
 }
 
+void CheckExpeditions()
+{
+    int now = KfNow();
+    int n;
+    for (n = 1; n <= KF_FACTION_COUNT; n++)
+    {
+        int side = n;
+        string prefix = "expedition-" + KfNum(side) + "-";
+        string where = " WHERE side=" + KfNum(side);
+        KfExec("UPDATE expedition SET next_at=" + KfNum(now) + where);
+        struct KfExpedition trip = KfReadExpedition(side);
+        Check(prefix + "logged-in-member-suppresses", !KfStartExpedition(trip, now, 1 << (side - 1)));
+        Check(prefix + "starts-empty", KfStartExpedition(trip, now, 0) && !KfStartExpedition(trip, now, 0));
+        trip = KfReadExpedition(side);
+        Check(prefix + "local-site-and-24h", trip.phase == KF_OUTBOUND && trip.site >= 1 && trip.site <= 2
+            && trip.nextAt == now + 86400 && trip.deadline == now + KF_EXPEDITION_OUTBOUND
+            && GetArea(KfFind(side, trip.site)) == GetArea(KfSite("road", side))
+            && GetLocalInt(KfFind(side, trip.site), "kf_full"));
+        int supply = KfSupplies(side);
+        KfExpeditionScene(trip, trip.deadline);
+        trip = KfReadExpedition(side);
+        Check(prefix + "returns-with-loot-unobserved", trip.phase == KF_RETURNING && trip.taken == KF_TAKEN_NPC
+            && KfSupplies(side) == KfMin(KF_MAX_SUPPLY, supply + KF_PATROL_SUPPLY)
+            && !GetLocalInt(KfFind(side, trip.site), "kf_full") && !KfClaimFind(trip));
+        KfExpeditionScene(trip, trip.deadline);
+        trip = KfReadExpedition(side);
+        Check(prefix + "ends-no-repeat", !trip.phase && trip.taken == KF_TAKEN_NPC
+            && !KfStartExpedition(trip, now + 86399, 0));
+        Check(prefix + "next-day", KfStartExpedition(trip, now + 86400, 0));
+        trip = KfReadExpedition(side);
+        Check(prefix + "player-can-claim-once", KfClaimFind(trip) && !KfClaimFind(trip));
+        KfExpeditionScene(KfReadExpedition(side), trip.deadline);
+        trip = KfReadExpedition(side);
+        Check(prefix + "no-npc-pay-after-player", trip.phase == KF_RETURNING && trip.taken == KF_TAKEN_PC
+            && KfSupplies(side) == KfMin(KF_MAX_SUPPLY, supply + KF_PATROL_SUPPLY));
+    }
+}
+
+void CheckNewFactions()
+{
+    object master = GetLocalObject(GetModule(), "kf_master_5");
+    Check("druid-guild-and-hall", KfGuildSide(4, "Druidové") == KF_DRUIDS
+        && GetResRef(GetArea(master)) == "druid_dilny" && GetLocalInt(master, "kf_guildmaster") == KF_DRUIDS
+        && GetResRef(GetArea(KfSite("claim", KF_DRUIDS))) == "druid_rest001");
+    object door = GetObjectByTag("Territory_Door_4");
+    Check("druid-native-door", GetResRef(GetArea(door)) == "druid_hajek"
+        && GetResRef(GetArea(GetTransitionTarget(door))) == "druid_rest001");
+    Check("five-artifact-names-and-cap", KF_RELIC_COUNT == 5 && KF_RELIC_CAP == 3 && KfRelic(5) != "");
+    KfExec("UPDATE relic SET owner=1 WHERE id IN (2,3)");
+    Check("cap-blocks-fourth-artifact", KfHoldings(1) == 3 && !KfDeclare(1, 4, 4, "", FALSE, 10));
+    KfExec("UPDATE relic SET owner=id WHERE id IN (2,3)");
+    CheckExpeditions();
+}
+
 void Run()
 {
     int completed = KfScalar(KfQuery("SELECT COUNT(*) FROM history"));
     if (completed)
     {
-        Check("restart-relic", KfOwner(2) == 1 && KfOwner(1) == 1 && KfOwner(3) == 3 && KfOwner(4) == KF_OLATH);
+        Check("restart-relic", KfOwner(2) == 1 && KfOwner(1) == 1 && KfOwner(3) == 3
+            && KfOwner(4) == KF_OLATH && KfOwner(5) == KF_DRUIDS);
         Check("restart-contract", Grade(1) == 15 && Tries(1) == 0);
         Check("restart-capture-and-history", !KfReadCaptive().id && completed == 5);
         struct KfWar resumed = KfReadWar();
@@ -267,6 +324,7 @@ void Run()
             && KfScalar(KfQuery("SELECT tries FROM contract WHERE faction=2 AND role=3")) == 1);
         KfSettle(resumed, -2);
         CheckMarch();
+        CheckNewFactions();
         PrintString("KFTEST|RESTART_DONE");
         return;
     }
@@ -281,6 +339,16 @@ void Run()
     }
     WalkBoth(GetObjectByTag("kf_patentry"), GetObjectByTag("kf_patattack"), "patrol-path", 0.1);
     WalkBoth(KfSite("entry", KF_OLATH), KfSite("attack", KF_OLATH), "olath-entry-path", 0.1);
+    WalkBoth(KfSite("entry", KF_DRUIDS), KfSite("claim", KF_DRUIDS), "druid-entry-to-relic", 0.1);
+    object groveEntry = KfSite("gin", KF_GATE_COUNT);
+    object groveHall = GetObjectByTag("hajek_ubytovna_vychod");
+    DelayCommand(4.0, Walk(groveEntry, groveHall, "grove-from-gate-to-hall", 28.0));
+    DelayCommand(38.0, Walk(groveHall, groveEntry, "grove-from-gate-to-hall-return", 28.0));
+    int site;
+    for (side = 1; side <= KF_FACTION_COUNT; side++)
+        for (site = 1; site <= 2; site++)
+            WalkBoth(KfSite("road", side), KfTrail(side, site),
+                "treasure-path-" + KfNum(side) + "-" + KfNum(site), 32.4 + (site - 1) * 32.0);
     int gate;
     for (gate = 1; gate <= KF_GATE_COUNT; gate++)
     {

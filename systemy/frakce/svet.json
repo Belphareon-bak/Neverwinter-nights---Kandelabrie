@@ -3,6 +3,7 @@
     {
       "name": "Strážci Kandaháru",
       "pgs": 2,
+      "oath": "Strážci nepřijímají mistry nemrtvých (Pale Master).",
       "area": "doustrkam2",
       "stronghold": "Síň slávy v Kandaháru",
       "city": {
@@ -88,6 +89,7 @@
     {
       "name": "Rod Olath",
       "pgs": 3,
+      "oath": "Rod Olath nepřijímá paladiny.",
       "area": "lyc_chramlloth",
       "stronghold": "spodní síň chrámu Lloth",
       "city": {
@@ -115,6 +117,38 @@
         "prison": [10.6, 10.9, 0.0, 0],
         "scribe": [9.6, 15.4, 0.0, 270]
       }
+    },
+    {
+      "name": "Druidové",
+      "pgs": 4,
+      "oath": "Přísahu Hájku mohou složit druidové a hraničáři.",
+      "area": "druid_rest001",
+      "master_area": "druid_dilny",
+      "stronghold": "Druidský Hájek – Hlavní stan",
+      "city": {
+        "area": "druid_hajek",
+        "guard": "dr_skladnik",
+        "name": "Strážce Hájku",
+        "gates": [
+          {"name": "vstup z jeskyně do Hájku", "from": "druid_jeskyne",
+           "outside": [85.0, 5.5, 1.5, 0], "waypoint": "vychod_jeskyne_hajek",
+           "arrival": [12.0, 69.1, 0.0, 270],
+           "guards": [[8.5, 72.0, 0.0, 90], [10.0, 70.0, 0.0, 90]]}
+        ]
+      },
+      "door": "Territory_Door_4",
+      "places": {
+        "desk": [10.3,  6.4, 0.0, 0],
+        "home": [13.1,  6.5, 0.0, 180],
+        "entry": [4.1, 10.0, 0.0, 0],
+        "attack": [6.3, 7.3, 0.0, 0],
+        "defend": [10.8, 11.3, 0.0, 180],
+        "claim": [12.2, 9.3, 0.0, 180],
+        "goal": [12.5, 10.2, 0.0, 0],
+        "cage": [14.9, 5.3, 0.0, 90],
+        "prison": [15.0, 7.6, 0.0, 180],
+        "scribe": [12.6, 14.4, 0.0, 180]
+      }
     }
   ],
   "patrol": {
@@ -126,7 +160,27 @@
       "loot": [24.0, 91.5, 0.0, 180]
     }
   },
-  "relics": ["Otisk Perly nebeské moci", "Otisk Safíru nebeské moci", "Otisk Opálu nebeské moci", "Otisk Topazu nebeské moci"],
+  "expeditions": [
+    {"area": "area002", "region": "Starý Kandahár", "origin": [88.8, 54.8, 0.0, 180],
+     "sites": [{"trail": [75.0, 51.8, 0.0, 90], "chest": [73.9, 51.6, 0.0, 90]},
+               {"trail": [77.2, 59.9, 0.0, 180], "chest": [75.7, 61.6, 0.0, 180]}]},
+    {"area": "cesvetrov", "region": "Cesta do Větrova", "origin": [228.0, 116.0, 0.0, 180],
+     "sites": [{"trail": [213.0, 117.0, 0.0, 0], "chest": [212.0, 117.5, 0.0, 0]},
+               {"trail": [218.0, 107.0, 0.0, 90], "chest": [218.1, 105.5, 0.0, 90]}]},
+    {"area": "area028", "region": "Temný les", "origin": [148.0, 181.0, 0.0, 180],
+     "sites": [{"trail": [134.0, 181.5, 0.0, 0], "chest": [132.8, 181.5, 0.0, 0]},
+               {"trail": [143.0, 167.0, 0.0, 90], "chest": [143.7, 166.0, 0.0, 90]}]},
+    {"area": "lyc_yueatpredmes", "region": "Předměstí Yue'athindrynu", "origin": [74.9, 8.0, 1.0, 90],
+     "sites": [{"trail": [70.0, 25.0, 1.0, 270], "chest": [71.1, 25.5, 1.0, 270]},
+               {"trail": [64.3, 32.5, 1.0, 270], "chest": [63.1, 34.0, 1.0, 270]}]},
+    {"area": "druid_hustles", "region": "Starý Hvozd – Hustý les", "origin": [58.0, 42.0, 0.0, 180],
+     "sites": [{"trail": [55.0, 38.3, 0.0, 90], "chest": [55.7, 39.2, 0.0, 90]},
+               {"trail": [62.8, 35.2, 0.0, 0], "chest": [63.2, 34.0, 0.0, 0]}]}
+  ],
+  "relics": ["Otisk Perly nebeské moci", "Otisk Safíru nebeské moci", "Otisk Opálu nebeské moci",
+             "Otisk Topazu nebeské moci", "Otisk Korpusu nebeské moci"],
+  "relic_bonuses": ["+2 k útoku", "+2 ke všem záchranám", "Prodloužená kouzla",
+                     "+50 % bodů ATS", "+2 k úhybné obraně"],
   "roles": ["Štítonoš", "Střelec", "Ranhojič"],
   "levels": [5, 10, 15, 20, 25, 30],
   "balance": {
@@ -147,6 +201,9 @@
     "raid_pause_seconds": 100,
     "first_patrol_seconds": 185,
     "patrol_seconds": 300,
-    "patrol_pause_seconds": 160
+    "patrol_pause_seconds": 160,
+    "expedition_interval": 86400,
+    "expedition_outbound": 240,
+    "expedition_inbound": 180
   }
 }

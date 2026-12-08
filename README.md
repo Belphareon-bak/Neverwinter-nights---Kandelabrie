@@ -14,7 +14,7 @@ Na opuštěné horské observatoři zůstalo světlo, které i po letech volá o
 
 ## Frakční války
 
-Strážci Kandaháru, Žoldáci, Odpadlíci a Rod Olath bojují o čtyři otisky Nebeské koruny. Systém využívá původní Kroniku spolků a přidává výpravy od gildmistra přes městskou posádku až ke schráně, najímatelné oddíly, autonomní výpady a záchranu zajatců. [Dokumentace, katalog otisků a původní Koruna](systemy/frakce/README.md)
+Strážci Kandaháru, Žoldáci, Odpadlíci, Rod Olath a Druidové bojují o pět různých otisků Nebeské koruny. Frakční války využívají původní Kroniku spolků, přísahy při přijetí, výpravy od gildmistra přes městskou posádku až ke schráně, najímatelné oddíly a denní výpravy NPC za kořistí. [Pravidla a katalog otisků](systemy/frakce/README.md) · [Přístupy k sídlům](systemy/frakce/trasy.md)
 
 ## Erebor · Mithrilové doly
 
