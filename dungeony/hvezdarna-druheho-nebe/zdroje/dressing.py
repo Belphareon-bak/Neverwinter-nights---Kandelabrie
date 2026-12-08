@@ -160,7 +160,6 @@ def camp(s):
     s.put("hvd_sconce",39.7,24.94,lift=2.13)
     s.lamp(39.7,24.51,2.48,"amber")
     s.signpost(21.93,32.75,"amber")
-    s.put(87,28.75,34.72,direction=185,name="Směrovník na Výstupovou římsu")
     s.put("hvd_snowbank",12.55,27.5,direction=24)
     s.put("hvd_talus",16.8,11.36,direction=15,name="Závětří pod hranou skály")
     s.put("hvd_crag",46.1,21.7,base=-.92,direction=70)

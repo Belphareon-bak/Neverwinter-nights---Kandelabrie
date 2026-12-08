@@ -8,7 +8,7 @@ void main()
     HVD_ClearTokens(player);
     HVD_RepairJournal(player);
     HVD_UpdateUpperWind(player, GetArea(player));
-    SendMessageToPC(player, "Hvězdárna druhého nebe. Nocleh má rozpis výpravy, zásoby a ohniště k odpočinku.");
+    SendMessageToPC(player, "Hvězdárna druhého nebe. U noclehu najdeš rozpis výpravy a ohniště k odpočinku.");
     if (GetHitDice(player) < 34)
         SendMessageToPC(player, "Obsah je určen pro úrovně 34–40. V nabídce postav je připraven Radan Hvězdář (38).");
 }

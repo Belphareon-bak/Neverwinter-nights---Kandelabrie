@@ -18,9 +18,9 @@ void main()
         return;
     }
 
-    int xp = 125;
-    if (GetLocalInt(OBJECT_SELF, "hvd_elite")) xp = 275;
-    else if (HVD_WindyArea(area)) xp = 185;
+    int xp = 45;
+    if (GetLocalInt(OBJECT_SELF, "hvd_elite")) xp = 95;
+    else if (HVD_WindyArea(area)) xp = 65;
     object player = GetFirstPC();
     while (GetIsObjectValid(player))
     {

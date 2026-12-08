@@ -4,6 +4,8 @@ void main()
 {
     object player = GetEnteringObject();
     if (!HVD_IsPlayer(player)) return;
+    HVD_ClearTokens(player);
+    HVD_PlaceBooks(OBJECT_SELF);
     HVD_UpdateUpperWind(player, OBJECT_SELF);
     string area = GetTag(OBJECT_SELF);
     int visit = GetLocalInt(OBJECT_SELF, "hvd_visit");

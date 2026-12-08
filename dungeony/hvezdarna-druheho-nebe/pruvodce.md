@@ -20,6 +20,8 @@ Průvodce popisuje funkci zařízení a průběh střetů. [Přehled dungeonu](R
 
 **Brána tří paprsků.** Vlož tři pečetě do sloupů, čtvrtou do závory. Každý sloup musí mít jiný znak. Los pro výpravu určí sestavu a rozepíše tři vodítka do zápisů v táboře, na schodech a u písaře. Když se paprsky spojí, zjeví se brána. U písaře lze znovu vyzvednout ztracené pečetě, které výprava už získala. [Logika losu a pečetí](skripty/hvd_core.nss)
 
+**Zápisy.** Po sebrání zápisu se na jeho místě objeví nový stejnopis pro dalšího hráče. V inventáři můžeš mít po jednom výtisku každého zápisu. Tři vodítka k bráně odpovídají aktuálnímu losu výpravy.
+
 **Ithren a Poslední lucerna.** Ithren nabízí odchod, čestnou zkoušku nebo ostrý boj. V čestné zkoušce skloní čepel při 23 % životů a nabídne klíč k opravě. Při ostrém boji od poloviny životů povolává Valkýry po dvojicích, celkem šest. Nabitá lucerna jednou za kolo sesílá Sluneční paprsek (*Sunbeam*). Páka u lucerny nebo přenosné zrcadlo v patici pod schodištěm odkloní paprsek. Přenosné zrcadlo je v pouzdře ve Zkušebně. [Chování Ithrena a lucerny](skripty/hvd_final.nss)
 
 ### Odbočky a odměny
@@ -40,6 +42,8 @@ Průvodce popisuje funkci zařízení a průběh střetů. [Přehled dungeonu](R
 | Ithren a Jízda Valkýr | Solar varuje před zásahem do výseče. Valkýry zasáhnou při ostrém boji. |
 
 **Stanoviště.** Elitní verze větrných protivníků číhají v horním okruhu. Vstup do pásu stanoviště spouští skupinu o 2–4 protivnících podle družiny v oblasti. Běžná stanoviště se obnovují po 450 sekundách souvisle prázdné oblasti. Jedineční strážci vydaných pečetí se obnoví s novou výpravou. [Šablony protivníků](zdroje/content.py) · [Bojové skripty](skripty/hvd_combat.nss) · [Pravidla výskytu](skripty/hvd_core.nss)
+
+**Zkušenosti.** V samostatné hře dává běžný protivník 45 XP, běžný protivník na Schodech nebo Visutých ochozech 65 XP a elitní protivník 95 XP. V Kandelábrii I vypočítává odměnu její systém zkušeností. [Přidělování zkušeností](skripty/hvd_cre_dead.nss)
 
 **Horský přístup z Kandelábrie.** V Rozsedlině žijí mraziví obři, obři Mrakové a prastaří vzdušní elementálové. Velikost jejich skupin určuje nativní encounter podle úrovně a složení družiny, do limitu 3–5 nepřátel podle stanoviště. Na jižní odbočce hlídají obři staré kotviště. Bílý drak má vlastní stanoviště výš ve svahu a přichází sám. U ohniště před kamenným stanovištěm v Táboře se odpočívá a peče maso podle pravidel Kandelábrie. [Mapa horského přístupu](podklady/README.md#přístup-z-kandelábrie-i)
 

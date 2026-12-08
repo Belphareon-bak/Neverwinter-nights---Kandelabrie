@@ -31,7 +31,7 @@ CAMP_CENTER = (95.65, 79.8)
 CAMP_SHELTER = "kxh_hlidka"
 CAMP_POSTS = (-4.65, .25, 4.65)
 CAMP_WALLS = ((0., 2.92, 10.36, .58), (-4.89, 1.36, .56, 3.02), (4.89, 1.83, .56, 2.14))
-CAMP_REMOVALS = {"hvd_utp013", "hvd_utp014", "hvd_utp022", "hvd_utp023"}
+CAMP_REMOVALS = {"hvd_utp013", "hvd_utp014", "hvd_utp022", "hvd_utp023", "hvd_utp026"}
 
 # Extra spawn points sit in the same fighting pocket as the original ones.
 PACKS = {
@@ -129,7 +129,7 @@ def finish_camp(resources, appearance, floor):
 
     placed, comments = (record.value("Placeable List") for record in (git, gic))
     for index in reversed(range(len(placed))):
-        if placed[index].value("TemplateResRef") in CAMP_REMOVALS:
+        if placed[index].value("TemplateResRef") in CAMP_REMOVALS or placed[index].value("Tag") == "hvd_supply":
             placed.pop(index)
             comments.pop(index)
     scene = Area("hvd_camp", "", "tpms1", 14, 11, [], "")

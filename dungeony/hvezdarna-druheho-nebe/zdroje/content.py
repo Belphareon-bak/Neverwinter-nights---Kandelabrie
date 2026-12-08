@@ -197,6 +197,21 @@ WHIRLWINDS = {
     "hvd_vir": (45, 30),
 }
 
+# UTC bonuses above the saves from race, class and Constitution.
+FORTITUDE_BONUS = {
+    "hvd_strhavac": 18,
+    "hvd_vrhac": 17,
+    "hvd_spradac": 18,
+    "hvd_elit_strh": 21,
+    "hvd_elit_vrhac": 20,
+    "hvd_elit_sprad": 20,
+    "hvd_vir": 24,
+    "hvd_kopi": 16,
+    "hvd_svetlonos": 15,
+    "hvd_ithren": 17,
+    "hvd_valkyra": 14,
+}
+
 CREATURE_FOLDER_ID = 180
 
 
@@ -249,7 +264,8 @@ def creatures():
             Str=bite(strength), Dex=bite(dexterity), Con=bite(16), Int=bite(13), Wis=bite(14), Cha=bite(14),
             WalkRate=integer(0), NaturalAC=bite(armor),
             HitPoints=(SHORT, hp - level * 3), CurrentHitPoints=(SHORT, hp), MaxHitPoints=(SHORT, hp),
-            refbonus=(SHORT, 4 + save_bonus), willbonus=(SHORT, 5 + save_bonus), fortbonus=(SHORT, 4 + save_bonus),
+            refbonus=(SHORT, 4 + save_bonus), willbonus=(SHORT, 5 + save_bonus),
+            fortbonus=(SHORT, FORTITUDE_BONUS[key]),
             GoodEvil=bite(100 if role >= 5 else 50), LawfulChaotic=bite(100 if role >= 5 else 50),
             ChallengeRating=flt(cr), CRAdjust=integer(0), PerceptionRange=bite(11),
             SkillList=lst([Record(0, Rank=bite(0)) for _ in range(28)]),

@@ -32,13 +32,6 @@ void HVD_ClearStock(string tag, int locked = FALSE)
 void HVD_FillStores(int run)
 {
     if (run != HVD_Run()) return;
-    object supply = GetObjectByTag("hvd_supply");
-    HVD_Stock(supply, "hvd_sword");
-    HVD_Stock(supply, "hvd_armor");
-    HVD_Stock(supply, "hvd_shield");
-    HVD_Stock(supply, "hvd_heal", 5);
-
-
     object desk = GetObjectByTag("kxh_study_desk");
     if (!GetIsObjectValid(GetItemPossessedBy(desk, "hvd_workkey"))) HVD_Stock(desk, "hvd_workkey");
     HVD_Stock(GetObjectByTag("hvd_mirror_case"), "hvd_mirror");
@@ -65,7 +58,6 @@ void HVD_FillStores(int run)
 
 void HVD_ResetStores()
 {
-    HVD_ClearStock("hvd_supply");
     HVD_ClearStock("hvd_mirror_case");
     HVD_ClearStock("hvd_work_cache");
     HVD_ClearStock("hvd_guard_cache");

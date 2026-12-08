@@ -18,7 +18,7 @@ Při uzavírání cesty praskl objektiv a odraz Poslední lucerny začal opakova
 
 | Úsek | Oblasti a jejich úloha |
 | --- | --- |
-| Nástup | **Horský tábor** se zásobami a rozpisem hlídky. **Výstupová římsa** vede k veřejnému vstupu do Dílen. |
+| Nástup | **Horský tábor** s ohništěm a rozpisem hlídky. **Výstupová římsa** vede k veřejnému vstupu do Dílen. |
 | Dolní okruh · 35–37 | **Dílny a servisní lávka** se Zkušebnou, brusírnou a pečetí Kotvy. Dvě spojky navazují na **Chodby clon**, které kdysi rozváděly světlo přes ohlašovnu, Starou filtrovnu a Archiv. |
 | Předěl | **Kopule druhého nebe** s refraktorem. Seřízení obou clon zpřístupní Schody do nebe. |
 | Horní okruh · 38–40 | **Schody do nebe** nesou bouřné podesty a pečeť Křídla. Na **Visutých ochozech** stojí svatyně Kopí a Lucerny. Ze západu i východu se dá vstoupit do **Předbraní Horních sfér**. Na **Posledním stupni** čeká Ithren. |

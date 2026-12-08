@@ -99,8 +99,6 @@ def camp(art):
               tiles={(2, row): (116, 0) for row in (1,2,3)})
     a.point("hvd_start",27,16,82,"Tábor · počátek výpravy")
     a.find("hvd_book_camp",17.57,24.32,height=.88,clue=1)
-    a.stash(7,"Výpravní bedna",37.67,24.14,"hvd_supply",
-            text="Společná výstroj a zásoby pro výpravu z horského noclehu.")
     fire = (20.9, 15.36)
     a.prop(58, "Ohniště v závětří", *fire, action="rest", tag="hvd_campfire")
     a.sound("hvd_sfx_fire", "Praskání táborového ohně", "al_cv_firecamp1", *fire,

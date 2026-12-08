@@ -442,30 +442,46 @@ string HVD_SealKey(int sign)
     return "hvd_seal" + IntToString(sign);
 }
 
-void HVD_PlaceBooks()
+void HVD_EnsureBook(object spot)
 {
+    object module = HVD_Module();
+    int run = HVD_Run();
+    string resource = GetLocalString(spot, "find");
+    string tag = GetLocalString(spot, "find_in");
+    object container = tag == "" ? OBJECT_INVALID : GetObjectByTag(tag);
+    object previous = GetLocalObject(module, resource);
+    if (GetIsObjectValid(previous))
+    {
+        if (GetLocalInt(previous, "hvd_run") != run) DestroyObject(previous);
+        else
+        {
+            object holder = GetItemPossessor(previous);
+            if (GetIsObjectValid(container) ? holder == container :
+                !GetIsObjectValid(holder) && GetArea(previous) == GetArea(spot)) return;
+        }
+    }
+
+    object book = GetIsObjectValid(container) ? CreateItemOnObject(resource, container)
+        : CreateObject(OBJECT_TYPE_ITEM, resource, GetLocation(spot));
+    if (!GetIsObjectValid(book)) return;
+    SetLocalObject(module, resource, book);
+    SetLocalInt(book, "hvd_run", run);
+    int clue = GetLocalInt(spot, "clue");
+    if (clue)
+    {
+        SetLocalInt(book, "hvd_clue", clue);
+        SetDescription(book, KXH_BookClue(GetDescription(book), clue));
+    }
+}
+
+void HVD_PlaceBooks(object area = OBJECT_INVALID)
+{
+    if (!HVD_Run()) return;
     int index = 0;
     object spot = GetObjectByTag("hvd_find", index);
     while (GetIsObjectValid(spot))
     {
-        string resource = GetLocalString(spot, "find");
-        object previous = GetLocalObject(HVD_Module(), resource);
-        if (GetIsObjectValid(previous)) DestroyObject(previous);
-        string tag = GetLocalString(spot, "find_in");
-        object container = tag == "" ? OBJECT_INVALID : GetObjectByTag(tag);
-        object book = GetIsObjectValid(container) ? CreateItemOnObject(resource, container)
-            : CreateObject(OBJECT_TYPE_ITEM, resource, GetLocation(spot));
-        if (GetIsObjectValid(book))
-        {
-            SetLocalObject(HVD_Module(), resource, book);
-            SetLocalInt(book, "hvd_run", HVD_Run());
-            int clue = GetLocalInt(spot, "clue");
-            if (clue)
-            {
-                SetLocalInt(book, "hvd_clue", clue);
-                SetDescription(book, KXH_BookClue(GetDescription(book), clue));
-            }
-        }
+        if (area == OBJECT_INVALID || GetArea(spot) == area) HVD_EnsureBook(spot);
         spot = GetObjectByTag("hvd_find", ++index);
     }
 }
