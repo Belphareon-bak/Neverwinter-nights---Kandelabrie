@@ -206,10 +206,10 @@ FORTITUDE_BONUS = {
     "hvd_elit_vrhac": 20,
     "hvd_elit_sprad": 20,
     "hvd_vir": 24,
-    "hvd_kopi": 16,
-    "hvd_svetlonos": 15,
-    "hvd_ithren": 17,
-    "hvd_valkyra": 14,
+    "hvd_kopi": 29,
+    "hvd_svetlonos": 27,
+    "hvd_ithren": 37,
+    "hvd_valkyra": 29,
 }
 
 CREATURE_FOLDER_ID = 180
