@@ -2,7 +2,9 @@
 
 ## Návrh nové obrany a tras
 
-Návrh vychází z půdorysů frakčního prototypu. Rozmístění, volby tras a příklady obrany jsou v samostatném HTML atlasu. Soupis původních hlídek se souřadnicemi, obchůzkami a bojovými údaji je v auditu. Na GitHubu lze obě HTML stáhnout přes volbu **Raw** a otevřít v prohlížeči. [Aktuální atlas tras a obrany](podklady/obrana-sidel-a-encountery.html) · [Audit původních hlídek se staršími variantami tras](podklady/rovnocenne-vypady.html)
+Návrh vychází z půdorysů frakčního prototypu. Rozmístění, volby tras a příklady obrany jsou v interaktivním atlasu. Soupis původních hlídek se souřadnicemi, obchůzkami a bojovými údaji je v auditu. Obě stránky se otevřou přímo v prohlížeči. [Aktuální atlas tras a obrany](https://belphareon-bak.github.io/Neverwinter-nights---Kandelabrie/) · [Audit původních hlídek se staršími variantami tras](https://belphareon-bak.github.io/Neverwinter-nights---Kandelabrie/rovnocenne-vypady.html)
+
+GitHub Pages čte z větve `gh-pages`, kde je kopie `podklady/obrana-sidel-a-encountery.html` pod názvem `index.html` a kopie `podklady/rovnocenne-vypady.html` pod původním názvem.
 
 Současný stav hratelného prototypu je popsaný v části [Trasy v současném modulu](#trasy-v-současném-modulu).
 

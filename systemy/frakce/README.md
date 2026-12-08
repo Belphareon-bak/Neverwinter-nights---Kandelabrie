@@ -2,6 +2,8 @@
 
 Pět spolků soupeří o otisky dílů Nebeské koruny. Každý má v Kandelábrii vlastní sídlo, gildmistra a schránu. Hráči vstupují do spolků přes Kroniku PGS, cvičí najaté oddíly a vedou výpady. Spolky bez přihlášených členů podnikají vlastní nájezdy i výpravy za kořistí.
 
+[Otevřít interaktivní atlas tras a obrany](https://belphareon-bak.github.io/Neverwinter-nights---Kandelabrie/) · [Otevřít audit původních hlídek](https://belphareon-bak.github.io/Neverwinter-nights---Kandelabrie/rovnocenne-vypady.html)
+
 [Spolky a zápis](#spolky-a-zápis) · [Otisky a jejich účinek](#otisky-nebeské-koruny) · [Výprava a obrana](#výprava-a-obrana) · [Nábor a výcvik](#nábor-a-výcvik) · [NPC výpady a další události](#npc-výpady-a-další-události) · [Původní Koruna](#původní-nebeská-koruna) · [Stavba](#stavba)
 
 ## Spolky a zápis
