@@ -59,6 +59,8 @@ Při obraně s přihlášenou postavou v cílovém sídle drží polovina najat�
 
 Půdorysy v balíčku jsou v `podklady/napojeni-a-pudorysy.html`. Ukazují sedm nástupů, jejich varianty, původní přechody, pozice raidových hlídek a rozmístění obránců u schrány. [Porovnání přístupů](trasy.md) · [Souřadnice bran a stanovišť](svet.json)
 
+Další návrh rozpracovává pevnou obranu, přístavní trasy Kandaháru, severojižní chodbu G–H ve Větrově a přesun původních strážců artefaktu do DM místnosti. [Návrh nové obrany a tras](trasy.md#návrh-nové-obrany-a-tras)
+
 ## Nábor a výcvik
 
 Důstojník nebo velitel u gildmistra zvolí **Najmout obrannou stráž** nebo **Najmout žoldnéře**, vybere povolání a nástupní úroveň a platí zlatem postavy. Posílené stráže a žoldáci čekají na vlastních stanovištích v sídle a mají vlastní jména s pořadovým číslem. Žoldáci se zapojují do útoku. Posílené stráže brání domácí schránu.
