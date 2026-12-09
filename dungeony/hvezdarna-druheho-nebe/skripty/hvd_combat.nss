@@ -276,9 +276,16 @@ void HVD_VirBurst(object source)
     HVD_AreaMessage(area, "Bouřný vír se rozevřel. Jeho jádro je odkryté.");
 }
 
+const int HVD_VIR_STORM_USES = 3;
+
 void HVD_VirStorm(object source)
 {
     if (!GetIsObjectValid(source) || GetIsDead(source)) return;
+    int cast = GetLocalInt(source, "hvd_storm_cast");
+    if (cast >= HVD_VIR_STORM_USES) return;
+    SetLocalInt(source, "hvd_storm_cast", cast + 1);
+    SetLocalInt(source, "hvd_storm_recover", TRUE);
+    DelayCommand(18.0, DeleteLocalInt(source, "hvd_storm_recover"));
     AssignCommand(source, ActionCastSpellAtLocation(SPELL_STORM_OF_VENGEANCE, GetLocation(source),
                                                    METAMAGIC_ANY, TRUE, PROJECTILE_PATH_TYPE_DEFAULT, TRUE));
 }
@@ -625,9 +632,9 @@ void HVD_MobThink(object mob)
         DelayCommand(windup, HVD_Whirlwind(mob));
         return;
     }
-    if (role == 4 && distance < 17.0 && !GetLocalInt(mob, "hvd_storm_cast"))
+    if (role == 4 && distance < 17.0 && GetLocalInt(mob, "hvd_storm_cast") < HVD_VIR_STORM_USES &&
+        !GetLocalInt(mob, "hvd_storm_recover"))
     {
-        SetLocalInt(mob, "hvd_storm_cast", TRUE);
         AssignCommand(mob, ClearAllActions());
         HVD_Cooldown(mob, 5.0, 1.7);
         HVD_AreaMessage(area, "Bouřný vír svolává bouři nad podestou.");

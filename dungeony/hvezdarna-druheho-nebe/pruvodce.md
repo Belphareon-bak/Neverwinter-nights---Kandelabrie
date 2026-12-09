@@ -50,7 +50,7 @@ Iounský kámen je přenosný a lze jej použít od 15. úrovně. Každá postav
 | Strhávač | Rychle zkracuje vzdálenost a útočí plošným vírem (*Whirlwind*). |
 | Vrhač | Útočí elektřinou zdálky a drápy zblízka. |
 | Spřádač | Chrání spojence a používá *Spell Mantle*. |
-| Bouřný vír | Chrání Křídlo, má silnější vír a používá *Storm of Vengeance*. |
+| Bouřný vír | Chrání Křídlo. Při zrození kolem něj krátce rotuje spirála. V boji může seslat *Storm of Vengeance* třikrát s odstupem alespoň 18 sekund. |
 | Kopiník | Stráží Pečeť kopí astrálním kopím +5. Po výseči naváže útokem a střídá Improved Disarm a Improved Knockdown. Disciplínu má +63 v doporučené a +68 ve velmi těžké obtížnosti. Jeho zbroj vrací nepříteli desetinu přijatého zranění jako magický odraz. |
 | Světlonoš | Kouzelník 40. úrovně stráží Pečeť lucerny. Sesílá Velkou zkázu a Pekelnou kouli, poté Sluneční výboj. Varování dává čas ustoupit za sloup nebo z vyznačeného kruhu. |
 | Ithren a Jízda Valkýr | Solar varuje před zásahem do výseče. Valkýry zasáhnou při ostrém boji. |

@@ -367,7 +367,6 @@ def steps(s):
     s.put('hvd_openbook',16.05,36.6,lift=.90,base=10)
 
     # Bouřná podesta. Kryt i vybavení hlídky stojí při balustrádách.
-    s.put('hvd_eddy',33,54.65,base=15.02)
     s.lamp(33,54.65,3.95,'blue',15)
     s.bay(13.3,55.6,'amber',90,15)
     s.bay(WING_POST[0],57.58,'blue',base=15)

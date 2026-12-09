@@ -187,6 +187,7 @@ def build(game_path, compiler, directory, scripts, *, test_guide=False, xp_modul
         ("hvd_mirror_set","Zrcadlo zasazené v patici"),
         ("hvd_bookpanel","Zadní police archivu"),
         ("hvd_stonepanel","Kamenný kryt"),
+        ("hvd_eddy", NAMES["hvd_eddy"]),
     ) + tuple((key, label) for key, (label, _) in
               (gate_visuals | WORKSHOP_VISUALS | sills | LINK_VISUALS | REPAIR_VISUALS).items())
     for key, label in visual_labels:

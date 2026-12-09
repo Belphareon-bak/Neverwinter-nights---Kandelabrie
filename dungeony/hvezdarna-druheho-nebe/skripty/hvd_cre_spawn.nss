@@ -1,5 +1,28 @@
 #include "hvd_combat"
 
+void HVD_EddyFrame(object eddy, int frame)
+{
+    if (!GetIsObjectValid(eddy)) return;
+    float envelope = 1.0;
+    if (frame < 12) envelope = IntToFloat(frame) / 12.0;
+    else if (frame > 20) envelope = IntToFloat(30 - frame) / 10.0;
+    envelope *= envelope * (3.0 - 2.0 * envelope);
+    SetObjectVisualTransform(eddy, OBJECT_VISUAL_TRANSFORM_SCALE, 0.07 + 0.93 * envelope);
+    // The placeable model's vertical axis maps to the transform's X rotation.
+    SetObjectVisualTransform(eddy, OBJECT_VISUAL_TRANSFORM_ROTATE_X, 12.0 * IntToFloat(frame));
+}
+
+void HVD_SpawnEddy(object source)
+{
+    object eddy = CreateObject(OBJECT_TYPE_PLACEABLE, "hvd_eddy", GetLocation(source));
+    if (!GetIsObjectValid(eddy)) return;
+    HVD_EddyFrame(eddy, 0);
+    int frame;
+    for (frame = 1; frame <= 30; ++frame)
+        AssignCommand(eddy, DelayCommand(0.1 * IntToFloat(frame), HVD_EddyFrame(eddy, frame)));
+    DestroyObject(eddy, 3.1);
+}
+
 void main()
 {
     int role = GetLocalInt(OBJECT_SELF, "role");
@@ -25,6 +48,7 @@ void main()
         SetObjectVisualTransform(OBJECT_SELF, OBJECT_VISUAL_TRANSFORM_SCALE, 1.09);
         return;
     }
+    if (role == 4) HVD_SpawnEddy(OBJECT_SELF);
     if (role >= 1 && role <= 4)
     {
         ApplyEffectToObject(DURATION_TYPE_PERMANENT, TagEffect(ExtraordinaryEffect(EffectHaste()), "hvd_haste"),
