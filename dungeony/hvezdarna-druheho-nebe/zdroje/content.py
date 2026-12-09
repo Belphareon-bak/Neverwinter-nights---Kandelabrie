@@ -177,16 +177,16 @@ def items(*, test_guide=False, cloak_model=15):
 
 
 CREATURES = (
-    ("hvd_strhavac", "Strhávač", "Zhuštěný vzduch se stáčí do prudkého víru.", 1, 52, 34, 37, 860, 35, 30, 18),
+    ("hvd_strhavac", "Strhávač", "Zhuštěný vzduch se stáčí do prudkého víru.", 1, 52, 34, 37, 560, 28, 30, 18),
     ("hvd_vrhac", "Vrhač vírů", "Vítr drží pohromadě prázdnou zbroj staré hlídky. Z rukavic srší jiskry.",
-     2, 100, 34, 36, 820, 33, 22, 20),
-    ("hvd_spradac", "Spřádač proudů", "Proud se natahuje po nejbližším spojenci.", 3, 64, 35, 37, 410, 33, 20, 19),
+     2, 100, 34, 36, 500, 23, 22, 20),
+    ("hvd_spradac", "Spřádač proudů", "Proud se natahuje po nejbližším spojenci.", 3, 64, 35, 37, 450, 22, 20, 19),
     ("hvd_elit_strh", "Elitní Strhávač", "Nad podestou roste zhuštěný větrný vír.",
-     1, 53, 38, 40, 1020, 40, 34, 22),
+     1, 53, 38, 40, 760, 30, 34, 22),
     ("hvd_elit_vrhac", "Elitní Vrhač vírů", "Zbroj důstojníka staré hlídky nese větrný vír. Ocelové rukavice dopadají zprudka.",
-     2, 100, 37, 39, 950, 38, 26, 22),
+     2, 100, 37, 39, 700, 24, 26, 22),
     ("hvd_elit_sprad", "Elitní Spřádač proudů", "Spřádá ochranné proudy nebeské hlídky.",
-     3, 64, 38, 40, 560, 39, 22, 21),
+     3, 64, 38, 40, 550, 23, 22, 21),
     ("hvd_vir", "Bouřný vír", "Jádro drží tvar díky proudění mezi dvěma oblohami.",
      4, 53, 40, 42, 1000, 41, 30, 22),
     ("hvd_kopi", "Kopiník z předbraní", "Odraz hlídky zapírá kopí o dlažbu.", 5, 6, 40, 42, 850, 38, 24, 18),
@@ -206,12 +206,12 @@ WHIRLWINDS = {
 
 # Additional attack and weapon damage applied on spawn, before ally auras.
 COMBAT_BONUS = {
-    "hvd_strhavac": (12, 6),
-    "hvd_vrhac": (14, 6),
-    "hvd_spradac": (9, 6),
-    "hvd_elit_strh": (11, 7),
-    "hvd_elit_vrhac": (13, 7),
-    "hvd_elit_sprad": (8, 7),
+    "hvd_strhavac": (8, 6),
+    "hvd_vrhac": (16, 6),
+    "hvd_spradac": (17, 6),
+    "hvd_elit_strh": (8, 7),
+    "hvd_elit_vrhac": (14, 7),
+    "hvd_elit_sprad": (17, 7),
     "hvd_vir": (5, 8),
     "hvd_kopi": (5, 6),
     "hvd_svetlonos": (0, 0),

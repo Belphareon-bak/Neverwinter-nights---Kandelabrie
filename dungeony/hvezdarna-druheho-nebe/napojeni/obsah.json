@@ -1,7 +1,7 @@
 {
   "kandelabrie_sha256": "c9eea0f0f8d5bbb5205c7787a9ce2aea5741d1cf7ffe8367503f374f64da1b66",
-  "resources_sha256": "4fd293b7e6f74bca71a875b06c16822d48f0192b15918f7c76ab7a4a53179a76",
-  "module_sha256": "e886d9d9171700e0ef19fe57b1bf06ef99d1c39811f97b13a03ec31fecaab793",
+  "resources_sha256": "cc4139ec44360ad766ee4bafe3035649d016195592590fd8d553c524020c8849",
+  "module_sha256": "2374f7b5dbe4916ecd54b1348f0a2d04867ba5643d5e7e0193a92440c38679d6",
   "tlk": "kand_002.tlk",
   "haky_kandelabrie": [
     "kand_patch_1_71.hak",

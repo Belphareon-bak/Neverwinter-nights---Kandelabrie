@@ -59,7 +59,7 @@ Iounský kámen je přenosný a lze jej použít od 15. úrovně. Každá postav
 
 **Obtížnost.** Pult u nástupu v Horském táboře nabízí doporučenou obtížnost pro úrovně 35–40 a velmi těžkou pro sehranou družinu. Odchod z tábora uzamkne volbu pro celou výpravu. Nová výprava začíná s doporučenou obtížností. Velmi těžká přidává protivníkům 40 % maximálních životů a 4 AC, posiluje útoky a Světlonoš v ní opakuje epická kouzla.
 
-Větrní protivníci včetně Bouřného víru mají 30% skrytí proti útokům zblízka i na dálku. [Skript vytvoření protivníka](skripty/hvd_cre_spawn.nss)
+Větrní protivníci včetně Bouřného víru mají 30% skrytí proti útokům zblízka i na dálku. [Naměřené HP, AC, AB a záchranné hody v obou obtížnostech](https://belphareon-bak.github.io/Neverwinter-nights---Kandelabrie/dungeony/hvezdarna-druheho-nebe/podklady/xp-matice.html#protivnici) [Skript vytvoření protivníka](skripty/hvd_cre_spawn.nss)
 
 Běžné a elitní větrné hlídky mají Výdrž +42, Bouřný vír má +43. Proti Devastačnímu kritickému zásahu s TO 49 selže po potvrzeném kritickém zásahu 30 % hodů na Výdrž u hlídek a 25 % u Bouřného víru. [Šablony protivníků](zdroje/content.py)
 
