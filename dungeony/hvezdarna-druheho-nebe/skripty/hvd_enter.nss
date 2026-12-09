@@ -8,6 +8,8 @@ void main()
     HVD_PlaceBooks(OBJECT_SELF);
     HVD_UpdateUpperWind(player, OBJECT_SELF);
     string area = GetTag(OBJECT_SELF);
+    if (area == "hvd_camp") HVD_PlaceDifficultyBoard();
+    else HVD_LockDifficulty();
     int visit = GetLocalInt(OBJECT_SELF, "hvd_visit");
     SetLocalInt(OBJECT_SELF, "hvd_visit", visit + 1);
     if (area == "hvd_top") HVD_EnsureGuardian();

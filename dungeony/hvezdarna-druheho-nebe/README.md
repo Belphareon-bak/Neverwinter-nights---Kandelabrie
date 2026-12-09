@@ -30,7 +30,7 @@ Půdorys ukazuje prahy, jejich protější strany a místa nálezu devíti zápi
 
 ## Jak se dungeon hraje
 
-1. Z tábora vystoupej ke vstupu do Dílen. V Chodbách clon sleduj rysky, které varují před výbojem, a za větvemi hledej servisní páky.
+1. U pultu v Horském táboře můžeš zvolit doporučenou nebo velmi těžkou obtížnost. Pak vystoupej ke vstupu do Dílen. V Chodbách clon sleduj rysky, které varují před výbojem, a za větvemi hledej servisní páky.
 2. Ze Zkušebny přenes pozorování do Kopule. Na Schodech a Ochozech sesbírej čtyři pečetě a přečti zápisy k Bráně tří paprsků.
 3. U Ithrena můžeš ustoupit, podstoupit čestnou zkoušku a pomoci s opravou světla nebo vyvolat ostrý boj. Devět zápisů lze využít i při luštění sejfu správkyně.
 

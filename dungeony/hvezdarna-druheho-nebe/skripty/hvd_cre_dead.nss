@@ -1,4 +1,5 @@
 #include "hvd_final"
+#include "hvd_xp"
 
 void main()
 {
@@ -12,20 +13,5 @@ void main()
         SetLocalInt(HVD_Module(), "hvd_ready" + IntToString(seal), TRUE);
         HVD_AreaMessage(area, "Strážce padl. Nyní lze vyzvednout pečeť " + HVD_Sign(seal) + ".");
     }
-    if (ResManGetAliasFor("pwfxp", RESTYPE_NCS) != "")
-    {
-        ExecuteScript("pwfxp", OBJECT_SELF);
-        return;
-    }
-
-    int xp = 45;
-    if (GetLocalInt(OBJECT_SELF, "hvd_elite")) xp = 95;
-    else if (HVD_WindyArea(area)) xp = 65;
-    object player = GetFirstPC();
-    while (GetIsObjectValid(player))
-    {
-        if (HVD_PlayerIn(player, area) && GetDistanceBetween(player, OBJECT_SELF) < 36.0)
-            GiveXPToCreature(player, xp);
-        player = GetNextPC();
-    }
+    HVD_AwardXP(OBJECT_SELF, GetLastKiller());
 }

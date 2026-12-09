@@ -107,7 +107,9 @@ void HVD_ThrowBolt(object source, object target)
     ApplyEffectToObject(DURATION_TYPE_TEMPORARY, bolt, target, 1.0);
     ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectVisualEffect(VFX_IMP_LIGHTNING_S), target);
     int elite = GetLocalInt(source, "elite");
-    HVD_Strike(target, source, d10(5), DAMAGE_TYPE_ELECTRICAL, elite ? 34 : 29);
+    int hard = GetLocalInt(source, "hvd_hard");
+    HVD_Strike(target, source, d10((elite ? 8 : 6) + 2 * hard), DAMAGE_TYPE_ELECTRICAL,
+                (elite ? 38 : 33) + 3 * hard);
 }
 
 void HVD_HitLine(object source, vector start, vector end, float width, int amount, int damageType)
@@ -121,7 +123,7 @@ void HVD_HitLine(object source, vector start, vector end, float width, int amoun
         vector position = GetPosition(player);
         if (HVD_PlayerIn(player, area) && HVD_LineDistance(position, start, end) < width &&
             !HVD_Covered(area, start, position))
-            HVD_Strike(player, source, amount, damageType, 30);
+            HVD_Strike(player, source, amount, damageType, 35 + 4 * GetLocalInt(source, "hvd_hard"));
         player = GetNextPC();
     }
 }
@@ -132,6 +134,16 @@ void HVD_Whirlwind(object source)
     int dc = GetLocalInt(source, "whirlwind_dc");
     int dice = GetLocalInt(source, "whirlwind_dice");
     if (!dc || !dice) return;
+    int role = GetLocalInt(source, "role");
+    int hard = GetLocalInt(source, "hvd_hard");
+    float fall = 6.0;
+    if (hard && (role == 4 || GetLocalInt(source, "elite"))) fall = 9.0;
+    if (!hard && role == 1)
+    {
+        fall = GetLocalInt(source, "elite") ? 4.0 : 3.0;
+        effect exposed = ExtraordinaryEffect(EffectACDecrease(5));
+        ApplyEffectToObject(DURATION_TYPE_TEMPORARY, exposed, source, 6.0);
+    }
 
     ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectVisualEffect(VFX_IMP_PULSE_WIND), source);
     location center = GetLocation(source);
@@ -142,7 +154,7 @@ void HVD_Whirlwind(object source)
         if (!GetIsDead(target) && !GetIsDM(target) && GetIsEnemy(target, source) &&
             !ReflexSave(target, dc, SAVING_THROW_TYPE_NONE, source))
         {
-            ApplyEffectToObject(DURATION_TYPE_TEMPORARY, EffectKnockdown(), target, RoundsToSeconds(2));
+            ApplyEffectToObject(DURATION_TYPE_TEMPORARY, EffectKnockdown(), target, fall);
             DelayCommand(0.01, ApplyEffectToObject(DURATION_TYPE_INSTANT, damage, target));
         }
         target = GetNextObjectInShape(SHAPE_SPHERE, RADIUS_SIZE_LARGE, center, TRUE, OBJECT_TYPE_CREATURE);
@@ -174,11 +186,12 @@ void HVD_RemoveWindWard(object ally)
 void HVD_FrostAura(object source)
 {
     location center = GetLocation(source);
+    int dice = 5 + GetLocalInt(source, "elite") + 2 * GetLocalInt(source, "hvd_hard");
     object target = GetFirstObjectInShape(SHAPE_SPHERE, 4.0, center, TRUE, OBJECT_TYPE_CREATURE);
     while (GetIsObjectValid(target))
     {
         if (!GetIsDead(target) && !GetIsDM(target) && GetIsEnemy(target, source))
-            ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectDamage(d6(4), DAMAGE_TYPE_COLD), target);
+            ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectDamage(d6(dice), DAMAGE_TYPE_COLD), target);
         target = GetNextObjectInShape(SHAPE_SPHERE, 4.0, center, TRUE, OBJECT_TYPE_CREATURE);
     }
 }
@@ -258,8 +271,8 @@ void HVD_VirBurst(object source)
     if (!GetIsObjectValid(source) || GetIsDead(source)) return;
     object area = GetArea(source);
     HVD_Whirlwind(source);
-    effect exposed = EffectLinkEffects(EffectACDecrease(5), EffectVisualEffect(VFX_DUR_AURA_CYAN));
-    ApplyEffectToObject(DURATION_TYPE_TEMPORARY, ExtraordinaryEffect(exposed), source, 5.0);
+    effect exposed = EffectLinkEffects(EffectACDecrease(7), EffectVisualEffect(VFX_DUR_AURA_CYAN));
+    ApplyEffectToObject(DURATION_TYPE_TEMPORARY, ExtraordinaryEffect(exposed), source, 6.0);
     HVD_AreaMessage(area, "Bouřný vír se rozevřel. Jeho jádro je odkryté.");
 }
 
@@ -491,7 +504,8 @@ void HVD_LightCast(object source, object target, int spell, location aim)
 void HVD_LightThink(object source, object target)
 {
     if (GetLocalInt(source, "hvd_cast")) return;
-    int step = GetLocalInt(source, "hvd_light_casts");
+    int casts = GetLocalInt(source, "hvd_light_casts");
+    int step = GetLocalInt(source, "hvd_hard") ? casts % 4 : casts;
     int spell = SPELL_SUNBURST;
     string warning = "Světlonoš soustřeďuje sluneční záblesk. Ustup za sloup!";
     if (step == 0)
@@ -504,7 +518,7 @@ void HVD_LightThink(object source, object target)
         spell = SPELL_EPIC_HELLBALL;
         warning = "Světlonoš sesílá Pekelnou kouli. Ustup z vyznačeného kruhu!";
     }
-    SetLocalInt(source, "hvd_light_casts", step + 1);
+    SetLocalInt(source, "hvd_light_casts", casts + 1);
     object area = GetArea(source);
     location aim = GetLocation(target);
     AssignCommand(source, ClearAllActions());
@@ -570,11 +584,13 @@ void HVD_MobThink(object mob)
     if (role == 3 && HVD_SpinnerCast(mob, distance)) return;
     if (role == 1 && distance < RADIUS_SIZE_LARGE && !GetLocalInt(area, "hvd_push"))
     {
+        float windup = GetLocalInt(mob, "hvd_hard") ? 2.1 : 3.0;
         AssignCommand(mob, ClearAllActions());
-        HVD_Cooldown(mob, 10.0, 1.1);
+        HVD_Cooldown(mob, 10.0, windup + 0.1);
         HVD_ReservePush(area, 13.0);
         HVD_MarkRing(area, start, RADIUS_SIZE_LARGE, VFX_IMP_SONIC);
-        DelayCommand(1.0, HVD_Whirlwind(mob));
+        HVD_AreaMessage(area, GetName(mob) + " stahuje vzduch do víru. Ustup z kruhu!");
+        DelayCommand(windup, HVD_Whirlwind(mob));
         return;
     }
     if (role == 4 && distance < 17.0 && !GetLocalInt(mob, "hvd_storm_cast"))
@@ -604,7 +620,8 @@ void HVD_MobThink(object mob)
         vector end = start + 10.0 * VectorNormalize(aimed - start);
         HVD_MarkLine(area, start, end, VFX_IMP_SONIC);
         HVD_AreaMessage(area, "Kopiník zapřel kopí. Ustup z vyznačené výseče!");
-        DelayCommand(3.4, HVD_HitLine(mob, start, end, 1.8, 40, DAMAGE_TYPE_PIERCING));
+        int damage = GetLocalInt(mob, "hvd_hard") ? 76 : 54;
+        DelayCommand(3.4, HVD_HitLine(mob, start, end, 1.8, damage, DAMAGE_TYPE_PIERCING));
         return;
     }
     HVD_NormalAttack(mob, target);

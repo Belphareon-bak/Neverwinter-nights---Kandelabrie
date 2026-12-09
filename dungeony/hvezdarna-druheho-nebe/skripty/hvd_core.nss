@@ -22,6 +22,33 @@ int HVD_Run()
     return GetLocalInt(HVD_Module(), "hvd_run");
 }
 
+int HVD_HardMode()
+{
+    return GetLocalInt(HVD_Module(), "hvd_hard_mode");
+}
+
+string HVD_DifficultyName()
+{
+    return HVD_HardMode() ? "Velmi těžká" : "Doporučená";
+}
+
+void HVD_LockDifficulty()
+{
+    SetLocalInt(HVD_Module(), "hvd_difficulty_lock", TRUE);
+}
+
+void HVD_PlaceDifficultyBoard()
+{
+    if (GetIsObjectValid(GetObjectByTag("hvd_dif_board"))) return;
+    object start = GetWaypointByTag("hvd_start");
+    if (!GetIsObjectValid(start)) return;
+    object area = GetArea(start);
+    vector point = GetPosition(start) + Vector(-2.2, 1.8, 0.0);
+    float z = GetGroundHeight(Location(area, point, 0.0));
+    if (z > -5.9) point.z = z;
+    CreateObject(OBJECT_TYPE_PLACEABLE, "hvd_dif_board", Location(area, point, 0.0));
+}
+
 int HVD_IsPlayer(object player)
 {
     return GetIsPC(player) && !GetIsDM(player) && !GetIsDead(player);
@@ -716,9 +743,11 @@ void HVD_DestroyMobs(object area, string group = "")
 object HVD_MobAt(string resource, object spot, int seal = 0, int elite = 0, string group = "", int leash = 30)
 {
     if (!GetIsObjectValid(spot)) return OBJECT_INVALID;
-    object mob = CreateObject(OBJECT_TYPE_CREATURE, resource, GetLocation(spot));
+    string blueprint = HVD_HardMode() ? "hvh_" + GetStringRight(resource, GetStringLength(resource) - 4) : resource;
+    object mob = CreateObject(OBJECT_TYPE_CREATURE, blueprint, GetLocation(spot));
     if (GetIsObjectValid(mob))
     {
+        HVD_LockDifficulty();
         SetLocalInt(mob, "hvd_managed", TRUE);
         SetLocalInt(mob, "hvd_seal", seal);
         SetLocalInt(mob, "hvd_elite", elite);
@@ -920,6 +949,9 @@ void HVD_NewRun()
     SetCampaignInt("hvezdarna_nebe", "last_optics_pair", optics);
     SetCampaignInt("hvezdarna_nebe", "last_run", run);
     SetLocalInt(module, "hvd_run", run);
+    DeleteLocalInt(module, "hvd_hard_mode");
+    DeleteLocalInt(module, "hvd_difficulty_lock");
+    HVD_PlaceDifficultyBoard();
     SetLocalInt(module, "hvd_order", order);
     SetLocalInt(module, "hvd_lens_order", HVD_LensOrder());
     SetLocalInt(module, "hvd_optics_pair", optics);

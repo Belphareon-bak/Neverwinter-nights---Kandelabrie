@@ -3,6 +3,19 @@
 void main()
 {
     int role = GetLocalInt(OBJECT_SELF, "role");
+    int attack = GetLocalInt(OBJECT_SELF, "combat_ab");
+    if (attack)
+        ApplyEffectToObject(DURATION_TYPE_PERMANENT, ExtraordinaryEffect(EffectAttackIncrease(attack)), OBJECT_SELF);
+    int damage = GetLocalInt(OBJECT_SELF, "combat_damage");
+    if (role == 1 || role == 2) damage += GetAbilityModifier(ABILITY_STRENGTH, OBJECT_SELF);
+    if (damage > 20) damage = 20;
+    if (damage > 0)
+    {
+        int bonus = damage < 6 ? damage : DAMAGE_BONUS_6 + damage - 6;
+        effect impact = EffectDamageIncrease(bonus, DAMAGE_TYPE_BASE_WEAPON);
+        ApplyEffectToObject(DURATION_TYPE_PERMANENT, ExtraordinaryEffect(impact), OBJECT_SELF);
+    }
+
     if (role == 7)
     {
         SetImmortal(OBJECT_SELF, TRUE);
@@ -18,17 +31,6 @@ void main()
     if (role >= 1 && role <= 3)
         ApplyEffectToObject(DURATION_TYPE_PERMANENT,
             TagEffect(ExtraordinaryEffect(EffectSeeInvisible()), "hvd_see_invisible"), OBJECT_SELF);
-    if (role == 1 || role == 2)
-    {
-        int strength = GetAbilityModifier(ABILITY_STRENGTH, OBJECT_SELF);
-        if (strength > 0)
-        {
-            int bonus = strength < 6 ? strength : DAMAGE_BONUS_6 + strength - 6;
-            if (bonus > DAMAGE_BONUS_20) bonus = DAMAGE_BONUS_20;
-            effect damage = EffectDamageIncrease(bonus, DAMAGE_TYPE_BASE_WEAPON);
-            ApplyEffectToObject(DURATION_TYPE_PERMANENT, ExtraordinaryEffect(damage), OBJECT_SELF);
-        }
-    }
     if (GetLocalInt(OBJECT_SELF, "elite") && role != 1)
         SetObjectVisualTransform(OBJECT_SELF, OBJECT_VISUAL_TRANSFORM_SCALE, 1.15);
     if (role == 2)

@@ -65,9 +65,8 @@ def metadata(zones, test_guide):
         Mod_Name=loc("Hvězdárna druhého nebe"),
         Mod_Tag=string("HVEZDARNA"), Mod_Hak=string(""),
         Mod_HakList=lst([Record(8, Mod_Hak=string(HAK_NAME))]), Mod_CustomTlk=string(""),
-        Mod_Description=loc("Horská výprava pro úrovně 34–40. Větrní elementálové, Schody do nebe, "
-                            "proměnlivá soustava čtyř pečetí a poslední služba solara Ithrena. "
-                            "Pro samostatnou zkoušku se hodí Radan Hvězdář (38)."),
+        Mod_Description=loc("Horská výprava pro úrovně 35–40. V táboře lze zvolit doporučenou nebo velmi těžkou "
+                            "obtížnost. Větrní elementálové, Schody do nebe, čtyři pečetě a poslední služba solara Ithrena."),
         Mod_IsSaveGame=bite(0), Mod_Entry_Area=ref(zones[0].key),
         Mod_Entry_X=start.fields["XPosition"], Mod_Entry_Y=start.fields["YPosition"],
         Mod_Entry_Z=start.fields["ZPosition"], Mod_Entry_Dir_X=start.fields["XOrientation"],
@@ -193,6 +192,9 @@ def build(game_path, compiler, directory, scripts, *, test_guide=False, xp_modul
     for key, label in visual_labels:
         appearance = appearances["hvd_refractor" if key == "hvd_tube" else key]
         resources[f"{key}.utp"] = gff_encode("UTP",visual_blueprint(key,label,appearance),TEXT_ENCODING)
+    board = visual_blueprint("hvd_dif_board", "Pult obtížnosti výpravy", appearances["hvd_dial"])
+    board.fields.update(Useable=bite(1), OnUsed=ref("hvd_diff_open"))
+    resources["hvd_dif_board.utp"] = gff_encode("UTP", board, TEXT_ENCODING)
     built = read_resources(resources)
     study_tiles = edit(built, pracovna.STUDY, "are").value("Tile_List")
     study_art, study_looks = pracovna.assets(study_tiles, art["placeables.2da"])

@@ -248,14 +248,16 @@ void HVD_BossLane(object boss, int lane, int state)
     vector origin = GetPosition(boss);
     float middle = 20.0 + IntToFloat(lane - 1) * 15.0;
     HVD_MarkLine(area, Vector(middle, 31.5, 10.0), Vector(middle, 51.5, 10.0), VFX_IMP_PULSE_HOLY);
+    int hard = GetLocalInt(boss, "hvd_hard");
+    int damage = state == HVD_GUARD_COMBAT ? 92 + 30 * hard : 42 + 15 * hard;
+    int dc = (state == HVD_GUARD_COMBAT ? 40 : 32) + 3 * hard;
     object player = GetFirstPC();
     while (GetIsObjectValid(player))
     {
         vector position = GetPosition(player);
         if (HVD_PlayerIn(player, area) && HVD_Lane(position) == lane && position.y >= 30.0 &&
             position.y < 55.0 && !HVD_Covered(area, origin, position))
-            HVD_Strike(player, boss, state == HVD_GUARD_COMBAT ? 72 : 31,
-                       DAMAGE_TYPE_DIVINE, state == HVD_GUARD_COMBAT ? 38 : 29);
+            HVD_Strike(player, boss, damage, DAMAGE_TYPE_DIVINE, dc);
         player = GetNextPC();
     }
 }

@@ -172,31 +172,46 @@ def items(*, test_guide=False, cloak_model=15):
 
 
 CREATURES = (
-    ("hvd_strhavac", "Strhávač", "Zhuštěný vzduch se stáčí do prudkého víru.", 1, 52, 34, 37, 340, 24, 30, 18),
+    ("hvd_strhavac", "Strhávač", "Zhuštěný vzduch se stáčí do prudkého víru.", 1, 52, 34, 37, 490, 35, 30, 18),
     ("hvd_vrhac", "Vrhač vírů", "Vítr drží pohromadě prázdnou zbroj staré hlídky. Z rukavic srší jiskry.",
-     2, 100, 34, 36, 230, 19, 22, 20),
-    ("hvd_spradac", "Spřádač proudů", "Proud se natahuje po nejbližším spojenci.", 3, 64, 35, 37, 270, 21, 20, 19),
+     2, 100, 34, 36, 355, 33, 22, 20),
+    ("hvd_spradac", "Spřádač proudů", "Proud se natahuje po nejbližším spojenci.", 3, 64, 35, 37, 410, 33, 20, 19),
     ("hvd_elit_strh", "Elitní Strhávač", "Nad podestou roste zhuštěný větrný vír.",
-     1, 53, 38, 40, 460, 26, 34, 22),
+     1, 53, 38, 40, 645, 40, 34, 22),
     ("hvd_elit_vrhac", "Elitní Vrhač vírů", "Zbroj důstojníka staré hlídky nese větrný vír. Ocelové rukavice dopadají zprudka.",
-     2, 100, 37, 39, 310, 22, 26, 22),
+     2, 100, 37, 39, 470, 38, 26, 22),
     ("hvd_elit_sprad", "Elitní Spřádač proudů", "Spřádá ochranné proudy nebeské hlídky.",
-     3, 64, 38, 40, 350, 25, 22, 21),
+     3, 64, 38, 40, 560, 39, 22, 21),
     ("hvd_vir", "Bouřný vír", "Jádro drží tvar díky proudění mezi dvěma oblohami.",
-     4, 53, 40, 42, 730, 26, 30, 22),
-    ("hvd_kopi", "Kopiník z předbraní", "Odraz hlídky zapírá kopí o dlažbu.", 5, 6, 40, 42, 640, 27, 24, 18),
+     4, 53, 40, 42, 1000, 41, 30, 22),
+    ("hvd_kopi", "Kopiník z předbraní", "Odraz hlídky zapírá kopí o dlažbu.", 5, 6, 40, 42, 850, 38, 24, 18),
     ("hvd_svetlonos", "Světlonoš z předbraní", "Kouzelník nebeské hlídky soustřeďuje epická kouzla do lucerny.",
-     6, 6, 40, 43, 560, 25, 21, 22),
+     6, 6, 40, 43, 760, 39, 21, 22),
     ("hvd_ithren", "Ithren, strážce posledního stupně", "Solar čeká na poslední návrat.",
-     7, 6, 40, 46, 1050, 26, 30, 22),
+     7, 6, 40, 46, 1450, 41, 30, 22),
     ("hvd_valkyra", "Valkýra nebeské jízdy", "Okřídlená elitní strážkyně odpovídá na rozkaz solara.",
-     8, 6, 39, 41, 280, 23, 32, 26),
+     8, 6, 39, 41, 380, 37, 32, 26),
 )
 
 WHIRLWINDS = {
-    "hvd_strhavac": (25, 12),
-    "hvd_elit_strh": (30, 15),
-    "hvd_vir": (45, 30),
+    "hvd_strhavac": (30, 17),
+    "hvd_elit_strh": (36, 23),
+    "hvd_vir": (45, 34),
+}
+
+# Additional attack and weapon damage applied on spawn, before ally auras.
+COMBAT_BONUS = {
+    "hvd_strhavac": (6, 4),
+    "hvd_vrhac": (8, 4),
+    "hvd_spradac": (9, 6),
+    "hvd_elit_strh": (6, 5),
+    "hvd_elit_vrhac": (8, 5),
+    "hvd_elit_sprad": (8, 7),
+    "hvd_vir": (5, 8),
+    "hvd_kopi": (5, 6),
+    "hvd_svetlonos": (0, 0),
+    "hvd_ithren": (5, 8),
+    "hvd_valkyra": (6, 5),
 }
 
 # UTC bonuses above the saves from race, class and Constitution.
@@ -245,7 +260,9 @@ def creatures():
         feats = (2, 3, 4, 32, 45) if humanoid else (46,) if role == 2 else ()
         if role == 5:
             feats += (46,)
-        traits = {"role": role, "elite": int(key.startswith("hvd_elit_"))}
+        attack, damage = COMBAT_BONUS[key]
+        traits = {"role": role, "elite": int(key.startswith("hvd_elit_")), "combat_ab": attack,
+                  "combat_damage": damage}
         if key in WHIRLWINDS:
             traits["whirlwind_dc"], traits["whirlwind_dice"] = WHIRLWINDS[key]
         if role == 3:
@@ -254,7 +271,7 @@ def creatures():
         save_bonus = 5 if role in (1, 2, 3) else 0
         if key == "hvd_vir":
             save_bonus = 8
-        result[key] = Record(
+        standard = Record(
             TemplateResRef=ref(key), Tag=string(key), FirstName=loc(name), LastName=loc(""),
             Description=loc(description), Race=bite(16 if elemental else 20),
             Appearance_Type=word(appearance), Gender=bite(role == 8), Phenotype=integer(0),
@@ -268,7 +285,8 @@ def creatures():
             Str=bite(strength), Dex=bite(dexterity), Con=bite(16), Int=bite(42 if caster else 13),
             Wis=bite(14), Cha=bite(14),
             WalkRate=integer(0), NaturalAC=bite(armor),
-            HitPoints=(SHORT, hp - level * 3), CurrentHitPoints=(SHORT, hp), MaxHitPoints=(SHORT, hp),
+            # Aurora applies Constitution to the stored current HP when spawning a creature.
+            HitPoints=(SHORT, hp - level * 3), CurrentHitPoints=(SHORT, hp - level * 3), MaxHitPoints=(SHORT, hp),
             refbonus=(SHORT, 4 + save_bonus), willbonus=(SHORT, 5 + save_bonus),
             fortbonus=(SHORT, FORTITUDE_BONUS[key]),
             GoodEvil=bite(100 if role >= 5 else 50), LawfulChaotic=bite(100 if role >= 5 else 50),
@@ -289,6 +307,19 @@ def creatures():
             ScriptUserDefine=ref(""), ScriptOnBlocked=ref(""),
             VarTable=variables(**traits), PaletteID=bite(CREATURE_FOLDER_ID), Comment=string("Hvězdárna druhého nebe"),
         )
+        result[key] = standard
+        hard_key = "hvh_" + key[4:]
+        hard_hp = hp * 7 // 5
+        traits.update(hvd_hard=1, combat_ab=attack + 5 if attack else 0,
+                      combat_damage=damage + 5 if damage else 0)
+        if key in WHIRLWINDS:
+            traits["whirlwind_dc"] += 3
+            traits["whirlwind_dice"] += 7
+        result[hard_key] = Record(**(standard.fields | dict(
+            TemplateResRef=ref(hard_key), NaturalAC=bite(armor + 4),
+            HitPoints=(SHORT, hard_hp - level * 3), CurrentHitPoints=(SHORT, hard_hp - level * 3),
+            MaxHitPoints=(SHORT, hard_hp), VarTable=variables(**traits),
+        )))
     result["hvd_suncaster"] = Record(
         TemplateResRef=ref("hvd_suncaster"), Tag=string("hvd_suncaster"),
         FirstName=loc("Poslední lucerna"), LastName=loc(""), Appearance_Type=word(569),
