@@ -529,6 +529,28 @@ void HVD_LightThink(object source, object target)
     DelayCommand(3.0, HVD_LightCast(source, target, spell, aim));
 }
 
+void HVD_SpearMelee(object mob, object target)
+{
+    if (GetLocalInt(mob, "hvd_spear_maneuver")) return;
+    if (GetDistanceBetween(mob, target) < 3.8 && !GetLocalInt(mob, "hvd_spear_recovery"))
+    {
+        int disarm = !GetLocalInt(mob, "hvd_spear_next_knockdown") &&
+                     GetIsObjectValid(GetItemInSlot(INVENTORY_SLOT_RIGHTHAND, target));
+        SetLocalInt(mob, "hvd_spear_next_knockdown", disarm);
+        SetLocalInt(mob, "hvd_spear_maneuver", TRUE);
+        SetLocalInt(mob, "hvd_spear_recovery", TRUE);
+        AssignCommand(mob, ClearAllActions());
+        AssignCommand(mob, ActionUseFeat(disarm ? FEAT_IMPROVED_DISARM : FEAT_IMPROVED_KNOCKDOWN, target));
+        AssignCommand(mob, ActionAttack(target));
+        DelayCommand(5.5, DeleteLocalInt(mob, "hvd_spear_maneuver"));
+        DelayCommand(15.0, DeleteLocalInt(mob, "hvd_spear_recovery"));
+        return;
+    }
+    if (GetCurrentAction(mob) == ACTION_ATTACKOBJECT && GetAttackTarget(mob) == target) return;
+    AssignCommand(mob, ClearAllActions());
+    AssignCommand(mob, ActionAttack(target));
+}
+
 void HVD_MobThink(object mob)
 {
     int role = GetLocalInt(mob, "role");
@@ -546,12 +568,18 @@ void HVD_MobThink(object mob)
         vector origin = GetPositionFromLocation(home);
         float leash = GetLocalFloat(mob, "hvd_leash");
         target = HVD_NearPlayer(mob, 28.0, role == 6, leash);
+        if (role == 5 && HVD_PlayerIn(target, area))
+            SetLocalObject(mob, "hvd_spear_target", target);
         if (!GetIsObjectValid(target) || HVD_Distance(GetPosition(mob), origin) > leash)
         {
             if (GetCurrentAction(mob) != ACTION_MOVETOPOINT)
             {
                 AssignCommand(mob, ClearAllActions());
-                if (GetIsObjectValid(GetAreaFromLocation(home)) && HVD_Distance(GetPosition(mob), origin) > 2.0)
+                object previous = GetLocalObject(mob, "hvd_spear_target");
+                if (role == 5 && HVD_PlayerIn(previous, area) && HVD_Distance(GetPosition(mob), origin) <= leash &&
+                    HVD_Distance(GetPosition(previous), origin) <= leash)
+                    AssignCommand(mob, ActionMoveToObject(previous, TRUE, 2.4));
+                else if (GetIsObjectValid(GetAreaFromLocation(home)) && HVD_Distance(GetPosition(mob), origin) > 2.0)
                     AssignCommand(mob, ActionMoveToLocation(home, TRUE));
             }
             return;
@@ -578,7 +606,11 @@ void HVD_MobThink(object mob)
     }
     if (GetLocalInt(mob, "hvd_cast"))
     {
-        if (!GetLocalInt(mob, "hvd_aim")) HVD_NormalAttack(mob, target);
+        if (!GetLocalInt(mob, "hvd_aim"))
+        {
+            if (role == 5) HVD_SpearMelee(mob, target);
+            else HVD_NormalAttack(mob, target);
+        }
         return;
     }
     if (role == 3 && HVD_SpinnerCast(mob, distance)) return;
@@ -613,6 +645,7 @@ void HVD_MobThink(object mob)
         DelayCommand(4.9, HVD_VirBurst(mob));
         return;
     }
+    if (role == 5 && GetLocalInt(mob, "hvd_spear_maneuver")) return;
     if (role == 5 && distance < 9.5)
     {
         AssignCommand(mob, ClearAllActions());
@@ -622,7 +655,9 @@ void HVD_MobThink(object mob)
         HVD_AreaMessage(area, "Kopiník zapřel kopí. Ustup z vyznačené výseče!");
         int damage = GetLocalInt(mob, "hvd_hard") ? 76 : 54;
         DelayCommand(3.4, HVD_HitLine(mob, start, end, 1.8, damage, DAMAGE_TYPE_PIERCING));
+        DelayCommand(3.8, HVD_MobThink(mob));
         return;
     }
-    HVD_NormalAttack(mob, target);
+    if (role == 5) HVD_SpearMelee(mob, target);
+    else HVD_NormalAttack(mob, target);
 }

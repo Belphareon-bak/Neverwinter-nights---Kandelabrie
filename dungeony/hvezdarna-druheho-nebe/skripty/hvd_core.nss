@@ -996,7 +996,8 @@ void HVD_NewRun()
     HVD_ResetGate();
     HVD_TurnOptics();
     HVD_ResetOpticalDoors();
-    KXH_ResetStudyDoor();
+    KXH_ResetStudyDoor("kxh_study_door");
+    KXH_ResetStudyDoor("kxh_rear_door");
     HVD_RefreshSecretCovers();
     HVD_RefreshThresholds();
     HVD_ResetBoss();

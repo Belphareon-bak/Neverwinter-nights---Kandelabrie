@@ -155,6 +155,11 @@ def items(*, test_guide=False, cloak_model=15):
         "hvd_guardarmor", 16, "Zbroj odrazu hlídky", "", plot=1,
         Metal1Color=26, Metal2Color=21, Leather1Color=18, Cloth1Color=4, Cloth2Color=8, **ARMOR,
     )
+    result["hvd_kopiarmor"] = item(
+        "hvd_kopiarmor", 16, "Zbroj astrálního odrazu",
+        "Kopiníkova zbroj vrací nepříteli desetinu zranění jako magický odraz.", plot=1,
+        Metal1Color=26, Metal2Color=21, Leather1Color=18, Cloth1Color=4, Cloth2Color=8, **ARMOR,
+    )
     result["hvd_solararmor"] = item(
         "hvd_solararmor", 16, "Zbroj posledního strážce", "", plot=1,
         Metal1Color=15, Metal2Color=14, Leather1Color=9, Cloth1Color=49, Cloth2Color=10, **ARMOR,
@@ -172,14 +177,14 @@ def items(*, test_guide=False, cloak_model=15):
 
 
 CREATURES = (
-    ("hvd_strhavac", "Strhávač", "Zhuštěný vzduch se stáčí do prudkého víru.", 1, 52, 34, 37, 490, 35, 30, 18),
+    ("hvd_strhavac", "Strhávač", "Zhuštěný vzduch se stáčí do prudkého víru.", 1, 52, 34, 37, 860, 35, 30, 18),
     ("hvd_vrhac", "Vrhač vírů", "Vítr drží pohromadě prázdnou zbroj staré hlídky. Z rukavic srší jiskry.",
-     2, 100, 34, 36, 355, 33, 22, 20),
+     2, 100, 34, 36, 820, 33, 22, 20),
     ("hvd_spradac", "Spřádač proudů", "Proud se natahuje po nejbližším spojenci.", 3, 64, 35, 37, 410, 33, 20, 19),
     ("hvd_elit_strh", "Elitní Strhávač", "Nad podestou roste zhuštěný větrný vír.",
-     1, 53, 38, 40, 645, 40, 34, 22),
+     1, 53, 38, 40, 1020, 40, 34, 22),
     ("hvd_elit_vrhac", "Elitní Vrhač vírů", "Zbroj důstojníka staré hlídky nese větrný vír. Ocelové rukavice dopadají zprudka.",
-     2, 100, 37, 39, 470, 38, 26, 22),
+     2, 100, 37, 39, 950, 38, 26, 22),
     ("hvd_elit_sprad", "Elitní Spřádač proudů", "Spřádá ochranné proudy nebeské hlídky.",
      3, 64, 38, 40, 560, 39, 22, 21),
     ("hvd_vir", "Bouřný vír", "Jádro drží tvar díky proudění mezi dvěma oblohami.",
@@ -201,11 +206,11 @@ WHIRLWINDS = {
 
 # Additional attack and weapon damage applied on spawn, before ally auras.
 COMBAT_BONUS = {
-    "hvd_strhavac": (6, 4),
-    "hvd_vrhac": (8, 4),
+    "hvd_strhavac": (12, 6),
+    "hvd_vrhac": (14, 6),
     "hvd_spradac": (9, 6),
-    "hvd_elit_strh": (6, 5),
-    "hvd_elit_vrhac": (8, 5),
+    "hvd_elit_strh": (11, 7),
+    "hvd_elit_vrhac": (13, 7),
     "hvd_elit_sprad": (8, 7),
     "hvd_vir": (5, 8),
     "hvd_kopi": (5, 6),
@@ -254,12 +259,12 @@ def creatures():
             **({1 << 17: "hvd_windskin"} if elemental else {}),
         }
         if humanoid:
-            armor_item = {7: "hvd_solararmor", 8: "hvd_valkarmor"}.get(role, "hvd_guardarmor")
+            armor_item = {5: "hvd_kopiarmor", 7: "hvd_solararmor", 8: "hvd_valkarmor"}.get(role, "hvd_guardarmor")
             weapon = "hvd_solarblade" if role >= 6 else "hvd_spear"
             equip = {2: armor_item, 32: "hvd_guardtorch"} if caster else {2: armor_item, 16: weapon}
         feats = (2, 3, 4, 32, 45) if humanoid else (46,) if role == 2 else ()
         if role == 5:
-            feats += (46,)
+            feats += (9, 16, 17, 23, 46, 175, 592)
         attack, damage = COMBAT_BONUS[key]
         traits = {"role": role, "elite": int(key.startswith("hvd_elit_")), "combat_ab": attack,
                   "combat_damage": damage}
@@ -291,7 +296,7 @@ def creatures():
             fortbonus=(SHORT, FORTITUDE_BONUS[key]),
             GoodEvil=bite(100 if role >= 5 else 50), LawfulChaotic=bite(100 if role >= 5 else 50),
             ChallengeRating=flt(cr), CRAdjust=integer(0), PerceptionRange=bite(11),
-            SkillList=lst([Record(0, Rank=bite(0)) for _ in range(28)]),
+            SkillList=lst([Record(0, Rank=bite(43 if role == 5 and index == 3 else 0)) for index in range(28)]),
             FeatList=lst([Record(1, Feat=word(feat)) for feat in feats]),
             ClassList=lst([Record(2, Class=integer(10 if caster else 4 if humanoid else 16),
                                         ClassLevel=(SHORT, level))]),
@@ -301,7 +306,7 @@ def creatures():
                                  for spell in spells]),
             ScriptSpawn=ref("hvd_cre_spawn"), ScriptHeartbeat=ref("hvd_cre_tick"),
             ScriptOnNotice=ref("hvd_cre_tick"), ScriptAttacked=ref("hvd_cre_tick"),
-            ScriptDamaged=ref("hvd_cre_tick"), ScriptDeath=ref("hvd_cre_dead"),
+            ScriptDamaged=ref("hvd_kopi_damaged" if role == 5 else "hvd_cre_tick"), ScriptDeath=ref("hvd_cre_dead"),
             ScriptSpellAt=ref(""), ScriptDisturbed=ref(""), ScriptEndRound=ref(""),
             ScriptDialogue=ref("hvd_guard_talk" if role == 7 else ""), ScriptRested=ref(""),
             ScriptUserDefine=ref(""), ScriptOnBlocked=ref(""),

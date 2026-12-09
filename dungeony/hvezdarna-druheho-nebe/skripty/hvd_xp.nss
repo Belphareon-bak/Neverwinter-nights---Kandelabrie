@@ -1,6 +1,6 @@
 #include "hvd_core"
 
-const string HVD_LOWER_XP = "110|100|090|080|050|040|036|032|028|024|020";
+const string HVD_LOWER_XP = "110|100|090|080|070|060|048|037|027|018|012";
 const string HVD_ELITE_XP = "115|112|111|105|100|096|094|092|085|070|060";
 // Keep the Kandelábrie I subrace adjustment for this dungeon's table.
 const string HVD_ECL = "1-AASIMAR|1-TIEFLING|1-AIR GENASI|1-FIRE GENASI|1-WATER GENASI|1-EARTH GENASI|2-DROW|2-GRAY|2-DUERGAR|3-DEEP|3-SVIRFNEBLIN|";

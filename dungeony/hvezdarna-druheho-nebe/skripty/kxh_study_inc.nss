@@ -10,8 +10,10 @@ int KXH_StudyHasKey(object pc)
 
 int KXH_StudyInside(object pc, object door)
 {
+    int direction = GetLocalInt(door, "kxh_inside");
+    if (!direction) direction = 1;
     return HVD_IsPlayer(pc) && GetIsObjectValid(door) && GetArea(pc) == GetArea(door)
-        && GetPosition(pc).y > GetPosition(door).y + 0.35;
+        && IntToFloat(direction) * (GetPosition(pc).y - GetPosition(door).y) > 0.35;
 }
 
 void KXH_OpenStudy(object lock, object pc, string message)

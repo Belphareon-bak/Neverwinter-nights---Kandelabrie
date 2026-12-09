@@ -17,7 +17,7 @@ ROOMS = (
     (8, 24.4, 16.45, 28), (13, 28, 16.45, 31.85), (13.6, 31.85, 15.8, 34.1),
     # The office, its map archive and the start of the service tunnel.
     (5.1, 34.1, 23.7, 47.65), (6, 47.65, 8.9, 49.3), (5.2, 49.3, 12.4, 55.6),
-    (18.6, 47.65, 23.5, 55.8), (18.6, 55.8, 26, 58.6),
+    (19.9, 47.65, 22.1, 49.8), (18.6, 49.8, 23.5, 55.8), (18.6, 55.8, 26, 58.6),
     (20, 58.6, 26, 83), (26, 72, 28.8, 80), (10, 83, 26, 89),
     (10, 89, 16, 117), (6.5, 99, 10, 107), (10, 117, 23, 123),
     (17, 123, 23, 144), (23, 130, 28.5, 141), (12, 144, 23, 150),
@@ -25,13 +25,17 @@ ROOMS = (
 )
 ENTRY_DOOR = (14.7, 33.1)
 GAS_LEVER = (16.57, 34.32)
+REAR_DOOR = (21., 48.7)
+REAR_LEVER = (22.75, 47.34)
 EXIT_DOOR = (15., 155.15)
 # Flush with the fixed talus on the south side of the movable rock.
 KEYHOLE = (86.297, 22.867, 1.17)
 KEYHOLE_BEARING = 331.12
 TRAPS = (
-    ("kxh_study_spike", "Tlaková dlaždice", (7.99, 21., 11.51, 22.55), 2),
-    ("kxh_study_frost", "Mrazivé trysky", (11.65, 24.39, 13.15, 28.01), 30),
+    ("kxh_study_elec", "Řetězový výboj u římsy", (7.99, 21., 11.51, 22.55), 23),
+    ("kxh_study_frost", "Mrazivé trysky u římsy", (11.65, 24.39, 13.15, 28.01), 31),
+    ("kxh_rear_elec", "Řetězový výboj v servisní štole", (19.95, 80.4, 26.05, 82.4), 23),
+    ("kxh_rear_frost", "Mrazivé trysky v servisní štole", (19.95, 60.8, 26.05, 62.8), 31),
 )
 
 
@@ -43,7 +47,7 @@ def assets(tiles, placeables):
 
     occupied = grid(SIZE, ROOMS)
     frames = ((1.55, 15, 90, 5.72), (10, 19.7, 0, 3.4),
-              (*ENTRY_DOOR, 0, 2.20), (21, 47.9, 0, 4.8),
+              (*ENTRY_DOOR, 0, 2.20), (*REAR_DOOR, 0, 2.20),
               (*EXIT_DOOR, 0, 2.28), (15, 158.95, 0, 5.75))
     resources = {}
     wall = replace(WALL, shadow=0)
@@ -141,11 +145,15 @@ def refurnish(scene, looks, ids):
     prop("hvd_crate", "Přepravka oleje do svítilen", 10.9, 12.08, 183)
     sconce(11.88, 17.0, 270, False)
     sconce(16.24, 30.2, 270, False)
-    for x, y, angle in ((9.75, 21.78, 0), (12.4, 26.2, 90)):
+    for x, y, angle in ((9.75, 21.78, 0), (12.4, 26.2, 90),
+                        (21.5, 81.4, 0), (24.5, 81.4, 0), (21.5, 61.8, 0), (24.5, 61.8, 0)):
         scene.prop(ids["kxh_plate"], "Mosazná deska mezi dlaždicemi", x, y, bearing=angle)
     for x, y, angle, z in ((8.05, 21.8, 90, .35), (11.44, 21.8, 270, .35),
                            (12.40, 27.94, 0, .25), (12.40, 24.45, 180, .25),
-                           (13.68, 33.1, 90, .60), (15.72, 33.1, 270, .60)):
+                           (13.68, 33.1, 90, .60), (15.72, 33.1, 270, .60),
+                           (20.1, 48.7, 90, .60), (21.9, 48.7, 270, .60),
+                           (20.15, 81.4, 90, .35), (25.85, 81.4, 270, .35),
+                           (20.15, 61.8, 90, .25), (25.85, 61.8, 270, .25)):
         scene.prop(ids["kxh_vent"], "Zapuštěná štěrbina", x, y, bearing=angle, z=z)
 
     # Notes, measuring tools and map storage all face their usable aisle.
@@ -167,9 +175,11 @@ def refurnish(scene, looks, ids):
     sconce(5.31, 43.01, 90)
     sconce(23.5, 42.5, 270)
     sconce(10.8, 34.33, 180)
-    scene.prop(ids["kxh_gas_lever"], "", *GAS_LEVER, bearing=180, z=1.20,
-               tag="kxh_study_lever", action="study_gas")
-    scene.places[-1].fields["OnUsed"] = ref("kxh_study_lever")
+    for lever, bearing, door in ((GAS_LEVER, 180, "kxh_study_door"),
+                                 (REAR_LEVER, 0, "kxh_rear_door")):
+        scene.prop(ids["kxh_gas_lever"], "", *lever, bearing=bearing, z=1.20,
+                   tag="kxh_study_lever", action="study_gas", door=door)
+        scene.places[-1].fields["OnUsed"] = ref("kxh_study_lever")
     prop("hvd_drawers", "Archiv vyřazených map", 11.77, 52.79, 270)
     prop("hvd_planrail", "Výkresy nad přihrádkami", 12.24, 52.79, 270, z=.34)
     scene.stash(7, "Pouzdro soukromých map", 6.58, 54.84, "hvd_study_cache", bearing=0,
@@ -205,14 +215,21 @@ def update(combined, looks, ids):
                     spot.fields["YPosition"] = flt(156.6)
                 if tag == "hvd_find":
                     spot.value("VarTable").extend(variables(find_in="kxh_study_desk")[1])
-            scene.door("kxh_study_door", "Dveře pracovny", *ENTRY_DOOR, key="")
-            door = scene.doors[-1]
-            door.fields.update(KeyRequired=bite(0), OpenLockDC=bite(29), TrapFlag=bite(1),
-                               TrapType=bite(27), TrapOneShot=bite(0), TrapDetectable=bite(1),
-                               TrapDetectDC=bite(23), TrapDisarmable=bite(1), DisarmDC=bite(18),
-                               OnClick=ref("kxh_study_door"), OnFailToOpen=ref("kxh_study_door"),
-                               OnUnlock=ref("kxh_study_unlk"), OnClosed=ref("kxh_study_close"),
-                               Description=loc("Mosazné štěrbiny vedle zárubně nesou nazelenalou usazeninu."))
+            for tag, title, position, side in (
+                ("kxh_study_door", "Dveře pracovny", ENTRY_DOOR, 1),
+                ("kxh_rear_door", "Dveře pracovny ze štoly", REAR_DOOR, -1),
+            ):
+                scene.door(tag, title, *position, key="")
+                scene.doors[-1].fields.update(
+                    KeyRequired=bite(0), OpenLockDC=bite(75), TrapFlag=bite(1),
+                    TrapType=bite(27), TrapOneShot=bite(0), TrapDetectable=bite(1),
+                    TrapDetectDC=bite(23), TrapDisarmable=bite(1), DisarmDC=bite(70),
+                    OnClick=ref("kxh_study_door"), OnFailToOpen=ref("kxh_study_door"),
+                    OnUnlock=ref("kxh_study_unlk"), OnClosed=ref("kxh_study_close"),
+                    OnDisarm=ref("kxh_gas_disarm"), OnTrapTriggered=ref("kxh_gas_trigger"),
+                    VarTable=variables(kxh_inside=side),
+                    Description=loc("Mosazné štěrbiny vedle zárubně nesou nazelenalou usazeninu."),
+                )
             scene.door("kxh_walks_door", "Dveře k ochozům", *EXIT_DOOR, key="", generic=1)
             scene.doors[-1].fields.update(Locked=bite(0), Lockable=bite(0), KeyRequired=bite(0),
                                           OnFailToOpen=ref(""), Description=loc("Služební dveře k visutým ochozům."))
@@ -221,7 +238,8 @@ def update(combined, looks, ids):
                 trap = scene.trigger(title, tag, box, "")
                 trap.fields.update(Type=integer(2), Faction=dword(1), TrapFlag=bite(1), TrapType=bite(kind),
                                    TrapOneShot=bite(0), TrapDetectable=bite(1), TrapDetectDC=bite(25),
-                                   TrapDisarmable=bite(1), DisarmDC=bite(21))
+                                   TrapDisarmable=bite(1), DisarmDC=bite(60),
+                                   OnTrapTriggered=ref("kxh_study_floor"))
             append(git, gic, "TriggerList", scene.triggers)
         elif key == RIM:
             erase(git, gic, "Placeable List", {"hvd_latch_outer"})
@@ -258,6 +276,7 @@ def update(combined, looks, ids):
     _, localized = book.value("Description")
     description = localized[0].decode("cp1250")
     book.fields["Description"] = loc(description.partition("Severní závoru")[0] +
-                                     "Služební dveře k ochozům se nezamykají. Kdo přichází od římsy, "
-                                     "ať si před zámkem všimne mosazných průduchů.")
+                                     "Dveře přímo u ochozů pouštějí do štoly. V obou přístupových chodbách "
+                                     "hlídají cestu k pracovně elektrická dlaždice, mrazivé trysky a přívod plynu. "
+                                     "Páky k uzavření plynu jsou schované zevnitř pracovny.")
     put(combined, "hvd_book_study", "uti", book)

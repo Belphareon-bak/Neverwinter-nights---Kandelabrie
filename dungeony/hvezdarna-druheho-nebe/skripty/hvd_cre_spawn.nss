@@ -3,6 +3,9 @@
 void main()
 {
     int role = GetLocalInt(OBJECT_SELF, "role");
+    if (role == 5 && GetLocalInt(OBJECT_SELF, "hvd_hard"))
+        ApplyEffectToObject(DURATION_TYPE_PERMANENT,
+            ExtraordinaryEffect(EffectSkillIncrease(SKILL_DISCIPLINE, 5)), OBJECT_SELF);
     int attack = GetLocalInt(OBJECT_SELF, "combat_ab");
     if (attack)
         ApplyEffectToObject(DURATION_TYPE_PERMANENT, ExtraordinaryEffect(EffectAttackIncrease(attack)), OBJECT_SELF);
