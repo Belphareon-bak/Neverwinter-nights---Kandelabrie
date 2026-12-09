@@ -116,8 +116,7 @@ void HVD_StartGuardFight(object player, int combat)
     ChangeToStandardFaction(boss, STANDARD_FACTION_HOSTILE);
     if (combat)
     {
-        effect blessing = EffectLinkEffects(EffectAttackIncrease(5), EffectACIncrease(6));
-        blessing = EffectLinkEffects(blessing, EffectSavingThrowIncrease(SAVING_THROW_ALL, 6));
+        effect blessing = EffectLinkEffects(EffectAttackIncrease(5), EffectACIncrease(5));
         blessing = EffectLinkEffects(blessing, EffectDamageIncrease(DAMAGE_BONUS_2d6, DAMAGE_TYPE_DIVINE));
         ApplyEffectToObject(DURATION_TYPE_PERMANENT, ExtraordinaryEffect(blessing), boss);
         HVD_StartLantern();
@@ -259,6 +258,11 @@ void HVD_BossLane(object boss, int lane, int state)
             position.y < 55.0 && !HVD_Covered(area, origin, position))
             HVD_Strike(player, boss, damage, DAMAGE_TYPE_DIVINE, dc);
         player = GetNextPC();
+    }
+    if (state == HVD_GUARD_COMBAT && GetLocalInt(HVD_Module(), "hvd_valks_complete"))
+    {
+        ApplyEffectToObject(DURATION_TYPE_TEMPORARY, ExtraordinaryEffect(EffectACDecrease(4)), boss, 6.0);
+        HVD_AreaMessage(area, "Ithren dokončil výseč. Jeho obrana na chvíli povolila.");
     }
 }
 

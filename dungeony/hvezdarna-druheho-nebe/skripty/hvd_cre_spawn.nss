@@ -23,9 +23,48 @@ void HVD_SpawnEddy(object source)
     DestroyObject(eddy, 3.1);
 }
 
+void HVD_MobDefenses(object mob, int role)
+{
+    effect defense;
+    switch (role)
+    {
+        case 4:
+            defense = EffectLinkEffects(EffectImmunity(IMMUNITY_TYPE_POISON), EffectImmunity(IMMUNITY_TYPE_DISEASE));
+            defense = EffectLinkEffects(defense, EffectDamageImmunityIncrease(DAMAGE_TYPE_ELECTRICAL, 50));
+            break;
+        case 5:
+            defense = EffectImmunity(IMMUNITY_TYPE_FEAR);
+            break;
+        case 6:
+            defense = EffectLinkEffects(EffectImmunity(IMMUNITY_TYPE_BLINDNESS), EffectImmunity(IMMUNITY_TYPE_CRITICAL_HIT));
+            break;
+        case 7:
+            defense = EffectLinkEffects(EffectImmunity(IMMUNITY_TYPE_FEAR), EffectImmunity(IMMUNITY_TYPE_CHARM));
+            defense = EffectLinkEffects(defense, EffectImmunity(IMMUNITY_TYPE_DOMINATE));
+            defense = EffectLinkEffects(defense, EffectImmunity(IMMUNITY_TYPE_CRITICAL_HIT));
+            defense = EffectLinkEffects(defense, EffectImmunity(IMMUNITY_TYPE_SNEAK_ATTACK));
+            defense = EffectLinkEffects(defense, EffectDamageImmunityIncrease(DAMAGE_TYPE_BLUDGEONING, 10));
+            defense = EffectLinkEffects(defense, EffectDamageImmunityIncrease(DAMAGE_TYPE_PIERCING, 10));
+            defense = EffectLinkEffects(defense, EffectDamageImmunityIncrease(DAMAGE_TYPE_SLASHING, 10));
+            defense = EffectLinkEffects(defense, EffectDamageImmunityIncrease(DAMAGE_TYPE_ACID, 30));
+            defense = EffectLinkEffects(defense, EffectDamageImmunityIncrease(DAMAGE_TYPE_COLD, 30));
+            defense = EffectLinkEffects(defense, EffectDamageImmunityIncrease(DAMAGE_TYPE_ELECTRICAL, 30));
+            defense = EffectLinkEffects(defense, EffectDamageImmunityIncrease(DAMAGE_TYPE_FIRE, 30));
+            defense = EffectLinkEffects(defense, EffectDamageImmunityIncrease(DAMAGE_TYPE_SONIC, 30));
+            break;
+        case 8:
+            defense = EffectConcealment(50);
+            break;
+        default:
+            return;
+    }
+    ApplyEffectToObject(DURATION_TYPE_PERMANENT, ExtraordinaryEffect(defense), mob);
+}
+
 void main()
 {
     int role = GetLocalInt(OBJECT_SELF, "role");
+    HVD_MobDefenses(OBJECT_SELF, role);
     if (role == 5 && GetLocalInt(OBJECT_SELF, "hvd_hard"))
         ApplyEffectToObject(DURATION_TYPE_PERMANENT,
             ExtraordinaryEffect(EffectSkillIncrease(SKILL_DISCIPLINE, 5)), OBJECT_SELF);

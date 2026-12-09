@@ -22,7 +22,7 @@ Průvodce popisuje funkci zařízení a průběh střetů. [Přehled dungeonu](R
 
 **Zápisy.** Po sebrání zápisu se na jeho místě objeví nový stejnopis pro dalšího hráče. V inventáři můžeš mít po jednom výtisku každého zápisu. Tři vodítka k bráně odpovídají aktuálnímu losu výpravy.
 
-**Ithren a Poslední lucerna.** Ithren nabízí odchod, čestnou zkoušku nebo ostrý boj. V čestné zkoušce skloní čepel při 23 % životů a nabídne klíč k opravě. Při ostrém boji od poloviny životů povolává Valkýry po dvojicích, celkem šest. Nabitá lucerna jednou za kolo sesílá Sluneční paprsek (*Sunbeam*). Páka u lucerny nebo přenosné zrcadlo v patici pod schodištěm odkloní paprsek. Přenosné zrcadlo je v pouzdře ve Zkušebně. [Chování Ithrena a lucerny](skripty/hvd_final.nss)
+**Ithren a Poslední lucerna.** Ithren nabízí odchod, čestnou zkoušku nebo ostrý boj. V čestné zkoušce skloní čepel při 23 % životů a nabídne klíč k opravě. Při ostrém boji od poloviny životů povolává Valkýry po dvojicích, celkem šest. Po porážce poslední dvojice mu každá dokončená výseč sníží AC o 4 na šest sekund. Nabitá lucerna jednou za kolo sesílá Sluneční paprsek (*Sunbeam*). Páka u lucerny nebo přenosné zrcadlo v patici pod schodištěm odkloní paprsek. Přenosné zrcadlo je v pouzdře ve Zkušebně. [Chování Ithrena a lucerny](skripty/hvd_final.nss)
 
 ### Odbočky a odměny
 
@@ -50,10 +50,10 @@ Iounský kámen je přenosný a lze jej použít od 15. úrovně. Každá postav
 | Strhávač | Rychle zkracuje vzdálenost a útočí plošným vírem (*Whirlwind*). |
 | Vrhač | Útočí elektřinou zdálky a drápy zblízka. |
 | Spřádač | Chrání spojence a používá *Spell Mantle*. |
-| Bouřný vír | Chrání Křídlo. Při zrození kolem něj krátce rotuje spirála. V boji může seslat *Storm of Vengeance* třikrát s odstupem alespoň 18 sekund. |
-| Kopiník | Stráží Pečeť kopí astrálním kopím +5. Po výseči naváže útokem a střídá Improved Disarm a Improved Knockdown. Disciplínu má +63 v doporučené a +68 ve velmi těžké obtížnosti. Jeho zbroj vrací nepříteli desetinu přijatého zranění jako magický odraz. |
-| Světlonoš | Kouzelník 40. úrovně stráží Pečeť lucerny. Sesílá Velkou zkázu a Pekelnou kouli, poté Sluneční výboj. Varování dává čas ustoupit za sloup nebo z vyznačeného kruhu. |
-| Ithren a Jízda Valkýr | Solar varuje před zásahem do výseče. Valkýry zasáhnou při ostrém boji. |
+| Bouřný vír | Chrání Křídlo. Při zrození kolem něj krátce rotuje spirála. V boji může seslat *Storm of Vengeance* třikrát s odstupem alespoň 8 sekund. Má imunitu vůči jedu a nemocem, přijímá 50 % elektrického a 125 % zvukového zranění. |
+| Kopiník | Stráží Pečeť kopí astrálním kopím +5. Na začátku pronese posílenou Modlitbu s bonusem +3 pro spojence a postihem −3 pro nepřátele. Střídá Improved Disarm a Improved Knockdown. Disciplínu má +63 v doporučené a +68 ve velmi těžké obtížnosti před Modlitbou. Jeho zbroj vrací nepříteli desetinu přijatého zranění jako magický odraz. |
+| Světlonoš | Kouzelník 40. úrovně stráží Pečeť lucerny. Získá kouzelný plášť a sesílá Epic Warding, Mordenkainenovo rozpojení, Velkou zkázu, Pekelnou kouli a Sluneční výboj. Spell Breach sundá kouzelný plášť. Varování dává čas ustoupit za sloup nebo z vyznačeného kruhu. |
+| Ithren a Jízda Valkýr | Solar varuje před zásahem do výseče. Má imunitu vůči kritickým a zákeřným zásahům, pohltí 10 % fyzického a 30 % kyselinového, chladového, elektrického, ohnivého a zvukového zranění. Valkýry při ostrém boji využívají 50% skrytí. |
 
 **Stanoviště.** Elitní verze větrných protivníků číhají v horním okruhu. Vstup do pásu stanoviště spouští skupinu o 2–4 protivnících podle družiny v oblasti. Běžná stanoviště se obnovují po 450 sekundách souvisle prázdné oblasti. Jedineční strážci vydaných pečetí se obnoví s novou výpravou. [Šablony protivníků](zdroje/content.py) · [Bojové skripty](skripty/hvd_combat.nss) · [Pravidla výskytu](skripty/hvd_core.nss)
 
@@ -61,7 +61,7 @@ Iounský kámen je přenosný a lze jej použít od 15. úrovně. Každá postav
 
 Větrní protivníci včetně Bouřného víru mají 30% skrytí proti útokům zblízka i na dálku. [Naměřené HP, AC, AB a záchranné hody v obou obtížnostech](https://belphareon-bak.github.io/Neverwinter-nights---Kandelabrie/dungeony/hvezdarna-druheho-nebe/podklady/xp-matice.html#protivnici) [Skript vytvoření protivníka](skripty/hvd_cre_spawn.nss)
 
-Běžné a elitní větrné hlídky mají Výdrž +42, Bouřný vír má +43. Proti Devastačnímu kritickému zásahu s TO 49 selže po potvrzeném kritickém zásahu 30 % hodů na Výdrž u hlídek a 25 % u Bouřného víru. [Šablony protivníků](zdroje/content.py)
+Běžné a elitní větrné hlídky mají Výdrž +42. Proti Devastačnímu kritickému zásahu s TO 49 u nich po potvrzeném kritickém zásahu selže 30 % hodů na Výdrž. Bouřný vír má Výdrž +50, takže dosahuje TO 49 už před přičtením hodu. [Šablony protivníků](zdroje/content.py)
 
 **Zkušenosti.** Hvězdárna má vlastní křivky podle úrovně postavy. Běžná hlídka dává sólové postavě 110 XP na LVL 30, 60 XP na LVL 35 a 27 XP na LVL 38. Elitní hlídka dává na stejných úrovních 115, 96 a 85 XP. Strážci pečetí mají k elitní křivce 15 XP navíc, Ithren 35 XP. Obě obtížnosti mají stejné XP za zabití. V Kandelábrii I se uplatní pravidla družiny a bonus za poslední zásah. [Matice XP podle protivníka a úrovně](https://belphareon-bak.github.io/Neverwinter-nights---Kandelabrie/dungeony/hvezdarna-druheho-nebe/podklady/xp-matice.html) · [Přidělování zkušeností](skripty/hvd_xp.nss)
 

@@ -188,14 +188,14 @@ CREATURES = (
     ("hvd_elit_sprad", "Elitní Spřádač proudů", "Spřádá ochranné proudy nebeské hlídky.",
      3, 64, 38, 40, 550, 23, 22, 21),
     ("hvd_vir", "Bouřný vír", "Jádro drží tvar díky proudění mezi dvěma oblohami.",
-     4, 53, 40, 42, 1000, 41, 30, 22),
-    ("hvd_kopi", "Kopiník z předbraní", "Odraz hlídky zapírá kopí o dlažbu.", 5, 6, 40, 42, 850, 38, 24, 18),
+     4, 53, 40, 42, 1500, 35, 30, 22),
+    ("hvd_kopi", "Kopiník z předbraní", "Odraz hlídky zapírá kopí o dlažbu.", 5, 6, 40, 42, 2850, 32, 24, 18),
     ("hvd_svetlonos", "Světlonoš z předbraní", "Kouzelník nebeské hlídky soustřeďuje epická kouzla do lucerny.",
-     6, 6, 40, 43, 760, 39, 21, 22),
+     6, 6, 40, 43, 1760, 39, 21, 22),
     ("hvd_ithren", "Ithren, strážce posledního stupně", "Solar čeká na poslední návrat.",
-     7, 6, 40, 46, 1450, 41, 30, 22),
+     7, 6, 40, 46, 6450, 42, 30, 22),
     ("hvd_valkyra", "Valkýra nebeské jízdy", "Okřídlená elitní strážkyně odpovídá na rozkaz solara.",
-     8, 6, 39, 41, 380, 37, 32, 26),
+     8, 6, 39, 41, 450, 37, 32, 26),
 )
 
 WHIRLWINDS = {
@@ -212,27 +212,27 @@ COMBAT_BONUS = {
     "hvd_elit_strh": (8, 7),
     "hvd_elit_vrhac": (14, 7),
     "hvd_elit_sprad": (17, 7),
-    "hvd_vir": (5, 8),
-    "hvd_kopi": (5, 6),
+    "hvd_vir": (15, 8),
+    "hvd_kopi": (12, 6),
     "hvd_svetlonos": (0, 0),
-    "hvd_ithren": (5, 8),
-    "hvd_valkyra": (6, 5),
+    "hvd_ithren": (10, 8),
+    "hvd_valkyra": (14, 5),
 }
 
 # UTC bonuses above the saves from race, class and Constitution.
 # Ordinary and elite wind creatures reach Fortitude +42 in the engine.
-FORTITUDE_BONUS = {
-    "hvd_strhavac": 26,
-    "hvd_vrhac": 26,
-    "hvd_spradac": 26,
-    "hvd_elit_strh": 24,
-    "hvd_elit_vrhac": 25,
-    "hvd_elit_sprad": 24,
-    "hvd_vir": 24,
-    "hvd_kopi": 29,
-    "hvd_svetlonos": 33,
-    "hvd_ithren": 37,
-    "hvd_valkyra": 29,
+SAVE_BONUS = {
+    "hvd_strhavac": (26, 9, 10),
+    "hvd_vrhac": (26, 9, 10),
+    "hvd_spradac": (26, 9, 10),
+    "hvd_elit_strh": (24, 9, 10),
+    "hvd_elit_vrhac": (25, 9, 10),
+    "hvd_elit_sprad": (24, 9, 10),
+    "hvd_vir": (31, 12, 13),
+    "hvd_kopi": (29, 4, 14),
+    "hvd_svetlonos": (33, 6, 25),
+    "hvd_ithren": (45, 18, 32),
+    "hvd_valkyra": (31, 22, 28),
 }
 
 CREATURE_FOLDER_ID = 180
@@ -272,10 +272,9 @@ def creatures():
             traits["whirlwind_dc"], traits["whirlwind_dice"] = WHIRLWINDS[key]
         if role == 3:
             traits["nature_caster_level"] = 40
-        spells = (640, 636, 427) if caster else (114, 169) if role == 3 else ()
-        save_bonus = 5 if role in (1, 2, 3) else 0
-        if key == "hvd_vir":
-            save_bonus = 8
+        # Greater Ruin, Hellball, Sunburst, Epic Warding and Mordenkainen's Disjunction.
+        spells = (640, 636, 427, 695, 122) if caster else (114, 169) if role == 3 else ()
+        fortitude, reflex, will = SAVE_BONUS[key]
         standard = Record(
             TemplateResRef=ref(key), Tag=string(key), FirstName=loc(name), LastName=loc(""),
             Description=loc(description), Race=bite(16 if elemental else 20),
@@ -292,8 +291,7 @@ def creatures():
             WalkRate=integer(0), NaturalAC=bite(armor),
             # Aurora applies Constitution to the stored current HP when spawning a creature.
             HitPoints=(SHORT, hp - level * 3), CurrentHitPoints=(SHORT, hp - level * 3), MaxHitPoints=(SHORT, hp),
-            refbonus=(SHORT, 4 + save_bonus), willbonus=(SHORT, 5 + save_bonus),
-            fortbonus=(SHORT, FORTITUDE_BONUS[key]),
+            refbonus=(SHORT, reflex), willbonus=(SHORT, will), fortbonus=(SHORT, fortitude),
             GoodEvil=bite(100 if role >= 5 else 50), LawfulChaotic=bite(100 if role >= 5 else 50),
             ChallengeRating=flt(cr), CRAdjust=integer(0), PerceptionRange=bite(11),
             SkillList=lst([Record(0, Rank=bite(43 if role == 5 and index == 3 else 0)) for index in range(28)]),

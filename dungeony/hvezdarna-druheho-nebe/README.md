@@ -38,6 +38,8 @@ Podrobnosti o clonách, jednotlivých pečetích, opravě lucerny, sejfu i chov�
 
 Zkušenosti za jednotlivé protivníky jsme změřili pro každou úroveň 30–40. [Matice XP pro obě sestavy](https://belphareon-bak.github.io/Neverwinter-nights---Kandelabrie/dungeony/hvezdarna-druheho-nebe/podklady/xp-matice.html)
 
+Souboje se strážci jsme prověřili s postavou na 40. úrovni s výstrojí +5. [Tabulka soubojů, statistik a imunit](https://belphareon-bak.github.io/Neverwinter-nights---Kandelabrie/dungeony/hvezdarna-druheho-nebe/podklady/xp-matice.html#boj-40)
+
 ## Instalace a technické podklady
 
 - **Samostatná Hvězdárna** používá jeden vlastní HAK. [Instalace a sestavení](moduly/README.md)

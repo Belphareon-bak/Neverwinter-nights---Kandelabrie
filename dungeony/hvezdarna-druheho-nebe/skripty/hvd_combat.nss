@@ -266,16 +266,6 @@ void HVD_VirPull(object source, vector center)
     }
 }
 
-void HVD_VirBurst(object source)
-{
-    if (!GetIsObjectValid(source) || GetIsDead(source)) return;
-    object area = GetArea(source);
-    HVD_Whirlwind(source);
-    effect exposed = EffectLinkEffects(EffectACDecrease(7), EffectVisualEffect(VFX_DUR_AURA_CYAN));
-    ApplyEffectToObject(DURATION_TYPE_TEMPORARY, ExtraordinaryEffect(exposed), source, 6.0);
-    HVD_AreaMessage(area, "Bouřný vír se rozevřel. Jeho jádro je odkryté.");
-}
-
 const int HVD_VIR_STORM_USES = 3;
 
 void HVD_VirStorm(object source)
@@ -285,7 +275,8 @@ void HVD_VirStorm(object source)
     if (cast >= HVD_VIR_STORM_USES) return;
     SetLocalInt(source, "hvd_storm_cast", cast + 1);
     SetLocalInt(source, "hvd_storm_recover", TRUE);
-    DelayCommand(18.0, DeleteLocalInt(source, "hvd_storm_recover"));
+    DelayCommand(8.0, DeleteLocalInt(source, "hvd_storm_recover"));
+    AssignCommand(source, ClearAllActions());
     AssignCommand(source, ActionCastSpellAtLocation(SPELL_STORM_OF_VENGEANCE, GetLocation(source),
                                                    METAMAGIC_ANY, TRUE, PROJECTILE_PATH_TYPE_DEFAULT, TRUE));
 }
@@ -493,14 +484,26 @@ void HVD_ThrowerAttack(object mob, object target, float distance)
     else HVD_NormalAttack(mob, target);
 }
 
+const int HVD_EPIC_WARDING = 695;
+
+void HVD_LightMantle(object source)
+{
+    effect mantle = EffectLinkEffects(EffectSpellLevelAbsorption(9, 10), EffectVisualEffect(VFX_DUR_SPELLTURNING));
+    ApplyEffectToObject(DURATION_TYPE_TEMPORARY, SetEffectSpellId(mantle, SPELL_LESSER_SPELL_MANTLE),
+                        source, RoundsToSeconds(4));
+    HVD_AreaMessage(GetArea(source), "Světlonoše obklopil kouzelný plášť. Lze jej prolomit kouzlem Spell Breach.");
+}
+
 void HVD_LightCast(object source, object target, int spell, location aim)
 {
-    if (GetIsDead(source) || !HVD_PlayerIn(target, GetArea(source)) ||
-        GetDistanceBetween(source, target) > 28.0 || !LineOfSightObject(source, target)) return;
+    if (GetIsDead(source)) return;
+    if (spell == HVD_EPIC_WARDING) target = source;
+    else if (!HVD_PlayerIn(target, GetArea(source)) || GetDistanceBetween(source, target) > 28.0 ||
+            !LineOfSightObject(source, target)) return;
     int index;
     for (index = 0; index < GetSpellAbilityCount(source); ++index)
         if (GetSpellAbilitySpell(source, index) == spell) SetSpellAbilityReady(source, index);
-    if (spell == SPELL_EPIC_RUIN)
+    if (spell == SPELL_EPIC_RUIN || spell == SPELL_MORDENKAINENS_DISJUNCTION || spell == HVD_EPIC_WARDING)
         AssignCommand(source, ActionCastSpellAtObject(spell, target, METAMAGIC_ANY, FALSE, 0,
             PROJECTILE_PATH_TYPE_DEFAULT, TRUE));
     else
@@ -512,15 +515,32 @@ void HVD_LightThink(object source, object target)
 {
     if (GetLocalInt(source, "hvd_cast")) return;
     int casts = GetLocalInt(source, "hvd_light_casts");
-    int step = GetLocalInt(source, "hvd_hard") ? casts % 4 : casts;
+    int hard = GetLocalInt(source, "hvd_hard");
+    if (!casts) HVD_LightMantle(source);
+    else if (hard && !GetLocalInt(source, "hvd_light_last_mantle") &&
+             100 * GetCurrentHitPoints(source) <= 35 * GetMaxHitPoints(source))
+    {
+        SetLocalInt(source, "hvd_light_last_mantle", TRUE);
+        HVD_LightMantle(source);
+    }
     int spell = SPELL_SUNBURST;
     string warning = "Světlonoš soustřeďuje sluneční záblesk. Ustup za sloup!";
-    if (step == 0)
+    if (casts == 0)
+    {
+        spell = HVD_EPIC_WARDING;
+        warning = "Světlonoš kolem sebe splétá epickou ochranu proti zbraním.";
+    }
+    else if (casts == 1)
+    {
+        spell = SPELL_MORDENKAINENS_DISJUNCTION;
+        warning = "Světlonoš sesílá Mordenkainenovo rozpojení. Přeruš dohled!";
+    }
+    else if (casts == 2 || (hard && casts % 4 == 2))
     {
         spell = SPELL_EPIC_RUIN;
         warning = "Světlonoš sesílá Velkou zkázu. Přeruš dohled!";
     }
-    else if (step == 1)
+    else if (casts == 3 || (hard && casts % 4 == 3))
     {
         spell = SPELL_EPIC_HELLBALL;
         warning = "Světlonoš sesílá Pekelnou kouli. Ustup z vyznačeného kruhu!";
@@ -531,9 +551,43 @@ void HVD_LightThink(object source, object target)
     AssignCommand(source, ClearAllActions());
     HVD_Cooldown(source, 8.0, 3.2);
     HVD_AreaMessage(area, warning);
-    if (spell != SPELL_EPIC_RUIN)
+    if (spell == SPELL_EPIC_HELLBALL || spell == SPELL_SUNBURST)
         HVD_MarkRing(area, GetPosition(target), RADIUS_SIZE_HUGE, VFX_IMP_PULSE_COLD);
     DelayCommand(3.0, HVD_LightCast(source, target, spell, aim));
+}
+
+void HVD_SpearPrayer(object mob)
+{
+    SetLocalInt(mob, "hvd_spear_prayed", TRUE);
+    effect blessing = EffectLinkEffects(EffectAttackIncrease(3), EffectSavingThrowIncrease(SAVING_THROW_ALL, 3));
+    blessing = EffectLinkEffects(blessing, EffectDamageIncrease(DAMAGE_BONUS_3, DAMAGE_TYPE_SLASHING));
+    blessing = EffectLinkEffects(blessing, EffectSkillIncrease(SKILL_ALL_SKILLS, 3));
+    blessing = EffectLinkEffects(blessing, EffectVisualEffect(VFX_DUR_CESSATE_POSITIVE));
+    effect bane = EffectLinkEffects(EffectAttackDecrease(3), EffectSavingThrowDecrease(SAVING_THROW_ALL, 3));
+    bane = EffectLinkEffects(bane, EffectDamageDecrease(3, DAMAGE_TYPE_SLASHING));
+    bane = EffectLinkEffects(bane, EffectSkillDecrease(SKILL_ALL_SKILLS, 3));
+    bane = EffectLinkEffects(bane, EffectVisualEffect(VFX_DUR_CESSATE_NEGATIVE));
+
+    int level = GetHitDice(mob);
+    float duration = RoundsToSeconds(level);
+    blessing = SetEffectCasterLevel(SetEffectSpellId(blessing, SPELL_PRAYER), level);
+    bane = SetEffectCasterLevel(SetEffectSpellId(bane, SPELL_PRAYER), level);
+    location center = GetLocation(mob);
+    ApplyEffectAtLocation(DURATION_TYPE_INSTANT, EffectVisualEffect(VFX_FNF_LOS_HOLY_30), center);
+    ApplyEffectToObject(DURATION_TYPE_TEMPORARY, blessing, mob, duration);
+    object target = GetFirstObjectInShape(SHAPE_SPHERE, RADIUS_SIZE_COLOSSAL, center, FALSE, OBJECT_TYPE_CREATURE);
+    while (GetIsObjectValid(target))
+    {
+        if (target != mob && !GetIsDead(target))
+        {
+            if (GetIsFriend(target, mob))
+                ApplyEffectToObject(DURATION_TYPE_TEMPORARY, blessing, target, duration);
+            else if (GetIsEnemy(target, mob) && !ResistSpell(mob, target))
+                ApplyEffectToObject(DURATION_TYPE_TEMPORARY, bane, target, duration);
+        }
+        target = GetNextObjectInShape(SHAPE_SPHERE, RADIUS_SIZE_COLOSSAL, center, FALSE, OBJECT_TYPE_CREATURE);
+    }
+    HVD_AreaMessage(GetArea(mob), "Kopiník pronesl posílenou Modlitbu.");
 }
 
 void HVD_SpearMelee(object mob, object target)
@@ -595,6 +649,8 @@ void HVD_MobThink(object mob)
     vector start = GetPosition(mob);
     vector aimed = GetPosition(target);
     float distance = HVD_Distance(start, aimed);
+    if (role == 5 && distance <= RADIUS_SIZE_COLOSSAL && !GetLocalInt(mob, "hvd_spear_prayed"))
+        HVD_SpearPrayer(mob);
     if (role == 6)
     {
         HVD_LightThink(mob, target);
@@ -632,11 +688,15 @@ void HVD_MobThink(object mob)
         DelayCommand(windup, HVD_Whirlwind(mob));
         return;
     }
-    if (role == 4 && distance < 17.0 && GetLocalInt(mob, "hvd_storm_cast") < HVD_VIR_STORM_USES &&
-        !GetLocalInt(mob, "hvd_storm_recover"))
+    if (role == 4 && distance < 17.0 && GetLocalInt(mob, "hvd_storm_cast") < HVD_VIR_STORM_USES)
     {
+        if (GetLocalInt(mob, "hvd_storm_recover"))
+        {
+            HVD_NormalAttack(mob, target);
+            return;
+        }
         AssignCommand(mob, ClearAllActions());
-        HVD_Cooldown(mob, 5.0, 1.7);
+        HVD_Cooldown(mob, 5.0, 3.3);
         HVD_AreaMessage(area, "Bouřný vír svolává bouři nad podestou.");
         DelayCommand(1.6, HVD_VirStorm(mob));
         return;
@@ -649,7 +709,7 @@ void HVD_MobThink(object mob)
         HVD_AreaMessage(area, "Kamínky se stáčejí k jádru. Bouřný vír začne vtahovat.");
         HVD_MarkRing(area, start, RADIUS_SIZE_LARGE, VFX_IMP_PULSE_COLD);
         DelayCommand(2.7, HVD_VirPull(mob, start));
-        DelayCommand(4.9, HVD_VirBurst(mob));
+        DelayCommand(4.9, HVD_Whirlwind(mob));
         return;
     }
     if (role == 5 && GetLocalInt(mob, "hvd_spear_maneuver")) return;
