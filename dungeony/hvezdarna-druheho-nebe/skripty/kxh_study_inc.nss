@@ -1,6 +1,6 @@
 #include "hvd_core"
 
-const int KXH_STUDY_SEARCH_DC = 45;
+const int KXH_STUDY_SEARCH_DC = 55;
 
 int KXH_StudyHasKey(object pc)
 {
