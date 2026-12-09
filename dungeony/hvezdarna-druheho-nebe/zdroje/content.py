@@ -126,7 +126,9 @@ def items(*, test_guide=False, cloak_model=15):
         ("hvd_windhit2", 71, "Zesílený náraz větru", "", 1, 0, (prop(16, 0, 4, 12),)),
         ("hvd_winddart", 31, "Osten zvířeného kovu", "Úlomek vrhaný rukavicí prázdné zbroje.",
          1, 1, (prop(16, 1, 4, 6),)),
-        ("hvd_spear", 10, "Kopí nebeské hlídky", "", 1, 1, (prop(6, 0, 2, 3),)),
+        ("hvd_spear", 58, "Astrální kopí nebeské hlídky +5",
+         "Hrot Kopiníkova kopí protíná stříbrné světlo odvrácené oblohy.",
+         1, 1, (prop(6, 0, 2, 5), prop(16, 8, 4, 7), prop(83, 5, 255, 0))),
         ("hvd_guardtorch", 15, "Svítilna nebeské hlídky", "", 1, 0, ()),
         ("hvd_resist", 52, "Prsten odolání větru", "Zásoba pro dlouhý výstup.", 0, 3, (prop(1, 0, 2, 3),)),
     ]
@@ -183,7 +185,7 @@ CREATURES = (
     ("hvd_vir", "Bouřný vír", "Jádro drží tvar díky proudění mezi dvěma oblohami.",
      4, 53, 40, 40, 730, 26, 30, 22),
     ("hvd_kopi", "Kopiník z předbraní", "Odraz hlídky zapírá kopí o dlažbu.", 5, 6, 40, 40, 640, 27, 24, 18),
-    ("hvd_svetlonos", "Světlonoš z předbraní", "Okřídlený příslušník hlídky vede družinu světlem lucerny.",
+    ("hvd_svetlonos", "Světlonoš z předbraní", "Kouzelník nebeské hlídky soustřeďuje epická kouzla do lucerny.",
      6, 6, 40, 41, 560, 25, 21, 22),
     ("hvd_ithren", "Ithren, strážce posledního stupně", "Solar čeká na poslední návrat.",
      7, 6, 40, 44, 1050, 26, 30, 22),
@@ -207,7 +209,7 @@ FORTITUDE_BONUS = {
     "hvd_elit_sprad": 20,
     "hvd_vir": 24,
     "hvd_kopi": 29,
-    "hvd_svetlonos": 27,
+    "hvd_svetlonos": 33,
     "hvd_ithren": 37,
     "hvd_valkyra": 29,
 }
@@ -230,6 +232,7 @@ def creatures():
     for key, name, description, role, appearance, level, cr, hp, armor, strength, dexterity in CREATURES:
         elemental = role <= 4
         humanoid = appearance == 6
+        caster = role == 6
         equip = {
             1 << 16: "hvd_windhit2" if role in (1, 2) else "hvd_windhit",
             **({1 << 17: "hvd_windskin"} if elemental else {}),
@@ -237,16 +240,16 @@ def creatures():
         if humanoid:
             armor_item = {7: "hvd_solararmor", 8: "hvd_valkarmor"}.get(role, "hvd_guardarmor")
             weapon = "hvd_solarblade" if role >= 6 else "hvd_spear"
-            equip = {2: armor_item, 16: weapon}
-            if role == 6:
-                equip[32] = "hvd_guardtorch"
+            equip = {2: armor_item, 32: "hvd_guardtorch"} if caster else {2: armor_item, 16: weapon}
         feats = (2, 3, 4, 32, 45) if humanoid else (46,) if role == 2 else ()
+        if role == 5:
+            feats += (46,)
         traits = {"role": role, "elite": int(key.startswith("hvd_elit_"))}
         if key in WHIRLWINDS:
             traits["whirlwind_dc"], traits["whirlwind_dice"] = WHIRLWINDS[key]
         if role == 3:
             traits["nature_caster_level"] = 40
-        spells = (114, 169) if role == 3 else ()
+        spells = (640, 636, 427) if caster else (114, 169) if role == 3 else ()
         save_bonus = 5 if role in (1, 2, 3) else 0
         if key == "hvd_vir":
             save_bonus = 8
@@ -261,7 +264,8 @@ def creatures():
             Plot=bite(role == 7), Interruptable=bite(1), NoPermDeath=bite(0), BodyBag=bite(0),
             Appearance_Head=bite(16 if role == 7 else 5), Color_Skin=bite(3), Color_Hair=bite(17),
             Color_Tattoo1=bite(0), Color_Tattoo2=bite(0),
-            Str=bite(strength), Dex=bite(dexterity), Con=bite(16), Int=bite(13), Wis=bite(14), Cha=bite(14),
+            Str=bite(strength), Dex=bite(dexterity), Con=bite(16), Int=bite(42 if caster else 13),
+            Wis=bite(14), Cha=bite(14),
             WalkRate=integer(0), NaturalAC=bite(armor),
             HitPoints=(SHORT, hp - level * 3), CurrentHitPoints=(SHORT, hp), MaxHitPoints=(SHORT, hp),
             refbonus=(SHORT, 4 + save_bonus), willbonus=(SHORT, 5 + save_bonus),
@@ -270,11 +274,11 @@ def creatures():
             ChallengeRating=flt(cr), CRAdjust=integer(0), PerceptionRange=bite(11),
             SkillList=lst([Record(0, Rank=bite(0)) for _ in range(28)]),
             FeatList=lst([Record(1, Feat=word(feat)) for feat in feats]),
-            ClassList=lst([Record(2, Class=integer(4 if humanoid else 16 if elemental else 24),
+            ClassList=lst([Record(2, Class=integer(10 if caster else 4 if humanoid else 16),
                                         ClassLevel=(SHORT, level))]),
             Equip_ItemList=lst([Record(slot, EquippedRes=ref(name)) for slot, name in equip.items()]),
             ItemList=lst([]), TemplateList=lst([]),
-            SpecAbilityList=lst([Record(4, Spell=word(spell), SpellFlags=bite(1), SpellCasterLevel=bite(15))
+            SpecAbilityList=lst([Record(4, Spell=word(spell), SpellFlags=bite(1), SpellCasterLevel=bite(40 if caster else 15))
                                  for spell in spells]),
             ScriptSpawn=ref("hvd_cre_spawn"), ScriptHeartbeat=ref("hvd_cre_tick"),
             ScriptOnNotice=ref("hvd_cre_tick"), ScriptAttacked=ref("hvd_cre_tick"),

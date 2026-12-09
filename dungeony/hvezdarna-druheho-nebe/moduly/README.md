@@ -24,7 +24,6 @@ python3 ../zdroje/build.py --game "/cesta/k/Neverwinter Nights/game" \
 ```
 
 - `--test-guide` přidá do zkušebního pouzdra u písaře řešení brány pro danou výpravu.
-- `--reward-items` načte vlastní `.uti` v podadresářích `zbrane`, `zbroje`, `roby`, `helmice`, `prsteny` a `amulety`.
 - `--xp-module` načte `pwfxp.ncs` z lokálního modulu Kandelábrie. Běžný export má vlastní přidělování zkušeností.
 
 [Sestavovací skript](../zdroje/build.py) · [Kompilátor NWScriptu](https://github.com/niv/neverwinter.nim/releases/tag/2.3.2) · [Napojení na Kandelábrii I](../napojeni/README.md)

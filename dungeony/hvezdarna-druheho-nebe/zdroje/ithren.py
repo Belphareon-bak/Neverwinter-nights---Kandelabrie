@@ -62,12 +62,11 @@ def conversation(*, group=False):
         + ' Horní znak na tabulce ukazuje zapojené čidlo. Zelený čtverec potvrdí otevření clony a purpurový znak doručení světla.')
     done = entry(
         'Purpurové světlo dorazilo a stezka je zase chráněná. '
-        + address('Přijmi dík nebeské hlídky. Ze schránek u lucerny si vyber jeden kus výstroje. ',
-                  'Přijměte dík nebeské hlídky. Každý z vás si smí ze schránek u lucerny vybrat jeden kus výstroje. ')
-        + 'Zbraň, zbroj, róbu, helmici, prsten nebo amulet.')
+        + address('Přijmi dík nebeské hlídky. Vyber si zbraň nebo knihu epického kouzla a iounský kámen.',
+                  'Přijměte dík nebeské hlídky. Každý si může vybrat zbraň nebo knihu epického kouzla a iounský kámen.'))
     paid = entry('Lucerna svítí a má přísaha trvá. ' + address(
-        'Schránky jsem ti zpřístupnil. Sestup k hoře v pokoji.',
-        'Schránky jsem vám zpřístupnil. Sestupte k hoře v pokoji.'))
+        'Jsi-li připraven, vyber si odměnu za svou službu.',
+        'Jste-li připraveni, každý si může vybrat odměnu za svou službu.'))
 
     reply(greeting, address('Respektuji tvou přísahu. Odejdu v pokoji.', 'Respektujeme tvou přísahu. Odejdeme v pokoji.'), to=mercy)
     reply(greeting, address('Žádám čestnou zkoušku pod tvým dohledem.', 'Žádáme čestnou zkoušku pod tvým dohledem.'), to=duel)
@@ -79,6 +78,8 @@ def conversation(*, group=False):
     reply(offer, address('Přijímám úkol a beru klíč.', 'Přijímáme úkol a bereme klíč.'), action='hvd_quest_take')
     reply(offer, address('Nechám si čas na rozmyšlenou.', 'Necháme si čas na rozmyšlenou.'))
     reply(done, address('Hlásím dokončení opravy.', 'Hlásíme dokončení opravy.'), action='hvd_quest_claim')
+    reply(paid, 'Vyberu si odměnu.', action='hvd_prize_open')
+    reply(paid, address('Sestoupím k hoře.', 'Sestoupíme k hoře.'))
     reply(repair, address('Potřebuji klíč k servisním dveřím.', 'Potřebujeme klíč k servisním dveřím.'), action='hvd_quest_take')
     reply(repair, address('Vrátím se, až se lucerna rozsvítí.', 'Vrátíme se, až se lucerna rozsvítí.'))
     starts = [(paid,'hvd_dlg_paid'), (done,'hvd_dlg_done'), (repair,'hvd_dlg_work'),
@@ -95,7 +96,7 @@ def journal():
                     'povedu kolem suti, projdu průrvou a v Sále skládání napojím světlovod ochranné lucerny.'),
         (20, False, 'Purpurové světlo dosáhlo Poslední lucerny. Další větrní elementálové se v této výpravě netvoří. Vrátím se k Ithrenovi '
                     'na Poslední stupeň.'),
-        (30, True, 'Ithren přijal zprávu o opravě a otevřel schránky s výstrojí u lucerny. Můžu si z nich vybrat jeden předmět.'),
+        (30, True, 'Ithren přijal zprávu o opravě. U něj si mohu vybrat zbraň nebo knihu epického kouzla a iounský kámen.'),
     )
     entries = [Record(0, ID=dword(stage), End=word(done), Text=loc(text))
                for stage, done, text in texts]

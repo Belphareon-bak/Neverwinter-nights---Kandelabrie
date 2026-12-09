@@ -1,4 +1,5 @@
 #include "hvd_combat"
+#include "hvd_ioun"
 
 int HVD_InBox(object trigger, object player)
 {
@@ -167,6 +168,7 @@ void HVD_Rest(object player)
         monster = GetNextObjectInArea(area);
     }
     ForceRest(player);
+    HVD_IounRest(player);
     SendMessageToPC(player, "Družina má chvíli na odpočinek.");
 }
 

@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
-import re
 import subprocess
 from tempfile import TemporaryDirectory
 import uuid
@@ -25,7 +24,7 @@ from plan import SECRET_LEVEL, VERSION
 from routes import SECRET_SILLS, route_assets
 from interiors import tileset as interior_tiles, workshop_tiles, yard_wall_assets
 from ithren import conversation, journal
-from layout import REWARD_CATEGORIES, areas
+from layout import areas
 from skies import sky_assets
 from shrines import SCENERY as SHRINE_SCENERY
 from sunrepair import SCENERY as REPAIR_SCENERY, VISUALS as REPAIR_VISUALS
@@ -35,6 +34,7 @@ from workart import portable_mirror_assets
 from world import Tileset, object_fields, variables
 import mechanismy
 from module_io import edit, read_resources, write_resources
+import loot
 import pracovna
 
 
@@ -52,9 +52,11 @@ def metadata(zones, test_guide):
         "Mod_OnPlrDeath": "hvd_death",
         "Mod_OnSpawnBtnDn": "hvd_respawn",
         "Mod_OnAcquirItem": "hvd_pickup",
+        "Mod_OnPlrRest": "hvd_ioun_rest",
+        "Mod_OnActvtItem": "hvd_ioun_use",
     }
     for event in ("Mod_OnHeartbeat", "Mod_OnModStart", "Mod_OnClientLeav", "Mod_OnUnAqreItem",
-                  "Mod_OnUsrDefined", "Mod_OnPlrDying", "Mod_OnPlrLvlUp", "Mod_OnPlrRest", "Mod_OnActvtItem"):
+                  "Mod_OnUsrDefined", "Mod_OnPlrDying", "Mod_OnPlrLvlUp"):
         scripts[event] = ""
     start = next(marker for marker in zones[0].waypoints if marker.value("Tag") == "hvd_start")
     info = Record(
@@ -119,33 +121,11 @@ def visual_blueprint(key, label, appearance):
     return Record(PaletteID=bite(0), **fields)
 
 
-def load_reward_items(folder, prototypes, resources):
-    if not folder.is_dir():
-        raise ValueError(f'Složka s vlastními odměnami neexistuje: {folder}')
-    catalog = {}
-    for category,_,_ in REWARD_CATEGORIES:
-        names = []
-        for path in sorted((folder/category).glob('*.uti')):
-            name = path.stem.lower()
-            if not re.fullmatch(r'[a-z0-9_]{1,16}',name):
-                raise ValueError(f'Neplatný resref odměny: {path}')
-            if name in prototypes or f'{name}.uti' in resources:
-                raise ValueError(f'Resref odměny se opakuje: {path}')
-            data = path.read_bytes()
-            if not data.startswith(b'UTI V3.2'):
-                raise ValueError(f'Očekáván předmět exportovaný jako UTI: {path}')
-            resources[f'{name}.uti'] = data
-            names.append(name)
-        catalog[category] = names
-    return catalog
-
-
-def build(game_path, compiler, directory, scripts, *, test_guide=False, reward_folder=None, xp_module=None):
+def build(game_path, compiler, directory, scripts, *, test_guide=False, xp_module=None):
     game = GameResources(game_path)
     resources = {}
     cloak_model, cloak_art = star_cloak_assets(game)
     prototypes = items(test_guide=test_guide, cloak_model=cloak_model)
-    rewards = load_reward_items(reward_folder,prototypes,resources) if reward_folder else {}
     gate_scenery, gate_visuals = gate_models()
     sills, inscriptions = route_assets()
     additions = {name: (NAMES[name], mesh) for name, mesh in SKY_MODELS.items()}
@@ -157,6 +137,7 @@ def build(game_path, compiler, directory, scripts, *, test_guide=False, reward_f
     art.update(seal_assets())
     art.update(portable_mirror_assets())
     art.update(book_assets())
+    art.update(loot.reward_assets(game, prototypes))
     art.update(cloak_art)
     art.update(inscriptions)
     art.update({f"{name}.pwk": walkmesh(name) for name in FOOTPRINTS})
@@ -166,7 +147,7 @@ def build(game_path, compiler, directory, scripts, *, test_guide=False, reward_f
     terrace_tiles, work_tiles, castle_tiles = tile_assets(game, workshop_tiles())
     art.update(castle_tiles)
     art.update(interior_tiles(game))
-    zones = areas(appearances, terrace_tiles, work_tiles, test_guide=test_guide,reward_items=rewards)
+    zones = areas(appearances, terrace_tiles, work_tiles, test_guide=test_guide)
     dress_areas(zones)
     for zone in zones:
         if zone.lighting["SkyBox"][1]:
@@ -218,6 +199,7 @@ def build(game_path, compiler, directory, scripts, *, test_guide=False, reward_f
     art.update(study_art)
     pracovna.update(built, appearances, study_looks)
     mechanismy.update_areas(built, art, appearances, Path(__file__).with_name("knihy.txt"))
+    loot.update_areas(built)
     resources = write_resources(built)
     compile_scripts(resources, game_path, compiler, scripts)
     if xp_module is not None:
@@ -246,11 +228,10 @@ def main():
     parser.add_argument("--output", type=Path, default=MODULE_DIR / "build", help="Directory for the module, character and HAK")
     parser.add_argument("--test-guide", action="store_true",
                         help="Add a book with the current gate solution to the test chest")
-    parser.add_argument("--reward-items", type=Path, help="Složka s vlastními UTI ve složkách kategorií")
     parser.add_argument("--xp-module", type=Path, help="Lokální modul Kandelábrie pro přibalení jeho pwfxp.ncs")
     args = parser.parse_args()
     build(args.game.resolve(), args.compiler.resolve(), args.output.resolve(), args.scripts.resolve(),
-          test_guide=args.test_guide, reward_folder=args.reward_items, xp_module=args.xp_module)
+          test_guide=args.test_guide, xp_module=args.xp_module)
 
 
 if __name__ == "__main__":

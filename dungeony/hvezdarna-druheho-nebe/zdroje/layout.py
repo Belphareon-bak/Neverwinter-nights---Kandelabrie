@@ -405,7 +405,7 @@ REWARD_CATEGORIES = (
 )
 
 
-def summit(art, terrain, reward_items):
+def summit(art, terrain):
     a = scene(art, "hvd_top", "Poslední stupeň", "tcm02",
               "Široké schodiště stoupá k dórskému chrámu. Za jeho otevřeným nádvořím hlídá Ithren Poslední lucernu.",
               ambient=(93, 105, 147), diffuse=(223, 214, 247), fog=1, sky=4, music=98, battle=47, wind=30,
@@ -430,15 +430,8 @@ def summit(art, terrain, reward_items):
             text="Páka stáhne lucernu z dráhy paprsku a pošle jeho světlo do kamenného záchytu.")
     feature(a,"hvd_lightdump","Kamenný záchyt odkloněného světla",*LANTERN_SINK[:2])
     a.point("hvd_signal_home",*LAST_LANTERN,90)
-    for index,(category,title,x) in enumerate(REWARD_CATEGORIES,1):
-        resources = reward_items.get(category, ())
-        a.stash(8, f"Výstroj hlídky · {title}", x, 56.75, f"hvd_reward_{index}",
-                key="hvd_clona", reward=True,
-                text="Po ohlášení opravy si můžeš vzít jeden předmět ze všech schránek dohromady.")
-        a.places[-1].fields['VarTable'] = variables(
-            reward_count=len(resources),
-            **{f'reward_{slot}':resource for slot,resource in enumerate(resources,1)},
-        )
+    for _, title, x in REWARD_CATEGORIES:
+        a.prop(8, f"Výstroj hlídky · {title}", x, 56.75)
     for index,x in enumerate((20,35,50),1):
         feature(a,f"hvd_sector{index}",f"Značka výseče {index}",x,32.0)
     cover(a,TOP_COLUMNS,art['hvd_doric'])
@@ -471,12 +464,12 @@ def study(art):
     return a
 
 
-def areas(art, terrain, work_tiles, *, test_guide=False, reward_items=None):
+def areas(art, terrain, work_tiles, *, test_guide=False):
     check_plan()
     zones = [
         camp(art), mountain(art), halls(art), workshops(art,work_tiles), dome(art), steps(art, terrain),
         walks(art, terrain), gate(art, terrain, test_guide=test_guide),
-        summit(art, terrain, reward_items or {}), study(art), light_service(art),
+        summit(art, terrain), study(art), light_service(art),
     ]
     place_transitions(zones)
     by_code = {area.key[4:]: area for area in zones}

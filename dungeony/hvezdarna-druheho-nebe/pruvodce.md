@@ -27,8 +27,21 @@ Průvodce popisuje funkci zařízení a průběh střetů. [Přehled dungeonu](R
 ### Odbočky a odměny
 
 - **Světelný servis.** Ithrenův klíč otevírá dveře v Chodbách clon. Soustavou zrcadel se vede světlo kolem závalu. Červená s modrou dávají purpurovou pro lucernu. Zelené světlo osvítí čidlo a otevře výstupní clonu. Tabulka zvlášť potvrdí otevření clony a odeslání světla. Úspěch utiší vítr a skriptované větrné hlídky do konce výpravy. [Oprava světla](skripty/hvd_refraction.nss)
-- **Pracovna a sejf.** Spáru na Výstupové římse otevře klíč správkyně z psacího stolu nebo aktivní Hledání s TO 45. Přístup hlídají bodce, mrazivé trysky a dveře s opakovatelnou plynovou pastí. Z chodby lze past zneškodnit s TO 18 a zámek vypáčit s TO 29. Uvnitř pracovny malá neoznačená páka uzavře přívod plynu a k odemknutí je potřeba klíč správkyně. Dveře na Visuté ochozy jsou volné. Devět knih odkazuje trojicemi čísel na slovo a písmeno ve společném deníku a určuje pořadí písmen v hesle. [Detail pracovny](podklady/README.md#pracovna-správkyně)
-- **Odměna od Ithrena.** Po ohlášení opravy otevře výběr ze šesti kategorií. Jde o zbraň, zbroj, róbu, helmici, prsten nebo amulet. Export obsahuje prázdné schránky připravené pro vlastní předměty. [Vlastní odměny při sestavení](moduly/README.md#sestavení)
+- **Pracovna a sejf.** Spáru na Výstupové římse otevře klíč správkyně z psacího stolu nebo aktivní Hledání s TO 45. Přístup hlídají bodce, mrazivé trysky a dveře s opakovatelnou plynovou pastí. Z chodby lze past zneškodnit s TO 18 a zámek vypáčit s TO 29. Uvnitř pracovny malá neoznačená páka uzavře přívod plynu a k odemknutí je potřeba klíč správkyně. Dveře na Visuté ochozy jsou volné. Devět knih odkazuje trojicemi čísel na slovo a písmeno ve společném deníku a určuje pořadí písmen v hesle. Každá živá postava do osmi metrů od otevřeného sejfu dostane jednou za výpravu 6 000–8 000 zl., drahokam a svitek. Svůj předmět +5 si vyzvedne ze sejfu podle jména na předmětu. Los zohledňuje převládající povolání a poměr Obratnosti k Síle. [Detail pracovny](podklady/README.md#pracovna-správkyně) · [Výpočet kořisti](skripty/hvd_treasure.nss)
+- **Kořist v zařízení.** Otevři vybrané police, stoly, koše a bedny. V některých policích je svitek kouzla 6.–9. stupně, v zásuvkách a stolech drahokam a v koších nebo bednách 150–450 zl. Obsah se znovu losuje při nové výpravě. [Soupis prohledávatelných míst](zdroje/loot.py)
+
+### Ithrenovy odměny
+
+Po ohlášení opravy si postava vybere **jednu zbraň nebo knihu** a k tomu **jeden iounský kámen**. Za další dokončenou výpravu může získat odměnu po uplynutí 24 skutečných hodin od posledního převzetí. Zbraně a knihy jsou vázané na postavu. Kniha sesílá zvolené epické kouzlo jednou mezi odpočinky. [Výběr a předání odměny](skripty/hvd_prizes.nss)
+
+| Zbraň +5 | Božské zranění | Ničivý kritický zásah |
+| --- | ---: | ---: |
+| Malá | 1k8 | 2k8 |
+| Střední | 1k10 | 2k10 |
+| Velká | 2k6 | 4k6 |
+| Rukavice mnicha s útočným bonusem +5 | 2k4 | 4k4 |
+
+Iounský kámen je přenosný a lze jej použít od 15. úrovně. Každá postava může mít jeden aktivní kámen a účinek skončí po dokončení odpočinku. Na výběr je +2 k vybrané vlastnosti, +2 k obrannému číslu jako úhybný bonus, +5 ke všem záchranným hodům, odolnost 10 proti vybranému elementu nebo odolnost 10 proti drtivému, bodnému i sečnému zranění. [Účinky kamenů](skripty/hvd_ioun.nss)
 
 ## Protivníci
 
@@ -38,7 +51,8 @@ Průvodce popisuje funkci zařízení a průběh střetů. [Přehled dungeonu](R
 | Vrhač | Útočí elektřinou zdálky a drápy zblízka. |
 | Spřádač | Chrání spojence a používá *Spell Mantle*. |
 | Bouřný vír | Chrání Křídlo, má silnější vír a používá *Storm of Vengeance*. |
-| Kopiník a Světlonoš | Strážci svatyní. Kopiník varuje před útokem ve výseči, Světlonoš před přímou světelnou drahou. |
+| Kopiník | Stráží Pečeť kopí astrálním kopím +5. Před útokem ve výseči varuje ryska na dlažbě. |
+| Světlonoš | Kouzelník 40. úrovně stráží Pečeť lucerny. Sesílá Velkou zkázu a Pekelnou kouli, poté Sluneční výboj. Varování dává čas ustoupit za sloup nebo z vyznačeného kruhu. |
 | Ithren a Jízda Valkýr | Solar varuje před zásahem do výseče. Valkýry zasáhnou při ostrém boji. |
 
 **Stanoviště.** Elitní verze větrných protivníků číhají v horním okruhu. Vstup do pásu stanoviště spouští skupinu o 2–4 protivnících podle družiny v oblasti. Běžná stanoviště se obnovují po 450 sekundách souvisle prázdné oblasti. Jedineční strážci vydaných pečetí se obnoví s novou výpravou. [Šablony protivníků](zdroje/content.py) · [Bojové skripty](skripty/hvd_combat.nss) · [Pravidla výskytu](skripty/hvd_core.nss)

@@ -1,6 +1,8 @@
-#include "hvd_final"
+#include "hvd_prizes"
 
 void main()
 {
-    HVD_ReportRepair(GetPCSpeaker());
+    object player = GetPCSpeaker();
+    HVD_ReportRepair(player);
+    DelayCommand(0.2, HVD_PrizeMenu(player));
 }

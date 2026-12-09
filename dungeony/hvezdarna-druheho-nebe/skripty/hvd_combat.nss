@@ -473,6 +473,48 @@ void HVD_ThrowerAttack(object mob, object target, float distance)
     else HVD_NormalAttack(mob, target);
 }
 
+void HVD_LightCast(object source, object target, int spell, location aim)
+{
+    if (GetIsDead(source) || !HVD_PlayerIn(target, GetArea(source)) ||
+        GetDistanceBetween(source, target) > 28.0 || !LineOfSightObject(source, target)) return;
+    int index;
+    for (index = 0; index < GetSpellAbilityCount(source); ++index)
+        if (GetSpellAbilitySpell(source, index) == spell) SetSpellAbilityReady(source, index);
+    if (spell == SPELL_EPIC_RUIN)
+        AssignCommand(source, ActionCastSpellAtObject(spell, target, METAMAGIC_ANY, FALSE, 0,
+            PROJECTILE_PATH_TYPE_DEFAULT, TRUE));
+    else
+        AssignCommand(source, ActionCastSpellAtLocation(spell, aim, METAMAGIC_ANY, FALSE,
+            PROJECTILE_PATH_TYPE_DEFAULT, TRUE));
+}
+
+void HVD_LightThink(object source, object target)
+{
+    if (GetLocalInt(source, "hvd_cast")) return;
+    int step = GetLocalInt(source, "hvd_light_casts");
+    int spell = SPELL_SUNBURST;
+    string warning = "Světlonoš soustřeďuje sluneční záblesk. Ustup za sloup!";
+    if (step == 0)
+    {
+        spell = SPELL_EPIC_RUIN;
+        warning = "Světlonoš sesílá Velkou zkázu. Přeruš dohled!";
+    }
+    else if (step == 1)
+    {
+        spell = SPELL_EPIC_HELLBALL;
+        warning = "Světlonoš sesílá Pekelnou kouli. Ustup z vyznačeného kruhu!";
+    }
+    SetLocalInt(source, "hvd_light_casts", step + 1);
+    object area = GetArea(source);
+    location aim = GetLocation(target);
+    AssignCommand(source, ClearAllActions());
+    HVD_Cooldown(source, 8.0, 3.2);
+    HVD_AreaMessage(area, warning);
+    if (spell != SPELL_EPIC_RUIN)
+        HVD_MarkRing(area, GetPosition(target), RADIUS_SIZE_HUGE, VFX_IMP_PULSE_COLD);
+    DelayCommand(3.0, HVD_LightCast(source, target, spell, aim));
+}
+
 void HVD_MobThink(object mob)
 {
     int role = GetLocalInt(mob, "role");
@@ -504,6 +546,11 @@ void HVD_MobThink(object mob)
     vector start = GetPosition(mob);
     vector aimed = GetPosition(target);
     float distance = HVD_Distance(start, aimed);
+    if (role == 6)
+    {
+        HVD_LightThink(mob, target);
+        return;
+    }
     if (role == 2)
     {
         HVD_ThrowerAttack(mob, target, distance);
@@ -517,8 +564,7 @@ void HVD_MobThink(object mob)
     }
     if (GetLocalInt(mob, "hvd_cast"))
     {
-        if (!GetLocalInt(mob, "hvd_aim") && (role != 6 || distance < 4.0))
-            HVD_NormalAttack(mob, target);
+        if (!GetLocalInt(mob, "hvd_aim")) HVD_NormalAttack(mob, target);
         return;
     }
     if (role == 3 && HVD_SpinnerCast(mob, distance)) return;
@@ -551,21 +597,14 @@ void HVD_MobThink(object mob)
         DelayCommand(4.9, HVD_VirBurst(mob));
         return;
     }
-    if ((role == 5 && distance < 9.5) || role == 6)
+    if (role == 5 && distance < 9.5)
     {
         AssignCommand(mob, ClearAllActions());
         HVD_Cooldown(mob, 8.5, 3.6);
-        float range = 10.0;
-        if (role == 6) range = distance;
-        vector end = start + range * VectorNormalize(aimed - start);
+        vector end = start + 10.0 * VectorNormalize(aimed - start);
         HVD_MarkLine(area, start, end, VFX_IMP_SONIC);
-        string warning = "Kopiník zapřel kopí. Ustup z vyznačené výseče!";
-        if (role == 6) warning = "Lucerna označila dráhu výboje!";
-        HVD_AreaMessage(area, warning);
-        int damage = 40;
-        int type = DAMAGE_TYPE_PIERCING;
-        if (role == 6) { damage = 43; type = DAMAGE_TYPE_DIVINE; }
-        DelayCommand(3.4, HVD_HitLine(mob, start, end, 1.8, damage, type));
+        HVD_AreaMessage(area, "Kopiník zapřel kopí. Ustup z vyznačené výseče!");
+        DelayCommand(3.4, HVD_HitLine(mob, start, end, 1.8, 40, DAMAGE_TYPE_PIERCING));
         return;
     }
     HVD_NormalAttack(mob, target);

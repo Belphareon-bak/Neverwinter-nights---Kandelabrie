@@ -326,6 +326,5 @@ void HVD_ReportRepair(object player)
     if (HVD_GuardState() != HVD_GUARD_REPAIR || !GetLocalInt(module, "hvd_repair_done") ||
         GetLocalInt(module, "hvd_won") || !HVD_PlayerIn(player, GetArea(HVD_Guardian()))) return;
     HVD_OpenPassage("hvd_won");
-    HVD_OpenRewardStores();
     HVD_RepairJournals();
 }

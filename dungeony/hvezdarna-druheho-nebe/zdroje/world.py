@@ -175,14 +175,13 @@ class Area:
         self.places.append(Record(9, **fields, **coordinates(x, y, z, bearing)))
         return self
 
-    def stash(self, appearance, name, x, y, tag, *, bearing=0, text="", key="", reward=False, z=None):
+    def stash(self, appearance, name, x, y, tag, *, bearing=0, text="", key="", z=None):
         self.prop(appearance, name, x, y, tag=tag, bearing=bearing, text=text, z=z)
         self.places[-1].fields.update(
             Static=bite(0), Useable=bite(1), HasInventory=bite(1), ItemList=lst([]),
-            Locked=bite(bool(key)), Lockable=bite(bool(key)), KeyRequired=bite(reward),
+            Locked=bite(bool(key)), Lockable=bite(bool(key)), KeyRequired=bite(0),
             KeyName=string(key), OpenLockDC=bite(34 if key else 0),
-            OnInvDisturbed=ref("hvd_reward" if reward else ""),
-            OnOpen=ref("hvd_reward_open" if reward else ""),
+            OnInvDisturbed=ref(""), OnOpen=ref(""),
         )
         return self
 
