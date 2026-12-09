@@ -172,25 +172,25 @@ def items(*, test_guide=False, cloak_model=15):
 
 
 CREATURES = (
-    ("hvd_strhavac", "Strhávač", "Zhuštěný vzduch se stáčí do prudkého víru.", 1, 52, 34, 35, 340, 24, 30, 18),
+    ("hvd_strhavac", "Strhávač", "Zhuštěný vzduch se stáčí do prudkého víru.", 1, 52, 34, 37, 340, 24, 30, 18),
     ("hvd_vrhac", "Vrhač vírů", "Vítr drží pohromadě prázdnou zbroj staré hlídky. Z rukavic srší jiskry.",
-     2, 100, 34, 34, 230, 19, 22, 20),
-    ("hvd_spradac", "Spřádač proudů", "Proud se natahuje po nejbližším spojenci.", 3, 64, 35, 35, 270, 21, 20, 19),
+     2, 100, 34, 36, 230, 19, 22, 20),
+    ("hvd_spradac", "Spřádač proudů", "Proud se natahuje po nejbližším spojenci.", 3, 64, 35, 37, 270, 21, 20, 19),
     ("hvd_elit_strh", "Elitní Strhávač", "Nad podestou roste zhuštěný větrný vír.",
-     1, 53, 38, 38, 460, 26, 34, 22),
+     1, 53, 38, 40, 460, 26, 34, 22),
     ("hvd_elit_vrhac", "Elitní Vrhač vírů", "Zbroj důstojníka staré hlídky nese větrný vír. Ocelové rukavice dopadají zprudka.",
-     2, 100, 37, 37, 310, 22, 26, 22),
+     2, 100, 37, 39, 310, 22, 26, 22),
     ("hvd_elit_sprad", "Elitní Spřádač proudů", "Spřádá ochranné proudy nebeské hlídky.",
-     3, 64, 38, 38, 350, 25, 22, 21),
+     3, 64, 38, 40, 350, 25, 22, 21),
     ("hvd_vir", "Bouřný vír", "Jádro drží tvar díky proudění mezi dvěma oblohami.",
-     4, 53, 40, 40, 730, 26, 30, 22),
-    ("hvd_kopi", "Kopiník z předbraní", "Odraz hlídky zapírá kopí o dlažbu.", 5, 6, 40, 40, 640, 27, 24, 18),
+     4, 53, 40, 42, 730, 26, 30, 22),
+    ("hvd_kopi", "Kopiník z předbraní", "Odraz hlídky zapírá kopí o dlažbu.", 5, 6, 40, 42, 640, 27, 24, 18),
     ("hvd_svetlonos", "Světlonoš z předbraní", "Kouzelník nebeské hlídky soustřeďuje epická kouzla do lucerny.",
-     6, 6, 40, 41, 560, 25, 21, 22),
+     6, 6, 40, 43, 560, 25, 21, 22),
     ("hvd_ithren", "Ithren, strážce posledního stupně", "Solar čeká na poslední návrat.",
-     7, 6, 40, 44, 1050, 26, 30, 22),
+     7, 6, 40, 46, 1050, 26, 30, 22),
     ("hvd_valkyra", "Valkýra nebeské jízdy", "Okřídlená elitní strážkyně odpovídá na rozkaz solara.",
-     8, 6, 39, 39, 280, 23, 32, 26),
+     8, 6, 39, 41, 280, 23, 32, 26),
 )
 
 WHIRLWINDS = {

@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hvězdárna druhého nebe · Matice XP pro úrovně 30–40</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1b2b42;
+  --muted: #43536b;
+  --line: #d6dfeb;
+  --accent: #244eab;
+  --wash: #f3f6fb;
+  --paper: #fff;
+  --stripe: #f8fafd;
+  --head: #e9eff8;
+  --up: #135a3a;
+  --down: #9c2c32;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--wash);
+  color: var(--ink);
+  font: 1rem/1.53 system-ui, sans-serif;
+}
+main { width: min(100% - 2rem, 76rem); margin: 0 auto; padding: 2rem 0 3rem }
+header.site {
+  background: #182b49;
+  color: #fff;
+  border-radius: 1rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+h1, h2 { line-height: 1.16; letter-spacing: -.025em }
+h1 { margin: 0 0 .65rem; font-size: clamp(1.8rem, 5vw, 3rem); max-width: 24ch }
+h2 { margin: 0 0 .65rem; font-size: clamp(1.25rem, 3vw, 1.65rem) }
+p { max-width: 81ch; margin: .55rem 0 }
+header.site p { color: #e1e9fa }
+a { color: var(--accent) }
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: 1rem 0 1.4rem;
+}
+nav a {
+  text-decoration: none;
+  padding: .3rem .66rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  font-weight: 650;
+}
+nav a:hover, nav a:focus-visible { background: var(--head) }
+nav a[href="#lvl-38"] { background: var(--accent); color: #fff; border-color: var(--accent) }
+section {
+  margin-block: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  padding: clamp(.85rem, 2vw, 1.35rem);
+  background: var(--paper);
+  scroll-margin-top: .75rem;
+}
+section:target { outline: 2px solid var(--accent); outline-offset: 1px }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem }
+.top { white-space: nowrap; font-size: .88rem }
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  margin: .75rem 0 .2rem;
+}
+.table-scroll:focus-visible { outline: 2px solid var(--accent) }
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums }
+caption { text-align: left; padding: .5rem .7rem; font-size: .87rem; color: var(--muted) }
+th, td { padding: .45rem .63rem; border-bottom: 1px solid var(--line); text-align: right }
+thead th { background: var(--head); font-size: .87rem; line-height: 1.2; vertical-align: bottom }
+th[scope="row"], th:first-child { text-align: left }
+tbody th { font-weight: 600 }
+tbody tr:nth-child(even) { background: var(--stripe) }
+tbody tr:last-child > * { border-bottom: 0 }
+.matrix tbody th {
+  position: sticky;
+  left: 0;
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+}
+.matrix tbody tr:nth-child(even) th { background: var(--stripe) }
+.matrix th[scope="row"] { min-width: 11rem }
+.matrix thead th:has(a[href="#lvl-38"]), .focus { background: #dbe7fd }
+.matrix th a { display: block }
+.detail th[scope="row"] { min-width: 10rem }
+.detail td, .matrix td { white-space: nowrap }
+.current { background: #ebf1ff; font-weight: 750 }
+.up { color: var(--up); font-weight: 650 }
+.down { color: var(--down); font-weight: 650 }
+tfoot > tr > * { background: var(--head); border-top: 1px solid var(--line); border-bottom: 0 }
+.summary tbody tr.recommended th { border-left: .2rem solid var(--accent) }
+ol { padding-left: 1.35rem; margin-bottom: 0 }
+li + li { margin-top: .35rem }
+@media (max-width: 38rem) {
+  main { width: calc(100% - 1rem); padding-top: .5rem }
+  .matrix th[scope="row"] { min-width: 8rem }
+  th, td { padding: .38rem .48rem }
+}
+@media print {
+  body, header.site, header.site p { background: #fff; color: #111 }
+  main { width: 100%; padding: 0 }
+  nav, .top { display: none }
+  section { break-inside: avoid; border: 0; padding: 0 }
+  .table-scroll { overflow: visible }
+  .matrix th[scope="row"], .detail th[scope="row"] { min-width: auto }
+  td, th { padding: .25rem .32rem }
+}
+</style>
+</head>
+<body>
+<main id="prehled">
+<header class="site">
+<h1>Hvězdárna druhého nebe</h1>
+<p>XP za protivníka na úrovních 30–40 · měření v Neverwinter Nights: Enhanced Edition</p>
+<p><strong>Vydaná úprava je CR +2 u všech 11 protivníků.</strong> V Kandelábrii I přidává v součtu
+za doporučené úrovně 35–40 <strong>5,2 % XP</strong> při stejných počtech protivníků.
+Na LVL 38 vychází bojový průchod na <strong>1 098 XP</strong> místo 1 018 XP.
+S CR −2 by vyšel na 786 XP.</p>
+<p>V Kandelábrii vyšší CR některým mobům odměnu snižuje, zejména na nižších úrovních.
+Samostatný modul přiděluje podle typu a stanoviště pevně 45, 65 nebo 95 XP.</p>
+</header>
+<nav aria-label="Přejít na úroveň">
+  <a href="#lvl-30">LVL 30</a>
+  <a href="#lvl-31">LVL 31</a>
+  <a href="#lvl-32">LVL 32</a>
+  <a href="#lvl-33">LVL 33</a>
+  <a href="#lvl-34">LVL 34</a>
+  <a href="#lvl-35">LVL 35</a>
+  <a href="#lvl-36">LVL 36</a>
+  <a href="#lvl-37">LVL 37</a>
+  <a href="#lvl-38">LVL 38</a>
+  <a href="#lvl-39">LVL 39</a>
+  <a href="#lvl-40">LVL 40</a>
+  <a href="#pruchod">Součet za průchod</a>
+  <a href="#mereni">Měření</a>
+</nav>
+<section aria-labelledby="matice">
+<h2 id="matice">Kandelábrie I · XP za jedno zabití</h2>
+<div class="table-scroll" role="region" aria-labelledby="matice" tabindex="0">
+<table class="matrix"><caption>Řádky jsou protivníci. Kliknutím na číslo úrovně otevřeš její tabulku se srovnáním CR.</caption>
+
+<thead><tr><th scope="col">Protivník</th><th scope="col"><a href="#lvl-30" aria-label="Detail úrovně 30">30</a></th><th scope="col"><a href="#lvl-31" aria-label="Detail úrovně 31">31</a></th><th scope="col"><a href="#lvl-32" aria-label="Detail úrovně 32">32</a></th><th scope="col"><a href="#lvl-33" aria-label="Detail úrovně 33">33</a></th><th scope="col"><a href="#lvl-34" aria-label="Detail úrovně 34">34</a></th><th scope="col"><a href="#lvl-35" aria-label="Detail úrovně 35">35</a></th><th scope="col"><a href="#lvl-36" aria-label="Detail úrovně 36">36</a></th><th scope="col"><a href="#lvl-37" aria-label="Detail úrovně 37">37</a></th><th scope="col"><a href="#lvl-38" aria-label="Detail úrovně 38">38</a></th><th scope="col"><a href="#lvl-39" aria-label="Detail úrovně 39">39</a></th><th scope="col"><a href="#lvl-40" aria-label="Detail úrovně 40">40</a></th></tr></thead>
+<tbody>
+<tr><th scope="row">Strhávač</th><td>38</td><td>45</td><td>49</td><td>42</td><td>35</td><td>42</td><td>35</td><td>28</td><td class="focus">21</td><td>14</td><td>7</td></tr>
+<tr><th scope="row">Vrhač vírů</th><td>49</td><td>55</td><td>48</td><td>41</td><td>34</td><td>41</td><td>34</td><td>27</td><td class="focus">20</td><td>13</td><td>5</td></tr>
+<tr><th scope="row">Spřádač proudů</th><td>38</td><td>45</td><td>49</td><td>42</td><td>35</td><td>42</td><td>35</td><td>28</td><td class="focus">21</td><td>14</td><td>7</td></tr>
+<tr><th scope="row">Elitní Strhávač</th><td>1</td><td>12</td><td>21</td><td>27</td><td>30</td><td>46</td><td>38</td><td>30</td><td class="focus">23</td><td>15</td><td>7</td></tr>
+<tr><th scope="row">Elitní Vrhač vírů</th><td>13</td><td>24</td><td>31</td><td>36</td><td>37</td><td>45</td><td>37</td><td>30</td><td class="focus">22</td><td>15</td><td>7</td></tr>
+<tr><th scope="row">Elitní Spřádač proudů</th><td>1</td><td>12</td><td>21</td><td>27</td><td>30</td><td>46</td><td>38</td><td>30</td><td class="focus">23</td><td>15</td><td>7</td></tr>
+<tr><th scope="row">Bouřný vír</th><td>1</td><td>1</td><td>1</td><td>9</td><td>16</td><td>29</td><td>32</td><td>32</td><td class="focus">24</td><td>16</td><td>8</td></tr>
+<tr><th scope="row">Kopiník z předbraní</th><td>1</td><td>1</td><td>1</td><td>9</td><td>16</td><td>29</td><td>32</td><td>32</td><td class="focus">24</td><td>16</td><td>8</td></tr>
+<tr><th scope="row">Světlonoš z předbraní</th><td>1</td><td>1</td><td>1</td><td>1</td><td>8</td><td>19</td><td>24</td><td>26</td><td class="focus">24</td><td>16</td><td>8</td></tr>
+<tr><th scope="row">Ithren</th><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>7</td><td class="focus">10</td><td>10</td><td>7</td></tr>
+<tr><th scope="row">Valkýra nebeské jízdy</th><td>1</td><td>1</td><td>11</td><td>18</td><td>23</td><td>37</td><td>39</td><td>31</td><td class="focus">23</td><td>15</td><td>7</td></tr>
+</tbody></table>
+</div>
+</section>
+<section id="pruchod" aria-labelledby="pruchod-nadpis">
+<h2 id="pruchod-nadpis">XP za bojový průchod podle úrovně</h2>
+<p>Každé XP za zabití je vynásobené počtem výskytů moba při dříve změřeném průchodu, včetně vln Valkýr a boje s Ithrenem. Počítá se jedno vyčištění stanovišť.</p>
+<div class="table-scroll" role="region" aria-labelledby="pruchod-nadpis" tabindex="0">
+<table class="summary"><caption>Zvýrazněné úrovně 35–40 odpovídají doporučenému rozsahu dungeonu.</caption>
+
+<thead><tr><th scope="col">LVL</th><th scope="col">Mobů</th><th scope="col">K1 původní XP</th><th scope="col">K1 CR −2</th><th scope="col" class="current">K1 CR +2</th><th scope="col">Rozdíl +2</th><th scope="col">Samostatná XP</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="#lvl-30">30</a></th><td>39</td><td>1 340</td><td>1 898</td><td class="current">657</td><td class="down">−683</td><td>2 595</td></tr>
+<tr><th scope="row"><a href="#lvl-31">31</a></th><td>39</td><td>1 485</td><td>1 876</td><td class="current">922</td><td class="down">−563</td><td>2 595</td></tr>
+<tr><th scope="row"><a href="#lvl-32">32</a></th><td>39</td><td>1 553</td><td>1 735</td><td class="current">1 099</td><td class="down">−454</td><td>2 595</td></tr>
+<tr><th scope="row"><a href="#lvl-33">33</a></th><td>39</td><td>1 485</td><td>1 515</td><td class="current">1 166</td><td class="down">−319</td><td>2 595</td></tr>
+<tr><th scope="row"><a href="#lvl-34">34</a></th><td>39</td><td>1 300</td><td>1 271</td><td class="current">1 159</td><td class="down">−141</td><td>2 595</td></tr>
+<tr class="recommended"><th scope="row"><a href="#lvl-35">35</a></th><td>39</td><td>1 605</td><td>1 544</td><td class="current">1 571</td><td class="down">−34</td><td>2 595</td></tr>
+<tr class="recommended"><th scope="row"><a href="#lvl-36">36</a></th><td>45</td><td>1 545</td><td>1 437</td><td class="current">1 585</td><td class="up">+40</td><td>2 865</td></tr>
+<tr class="recommended"><th scope="row"><a href="#lvl-37">37</a></th><td>45</td><td>1 243</td><td>1 062</td><td class="current">1 291</td><td class="up">+48</td><td>2 865</td></tr>
+<tr class="recommended"><th scope="row"><a href="#lvl-38">38</a></th><td>51</td><td>1 018</td><td>786</td><td class="current">1 098</td><td class="up">+80</td><td>3 135</td></tr>
+<tr class="recommended"><th scope="row"><a href="#lvl-39">39</a></th><td>61</td><td>745</td><td>560</td><td class="current">881</td><td class="up">+136</td><td>3 785</td></tr>
+<tr class="recommended"><th scope="row"><a href="#lvl-40">40</a></th><td>71</td><td>410</td><td>265</td><td class="current">484</td><td class="up">+74</td><td>4 435</td></tr>
+</tbody><tfoot>
+<tr><th scope="row">Součet LVL 35–40</th><td>312</td><td>6 566</td><td>5 654</td><td class="current">6 910</td><td class="up">+344</td><td>19 680</td></tr>
+<tr><th scope="row">Součet LVL 30–40</th><td>507</td><td>13 729</td><td>13 949</td><td class="current">11 913</td><td class="down">−1 816</td><td>32 655</td></tr>
+</tfoot></table></div></section>
+<section id="lvl-30" aria-labelledby="level-30-nadpis">
+<div class="section-head"><h2 id="level-30-nadpis">LVL 30</h2><a class="top" href="#prehled">Nahoru</a></div>
+<div class="table-scroll" role="region" aria-labelledby="level-30-nadpis" tabindex="0">
+<table class="detail"><caption>XP za jedno zabití. Počet uvádí výskyty v bojovém průchodu Kandelábrie I.</caption>
+
+<thead><tr><th scope="col">Protivník</th><th scope="col">Počet K1</th><th scope="col">CR původní</th><th scope="col">CR nové</th><th scope="col">K1 původní XP</th><th scope="col">K1 CR −2</th><th scope="col" class="current">K1 CR +2</th><th scope="col">Rozdíl +2</th><th scope="col">Samostatná XP</th></tr></thead>
+<tbody>
+<tr><th scope="row">Strhávač</th><td>6</td><td>35</td><td>37</td><td>60</td><td>57</td><td class="current">38</td><td class="down">−22</td><td>45</td></tr>
+<tr><th scope="row">Vrhač vírů</th><td>6</td><td>34</td><td>36</td><td>58</td><td>55</td><td class="current">49</td><td class="down">−9</td><td>45</td></tr>
+<tr><th scope="row">Spřádač proudů</th><td>0</td><td>35</td><td>37</td><td>60</td><td>57</td><td class="current">38</td><td class="down">−22</td><td>45</td></tr>
+<tr><th scope="row">Elitní Strhávač</th><td>8</td><td>38</td><td>40</td><td>26</td><td>49</td><td class="current">1</td><td class="down">−25</td><td>65</td></tr>
+<tr><th scope="row">Elitní Vrhač vírů</th><td>9</td><td>37</td><td>39</td><td>38</td><td>60</td><td class="current">13</td><td class="down">−25</td><td>65</td></tr>
+<tr><th scope="row">Elitní Spřádač proudů</th><td>0</td><td>38</td><td>40</td><td>26</td><td>49</td><td class="current">1</td><td class="down">−25</td><td>65</td></tr>
+<tr><th scope="row">Bouřný vír</th><td>1</td><td>40</td><td>42</td><td>1</td><td>26</td><td class="current">1</td><td>0</td><td>95</td></tr>
+<tr><th scope="row">Kopiník z předbraní</th><td>1</td><td>40</td><td>42</td><td>1</td><td>26</td><td class="current">1</td><td>0</td><td>95</td></tr>
+<tr><th scope="row">Světlonoš z předbraní</th><td>1</td><td>41</td><td>43</td><td>1</td><td>13</td><td class="current">1</td><td>0</td><td>95</td></tr>
+<tr><th scope="row">Ithren</th><td>1</td><td>44</td><td>46</td><td>1</td><td>1</td><td class="current">1</td><td>0</td><td>95</td></tr>
+<tr><th scope="row">Valkýra nebeské jízdy</th><td>6</td><td>39</td><td>41</td><td>13</td><td>38</td><td class="current">1</td><td class="down">−12</td><td>95</td></tr>
+</tbody><tfoot>
+<tr><th scope="row">XP za průchod</th><td>39</td><td colspan="2"></td><td>1 340</td>
+<td>1 898</td><td class="current">657</td><td class="down">−683</td>
+<td>2 595</td></tr>
+</tfoot></table></div></section>
+<section id="lvl-31" aria-labelledby="level-31-nadpis">
+<div class="section-head"><h2 id="level-31-nadpis">LVL 31</h2><a class="top" href="#prehled">Nahoru</a></div>
+<div class="table-scroll" role="region" aria-labelledby="level-31-nadpis" tabindex="0">
+<table class="detail"><caption>XP za jedno zabití. Počet uvádí výskyty v bojovém průchodu Kandelábrie I.</caption>
+
+<thead><tr><th scope="col">Protivník</th><th scope="col">Počet K1</th><th scope="col">CR původní</th><th scope="col">CR nové</th><th scope="col">K1 původní XP</th><th scope="col">K1 CR −2</th><th scope="col" class="current">K1 CR +2</th><th scope="col">Rozdíl +2</th><th scope="col">Samostatná XP</th></tr></thead>
+<tbody>
+<tr><th scope="row">Strhávač</th><td>6</td><td>35</td><td>37</td><td>53</td><td>50</td><td class="current">45</td><td class="down">−8</td><td>45</td></tr>
+<tr><th scope="row">Vrhač vírů</th><td>6</td><td>34</td><td>36</td><td>52</td><td>49</td><td class="current">55</td><td class="up">+3</td><td>45</td></tr>
+<tr><th scope="row">Spřádač proudů</th><td>0</td><td>35</td><td>37</td><td>53</td><td>50</td><td class="current">45</td><td class="down">−8</td><td>45</td></tr>
+<tr><th scope="row">Elitní Strhávač</th><td>8</td><td>38</td><td>40</td><td>35</td><td>55</td><td class="current">12</td><td class="down">−23</td><td>65</td></tr>
+<tr><th scope="row">Elitní Vrhač vírů</th><td>9</td><td>37</td><td>39</td><td>45</td><td>53</td><td class="current">24</td><td class="down">−21</td><td>65</td></tr>
+<tr><th scope="row">Elitní Spřádač proudů</th><td>0</td><td>38</td><td>40</td><td>35</td><td>55</td><td class="current">12</td><td class="down">−23</td><td>65</td></tr>
+<tr><th scope="row">Bouřný vír</th><td>1</td><td>40</td><td>42</td><td>12</td><td>35</td><td class="current">1</td><td class="down">−11</td><td>95</td></tr>
+<tr><th scope="row">Kopiník z předbraní</th><td>1</td><td>40</td><td>42</td><td>12</td><td>35</td><td class="current">1</td><td class="down">−11</td><td>95</td></tr>
+<tr><th scope="row">Světlonoš z předbraní</th><td>1</td><td>41</td><td>43</td><td>1</td><td>24</td><td class="current">1</td><td>0</td><td>95</td></tr>
+<tr><th scope="row">Ithren</th><td>1</td><td>44</td><td>46</td><td>1</td><td>1</td><td class="current">1</td><td>0</td><td>95</td></tr>
+<tr><th scope="row">Valkýra nebeské jízdy</th><td>6</td><td>39</td><td>41</td><td>24</td><td>45</td><td class="current">1</td><td class="down">−23</td><td>95</td></tr>
+</tbody><tfoot>
+<tr><th scope="row">XP za průchod</th><td>39</td><td colspan="2"></td><td>1 485</td>
+<td>1 876</td><td class="current">922</td><td class="down">−563</td>
+<td>2 595</td></tr>
+</tfoot></table></div></section>
+<section id="lvl-32" aria-labelledby="level-32-nadpis">
+<div class="section-head"><h2 id="level-32-nadpis">LVL 32</h2><a class="top" href="#prehled">Nahoru</a></div>
+<div class="table-scroll" role="region" aria-labelledby="level-32-nadpis" tabindex="0">
+<table class="detail"><caption>XP za jedno zabití. Počet uvádí výskyty v bojovém průchodu Kandelábrie I.</caption>
+
+<thead><tr><th scope="col">Protivník</th><th scope="col">Počet K1</th><th scope="col">CR původní</th><th scope="col">CR nové</th><th scope="col">K1 původní XP</th><th scope="col">K1 CR −2</th><th scope="col" class="current">K1 CR +2</th><th scope="col">Rozdíl +2</th><th scope="col">Samostatná XP</th></tr></thead>
+<tbody>
+<tr><th scope="row">Strhávač</th><td>6</td><td>35</td><td>37</td><td>47</td><td>44</td><td class="current">49</td><td class="up">+2</td><td>45</td></tr>
+<tr><th scope="row">Vrhač vírů</th><td>6</td><td>34</td><td>36</td><td>45</td><td>43</td><td class="current">48</td><td class="up">+3</td><td>45</td></tr>
+<tr><th scope="row">Spřádač proudů</th><td>0</td><td>35</td><td>37</td><td>47</td><td>44</td><td class="current">49</td><td class="up">+2</td><td>45</td></tr>
+<tr><th scope="row">Elitní Strhávač</th><td>8</td><td>38</td><td>40</td><td>40</td><td>48</td><td class="current">21</td><td class="down">−19</td><td>65</td></tr>
+<tr><th scope="row">Elitní Vrhač vírů</th><td>9</td><td>37</td><td>39</td><td>49</td><td>47</td><td class="current">31</td><td class="down">−18</td><td>65</td></tr>
+<tr><th scope="row">Elitní Spřádač proudů</th><td>0</td><td>38</td><td>40</td><td>40</td><td>48</td><td class="current">21</td><td class="down">−19</td><td>65</td></tr>
+<tr><th scope="row">Bouřný vír</th><td>1</td><td>40</td><td>42</td><td>21</td><td>40</td><td class="current">1</td><td class="down">−20</td><td>95</td></tr>
+<tr><th scope="row">Kopiník z předbraní</th><td>1</td><td>40</td><td>42</td><td>21</td><td>40</td><td class="current">1</td><td class="down">−20</td><td>95</td></tr>
+<tr><th scope="row">Světlonoš z předbraní</th><td>1</td><td>41</td><td>43</td><td>11</td><td>31</td><td class="current">1</td><td class="down">−10</td><td>95</td></tr>
+<tr><th scope="row">Ithren</th><td>1</td><td>44</td><td>46</td><td>1</td><td>1</td><td class="current">1</td><td>0</td><td>95</td></tr>
+<tr><th scope="row">Valkýra nebeské jízdy</th><td>6</td><td>39</td><td>41</td><td>31</td><td>49</td><td class="current">11</td><td class="down">−20</td><td>95</td></tr>
+</tbody><tfoot>
+<tr><th scope="row">XP za průchod</th><td>39</td><td colspan="2"></td><td>1 553</td>
+<td>1 735</td><td class="current">1 099</td><td class="down">−454</td>
+<td>2 595</td></tr>
+</tfoot></table></div></section>
+<section id="lvl-33" aria-labelledby="level-33-nadpis">
+<div class="section-head"><h2 id="level-33-nadpis">LVL 33</h2><a class="top" href="#prehled">Nahoru</a></div>
+<div class="table-scroll" role="region" aria-labelledby="level-33-nadpis" tabindex="0">
+<table class="detail"><caption>XP za jedno zabití. Počet uvádí výskyty v bojovém průchodu Kandelábrie I.</caption>
+
+<thead><tr><th scope="col">Protivník</th><th scope="col">Počet K1</th><th scope="col">CR původní</th><th scope="col">CR nové</th><th scope="col">K1 původní XP</th><th scope="col">K1 CR −2</th><th scope="col" class="current">K1 CR +2</th><th scope="col">Rozdíl +2</th><th scope="col">Samostatná XP</th></tr></thead>
+<tbody>
+<tr><th scope="row">Strhávač</th><td>6</td><td>35</td><td>37</td><td>40</td><td>38</td><td class="current">42</td><td class="up">+2</td><td>45</td></tr>
+<tr><th scope="row">Vrhač vírů</th><td>6</td><td>34</td><td>36</td><td>39</td><td>36</td><td class="current">41</td><td class="up">+2</td><td>45</td></tr>
+<tr><th scope="row">Spřádač proudů</th><td>0</td><td>35</td><td>37</td><td>40</td><td>38</td><td class="current">42</td><td class="up">+2</td><td>45</td></tr>
+<tr><th scope="row">Elitní Strhávač</th><td>8</td><td>38</td><td>40</td><td>43</td><td>41</td><td class="current">27</td><td class="down">−16</td><td>65</td></tr>
+<tr><th scope="row">Elitní Vrhač vírů</th><td>9</td><td>37</td><td>39</td><td>42</td><td>40</td><td class="current">36</td><td class="down">−6</td><td>65</td></tr>
+<tr><th scope="row">Elitní Spřádač proudů</th><td>0</td><td>38</td><td>40</td><td>43</td><td>41</td><td class="current">27</td><td class="down">−16</td><td>65</td></tr>
+<tr><th scope="row">Bouřný vír</th><td>1</td><td>40</td><td>42</td><td>27</td><td>43</td><td class="current">9</td><td class="down">−18</td><td>95</td></tr>
+<tr><th scope="row">Kopiník z předbraní</th><td>1</td><td>40</td><td>42</td><td>27</td><td>43</td><td class="current">9</td><td class="down">−18</td><td>95</td></tr>
+<tr><th scope="row">Světlonoš z předbraní</th><td>1</td><td>41</td><td>43</td><td>18</td><td>36</td><td class="current">1</td><td class="down">−17</td><td>95</td></tr>
+<tr><th scope="row">Ithren</th><td>1</td><td>44</td><td>46</td><td>1</td><td>9</td><td class="current">1</td><td>0</td><td>95</td></tr>
+<tr><th scope="row">Valkýra nebeské jízdy</th><td>6</td><td>39</td><td>41</td><td>36</td><td>42</td><td class="current">18</td><td class="down">−18</td><td>95</td></tr>
+</tbody><tfoot>
+<tr><th scope="row">XP za průchod</th><td>39</td><td colspan="2"></td><td>1 485</td>
+<td>1 515</td><td class="current">1 166</td><td class="down">−319</td>
+<td>2 595</td></tr>
+</tfoot></table></div></section>
+<section id="lvl-34" aria-labelledby="level-34-nadpis">
+<div class="section-head"><h2 id="level-34-nadpis">LVL 34</h2><a class="top" href="#prehled">Nahoru</a></div>
+<div class="table-scroll" role="region" aria-labelledby="level-34-nadpis" tabindex="0">
+<table class="detail"><caption>XP za jedno zabití. Počet uvádí výskyty v bojovém průchodu Kandelábrie I.</caption>
+
+<thead><tr><th scope="col">Protivník</th><th scope="col">Počet K1</th><th scope="col">CR původní</th><th scope="col">CR nové</th><th scope="col">K1 původní XP</th><th scope="col">K1 CR −2</th><th scope="col" class="current">K1 CR +2</th><th scope="col">Rozdíl +2</th><th scope="col">Samostatná XP</th></tr></thead>
+<tbody>
+<tr><th scope="row">Strhávač</th><td>6</td><td>35</td><td>37</td><td>33</td><td>31</td><td class="current">35</td><td class="up">+2</td><td>45</td></tr>
+<tr><th scope="row">Vrhač vírů</th><td>6</td><td>34</td><td>36</td><td>32</td><td>30</td><td class="current">34</td><td class="up">+2</td><td>45</td></tr>
+<tr><th scope="row">Spřádač proudů</th><td>0</td><td>35</td><td>37</td><td>33</td><td>31</td><td class="current">35</td><td class="up">+2</td><td>45</td></tr>
+<tr><th scope="row">Elitní Strhávač</th><td>9</td><td>38</td><td>40</td><td>36</td><td>34</td><td class="current">30</td><td class="down">−6</td><td>65</td></tr>
+<tr><th scope="row">Elitní Vrhač vírů</th><td>8</td><td>37</td><td>39</td><td>35</td><td>33</td><td class="current">37</td><td class="up">+2</td><td>65</td></tr>
+<tr><th scope="row">Elitní Spřádač proudů</th><td>0</td><td>38</td><td>40</td><td>36</td><td>34</td><td class="current">30</td><td class="down">−6</td><td>65</td></tr>
+<tr><th scope="row">Bouřný vír</th><td>1</td><td>40</td><td>42</td><td>30</td><td>36</td><td class="current">16</td><td class="down">−14</td><td>95</td></tr>
+<tr><th scope="row">Kopiník z předbraní</th><td>1</td><td>40</td><td>42</td><td>30</td><td>36</td><td class="current">16</td><td class="down">−14</td><td>95</td></tr>
+<tr><th scope="row">Světlonoš z předbraní</th><td>1</td><td>41</td><td>43</td><td>23</td><td>37</td><td class="current">8</td><td class="down">−15</td><td>95</td></tr>
+<tr><th scope="row">Ithren</th><td>1</td><td>44</td><td>46</td><td>1</td><td>16</td><td class="current">1</td><td>0</td><td>95</td></tr>
+<tr><th scope="row">Valkýra nebeské jízdy</th><td>6</td><td>39</td><td>41</td><td>37</td><td>35</td><td class="current">23</td><td class="down">−14</td><td>95</td></tr>
+</tbody><tfoot>
+<tr><th scope="row">XP za průchod</th><td>39</td><td colspan="2"></td><td>1 300</td>
+<td>1 271</td><td class="current">1 159</td><td class="down">−141</td>
+<td>2 595</td></tr>
+</tfoot></table></div></section>
+<section id="lvl-35" aria-labelledby="level-35-nadpis">
+<div class="section-head"><h2 id="level-35-nadpis">LVL 35</h2><a class="top" href="#prehled">Nahoru</a></div>
+<div class="table-scroll" role="region" aria-labelledby="level-35-nadpis" tabindex="0">
+<table class="detail"><caption>XP za jedno zabití. Počet uvádí výskyty v bojovém průchodu Kandelábrie I.</caption>
+
+<thead><tr><th scope="col">Protivník</th><th scope="col">Počet K1</th><th scope="col">CR původní</th><th scope="col">CR nové</th><th scope="col">K1 původní XP</th><th scope="col">K1 CR −2</th><th scope="col" class="current">K1 CR +2</th><th scope="col">Rozdíl +2</th><th scope="col">Samostatná XP</th></tr></thead>
+<tbody>
+<tr><th scope="row">Strhávač</th><td>6</td><td>35</td><td>37</td><td>40</td><td>38</td><td class="current">42</td><td class="up">+2</td><td>45</td></tr>
+<tr><th scope="row">Vrhač vírů</th><td>6</td><td>34</td><td>36</td><td>39</td><td>36</td><td class="current">41</td><td class="up">+2</td><td>45</td></tr>
+<tr><th scope="row">Spřádač proudů</th><td>0</td><td>35</td><td>37</td><td>40</td><td>38</td><td class="current">42</td><td class="up">+2</td><td>45</td></tr>
+<tr><th scope="row">Elitní Strhávač</th><td>8</td><td>38</td><td>40</td><td>43</td><td>41</td><td class="current">46</td><td class="up">+3</td><td>65</td></tr>
+<tr><th scope="row">Elitní Vrhač vírů</th><td>9</td><td>37</td><td>39</td><td>42</td><td>40</td><td class="current">45</td><td class="up">+3</td><td>65</td></tr>
+<tr><th scope="row">Elitní Spřádač proudů</th><td>0</td><td>38</td><td>40</td><td>43</td><td>41</td><td class="current">46</td><td class="up">+3</td><td>65</td></tr>
+<tr><th scope="row">Bouřný vír</th><td>1</td><td>40</td><td>42</td><td>46</td><td>43</td><td class="current">29</td><td class="down">−17</td><td>95</td></tr>
+<tr><th scope="row">Kopiník z předbraní</th><td>1</td><td>40</td><td>42</td><td>46</td><td>43</td><td class="current">29</td><td class="down">−17</td><td>95</td></tr>
+<tr><th scope="row">Světlonoš z předbraní</th><td>1</td><td>41</td><td>43</td><td>37</td><td>45</td><td class="current">19</td><td class="down">−18</td><td>95</td></tr>
+<tr><th scope="row">Ithren</th><td>1</td><td>44</td><td>46</td><td>10</td><td>29</td><td class="current">1</td><td class="down">−9</td><td>95</td></tr>
+<tr><th scope="row">Valkýra nebeské jízdy</th><td>6</td><td>39</td><td>41</td><td>45</td><td>42</td><td class="current">37</td><td class="down">−8</td><td>95</td></tr>
+</tbody><tfoot>
+<tr><th scope="row">XP za průchod</th><td>39</td><td colspan="2"></td><td>1 605</td>
+<td>1 544</td><td class="current">1 571</td><td class="down">−34</td>
+<td>2 595</td></tr>
+</tfoot></table></div></section>
+<section id="lvl-36" aria-labelledby="level-36-nadpis">
+<div class="section-head"><h2 id="level-36-nadpis">LVL 36</h2><a class="top" href="#prehled">Nahoru</a></div>
+<div class="table-scroll" role="region" aria-labelledby="level-36-nadpis" tabindex="0">
+<table class="detail"><caption>XP za jedno zabití. Počet uvádí výskyty v bojovém průchodu Kandelábrie I.</caption>
+
+<thead><tr><th scope="col">Protivník</th><th scope="col">Počet K1</th><th scope="col">CR původní</th><th scope="col">CR nové</th><th scope="col">K1 původní XP</th><th scope="col">K1 CR −2</th><th scope="col" class="current">K1 CR +2</th><th scope="col">Rozdíl +2</th><th scope="col">Samostatná XP</th></tr></thead>
+<tbody>
+<tr><th scope="row">Strhávač</th><td>10</td><td>35</td><td>37</td><td>33</td><td>31</td><td class="current">35</td><td class="up">+2</td><td>45</td></tr>
+<tr><th scope="row">Vrhač vírů</th><td>6</td><td>34</td><td>36</td><td>32</td><td>24</td><td class="current">34</td><td class="up">+2</td><td>45</td></tr>
+<tr><th scope="row">Spřádač proudů</th><td>2</td><td>35</td><td>37</td><td>33</td><td>31</td><td class="current">35</td><td class="up">+2</td><td>45</td></tr>
+<tr><th scope="row">Elitní Strhávač</th><td>9</td><td>38</td><td>40</td><td>36</td><td>34</td><td class="current">38</td><td class="up">+2</td><td>65</td></tr>
+<tr><th scope="row">Elitní Vrhač vírů</th><td>8</td><td>37</td><td>39</td><td>35</td><td>33</td><td class="current">37</td><td class="up">+2</td><td>65</td></tr>
+<tr><th scope="row">Elitní Spřádač proudů</th><td>0</td><td>38</td><td>40</td><td>36</td><td>34</td><td class="current">38</td><td class="up">+2</td><td>65</td></tr>
+<tr><th scope="row">Bouřný vír</th><td>1</td><td>40</td><td>42</td><td>38</td><td>36</td><td class="current">32</td><td class="down">−6</td><td>95</td></tr>
+<tr><th scope="row">Kopiník z předbraní</th><td>1</td><td>40</td><td>42</td><td>38</td><td>36</td><td class="current">32</td><td class="down">−6</td><td>95</td></tr>
+<tr><th scope="row">Světlonoš z předbraní</th><td>1</td><td>41</td><td>43</td><td>39</td><td>37</td><td class="current">24</td><td class="down">−15</td><td>95</td></tr>
+<tr><th scope="row">Ithren</th><td>1</td><td>44</td><td>46</td><td>16</td><td>32</td><td class="current">1</td><td class="down">−15</td><td>95</td></tr>
+<tr><th scope="row">Valkýra nebeské jízdy</th><td>6</td><td>39</td><td>41</td><td>37</td><td>35</td><td class="current">39</td><td class="up">+2</td><td>95</td></tr>
+</tbody><tfoot>
+<tr><th scope="row">XP za průchod</th><td>45</td><td colspan="2"></td><td>1 545</td>
+<td>1 437</td><td class="current">1 585</td><td class="up">+40</td>
+<td>2 865</td></tr>
+</tfoot></table></div></section>
+<section id="lvl-37" aria-labelledby="level-37-nadpis">
+<div class="section-head"><h2 id="level-37-nadpis">LVL 37</h2><a class="top" href="#prehled">Nahoru</a></div>
+<div class="table-scroll" role="region" aria-labelledby="level-37-nadpis" tabindex="0">
+<table class="detail"><caption>XP za jedno zabití. Počet uvádí výskyty v bojovém průchodu Kandelábrie I.</caption>
+
+<thead><tr><th scope="col">Protivník</th><th scope="col">Počet K1</th><th scope="col">CR původní</th><th scope="col">CR nové</th><th scope="col">K1 původní XP</th><th scope="col">K1 CR −2</th><th scope="col" class="current">K1 CR +2</th><th scope="col">Rozdíl +2</th><th scope="col">Samostatná XP</th></tr></thead>
+<tbody>
+<tr><th scope="row">Strhávač</th><td>10</td><td>35</td><td>37</td><td>26</td><td>20</td><td class="current">28</td><td class="up">+2</td><td>45</td></tr>
+<tr><th scope="row">Vrhač vírů</th><td>6</td><td>34</td><td>36</td><td>26</td><td>14</td><td class="current">27</td><td class="up">+1</td><td>45</td></tr>
+<tr><th scope="row">Spřádač proudů</th><td>2</td><td>35</td><td>37</td><td>26</td><td>20</td><td class="current">28</td><td class="up">+2</td><td>45</td></tr>
+<tr><th scope="row">Elitní Strhávač</th><td>8</td><td>38</td><td>40</td><td>29</td><td>27</td><td class="current">30</td><td class="up">+1</td><td>65</td></tr>
+<tr><th scope="row">Elitní Vrhač vírů</th><td>9</td><td>37</td><td>39</td><td>28</td><td>26</td><td class="current">30</td><td class="up">+2</td><td>65</td></tr>
+<tr><th scope="row">Elitní Spřádač proudů</th><td>0</td><td>38</td><td>40</td><td>29</td><td>27</td><td class="current">30</td><td class="up">+1</td><td>65</td></tr>
+<tr><th scope="row">Bouřný vír</th><td>1</td><td>40</td><td>42</td><td>30</td><td>29</td><td class="current">32</td><td class="up">+2</td><td>95</td></tr>
+<tr><th scope="row">Kopiník z předbraní</th><td>1</td><td>40</td><td>42</td><td>30</td><td>29</td><td class="current">32</td><td class="up">+2</td><td>95</td></tr>
+<tr><th scope="row">Světlonoš z předbraní</th><td>1</td><td>41</td><td>43</td><td>31</td><td>30</td><td class="current">26</td><td class="down">−5</td><td>95</td></tr>
+<tr><th scope="row">Ithren</th><td>1</td><td>44</td><td>46</td><td>20</td><td>32</td><td class="current">7</td><td class="down">−13</td><td>95</td></tr>
+<tr><th scope="row">Valkýra nebeské jízdy</th><td>6</td><td>39</td><td>41</td><td>30</td><td>28</td><td class="current">31</td><td class="up">+1</td><td>95</td></tr>
+</tbody><tfoot>
+<tr><th scope="row">XP za průchod</th><td>45</td><td colspan="2"></td><td>1 243</td>
+<td>1 062</td><td class="current">1 291</td><td class="up">+48</td>
+<td>2 865</td></tr>
+</tfoot></table></div></section>
+<section id="lvl-38" aria-labelledby="level-38-nadpis">
+<div class="section-head"><h2 id="level-38-nadpis">LVL 38</h2><a class="top" href="#prehled">Nahoru</a></div>
+<div class="table-scroll" role="region" aria-labelledby="level-38-nadpis" tabindex="0">
+<table class="detail"><caption>XP za jedno zabití. Počet uvádí výskyty v bojovém průchodu Kandelábrie I.</caption>
+
+<thead><tr><th scope="col">Protivník</th><th scope="col">Počet K1</th><th scope="col">CR původní</th><th scope="col">CR nové</th><th scope="col">K1 původní XP</th><th scope="col">K1 CR −2</th><th scope="col" class="current">K1 CR +2</th><th scope="col">Rozdíl +2</th><th scope="col">Samostatná XP</th></tr></thead>
+<tbody>
+<tr><th scope="row">Strhávač</th><td>14</td><td>35</td><td>37</td><td>20</td><td>11</td><td class="current">21</td><td class="up">+1</td><td>45</td></tr>
+<tr><th scope="row">Vrhač vírů</th><td>8</td><td>34</td><td>36</td><td>15</td><td>7</td><td class="current">20</td><td class="up">+5</td><td>45</td></tr>
+<tr><th scope="row">Spřádač proudů</th><td>2</td><td>35</td><td>37</td><td>20</td><td>11</td><td class="current">21</td><td class="up">+1</td><td>45</td></tr>
+<tr><th scope="row">Elitní Strhávač</th><td>8</td><td>38</td><td>40</td><td>21</td><td>20</td><td class="current">23</td><td class="up">+2</td><td>65</td></tr>
+<tr><th scope="row">Elitní Vrhač vírů</th><td>9</td><td>37</td><td>39</td><td>21</td><td>20</td><td class="current">22</td><td class="up">+1</td><td>65</td></tr>
+<tr><th scope="row">Elitní Spřádač proudů</th><td>0</td><td>38</td><td>40</td><td>21</td><td>20</td><td class="current">23</td><td class="up">+2</td><td>65</td></tr>
+<tr><th scope="row">Bouřný vír</th><td>1</td><td>40</td><td>42</td><td>23</td><td>21</td><td class="current">24</td><td class="up">+1</td><td>95</td></tr>
+<tr><th scope="row">Kopiník z předbraní</th><td>1</td><td>40</td><td>42</td><td>23</td><td>21</td><td class="current">24</td><td class="up">+1</td><td>95</td></tr>
+<tr><th scope="row">Světlonoš z předbraní</th><td>1</td><td>41</td><td>43</td><td>23</td><td>22</td><td class="current">24</td><td class="up">+1</td><td>95</td></tr>
+<tr><th scope="row">Ithren</th><td>1</td><td>44</td><td>46</td><td>20</td><td>24</td><td class="current">10</td><td class="down">−10</td><td>95</td></tr>
+<tr><th scope="row">Valkýra nebeské jízdy</th><td>6</td><td>39</td><td>41</td><td>22</td><td>21</td><td class="current">23</td><td class="up">+1</td><td>95</td></tr>
+</tbody><tfoot>
+<tr><th scope="row">XP za průchod</th><td>51</td><td colspan="2"></td><td>1 018</td>
+<td>786</td><td class="current">1 098</td><td class="up">+80</td>
+<td>3 135</td></tr>
+</tfoot></table></div></section>
+<section id="lvl-39" aria-labelledby="level-39-nadpis">
+<div class="section-head"><h2 id="level-39-nadpis">LVL 39</h2><a class="top" href="#prehled">Nahoru</a></div>
+<div class="table-scroll" role="region" aria-labelledby="level-39-nadpis" tabindex="0">
+<table class="detail"><caption>XP za jedno zabití. Počet uvádí výskyty v bojovém průchodu Kandelábrie I.</caption>
+
+<thead><tr><th scope="col">Protivník</th><th scope="col">Počet K1</th><th scope="col">CR původní</th><th scope="col">CR nové</th><th scope="col">K1 původní XP</th><th scope="col">K1 CR −2</th><th scope="col" class="current">K1 CR +2</th><th scope="col">Rozdíl +2</th><th scope="col">Samostatná XP</th></tr></thead>
+<tbody>
+<tr><th scope="row">Strhávač</th><td>14</td><td>35</td><td>37</td><td>10</td><td>5</td><td class="current">14</td><td class="up">+4</td><td>45</td></tr>
+<tr><th scope="row">Vrhač vírů</th><td>8</td><td>34</td><td>36</td><td>7</td><td>2</td><td class="current">13</td><td class="up">+6</td><td>45</td></tr>
+<tr><th scope="row">Spřádač proudů</th><td>2</td><td>35</td><td>37</td><td>10</td><td>5</td><td class="current">14</td><td class="up">+4</td><td>45</td></tr>
+<tr><th scope="row">Elitní Strhávač</th><td>15</td><td>38</td><td>40</td><td>14</td><td>13</td><td class="current">15</td><td class="up">+1</td><td>65</td></tr>
+<tr><th scope="row">Elitní Vrhač vírů</th><td>10</td><td>37</td><td>39</td><td>14</td><td>10</td><td class="current">15</td><td class="up">+1</td><td>65</td></tr>
+<tr><th scope="row">Elitní Spřádač proudů</th><td>2</td><td>38</td><td>40</td><td>14</td><td>13</td><td class="current">15</td><td class="up">+1</td><td>65</td></tr>
+<tr><th scope="row">Bouřný vír</th><td>1</td><td>40</td><td>42</td><td>15</td><td>14</td><td class="current">16</td><td class="up">+1</td><td>95</td></tr>
+<tr><th scope="row">Kopiník z předbraní</th><td>1</td><td>40</td><td>42</td><td>15</td><td>14</td><td class="current">16</td><td class="up">+1</td><td>95</td></tr>
+<tr><th scope="row">Světlonoš z předbraní</th><td>1</td><td>41</td><td>43</td><td>15</td><td>15</td><td class="current">16</td><td class="up">+1</td><td>95</td></tr>
+<tr><th scope="row">Ithren</th><td>1</td><td>44</td><td>46</td><td>16</td><td>16</td><td class="current">10</td><td class="down">−6</td><td>95</td></tr>
+<tr><th scope="row">Valkýra nebeské jízdy</th><td>6</td><td>39</td><td>41</td><td>15</td><td>14</td><td class="current">15</td><td>0</td><td>95</td></tr>
+</tbody><tfoot>
+<tr><th scope="row">XP za průchod</th><td>61</td><td colspan="2"></td><td>745</td>
+<td>560</td><td class="current">881</td><td class="up">+136</td>
+<td>3 785</td></tr>
+</tfoot></table></div></section>
+<section id="lvl-40" aria-labelledby="level-40-nadpis">
+<div class="section-head"><h2 id="level-40-nadpis">LVL 40</h2><a class="top" href="#prehled">Nahoru</a></div>
+<div class="table-scroll" role="region" aria-labelledby="level-40-nadpis" tabindex="0">
+<table class="detail"><caption>XP za jedno zabití. Počet uvádí výskyty v bojovém průchodu Kandelábrie I.</caption>
+
+<thead><tr><th scope="col">Protivník</th><th scope="col">Počet K1</th><th scope="col">CR původní</th><th scope="col">CR nové</th><th scope="col">K1 původní XP</th><th scope="col">K1 CR −2</th><th scope="col" class="current">K1 CR +2</th><th scope="col">Rozdíl +2</th><th scope="col">Samostatná XP</th></tr></thead>
+<tbody>
+<tr><th scope="row">Strhávač</th><td>14</td><td>35</td><td>37</td><td>4</td><td>1</td><td class="current">7</td><td class="up">+3</td><td>45</td></tr>
+<tr><th scope="row">Vrhač vírů</th><td>8</td><td>34</td><td>36</td><td>2</td><td>1</td><td class="current">5</td><td class="up">+3</td><td>45</td></tr>
+<tr><th scope="row">Spřádač proudů</th><td>2</td><td>35</td><td>37</td><td>4</td><td>1</td><td class="current">7</td><td class="up">+3</td><td>45</td></tr>
+<tr><th scope="row">Elitní Strhávač</th><td>17</td><td>38</td><td>40</td><td>7</td><td>5</td><td class="current">7</td><td>0</td><td>65</td></tr>
+<tr><th scope="row">Elitní Vrhač vírů</th><td>15</td><td>37</td><td>39</td><td>7</td><td>4</td><td class="current">7</td><td>0</td><td>65</td></tr>
+<tr><th scope="row">Elitní Spřádač proudů</th><td>5</td><td>38</td><td>40</td><td>7</td><td>5</td><td class="current">7</td><td>0</td><td>65</td></tr>
+<tr><th scope="row">Bouřný vír</th><td>1</td><td>40</td><td>42</td><td>7</td><td>7</td><td class="current">8</td><td class="up">+1</td><td>95</td></tr>
+<tr><th scope="row">Kopiník z předbraní</th><td>1</td><td>40</td><td>42</td><td>7</td><td>7</td><td class="current">8</td><td class="up">+1</td><td>95</td></tr>
+<tr><th scope="row">Světlonoš z předbraní</th><td>1</td><td>41</td><td>43</td><td>7</td><td>7</td><td class="current">8</td><td class="up">+1</td><td>95</td></tr>
+<tr><th scope="row">Ithren</th><td>1</td><td>44</td><td>46</td><td>8</td><td>8</td><td class="current">7</td><td class="down">−1</td><td>95</td></tr>
+<tr><th scope="row">Valkýra nebeské jízdy</th><td>6</td><td>39</td><td>41</td><td>7</td><td>7</td><td class="current">7</td><td>0</td><td>95</td></tr>
+</tbody><tfoot>
+<tr><th scope="row">XP za průchod</th><td>71</td><td colspan="2"></td><td>410</td>
+<td>265</td><td class="current">484</td><td class="up">+74</td>
+<td>4 435</td></tr>
+</tfoot></table></div></section>
+<section id="mereni" aria-labelledby="mereni-nadpis">
+<h2 id="mereni-nadpis">Jak proběhlo měření</h2>
+<ol>
+<li>Testovací postavou byl bojovník Radan se zbraní, zbrojí a štítem +5. Měření běželo sólo na každé úrovni 30–40 v místním NWN:EE.</li>
+<li>Test na každé úrovni ověřil všech 11 šablon. V Kandelábrii porovnal původní CR, CR +2 a CR −2
+se skutečným skriptem XP. Po změně měření zopakoval na šablonách z obou sestavených modulů.</li>
+<li>Závěrečný úder v testu vyvolal skript kvůli opakovatelnosti. Test odečetl skutečný rozdíl XP
+postavy po smrti, celkem 726 zabití. Počty pro bojový průchod pocházejí z předchozího měření stanovišť.</li>
+<li>Směr +2 vychází ze součtu doporučených úrovní 35–40. V součtu celého měřeného rozsahu 30–40 by více XP přinesl posun −2.</li>
+</ol>
+</section>
+</main>
+</body>
+</html>

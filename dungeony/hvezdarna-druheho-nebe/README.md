@@ -36,6 +36,8 @@ Půdorys ukazuje prahy, jejich protější strany a místa nálezu devíti zápi
 
 Podrobnosti o clonách, jednotlivých pečetích, opravě lucerny, sejfu i chování monster jsou v samostatném průvodci. [Mechanismy a protivníci](pruvodce.md)
 
+Zkušenosti za jednotlivé protivníky jsme změřili pro každou úroveň 30–40. [Matice XP pro obě sestavy](https://belphareon-bak.github.io/Neverwinter-nights---Kandelabrie/dungeony/hvezdarna-druheho-nebe/podklady/xp-matice.html)
+
 ## Instalace a technické podklady
 
 - **Samostatná Hvězdárna** používá jeden vlastní HAK. [Instalace a sestavení](moduly/README.md)
