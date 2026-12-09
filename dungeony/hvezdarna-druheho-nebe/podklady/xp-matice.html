@@ -75,6 +75,8 @@ th, td { padding: .45rem .63rem; border-bottom: 1px solid var(--line); text-alig
 thead th { background: var(--head); font-size: .87rem; line-height: 1.2; vertical-align: bottom }
 th[scope="row"], th:first-child { text-align: left }
 tbody th { font-weight: 600 }
+.special td { text-align: left }
+.special th[scope="row"] { min-width: 11rem }
 tbody tr:nth-child(even) { background: var(--stripe) }
 tbody tr:last-child > * { border-bottom: 0 }
 .matrix tbody th {
@@ -122,7 +124,7 @@ li + li { margin-top: .35rem }
 <a href="#lvl-37">LVL 37</a>
 <a href="#lvl-38">LVL 38</a>
 <a href="#lvl-39">LVL 39</a>
-<a href="#lvl-40">LVL 40</a><a href="#protivnici">Bojové parametry</a><a href="#strazci-detail">Strážci a Kandelábrie</a><a href="#pracovna">Pasti pracovny</a><a href="#boj">Bojový test</a></nav>
+<a href="#lvl-40">LVL 40</a><a href="#protivnici">Bojové parametry</a><a href="#strazci-detail">Strážci a Kandelábrie</a><a href="#obrany">Imunity a odolnosti</a><a href="#pracovna">Pasti pracovny</a><a href="#boj">Bojový test</a></nav>
 <section aria-labelledby="matice"><h2 id="matice">Matice XP za jedno zabití</h2>
 <div class="table-scroll" role="region" aria-labelledby="matice" tabindex="0">
 <table class="matrix"><caption>Sólová postava bez rasové úpravy. Platí v obou modulech. Číslo úrovně vede do její podrobné tabulky.</caption><thead><tr><th scope="col">Protivník</th><th scope="col"><a href="#lvl-30">30</a></th><th scope="col"><a href="#lvl-31">31</a></th><th scope="col"><a href="#lvl-32">32</a></th><th scope="col"><a href="#lvl-33">33</a></th><th scope="col"><a href="#lvl-34">34</a></th><th scope="col"><a href="#lvl-35">35</a></th><th scope="col"><a href="#lvl-36">36</a></th><th scope="col"><a href="#lvl-37">37</a></th><th scope="col"><a href="#lvl-38">38</a></th><th scope="col"><a href="#lvl-39">39</a></th><th scope="col"><a href="#lvl-40">40</a></th></tr></thead>
@@ -244,6 +246,68 @@ li + li { margin-top: .35rem }
 <dt><strong>Duch Gwinar</strong></dt><dd>Encounter <code>AR_GWINAR</code> ve Větrací šachtě Rudých dolů používá <code>ar_duch_gwinar.utc</code>. Jeho obranu tvoří hlavně odolnost proti fyzickému poškození a imunity nemrtvého. V seznamu schopností má pohled strachu.</dd>
 </dl>
 <p>Ve Hvězdárně vede Ithren v ostrém boji ve Výdrži. Železný Kolos ho převyšuje v HP i v AB a Dracolich má z této sestavy nejvyšší AC. Světlonošova hrozba vychází hlavně z plošných kouzel a Kopiníkova z manévrů a odrazu zranění.</p>
+</section>
+<section id="obrany" aria-labelledby="obrany-nadpis">
+<h2 id="obrany-nadpis">Imunity, odolnosti a zvláštní schopnosti</h2>
+<p>Srovnání pokrývá sedm protivníků Kandelábrie I a šest protivníků Hvězdárny. Zahrnuje výstroj i vrozené vlastnosti. Ověření v klientu měřilo příznaky imunity, čisté poškození jednotlivých typů a regeneraci. Hodnoty Hvězdárny se shodují v samostatném modulu i v Kandelábrii I.</p>
+<h3 id="priznaky-obrany">Ochrana před stavy a kouzly</h3>
+<div class="table-scroll" role="region" aria-labelledby="priznaky-obrany" tabindex="0">
+<table class="special"><caption>Příznaky čtené v NWN:EE. SR je odolnost proti kouzlům. Pomlčka označuje nulový příspěvek v měření.</caption><thead><tr><th scope="col">Protivník</th><th scope="col">Imunity</th><th scope="col">SR</th><th scope="col">Skrytí</th><th scope="col">Regenerace</th></tr></thead>
+<tbody><tr><th scope="row">Železný Kolos</th><td>kritické zásahy, zákeřné útoky, magická smrt, kouzla působící na mysl, jed, nemoci, paralýza, snižování vlastností, ztráta úrovní</td><td>20</td><td>0 %</td><td>—</td></tr>
+<tr><th scope="row">Strážce Auril</th><td>kritické zásahy, magická smrt, jed, nemoci, paralýza, strach, sražení, zpomalení, zapletení, spánek, snižování vlastností, ztráta úrovní, snižování rychlosti pohybu</td><td>32</td><td>0 %</td><td>20 HP / kolo</td></tr>
+<tr><th scope="row">Dracolich z Údolí duší</th><td>—</td><td>0</td><td>0 %</td><td>—</td></tr>
+<tr><th scope="row">Sol´verin</th><td>magická smrt, paralýza, zpomalení, zapletení, spánek, snižování rychlosti pohybu</td><td>0</td><td>0 %</td><td>—</td></tr>
+<tr><th scope="row">Volog Velitel</th><td>—</td><td>0</td><td>0 %</td><td>—</td></tr>
+<tr><th scope="row">Duch Gwinar</th><td>kritické zásahy, zákeřné útoky, magická smrt, kouzla působící na mysl, jed, nemoci, paralýza, snižování vlastností, ztráta úrovní</td><td>0</td><td>0 %</td><td>—</td></tr>
+<tr><th scope="row">Olog-hai ze Severního hradiště</th><td>spánek</td><td>0</td><td>0 %</td><td>—</td></tr>
+<tr><th scope="row">Kopiník</th><td>—</td><td>0</td><td>0 %</td><td>—</td></tr>
+<tr><th scope="row">Světlonoš</th><td>—</td><td>0</td><td>0 %</td><td>—</td></tr>
+<tr><th scope="row">Ithren v boji</th><td>—</td><td>0</td><td>0 %</td><td>—</td></tr>
+<tr><th scope="row">Bouřný vír</th><td>—</td><td>0</td><td>30 %</td><td>—</td></tr>
+<tr><th scope="row">Valkýra</th><td>—</td><td>0</td><td>0 %</td><td>—</td></tr>
+<tr><th scope="row">Elitní Spřádač</th><td>—</td><td>0</td><td>30 %</td><td>—</td></tr></tbody></table></div>
+<h3 id="typy-zraneni">Kolik zbude ze zásahu za 100</h3>
+<div class="table-scroll" role="region" aria-labelledby="typy-zraneni" tabindex="0">
+<table class="detail"><caption>Skutečné zranění při vstupní hodnotě 100. U fyzického jsou uvedeny tři síly zásahu. Drtivé, bodné i sečné vyšly v každé zkoušce stejně. Ochrana Spřádače je ve fyzické části změřená na síle +5.</caption><thead><tr><th scope="col">Protivník</th><th scope="col">Fyzické 0 / +5 / +20</th><th scope="col">Magické</th><th scope="col">Kyselina</th><th scope="col">Chlad</th><th scope="col">Božské</th><th scope="col">Elektřina</th><th scope="col">Oheň</th><th scope="col">Negativní</th><th scope="col">Pozitivní</th><th scope="col">Zvuk</th></tr></thead>
+<tbody><tr><th scope="row">Železný Kolos</th><td>100 / 100 / 100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td></tr>
+<tr><th scope="row">Strážce Auril</th><td>50 / 50 / 100</td><td>100</td><td>100</td><td>0</td><td>100</td><td>100</td><td>200</td><td>100</td><td>100</td><td>100</td></tr>
+<tr><th scope="row">Dracolich z Údolí duší</th><td>100 / 100 / 100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td></tr>
+<tr><th scope="row">Sol´verin</th><td>85 / 85 / 85</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>0</td><td>100</td><td>100</td></tr>
+<tr><th scope="row">Volog Velitel</th><td>77 / 77 / 77</td><td>100</td><td>100</td><td>80</td><td>100</td><td>80</td><td>100</td><td>100</td><td>100</td><td>100</td></tr>
+<tr><th scope="row">Duch Gwinar</th><td>80 / 80 / 80</td><td>100</td><td>100</td><td>95</td><td>150</td><td>100</td><td>100</td><td>95</td><td>200</td><td>100</td></tr>
+<tr><th scope="row">Olog-hai ze Severního hradiště</th><td>87 / 87 / 87</td><td>100</td><td>100</td><td>90</td><td>100</td><td>90</td><td>100</td><td>100</td><td>100</td><td>100</td></tr>
+<tr><th scope="row">Kopiník</th><td>100 / 100 / 100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td></tr>
+<tr><th scope="row">Světlonoš</th><td>100 / 100 / 100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td></tr>
+<tr><th scope="row">Ithren v boji</th><td>100 / 100 / 100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td></tr>
+<tr><th scope="row">Bouřný vír</th><td>100 / 100 / 100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>125</td></tr>
+<tr><th scope="row">Valkýra</th><td>100 / 100 / 100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td></tr>
+<tr><th scope="row">Elitní Spřádač</th><td>100 / 100 / 100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>125</td></tr>
+<tr><th scope="row">Bouřný vír pod ochranou Spřádače</th><td>— / 70 / —</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>125</td></tr></tbody></table></div>
+<h3>Co dělají protivníci Kandelábrie</h3>
+<dl>
+<dt><strong>Železný Kolos</strong></dt>
+<dd>Konstrukční kůže dává imunity ke kritům, zákeřným útokům, magické smrti, jedu, nemoci, paralýze, kouzlům na mysl a vysávání vlastností a úrovní. SR 20 má z epických odborností. V seznamu schopností má tři žíravé dechy a tři údery golema na dálku. Úder na dálku dává 30–59 drtivého zranění. Úspěšný Reflex DC 32 zranění půlí, neúspěšný hod může vést ke sražení. Při čistém zásahu přijal všech 100 bodů každého testovaného typu.</dd>
+<dt><strong>Strážce Auril</strong></dt>
+<dd>Roucho pohltí 50 bodů fyzického zranění na zásah, dokud síla zbraně nedosáhne +20. Dává úplnou imunitu vůči chladu, dvojnásobné ohnivé zranění, SR 32, volný pohyb, spěch, pravé vidění a Improved Evasion. Ve zkoušce obnovil 20 HP v každém ze dvou kol. Hůl +8 má upírskou regeneraci +5 a roucho efekt doteku drakoliche. Šablona má aury chladu a omráčení. Při prvním poklesu pod 2 HP má skript návrat na plné zdraví a proměnu. Výsledky pocházejí z vyvolání šablony.</dd>
+<dt><strong>Dracolich z Údolí duší</strong></dt>
+<dd>Srovnání používá umístěnou postavu s 3 400 HP a AC 82. Má dračí auru strachu, ohnivý dech, kyselinovou mlhu, ohnivou bouři, paralytický výboj, rozptylování a schopnosti obnovy nebo léčení. Umístěná verze vykázala nulovou SR a plný příjem čistého zranění ve všech zkoušených typech. Příznaky imunity uvádí první tabulka pro tuto konkrétní postavu.</dd>
+<dt><strong>Sol´verin</strong></dt>
+<dd>Kůže odčítá 15 bodů od každého drtivého, bodného i sečného zásahu i při síle +20. Dává úplnou ochranu proti negativnímu zranění a magické smrti, volný pohyb a pravé vidění. Bič +7 přidává odbornost Odzbrojení. Strážce má i ochranu před spánkem.</dd>
+<dt><strong>Volog Velitel</strong></dt>
+<dd>Barbarské a epické odbornosti dávají odolání 23 proti všem třem fyzickým typům a 20 proti chladu i elektřině. Má Evazi a také mocný, děsivý a hromový vztek. Palcát +8 přidává 1d6 zvukem a vlastnost zpomalení po zásahu. Pavéza dává spěch a pravé vidění. Během bitvy se drží obranného bodu. Po jeho smrti z rukou hráče skript zapálí a odstraní až dvě značky pro příchod posil Olog-hai.</dd>
+<dt><strong>Duch Gwinar</strong></dt>
+<dd>Nese stejné stavové imunity jako Kolos, Evazi a pravé vidění. Odčítá 20 bodů fyzického zranění. Chlad a negativní zranění snižuje o 5 %. Božské zranění dostává o polovinu vyšší a pozitivní dvojnásobné. Při zásahu umí vysát úroveň nebo vlastnost. Má pohled strachu a pulzy oslabující všech šest vlastností.</dd>
+<dt><strong>Olog-hai</strong></dt>
+<dd>Barbarská obrana odčítá 13 bodů fyzického zranění a 10 bodů chladu a elektřiny. Má imunitu na spánek, Evazi, mocný a děsivý vztek. V bitvě se vrací k obrannému bodu. Pokud Olog-hai během bitvy padne a značka pro posily je aktivní, jeho skript přivolá Uruk-hai.</dd>
+</dl>
+<h3>Jak si stojí Hvězdárna</h3>
+<ul>
+<li><strong>Kopiník</strong> se brání sražení Disciplínou +63, na velmi těžkou +68. Řetězí odzbrojení a sražení. Jeho zbroj odráží 10 % skutečně obdrženého zranění jako magii. Zásah za 100 tedy zraní Kopiníka za 100 a útočníkovi způsobí 10 bodů navíc.</li>
+<li><strong>Světlonoš</strong> ohrožuje hlavně epickými kouzly. Ohnivá složka Pekelné koule využívá Aurilovu zranitelnost, pozitivní Velká zkáza Gwinarovu. Jeho vlastní ochranu tvoří hlavně AC a záchrany.</li>
+<li><strong>Ithren a Valkýry</strong> spoléhají na vysokou Výdrž, AC a bojové mechanismy. Ostré požehnání Ithrenovi zvedá především obranu a způsobené zranění. Podmínkou jeho dorážky je porážka všech tří dvojic Valkýr. Valkýry mají meč +5 s božským zraněním a bojují po dvojicích.</li>
+<li><strong>Bouřný vír a Elitní Spřádač</strong> mají 30% skrytí a spěch. Ze 100 bodů zvukem každý dostal 125. Spřádač dává blízkým větrným spojencům +3 AB a snižuje jejich fyzické zranění o 30 % po dobu 6,3 s. Bouřný vír pod touto ochranou dostal ze 100 fyzických bodů 70. Spřádač navíc používá Plášť kouzel a umí léčit spojence.</li>
+</ul>
+<p>Imunita vůči kritům u Kolose, Aurila a Gwinara zastaví příležitost k Devastaci už na kritickém zásahu. Strážci Hvězdárny v měřené sestavě stojí proti Devastaci na skrytí, AC a vysokých záchranách podle konkrétního protivníka. Ithren k tomu má vlastní podmínky dokončení ostrého boje.</p>
 </section>
 <section id="pracovna" aria-labelledby="pracovna-nadpis"><h2 id="pracovna-nadpis">Pasti v pracovně správkyně</h2>
 <p>Z Výstupové římsy i od Visutých ochozů vede přes chráněnou chodbu stejná posloupnost. Řetězový výboj dává 60d6 prvotnímu cíli a poloviční základ až pěti dalším. Mrazivé trysky dávají 75d6 chladem. Úspěšný Reflex DC 45 u blesku a DC 48 u mrazu půlí zranění. Plyn zaplní celou chráněnou chodbu na 20 kol, každé kolo za 50d4 kyselinou. U každých dveří je v pracovně páka na uzavření přívodu.</p>
