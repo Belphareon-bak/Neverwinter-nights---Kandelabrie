@@ -200,13 +200,14 @@ WHIRLWINDS = {
 }
 
 # UTC bonuses above the saves from race, class and Constitution.
+# Ordinary and elite wind creatures reach Fortitude +42 in the engine.
 FORTITUDE_BONUS = {
-    "hvd_strhavac": 18,
-    "hvd_vrhac": 17,
-    "hvd_spradac": 18,
-    "hvd_elit_strh": 21,
-    "hvd_elit_vrhac": 20,
-    "hvd_elit_sprad": 20,
+    "hvd_strhavac": 26,
+    "hvd_vrhac": 26,
+    "hvd_spradac": 26,
+    "hvd_elit_strh": 24,
+    "hvd_elit_vrhac": 25,
+    "hvd_elit_sprad": 24,
     "hvd_vir": 24,
     "hvd_kopi": 29,
     "hvd_svetlonos": 33,

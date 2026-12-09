@@ -59,6 +59,8 @@ Iounský kámen je přenosný a lze jej použít od 15. úrovně. Každá postav
 
 Větrní protivníci včetně Bouřného víru mají 30% skrytí proti útokům zblízka i na dálku. [Skript vytvoření protivníka](skripty/hvd_cre_spawn.nss)
 
+Běžné a elitní větrné hlídky mají Výdrž +42, Bouřný vír má +43. Proti Devastačnímu kritickému zásahu s TO 49 selže po potvrzeném kritickém zásahu 30 % hodů na Výdrž u hlídek a 25 % u Bouřného víru. [Šablony protivníků](zdroje/content.py)
+
 **Zkušenosti.** V samostatné hře dává běžný protivník 45 XP, běžný protivník na Schodech nebo Visutých ochozech 65 XP a elitní protivník 95 XP. V Kandelábrii I vypočítává odměnu její systém zkušeností. [Přidělování zkušeností](skripty/hvd_cre_dead.nss)
 
 **Horský přístup z Kandelábrie.** V Rozsedlině žijí mraziví obři, obři Mrakové a prastaří vzdušní elementálové. Velikost jejich skupin určuje nativní encounter podle úrovně a složení družiny, do limitu 3–5 nepřátel podle stanoviště. Na jižní odbočce hlídají obři staré kotviště. Bílý drak má vlastní stanoviště výš ve svahu a přichází sám. U ohniště před kamenným stanovištěm v Táboře se odpočívá a peče maso podle pravidel Kandelábrie. [Mapa horského přístupu](podklady/README.md#přístup-z-kandelábrie-i)
