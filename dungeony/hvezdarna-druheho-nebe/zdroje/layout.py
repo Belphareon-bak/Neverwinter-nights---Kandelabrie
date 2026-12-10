@@ -399,12 +399,6 @@ def gate(art, terrain, *, test_guide):
     return a
 
 
-REWARD_CATEGORIES = (
-    ('zbrane', 'Zbraně', 22.75), ('zbroje', 'Zbroje', 26.0), ('roby', 'Róby', 29.25),
-    ('helmice', 'Helmice', 40.75), ('prsteny', 'Prsteny', 44.0), ('amulety', 'Amulety', 47.25),
-)
-
-
 def summit(art, terrain):
     a = scene(art, "hvd_top", "Poslední stupeň", "tcm02",
               "Široké schodiště stoupá k dórskému chrámu. Za jeho otevřeným nádvořím hlídá Ithren Poslední lucernu.",
@@ -430,8 +424,6 @@ def summit(art, terrain):
             text="Páka stáhne lucernu z dráhy paprsku a pošle jeho světlo do kamenného záchytu.")
     feature(a,"hvd_lightdump","Kamenný záchyt odkloněného světla",*LANTERN_SINK[:2])
     a.point("hvd_signal_home",*LAST_LANTERN,90)
-    for _, title, x in REWARD_CATEGORIES:
-        a.prop(8, f"Výstroj hlídky · {title}", x, 56.75)
     for index,x in enumerate((20,35,50),1):
         feature(a,f"hvd_sector{index}",f"Značka výseče {index}",x,32.0)
     cover(a,TOP_COLUMNS,art['hvd_doric'])

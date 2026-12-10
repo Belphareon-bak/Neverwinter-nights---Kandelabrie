@@ -8,6 +8,11 @@ void main()
     if (!HVD_IsPlayer(player)) return;
     string operation = GetLocalString(target, "action");
 
+    if (operation == "book")
+    {
+        HVD_TakeBook(player, target);
+        return;
+    }
     if (operation == "study_latch" || operation == "study_anchor" ||
         operation == "rim_latch" || operation == "walk_latch")
     {

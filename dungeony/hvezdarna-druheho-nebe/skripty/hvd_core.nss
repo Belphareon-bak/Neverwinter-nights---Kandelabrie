@@ -469,8 +469,36 @@ string HVD_SealKey(int sign)
     return "hvd_seal" + IntToString(sign);
 }
 
+object HVD_CreateBook(object source, object holder)
+{
+    string resource = GetLocalString(source, "find");
+    object book = GetIsObjectValid(holder) ? CreateItemOnObject(resource, holder)
+        : CreateObject(OBJECT_TYPE_ITEM, resource, GetLocation(source));
+    if (!GetIsObjectValid(book)) return OBJECT_INVALID;
+    SetLocalInt(book, "hvd_run", HVD_Run());
+    int clue = GetLocalInt(source, "clue");
+    if (clue)
+    {
+        SetLocalInt(book, "hvd_clue", clue);
+        SetDescription(book, KXH_BookClue(GetDescription(book), clue));
+    }
+    return book;
+}
+
+void HVD_TakeBook(object player, object display)
+{
+    object existing = GetItemPossessedBy(player, GetLocalString(display, "find"));
+    if (GetIsObjectValid(existing) && GetLocalInt(existing, "hvd_run") == HVD_Run())
+    {
+        SendMessageToPC(player, "Tenhle zápis už máš v inventáři.");
+        return;
+    }
+    HVD_CreateBook(display, player);
+}
+
 void HVD_EnsureBook(object spot)
 {
+    if (GetLocalInt(spot, "hvd_book_display")) return;
     object module = HVD_Module();
     int run = HVD_Run();
     string resource = GetLocalString(spot, "find");
@@ -488,17 +516,8 @@ void HVD_EnsureBook(object spot)
         }
     }
 
-    object book = GetIsObjectValid(container) ? CreateItemOnObject(resource, container)
-        : CreateObject(OBJECT_TYPE_ITEM, resource, GetLocation(spot));
-    if (!GetIsObjectValid(book)) return;
-    SetLocalObject(module, resource, book);
-    SetLocalInt(book, "hvd_run", run);
-    int clue = GetLocalInt(spot, "clue");
-    if (clue)
-    {
-        SetLocalInt(book, "hvd_clue", clue);
-        SetDescription(book, KXH_BookClue(GetDescription(book), clue));
-    }
+    object book = HVD_CreateBook(spot, container);
+    if (GetIsObjectValid(book)) SetLocalObject(module, resource, book);
 }
 
 void HVD_PlaceBooks(object area = OBJECT_INVALID)

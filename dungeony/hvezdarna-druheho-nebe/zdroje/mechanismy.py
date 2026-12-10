@@ -6,7 +6,7 @@ import re
 import unicodedata
 
 from art import BLUE, BRASS, DARK, GILT, STONE, TRIM, Mesh
-from aurora import TYPE, bite, dword, flt, integer, loc, ref, string
+from aurora import TYPE, Record, bite, dword, flt, integer, loc, ref, string
 from module_io import append, edit, put, table, table_data
 from plan import ZONES
 from pracovna import erase, local_fields
@@ -30,6 +30,17 @@ BOOKS = (
     ("study", (25, 1, 5)),
     ("top", (17, 4, 1)),
 )
+# Offsets to the tabletop in furniture-local coordinates. The study uses its desk drawer.
+BOOK_SURFACES = {
+    "camp": ("Stůl výpravy pod zadní stěnou", -.25, 0., .90),
+    "halls": ("Pult služby a kniha střídání", .20, -.37, .88),
+    "return": ("Pult optika v západním výklenku", -.42, -.28, .90),
+    "optic": ("Pult optika v západním výklenku", .42, -.28, .90),
+    "dome": ("Pozorovací stolec s deníkem", -.11, -.29, .88),
+    "steps": ("Stůl obsluhy prvního schodiště", -.20, -.06, .90),
+    "gate": ("Přijímací místo písaře pečetí", -.30, -.36, .88),
+    "top": ("Zápisový stůl stráže pod schody", -.26, -.05, .90),
+}
 SAFE_INSCRIPTION = (
     "Na mosazné liště jsou iniciály S. V. a několik řádků.\n\n"
     "Můj deník z Kopule začíná slovy Za druhé noci měření. "
@@ -147,6 +158,53 @@ def install_books(resources, draft):
         raise ValueError(f"The safe cipher resolved to {password}")
 
 
+def install_book_displays(resources, assets):
+    columns, rows = table(assets["placeables.2da"])
+    display_count = 0
+    for zone in ZONES:
+        key = "hvd_" + zone
+        git, gic = (edit(resources, key, kind) for kind in ("git", "gic"))
+        placed = git.value("Placeable List")
+        scene = Area(key, "", "", 0, 0, [], "")
+        for spot in git.value("WaypointList"):
+            if spot.value("Tag") != "hvd_find":
+                continue
+            settings = local_fields(spot)
+            resource = settings["find"].value("Value")
+            suffix = resource.removeprefix("hvd_book_")
+            if suffix not in BOOK_SURFACES:
+                continue
+            furniture, dx, dy, height = BOOK_SURFACES[suffix]
+            support = next(prop for prop in placed if
+                           prop.value("LocName", (0, {}))[1].get(0) == furniture.encode("cp1250"))
+            angle = support.value("Bearing")
+            x = support.value("X") + dx * cos(angle) - dy * sin(angle)
+            y = support.value("Y") + dx * sin(angle) + dy * cos(angle)
+            # The underside of the book model is 1.4 cm above its origin.
+            z = support.value("Z") + height - .012
+            tag = f"hvd_read_{suffix}"
+            book = edit(resources, resource, "uti")
+            model = f'it_book_{book.value("ModelPart1"):03d}'
+            appearance = max(rows) + 1
+            rows[appearance] = f"{tag} 8932 {model} **** **** **** **** 0 1 0 **** **** 1"
+            scene.prop(appearance, "", x, y, z=z, bearing=angle * 180.0 / pi,
+                       tag=tag, action="book", find=resource, clue=settings["clue"].value("Value"))
+            display = scene.places[-1]
+            display.fields.update(TemplateResRef=ref(tag), LocName=book.fields["LocalizedName"])
+            template = {name: data for name, data in display.fields.items() if name not in ("X", "Y", "Z", "Bearing")}
+            put(resources, tag, "utp", Record(PaletteID=bite(0), **template))
+            spot.fields.update(XPosition=flt(x), YPosition=flt(y), ZPosition=flt(z))
+            spot.value("VarTable").extend(variables(hvd_book_display=1)[1])
+            display_count += 1
+        if scene.places:
+            append(git, gic, "Placeable List", scene.places)
+            put(resources, key, "git", git)
+            put(resources, key, "gic", gic)
+    if display_count != len(BOOK_SURFACES):
+        raise ValueError(f"Expected {len(BOOK_SURFACES)} book displays, got {display_count}")
+    assets["placeables.2da"] = table_data(columns, rows)
+
+
 def strip_transition_labels(git, gic, sill_looks):
     props = git.value("Placeable List")
     comments = gic.value("Placeable List")
@@ -185,12 +243,6 @@ def update_areas(resources, assets, inherited_looks, draft_path):
             cache.fields.update(LocName=loc("Zásobní pouzdro brusírny"), Locked=bite(0),
                                 KeyName=string(""), Lockable=bite(0), OpenLockDC=bite(0),
                                 Description=loc("Dílenské zásoby v západním koutě brusírny."))
-        elif area == "steps":
-            # Keep the book on the tabletop within reach from the aisle.
-            book = next(spot for spot in git.value("WaypointList")
-                        if spot.value("Tag") == "hvd_find"
-                        and local_fields(spot)["find"].value("Value") == "hvd_book_steps")
-            book.fields["XPosition"] = flt(15.36)
         elif area == "gate":
             erase(git, gic, "WaypointList", {"hvd_gate_rest"})
         elif area == "halls":
@@ -237,3 +289,4 @@ def update_areas(resources, assets, inherited_looks, draft_path):
     workkey.fields.update(Description=description, DescIdentified=description)
     put(resources, "hvd_workkey", "uti", workkey)
     install_books(resources, draft_path)
+    install_book_displays(resources, assets)

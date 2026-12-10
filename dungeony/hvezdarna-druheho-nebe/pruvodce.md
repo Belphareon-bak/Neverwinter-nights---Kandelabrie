@@ -20,7 +20,7 @@ Průvodce popisuje funkci zařízení a průběh střetů. [Přehled dungeonu](R
 
 **Brána tří paprsků.** Vlož tři pečetě do sloupů, čtvrtou do závory. Každý sloup musí mít jiný znak. Los pro výpravu určí sestavu a rozepíše tři vodítka do zápisů v táboře, na schodech a u písaře. Když se paprsky spojí, zjeví se brána. U písaře lze znovu vyzvednout ztracené pečetě, které výprava už získala. [Logika losu a pečetí](skripty/hvd_core.nss)
 
-**Zápisy.** Po sebrání zápisu se na jeho místě objeví nový stejnopis pro dalšího hráče. V inventáři můžeš mít po jednom výtisku každého zápisu. Tři vodítka k bráně odpovídají aktuálnímu losu výpravy.
+**Zápisy.** Kliknutím na knihu na stole nebo pultu získáš opis do inventáře. V pracovně je zápis v psacím stole, kde se po vyzvednutí objeví další výtisk. Každá postava může získat výtisk pro aktuální výpravu. Tři vodítka k bráně odpovídají jejímu losu.
 
 **Ithren a Poslední lucerna.** Ithren nabízí odchod, čestnou zkoušku nebo ostrý boj. V čestné zkoušce skloní čepel při 23 % životů a nabídne klíč k opravě. Při ostrém boji od poloviny životů povolává Valkýry po dvojicích, celkem šest. Po porážce poslední dvojice mu každá dokončená výseč sníží AC o 4 na šest sekund. Nabitá lucerna jednou za kolo sesílá Sluneční paprsek (*Sunbeam*). Páka u lucerny nebo přenosné zrcadlo v patici pod schodištěm odkloní paprsek. Přenosné zrcadlo je v pouzdře ve Zkušebně. [Chování Ithrena a lucerny](skripty/hvd_final.nss)
 
@@ -32,7 +32,7 @@ Průvodce popisuje funkci zařízení a průběh střetů. [Přehled dungeonu](R
 
 ### Ithrenovy odměny
 
-Po ohlášení opravy si postava vybere **jednu zbraň nebo knihu** a k tomu **jeden iounský kámen**. Za další dokončenou výpravu může získat odměnu po uplynutí 24 skutečných hodin od posledního převzetí. Zbraně a knihy jsou vázané na postavu. Kniha sesílá zvolené epické kouzlo jednou mezi odpočinky. [Výběr a předání odměny](skripty/hvd_prizes.nss)
+Po ohlášení opravy si postava vybere **jednu zbraň nebo knihu** a k tomu **jeden iounský kámen**. Po potvrzení výběru předá Ithren oba předměty rovnou do inventáře. Za další dokončenou výpravu může postava získat odměnu po uplynutí 24 skutečných hodin od posledního převzetí. Zbraně a knihy jsou vázané na postavu. Kniha sesílá zvolené epické kouzlo jednou mezi odpočinky. [Výběr a předání odměny](skripty/hvd_prizes.nss)
 
 | Zbraň +5 | Božské zranění | Ničivý kritický zásah |
 | --- | ---: | ---: |

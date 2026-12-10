@@ -170,21 +170,19 @@ def update_areas(resources):
         if area == "hvd_study":
             safe = next(prop for prop in props if prop.value("Tag") == "hvd_study_cache")
             safe.fields.update(OnOpen=ref("hvd_loot_open"), OnInvDisturbed=ref("hvd_safe_take"))
-        if area == "hvd_top":
-            for entry in props:
-                if entry.value("Tag").startswith("hvd_reward_"):
-                    decoration(entry)
-                    template = entry.value("TemplateResRef")
-                    if template and (template, TYPE["utp"]) in resources:
-                        blueprint = edit(resources, template, "utp")
-                        decoration(blueprint)
-                        put(resources, template, "utp", blueprint)
         put(resources, area, "git", git)
+    remove_guard_chests(resources)
 
 
-def decoration(entry):
-    entry.fields.update(Useable=bite(0), Static=bite(1), HasInventory=bite(0),
-                        OnOpen=ref(""), OnInvDisturbed=ref(""), Locked=bite(0), Lockable=bite(0),
-                        KeyRequired=bite(0), KeyName=string(""),
-                        Description=loc("Staré schrány hlídky u Poslední lucerny."))
-    entry.fields.pop("VarTable", None)
+def remove_guard_chests(resources):
+    git, gic = (edit(resources, "hvd_top", kind) for kind in ("git", "gic"))
+    placed = git.value("Placeable List")
+    comments = gic.value("Placeable List")
+    for index in reversed(range(len(placed))):
+        entry = placed[index]
+        if entry.value("Tag").startswith("hvd_reward_") or _label(entry).startswith("Výstroj hlídky · "):
+            resources.pop((entry.value("TemplateResRef"), TYPE["utp"]), None)
+            placed.pop(index)
+            comments.pop(index)
+    put(resources, "hvd_top", "git", git)
+    put(resources, "hvd_top", "gic", gic)
