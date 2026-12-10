@@ -243,7 +243,7 @@ CREATURE_FOLDER_ID = 180
 
 WIZARD_SPELLS = {
     6: (14, 72, 448),  # Chain Lightning, Greater Spell Breach, Isaac's Greater Missile Storm
-    8: (367, 427),  # Horrid Wilting, Sunburst
+    8: (427,),  # Sunburst
     9: (122,),  # Mordenkainen's Disjunction
 }
 

@@ -498,7 +498,6 @@ int HVD_WizardCircle(int spell)
         case SPELL_CHAIN_LIGHTNING:
         case SPELL_GREATER_SPELL_BREACH:
         case SPELL_ISAACS_GREATER_MISSILE_STORM: return 6;
-        case SPELL_HORRID_WILTING:
         case SPELL_SUNBURST: return 8;
         case SPELL_MORDENKAINENS_DISJUNCTION: return 9;
     }
@@ -538,8 +537,8 @@ void HVD_LightCast(object source, object target, int spell, location aim)
             if (GetSpellAbilitySpell(source, index) == spell) SetSpellAbilityReady(source, index);
     }
     int metamagic = circle ? METAMAGIC_NONE : METAMAGIC_ANY;
-    if (spell == SPELL_EPIC_HELLBALL || spell == SPELL_HORRID_WILTING ||
-        spell == SPELL_SUNBURST || spell == SPELL_ISAACS_GREATER_MISSILE_STORM)
+    if (spell == SPELL_EPIC_HELLBALL || spell == SPELL_SUNBURST ||
+        spell == SPELL_ISAACS_GREATER_MISSILE_STORM)
         AssignCommand(source, ActionCastSpellAtLocation(spell, aim, metamagic, FALSE,
             PROJECTILE_PATH_TYPE_DEFAULT, FALSE, casterClass));
     else
@@ -583,7 +582,7 @@ void HVD_LightThink(object source, object target)
     }
     else
     {
-        switch ((casts - 4) % (hard ? 7 : 5))
+        switch ((casts - 4) % (hard ? 6 : 4))
         {
             case 0:
                 spell = SPELL_SUNBURST;
@@ -598,18 +597,14 @@ void HVD_LightThink(object source, object target)
                 warning = "Světlonoš přivolává řetězový blesk. Přeruš dohled!";
                 break;
             case 3:
-                spell = SPELL_HORRID_WILTING;
-                warning = "Světlonoš sesílá Strašlivé vadnutí. Opusť vyznačený kruh!";
-                break;
-            case 4:
                 spell = SPELL_GREATER_SPELL_BREACH;
                 warning = "Světlonoš sesílá Velké prolomení kouzel. Přeruš dohled!";
                 break;
-            case 5:
+            case 4:
                 spell = SPELL_EPIC_RUIN;
                 warning = "Světlonoš sesílá Velkou zkázu. Přeruš dohled!";
                 break;
-            case 6:
+            case 5:
                 spell = SPELL_EPIC_HELLBALL;
                 warning = "Světlonoš sesílá Pekelnou kouli. Ustup z vyznačeného kruhu!";
                 break;
@@ -623,7 +618,7 @@ void HVD_LightThink(object source, object target)
     AssignCommand(source, SetFacingPoint(GetPosition(target)));
     AssignCommand(source, ActionPlayAnimation(ANIMATION_LOOPING_CONJURE1, 1.0, 2.5));
     HVD_AreaMessage(area, warning);
-    if (spell == SPELL_EPIC_HELLBALL || spell == SPELL_SUNBURST || spell == SPELL_HORRID_WILTING)
+    if (spell == SPELL_EPIC_HELLBALL || spell == SPELL_SUNBURST)
         HVD_MarkRing(area, GetPosition(target), RADIUS_SIZE_HUGE, VFX_IMP_PULSE_COLD);
     DelayCommand(3.0, HVD_LightCast(source, target, spell, aim));
 }
