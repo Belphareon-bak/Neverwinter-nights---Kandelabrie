@@ -22,6 +22,46 @@ void KXH_StopStudyGas(object door)
     }
 }
 
+void KXH_SetStudyFloorTraps(int rear, int armed)
+{
+    string prefix = rear ? "kxh_rear_" : "kxh_study_";
+    int index;
+    for (index = 0; index < 2; ++index)
+    {
+        object trap = GetObjectByTag(prefix + (index ? "frost" : "elec"));
+        if (!GetIsTrapped(trap)) continue;
+        SetTrapActive(trap, armed);
+        SetTrapDetectable(trap, armed);
+        if (armed) continue;
+        object pc = GetFirstPC();
+        while (GetIsObjectValid(pc))
+        {
+            SetTrapDetectedBy(trap, pc, FALSE);
+            pc = GetNextPC();
+        }
+    }
+}
+
+void KXH_BypassStudyTraps(object door)
+{
+    if (!GetIsObjectValid(door)) return;
+    KXH_SetStudyFloorTraps(GetLocalInt(door, "kxh_inside") < 0, FALSE);
+    KXH_StopStudyGas(door);
+}
+
+void KXH_SetStudyCover(int closed)
+{
+    object roof = GetObjectByTag("kxh_study_roof");
+    if (GetIsObjectValid(roof))
+        SetObjectVisualTransform(roof, OBJECT_VISUAL_TRANSFORM_TRANSLATE_Z, closed ? 0.0 : -20.0);
+}
+
+void KXH_ResetStudyCover()
+{
+    KXH_SetStudyCover(!GetIsOpen(GetObjectByTag("kxh_study_door")) &&
+                      !GetIsOpen(GetObjectByTag("kxh_rear_door")));
+}
+
 int KXH_InStudyGas(vector point, int rear)
 {
     if (rear)
@@ -71,7 +111,7 @@ void KXH_GasRound(object door, int cycle, int remaining)
 
 void KXH_StartStudyGas(object door)
 {
-    if (GetLocalInt(door, "kxh_gas_lingering")) return;
+    if (!KXH_StudyGasActive(door) || GetLocalInt(door, "kxh_gas_lingering")) return;
     int cycle = GetLocalInt(door, "kxh_gas_cycle") + 1;
     SetLocalInt(door, "kxh_gas_cycle", cycle);
     KXH_GasRound(door, cycle, 20);
@@ -101,6 +141,7 @@ void KXH_ResetStudyDoor(string tag)
     object door = GetObjectByTag(tag);
     if (!GetIsObjectValid(door)) return;
     KXH_ClearStudyGas(door);
+    KXH_SetStudyFloorTraps(GetLocalInt(door, "kxh_inside") < 0, TRUE);
     // Rearm an open door after the engine has closed it.
     if (GetIsOpen(door)) SetLocalInt(door, "kxh_study_rearm", TRUE);
     else KXH_ArmStudyDoor(door);

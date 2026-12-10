@@ -28,6 +28,9 @@ GAS_LEVER = (16.57, 34.32)
 REAR_DOOR = (21., 48.7)
 REAR_LEVER = (22.75, 47.34)
 EXIT_DOOR = (15., 155.15)
+DESK = (21.95, 40.95)
+CEILING_ORIGIN = (14.4, 40.0)
+STUDY_ROOMS = ROOMS[6:9]
 # Flush with the fixed talus on the south side of the movable rock.
 KEYHOLE = (86.297, 22.867, 1.17)
 KEYHOLE_BEARING = 331.12
@@ -69,10 +72,18 @@ def assets(tiles, placeables):
     keyhole.disc(BASALT, (-.07, 0., .035), (-.086, 0., .035), .045, sides=12)
     keyhole.disc(shadow, (-.086, 0., .025), (-.088, 0., .025), .027, sides=12)
     keyhole.box(shadow, -.088, 0., -.045, .004, .020, .069)
-    plate = Mesh()
-    plate.box(BASALT, 0., 0., .007, 3.33, .66, .022)
-    for x in (-1.45, -.74, 0., .74, 1.45):
-        plate.box(BRASS, x, 0., .029, .074, .53, .014)
+    def pressure_plate(width):
+        mesh = Mesh()
+        mesh.box(BASALT, 0., 0., .007, width, .66, .022)
+        for x in range(-int(width / 1.45), int(width / 1.45) + 1):
+            mesh.box(BRASS, .72 * x, 0., .029, .074, .53, .014)
+        return mesh
+
+    ceiling = Mesh()
+    stone = replace(MASONRY, shadow=0)
+    for x0, y0, x1, y1 in STUDY_ROOMS:
+        ceiling.box(stone, (x0 + x1) / 2 - CEILING_ORIGIN[0], (y0 + y1) / 2 - CEILING_ORIGIN[1], 3.28,
+                    x1 - x0 + .20, y1 - y0 + .20, .22, tile_uv=.3)
     vent = Mesh()
     vent.box(BRASS, 0., 0., 0., .44, .12, .28)
     for x in (-.12, 0., .12):
@@ -92,7 +103,8 @@ def assets(tiles, placeables):
     cols, rows = table(placeables)
     ids = {}
     for index, (name, mesh) in enumerate((
-        ("kxh_keyhole", keyhole), ("kxh_plate", plate), ("kxh_vent", vent), ("kxh_gas_lever", lever),
+        ("kxh_keyhole", keyhole), ("kxh_plate", pressure_plate(3.33)), ("kxh_vent", vent),
+        ("kxh_gas_lever", lever), ("kxh_wideplate", pressure_plate(5.72)), ("kxh_study_roof", ceiling),
     ), max(rows) + 1):
         ids[name] = index
         resources[f"{name}.mdl"] = mesh.mdl(name)
@@ -116,10 +128,10 @@ def erase(git, gic, collection, tags):
             data.value(collection).pop(index)
 
 
-def unlock_walks(git, gic, way_out, landing):
+def open_service_route(git, gic, way_out, landing):
     gate = next(trigger for trigger in git.value("TriggerList") if trigger.value("Tag") == way_out)
-    gate.fields.update(Cursor=bite(1), Type=integer(1), LinkedTo=string(landing),
-                       LinkedToFlags=bite(2))
+    gate.fields.update(Cursor=bite(0), Type=integer(0), LinkedTo=string(""),
+                       LinkedToFlags=bite(0))
     set_local_field(gate, "require", string(""))
     set_local_field(gate, "minimum_level", integer(0))
     set_local_field(gate, "hidden_route", integer(0))
@@ -142,12 +154,13 @@ def refurnish(scene, looks, ids):
         scene.prop(15113 if warm else 15107, "", x+dx, y+dy, z=2.50)
 
     prop("hvd_stockrack", "Police na pláště a přikrývky", 8.8, 11.87, 180)
-    prop("hvd_crate", "Přepravka oleje do svítilen", 10.9, 12.08, 183)
+    prop("hvd_crate", "Přepravka oleje do svítilen", 11.25, 12.12, 183)
     sconce(11.88, 17.0, 270, False)
     sconce(16.24, 30.2, 270, False)
-    for x, y, angle in ((9.75, 21.78, 0), (12.4, 26.2, 90),
-                        (21.5, 81.4, 0), (24.5, 81.4, 0), (21.5, 61.8, 0), (24.5, 61.8, 0)):
+    for x, y, angle in ((9.75, 21.78, 0), (12.4, 26.2, 90)):
         scene.prop(ids["kxh_plate"], "Mosazná deska mezi dlaždicemi", x, y, bearing=angle)
+    for y in (81.4, 61.8):
+        scene.prop(ids["kxh_wideplate"], "Mosazná deska mezi dlaždicemi", 23., y)
     for x, y, angle, z in ((8.05, 21.8, 90, .35), (11.44, 21.8, 270, .35),
                            (12.40, 27.94, 0, .25), (12.40, 24.45, 180, .25),
                            (13.68, 33.1, 90, .60), (15.72, 33.1, 270, .60),
@@ -157,7 +170,7 @@ def refurnish(scene, looks, ids):
         scene.prop(ids["kxh_vent"], "Zapuštěná štěrbina", x, y, bearing=angle, z=z)
 
     # Notes, measuring tools and map storage all face their usable aisle.
-    scene.stash(looks["hvd_writedesk"], "Psací stůl správkyně", 21.95, 40.95,
+    scene.stash(looks["hvd_writedesk"], "Psací stůl správkyně", *DESK,
                 "kxh_study_desk", bearing=270, text="Ve vysouvací přihrádce správkyně uchovávala zápis služby.")
     prop("hvd_oillamp", "Stolní lampa správkyně", 21.96, 41.62, z=.89)
     scene.prop(15113, "", 21.96, 41.62, z=1.41)
@@ -166,7 +179,7 @@ def refurnish(scene, looks, ids):
     prop("hvd_sealstand", "Stejnopis Kotvy ve schránce", 22.62, 44.5, 270,
          action="study_anchor", tag="hvd_study_anchor",
          text="Správkyně ukládala stejnopis pečeti do tohoto pouzdra před odchodem na horní službu.")
-    prop("hvd_drawers", "Zásuvky na měření výšek", 5.75, 41.0, 90)
+    prop("hvd_drawers", "Zásuvky na měření výšek", 5.75, 42.55, 90)
     prop("hvd_bookpanel", "Skříně se svazky o clonách", 5.40, 37.8, 90)
     prop("hvd_shelf", "Police na pracovní svazky", 9.95, 47.12, 0)
     prop("hvd_wallchart", "Kresba souhvězdí s pracovními poznámkami", 15.05, 47.48, z=-.28)
@@ -197,6 +210,7 @@ def refurnish(scene, looks, ids):
     prop("hvd_rimbolt", "Vnitřní západka", 4.42, 17.55, 0, z=1.19,
          action="study_latch", flag="hvd_secret_rim", tag="hvd_latch_rim")
     prop("hvd_adit_view", "Zasněžená podesta ochozů", 15., 158.45)
+    scene.prop(ids["kxh_study_roof"], "", *CEILING_ORIGIN, tag="kxh_study_roof", cover=1)
 
 
 def update(combined, looks, ids):
@@ -208,13 +222,14 @@ def update(combined, looks, ids):
             are.fields["ShadowOpacity"] = bite(28)
             reset_list(git, gic, "Placeable List", scene.places)
             erase(git, gic, "WaypointList", {"hvd_study_exit_cover_home"})
-            unlock_walks(git, gic, "hvt_study_walks", "hvd_land_walks_study")
+            open_service_route(git, gic, "hvt_study_walks", "hvd_land_walks_study")
             for spot in git.value("WaypointList"):
                 tag = spot.value("Tag")
                 if tag == "hvd_land_study_walks":
                     spot.fields["YPosition"] = flt(156.6)
                 if tag == "hvd_find":
                     spot.value("VarTable").extend(variables(find_in="kxh_study_desk")[1])
+                    spot.fields.update(XPosition=flt(DESK[0]), YPosition=flt(DESK[1]), ZPosition=flt(.88))
             for tag, title, position, side in (
                 ("kxh_study_door", "Dveře pracovny", ENTRY_DOOR, 1),
                 ("kxh_rear_door", "Dveře pracovny ze štoly", REAR_DOOR, -1),
@@ -224,7 +239,7 @@ def update(combined, looks, ids):
                     KeyRequired=bite(0), OpenLockDC=bite(75), TrapFlag=bite(1),
                     TrapType=bite(27), TrapOneShot=bite(0), TrapDetectable=bite(1),
                     TrapDetectDC=bite(23), TrapDisarmable=bite(1), DisarmDC=bite(70),
-                    OnClick=ref("kxh_study_door"), OnFailToOpen=ref("kxh_study_door"),
+                    OnFailToOpen=ref("kxh_study_door"), OnOpen=ref("kxh_study_open"),
                     OnUnlock=ref("kxh_study_unlk"), OnClosed=ref("kxh_study_close"),
                     OnDisarm=ref("kxh_gas_disarm"), OnTrapTriggered=ref("kxh_gas_trigger"),
                     VarTable=variables(kxh_inside=side),
@@ -259,7 +274,7 @@ def update(combined, looks, ids):
             erase(git, gic, "Placeable List", {"hvd_latch_walks"})
             erase(git, gic, "TriggerList", {"hvd_scan_walks"})
             erase(git, gic, "WaypointList", {"hvd_walks_cover_home"})
-            unlock_walks(git, gic, "hvt_walks_study", "hvd_land_study_walks")
+            open_service_route(git, gic, "hvt_walks_study", "hvd_land_study_walks")
             scene.prop(looks["hvd_join_hall"], "Pokračování do služební štoly", 75., 1.55, z=5., bearing=180)
             append(git, gic, "Placeable List", scene.places)
         for ext, record in zip(("are", "git", "gic"), (are, git, gic), strict=True):

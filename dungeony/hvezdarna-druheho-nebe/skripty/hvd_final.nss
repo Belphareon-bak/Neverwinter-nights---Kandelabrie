@@ -281,7 +281,7 @@ void HVD_BossThink(object boss)
     if (state == HVD_GUARD_COMBAT && 2 * hp <= full && !GetLocalInt(HVD_Module(), "hvd_valks_complete"))
         HVD_CallValkyries(boss);
 
-    object target = HVD_NearPlayer(boss, 40.0);
+    object target = HVD_PursuePlayer(boss);
     if (!GetIsObjectValid(target)) return;
     if (GetLocalInt(boss, "hvd_cast"))
     {
@@ -290,8 +290,7 @@ void HVD_BossThink(object boss)
     }
     if (GetPosition(target).y < 30.0)
     {
-        AssignCommand(boss, ClearAllActions());
-        AssignCommand(boss, ActionMoveToLocation(GetLocalLocation(boss, "hvd_home"), TRUE));
+        HVD_NormalAttack(boss, target);
         return;
     }
     AssignCommand(boss, ClearAllActions());

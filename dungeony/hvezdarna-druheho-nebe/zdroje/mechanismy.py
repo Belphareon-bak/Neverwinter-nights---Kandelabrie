@@ -284,8 +284,8 @@ def update_areas(resources, assets, inherited_looks, draft_path):
         put(resources, key, "gic", gic)
     workkey = edit(resources, "hvd_workkey", "uti")
     description = loc(
-        "Osobní klíč správkyně clon odemyká dveře pracovny zevnitř. Zub nese také značku "
-        "odpovídající drobnému vrypu nízko ve skále za posledním ohybem Výstupové římsy.")
+        "Klíč správkyně odemkne oboje dveře pracovny a odpojí pasti v přilehlé chodbě. "
+        "Otevře také skalní západku ve spáře na Výstupové římse.")
     workkey.fields.update(Description=description, DescIdentified=description)
     put(resources, "hvd_workkey", "uti", workkey)
     install_books(resources, draft_path)

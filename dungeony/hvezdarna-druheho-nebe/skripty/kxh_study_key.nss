@@ -6,6 +6,7 @@ void main()
     if (!HVD_IsPlayer(pc) || GetDistanceBetween(pc, OBJECT_SELF) > 3.3) return;
     if (KXH_StudyHasKey(pc))
     {
+        KXH_BypassStudyTraps(GetObjectByTag("kxh_study_door"));
         KXH_OpenStudy(OBJECT_SELF, pc, "Klíč správkyně zapadl do spáry. Část skalní stěny se zasunula.");
         return;
     }

@@ -16,6 +16,17 @@ int KXH_StudyInside(object pc, object door)
         && IntToFloat(direction) * (GetPosition(pc).y - GetPosition(door).y) > 0.35;
 }
 
+int KXH_OpenStudyDoorWithKey(object pc, object door)
+{
+    if (!HVD_PlayerIn(pc, GetArea(door)) || GetDistanceBetween(pc, door) > 3.3 || !KXH_StudyHasKey(pc))
+        return FALSE;
+    KXH_BypassStudyTraps(door);
+    SetLocked(door, FALSE);
+    SendMessageToPC(pc, "Klíč správkyně odemkl dveře a odpojil pasti v přilehlé chodbě.");
+    AssignCommand(pc, ActionOpenDoor(door));
+    return TRUE;
+}
+
 void KXH_OpenStudy(object lock, object pc, string message)
 {
     if (GetLocalInt(HVD_Module(), "hvd_secret_rim")) return;

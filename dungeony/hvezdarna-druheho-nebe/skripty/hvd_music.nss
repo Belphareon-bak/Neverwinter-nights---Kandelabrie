@@ -21,7 +21,8 @@ void HVD_RefreshStormMusic(object area)
     while (GetIsObjectValid(mob))
     {
         if (GetLocalString(mob, "hvd_group") == "bourna" && !GetIsDead(mob) &&
-            GetIsObjectValid(HVD_NearPlayer(mob, 28.0, FALSE, GetLocalFloat(mob, "hvd_leash"))))
+            (HVD_PlayerIn(GetLocalObject(mob, "hvd_pursuit"), area) ||
+             GetIsObjectValid(HVD_NearPlayer(mob, 28.0))))
         {
             HVD_SetBattleTrack(area, HVD_MUSIC_STORM);
             return;

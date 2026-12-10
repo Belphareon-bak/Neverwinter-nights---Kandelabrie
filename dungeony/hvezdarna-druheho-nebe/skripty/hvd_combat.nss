@@ -381,12 +381,14 @@ void HVD_ReservePush(object area, float duration)
 
 void HVD_NormalAttack(object mob, object target)
 {
-    if (GetAttackTarget(mob) != target && GetCurrentAction(mob) != ACTION_ATTACKOBJECT)
-    {
-        AssignCommand(mob, ClearAllActions());
-        AssignCommand(mob, ActionAttack(target));
-    }
+    object current = GetAttackTarget(mob);
+    if (GetCurrentAction(mob) == ACTION_ATTACKOBJECT &&
+        (!GetIsObjectValid(current) || current == target)) return;
+    AssignCommand(mob, ClearAllActions());
+    AssignCommand(mob, ActionAttack(target));
 }
+
+void HVD_MobThink(object mob);
 
 void HVD_StopPursuit(object mob)
 {
@@ -400,27 +402,33 @@ void HVD_StopPursuit(object mob)
 void HVD_RefreshPursuit(object mob)
 {
     if (GetIsDead(mob)) return;
+    int role = GetLocalInt(mob, "role");
     object target = GetLocalObject(mob, "hvd_pursuit");
-    if (!HVD_PlayerIn(target, GetArea(mob)))
+    if (!HVD_PlayerIn(target, GetArea(mob)) || (role == 7 &&
+        HVD_GuardState() != HVD_GUARD_DUEL && HVD_GuardState() != HVD_GUARD_COMBAT))
     {
         HVD_StopPursuit(mob);
         DeleteLocalInt(mob, "hvd_pursuit_running");
         return;
     }
 
-    if (!GetLocalInt(mob, "hvd_aim") &&
-        (!LineOfSightObject(mob, target) ||
-         (GetLocalInt(mob, "role") != 2 && GetDistanceBetween(mob, target) > RADIUS_SIZE_LARGE)))
+    float reach = role == 2 || role == 6 ? 21.0 : RADIUS_SIZE_LARGE;
+    if (!GetLocalInt(mob, "hvd_aim") && !GetLocalInt(mob, "hvd_spear_maneuver") &&
+        !GetLocalInt(mob, "hvd_change_weapon"))
     {
-        location goal = GetLocation(target);
-        location previous = GetLocalLocation(mob, "hvd_pursuit_goal");
-        if (GetCurrentAction(mob) != ACTION_MOVETOPOINT || GetAreaFromLocation(previous) != GetArea(target) ||
-            HVD_Distance(GetPositionFromLocation(previous), GetPositionFromLocation(goal)) >= 2.0)
+        if (!LineOfSightObject(mob, target) || GetDistanceBetween(mob, target) > reach)
         {
-            SetLocalLocation(mob, "hvd_pursuit_goal", goal);
-            AssignCommand(mob, ClearAllActions());
-            AssignCommand(mob, ActionMoveToObject(target, TRUE, 2.5));
+            location goal = GetLocation(target);
+            location previous = GetLocalLocation(mob, "hvd_pursuit_goal");
+            if (GetCurrentAction(mob) != ACTION_MOVETOPOINT || GetAreaFromLocation(previous) != GetArea(target) ||
+                HVD_Distance(GetPositionFromLocation(previous), GetPositionFromLocation(goal)) >= 2.0)
+            {
+                SetLocalLocation(mob, "hvd_pursuit_goal", goal);
+                AssignCommand(mob, ClearAllActions());
+                AssignCommand(mob, ActionMoveToObject(target, TRUE, 2.5));
+            }
         }
+        else if (role != 7) HVD_MobThink(mob);
     }
     DelayCommand(1.2, HVD_RefreshPursuit(mob));
 }
@@ -431,12 +439,9 @@ object HVD_PursuePlayer(object mob)
     object target = GetLocalObject(mob, "hvd_pursuit");
     if (!HVD_PlayerIn(target, area))
     {
-        target = HVD_NearPlayer(mob, 28.0);
-        if (!GetIsObjectValid(target))
-        {
-            HVD_StopPursuit(mob);
-            return OBJECT_INVALID;
-        }
+        int role = GetLocalInt(mob, "role");
+        target = HVD_NearPlayer(mob, role == 7 ? 40.0 : 28.0, role == 6);
+        if (!GetIsObjectValid(target)) return OBJECT_INVALID;
         SetLocalObject(mob, "hvd_pursuit", target);
     }
     if (!GetLocalInt(mob, "hvd_pursuit_running"))
@@ -486,6 +491,20 @@ void HVD_ThrowerAttack(object mob, object target, float distance)
 
 const int HVD_EPIC_WARDING = 695;
 
+int HVD_WizardCircle(int spell)
+{
+    switch (spell)
+    {
+        case SPELL_CHAIN_LIGHTNING:
+        case SPELL_GREATER_SPELL_BREACH:
+        case SPELL_ISAACS_GREATER_MISSILE_STORM: return 6;
+        case SPELL_HORRID_WILTING:
+        case SPELL_SUNBURST: return 8;
+        case SPELL_MORDENKAINENS_DISJUNCTION: return 9;
+    }
+    return 0;
+}
+
 void HVD_LightMantle(object source)
 {
     effect mantle = EffectLinkEffects(EffectSpellLevelAbsorption(9, 10), EffectVisualEffect(VFX_DUR_SPELLTURNING));
@@ -500,15 +519,32 @@ void HVD_LightCast(object source, object target, int spell, location aim)
     if (spell == HVD_EPIC_WARDING) target = source;
     else if (!HVD_PlayerIn(target, GetArea(source)) || GetDistanceBetween(source, target) > 28.0 ||
             !LineOfSightObject(source, target)) return;
+    int circle = HVD_WizardCircle(spell);
+    int casterClass = -1;
     int index;
-    for (index = 0; index < GetSpellAbilityCount(source); ++index)
-        if (GetSpellAbilitySpell(source, index) == spell) SetSpellAbilityReady(source, index);
-    if (spell == SPELL_EPIC_RUIN || spell == SPELL_MORDENKAINENS_DISJUNCTION || spell == HVD_EPIC_WARDING)
-        AssignCommand(source, ActionCastSpellAtObject(spell, target, METAMAGIC_ANY, FALSE, 0,
-            PROJECTILE_PATH_TYPE_DEFAULT, TRUE));
+    if (circle)
+    {
+        casterClass = CLASS_TYPE_WIZARD;
+        for (index = 0; index < GetMemorizedSpellCountByLevel(source, casterClass, circle); ++index)
+        {
+            if (GetMemorizedSpellId(source, casterClass, circle, index) != spell) continue;
+            SetMemorizedSpellReady(source, casterClass, circle, index, TRUE);
+            break;
+        }
+    }
     else
-        AssignCommand(source, ActionCastSpellAtLocation(spell, aim, METAMAGIC_ANY, FALSE,
-            PROJECTILE_PATH_TYPE_DEFAULT, TRUE));
+    {
+        for (index = 0; index < GetSpellAbilityCount(source); ++index)
+            if (GetSpellAbilitySpell(source, index) == spell) SetSpellAbilityReady(source, index);
+    }
+    int metamagic = circle ? METAMAGIC_NONE : METAMAGIC_ANY;
+    if (spell == SPELL_EPIC_HELLBALL || spell == SPELL_HORRID_WILTING ||
+        spell == SPELL_SUNBURST || spell == SPELL_ISAACS_GREATER_MISSILE_STORM)
+        AssignCommand(source, ActionCastSpellAtLocation(spell, aim, metamagic, FALSE,
+            PROJECTILE_PATH_TYPE_DEFAULT, FALSE, casterClass));
+    else
+        AssignCommand(source, ActionCastSpellAtObject(spell, target, metamagic, FALSE, 0,
+            PROJECTILE_PATH_TYPE_DEFAULT, FALSE, casterClass));
 }
 
 void HVD_LightThink(object source, object target)
@@ -523,8 +559,8 @@ void HVD_LightThink(object source, object target)
         SetLocalInt(source, "hvd_light_last_mantle", TRUE);
         HVD_LightMantle(source);
     }
-    int spell = SPELL_SUNBURST;
-    string warning = "Světlonoš soustřeďuje sluneční záblesk. Ustup za sloup!";
+    int spell;
+    string warning;
     if (casts == 0)
     {
         spell = HVD_EPIC_WARDING;
@@ -535,23 +571,59 @@ void HVD_LightThink(object source, object target)
         spell = SPELL_MORDENKAINENS_DISJUNCTION;
         warning = "Světlonoš sesílá Mordenkainenovo rozpojení. Přeruš dohled!";
     }
-    else if (casts == 2 || (hard && casts % 4 == 2))
+    else if (casts == 2)
     {
         spell = SPELL_EPIC_RUIN;
         warning = "Světlonoš sesílá Velkou zkázu. Přeruš dohled!";
     }
-    else if (casts == 3 || (hard && casts % 4 == 3))
+    else if (casts == 3)
     {
         spell = SPELL_EPIC_HELLBALL;
         warning = "Světlonoš sesílá Pekelnou kouli. Ustup z vyznačeného kruhu!";
+    }
+    else
+    {
+        switch ((casts - 4) % (hard ? 7 : 5))
+        {
+            case 0:
+                spell = SPELL_SUNBURST;
+                warning = "Světlonoš soustřeďuje sluneční záblesk. Ustup za sloup!";
+                break;
+            case 1:
+                spell = SPELL_ISAACS_GREATER_MISSILE_STORM;
+                warning = "Světlonoš sesílá Isaacovu větší bouři střel!";
+                break;
+            case 2:
+                spell = SPELL_CHAIN_LIGHTNING;
+                warning = "Světlonoš přivolává řetězový blesk. Přeruš dohled!";
+                break;
+            case 3:
+                spell = SPELL_HORRID_WILTING;
+                warning = "Světlonoš sesílá Strašlivé vadnutí. Opusť vyznačený kruh!";
+                break;
+            case 4:
+                spell = SPELL_GREATER_SPELL_BREACH;
+                warning = "Světlonoš sesílá Velké prolomení kouzel. Přeruš dohled!";
+                break;
+            case 5:
+                spell = SPELL_EPIC_RUIN;
+                warning = "Světlonoš sesílá Velkou zkázu. Přeruš dohled!";
+                break;
+            case 6:
+                spell = SPELL_EPIC_HELLBALL;
+                warning = "Světlonoš sesílá Pekelnou kouli. Ustup z vyznačeného kruhu!";
+                break;
+        }
     }
     SetLocalInt(source, "hvd_light_casts", casts + 1);
     object area = GetArea(source);
     location aim = GetLocation(target);
     AssignCommand(source, ClearAllActions());
-    HVD_Cooldown(source, 8.0, 3.2);
+    HVD_Cooldown(source, 8.0, 6.2);
+    AssignCommand(source, SetFacingPoint(GetPosition(target)));
+    AssignCommand(source, ActionPlayAnimation(ANIMATION_LOOPING_CONJURE1, 1.0, 2.5));
     HVD_AreaMessage(area, warning);
-    if (spell == SPELL_EPIC_HELLBALL || spell == SPELL_SUNBURST)
+    if (spell == SPELL_EPIC_HELLBALL || spell == SPELL_SUNBURST || spell == SPELL_HORRID_WILTING)
         HVD_MarkRing(area, GetPosition(target), RADIUS_SIZE_HUGE, VFX_IMP_PULSE_COLD);
     DelayCommand(3.0, HVD_LightCast(source, target, spell, aim));
 }
@@ -617,35 +689,8 @@ void HVD_MobThink(object mob)
     int role = GetLocalInt(mob, "role");
     if (!role || role == 7 || GetIsDead(mob)) return;
     object area = GetArea(mob);
-    object target = OBJECT_INVALID;
-    if (role <= 3)
-    {
-        target = HVD_PursuePlayer(mob);
-        if (!GetIsObjectValid(target)) return;
-    }
-    else
-    {
-        location home = GetLocalLocation(mob, "hvd_home");
-        vector origin = GetPositionFromLocation(home);
-        float leash = GetLocalFloat(mob, "hvd_leash");
-        target = HVD_NearPlayer(mob, 28.0, role == 6, leash);
-        if (role == 5 && HVD_PlayerIn(target, area))
-            SetLocalObject(mob, "hvd_spear_target", target);
-        if (!GetIsObjectValid(target) || HVD_Distance(GetPosition(mob), origin) > leash)
-        {
-            if (GetCurrentAction(mob) != ACTION_MOVETOPOINT)
-            {
-                AssignCommand(mob, ClearAllActions());
-                object previous = GetLocalObject(mob, "hvd_spear_target");
-                if (role == 5 && HVD_PlayerIn(previous, area) && HVD_Distance(GetPosition(mob), origin) <= leash &&
-                    HVD_Distance(GetPosition(previous), origin) <= leash)
-                    AssignCommand(mob, ActionMoveToObject(previous, TRUE, 2.4));
-                else if (GetIsObjectValid(GetAreaFromLocation(home)) && HVD_Distance(GetPosition(mob), origin) > 2.0)
-                    AssignCommand(mob, ActionMoveToLocation(home, TRUE));
-            }
-            return;
-        }
-    }
+    object target = HVD_PursuePlayer(mob);
+    if (!GetIsObjectValid(target)) return;
     vector start = GetPosition(mob);
     vector aimed = GetPosition(target);
     float distance = HVD_Distance(start, aimed);
@@ -653,7 +698,7 @@ void HVD_MobThink(object mob)
         HVD_SpearPrayer(mob);
     if (role == 6)
     {
-        HVD_LightThink(mob, target);
+        if (distance <= 21.0) HVD_LightThink(mob, target);
         return;
     }
     if (role == 2)
@@ -717,9 +762,16 @@ void HVD_MobThink(object mob)
     {
         AssignCommand(mob, ClearAllActions());
         HVD_Cooldown(mob, 8.5, 3.6);
-        vector end = start + 10.0 * VectorNormalize(aimed - start);
-        HVD_MarkLine(area, start, end, VFX_IMP_SONIC);
-        HVD_AreaMessage(area, "Kopiník zapřel kopí. Ustup z vyznačené výseče!");
+        vector direction = aimed - start;
+        direction.z = 0.0;
+        direction = VectorNormalize(direction);
+        vector end = start + 10.0 * direction;
+        vector edge = 1.8 * Vector(-direction.y, direction.x, 0.0);
+        AssignCommand(mob, SetFacingPoint(end));
+        AssignCommand(mob, ActionPlayAnimation(ANIMATION_LOOPING_PAUSE2, 1.0, 3.0));
+        HVD_MarkLine(area, start + edge, end + edge, VFX_IMP_SONIC);
+        HVD_MarkLine(area, start - edge, end - edge, VFX_IMP_SONIC);
+        HVD_AreaMessage(area, "Kopiník míří kopím před sebe. Ustup stranou z vyznačeného pásu!");
         int damage = GetLocalInt(mob, "hvd_hard") ? 76 : 54;
         DelayCommand(3.4, HVD_HitLine(mob, start, end, 1.8, damage, DAMAGE_TYPE_PIERCING));
         DelayCommand(3.8, HVD_MobThink(mob));

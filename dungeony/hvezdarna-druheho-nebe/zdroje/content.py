@@ -128,12 +128,13 @@ def items(*, test_guide=False, cloak_model=15):
          1, 1, (prop(16, 1, 4, 6),)),
         ("hvd_spear", 58, "Astrální kopí nebeské hlídky +5",
          "Hrot Kopiníkova kopí protíná stříbrné světlo odvrácené oblohy.",
-         1, 1, (prop(6, 0, 2, 5), prop(16, 8, 4, 7), prop(83, 5, 255, 0))),
+         1, 11, (prop(6, 0, 2, 5), prop(16, 8, 4, 7), prop(83, 5, 255, 0))),
         ("hvd_guardtorch", 15, "Svítilna nebeské hlídky", "", 1, 0, ()),
         ("hvd_resist", 52, "Prsten odolání větru", "Zásoba pro dlouhý výstup.", 0, 3, (prop(1, 0, 2, 3),)),
     ]
     for key, base, name, description, plot, model, properties in descriptors:
         result[key] = item(key, base, name, description, plot=plot, model=model, properties=properties)
+    result["hvd_spear"].fields.update(ModelPart2=bite(11), ModelPart3=bite(11))
     result["hvd_solarblade"] = item(
         "hvd_solarblade", 1, "Meč posledního stupně", "", plot=1,
         model=0, ModelPart2=0, ModelPart3=0,
@@ -153,12 +154,14 @@ def items(*, test_guide=False, cloak_model=15):
     )
     result["hvd_guardarmor"] = item(
         "hvd_guardarmor", 16, "Zbroj odrazu hlídky", "", plot=1,
-        Metal1Color=26, Metal2Color=21, Leather1Color=18, Cloth1Color=4, Cloth2Color=8, **ARMOR,
+        Metal1Color=26, Metal2Color=21, Leather1Color=18, Cloth1Color=4, Cloth2Color=8,
+        **(ARMOR | {"ArmorPart_LFArm": 4, "ArmorPart_RFArm": 4}),
     )
     result["hvd_kopiarmor"] = item(
         "hvd_kopiarmor", 16, "Zbroj astrálního odrazu",
         "Kopiníkova zbroj vrací nepříteli desetinu zranění jako magický odraz.", plot=1,
-        Metal1Color=26, Metal2Color=21, Leather1Color=18, Cloth1Color=4, Cloth2Color=8, **ARMOR,
+        Metal1Color=26, Metal2Color=21, Leather1Color=18, Cloth1Color=4, Cloth2Color=8,
+        **(ARMOR | {"ArmorPart_LFArm": 4, "ArmorPart_RFArm": 4}),
     )
     result["hvd_solararmor"] = item(
         "hvd_solararmor", 16, "Zbroj posledního strážce", "", plot=1,
@@ -189,7 +192,7 @@ CREATURES = (
      3, 64, 38, 40, 550, 23, 22, 21),
     ("hvd_vir", "Bouřný vír", "Jádro drží tvar díky proudění mezi dvěma oblohami.",
      4, 53, 40, 42, 1500, 35, 30, 22),
-    ("hvd_kopi", "Kopiník z předbraní", "Odraz hlídky zapírá kopí o dlažbu.", 5, 6, 40, 42, 2850, 32, 24, 18),
+    ("hvd_kopi", "Kopiník z předbraní", "Odraz hlídky drží dlouhé astrální kopí.", 5, 6, 40, 42, 2850, 32, 24, 18),
     ("hvd_svetlonos", "Světlonoš z předbraní", "Kouzelník nebeské hlídky soustřeďuje epická kouzla do lucerny.",
      6, 6, 40, 43, 1760, 39, 21, 22),
     ("hvd_ithren", "Ithren, strážce posledního stupně", "Solar čeká na poslední návrat.",
@@ -238,6 +241,13 @@ SAVE_BONUS = {
 CREATURE_FOLDER_ID = 180
 
 
+WIZARD_SPELLS = {
+    6: (14, 72, 448),  # Chain Lightning, Greater Spell Breach, Isaac's Greater Missile Storm
+    8: (367, 427),  # Horrid Wilting, Sunburst
+    9: (122,),  # Mordenkainen's Disjunction
+}
+
+
 def creature_palette():
     entries = [
         Record(0, NAME=string(name), RESREF=ref(key), CR=flt(cr),
@@ -261,7 +271,7 @@ def creatures():
         if humanoid:
             armor_item = {5: "hvd_kopiarmor", 7: "hvd_solararmor", 8: "hvd_valkarmor"}.get(role, "hvd_guardarmor")
             weapon = "hvd_solarblade" if role >= 6 else "hvd_spear"
-            equip = {2: armor_item, 32: "hvd_guardtorch"} if caster else {2: armor_item, 16: weapon}
+            equip = {2: armor_item} if caster else {2: armor_item, 16: weapon}
         feats = (2, 3, 4, 32, 45) if humanoid else (46,) if role == 2 else ()
         if role == 5:
             feats += (9, 16, 17, 23, 46, 175, 592)
@@ -272,8 +282,15 @@ def creatures():
             traits["whirlwind_dc"], traits["whirlwind_dice"] = WHIRLWINDS[key]
         if role == 3:
             traits["nature_caster_level"] = 40
-        # Greater Ruin, Hellball, Sunburst, Epic Warding and Mordenkainen's Disjunction.
-        spells = (640, 636, 427, 695, 122) if caster else (114, 169) if role == 3 else ()
+        # Epic abilities stay in the ability list. Standard spells use wizard slots.
+        spells = (640, 636, 695) if caster else (114, 169) if role == 3 else ()
+        prepared = {
+            f"MemorizedList{circle}": lst([
+                Record(3, Spell=word(spell), SpellMetaMagic=bite(0), SpellFlags=bite(1))
+                for spell in spells_at_level
+            ])
+            for circle, spells_at_level in WIZARD_SPELLS.items()
+        } if caster else {}
         fortitude, reflex, will = SAVE_BONUS[key]
         standard = Record(
             TemplateResRef=ref(key), Tag=string(key), FirstName=loc(name), LastName=loc(""),
@@ -294,10 +311,11 @@ def creatures():
             refbonus=(SHORT, reflex), willbonus=(SHORT, will), fortbonus=(SHORT, fortitude),
             GoodEvil=bite(100 if role >= 5 else 50), LawfulChaotic=bite(100 if role >= 5 else 50),
             ChallengeRating=flt(cr), CRAdjust=integer(0), PerceptionRange=bite(11),
-            SkillList=lst([Record(0, Rank=bite(43 if role == 5 and index == 3 else 0)) for index in range(28)]),
+            SkillList=lst([Record(0, Rank=bite(43 if (role == 5 and index == 3) or (caster and index == 1) else 0))
+                           for index in range(28)]),
             FeatList=lst([Record(1, Feat=word(feat)) for feat in feats]),
             ClassList=lst([Record(2, Class=integer(10 if caster else 4 if humanoid else 16),
-                                        ClassLevel=(SHORT, level))]),
+                                        ClassLevel=(SHORT, level), **prepared)]),
             Equip_ItemList=lst([Record(slot, EquippedRes=ref(name)) for slot, name in equip.items()]),
             ItemList=lst([]), TemplateList=lst([]),
             SpecAbilityList=lst([Record(4, Spell=word(spell), SpellFlags=bite(1), SpellCasterLevel=bite(40 if caster else 15))
@@ -305,7 +323,7 @@ def creatures():
             ScriptSpawn=ref("hvd_cre_spawn"), ScriptHeartbeat=ref("hvd_cre_tick"),
             ScriptOnNotice=ref("hvd_cre_tick"), ScriptAttacked=ref("hvd_cre_tick"),
             ScriptDamaged=ref("hvd_kopi_damaged" if role == 5 else "hvd_cre_tick"), ScriptDeath=ref("hvd_cre_dead"),
-            ScriptSpellAt=ref(""), ScriptDisturbed=ref(""), ScriptEndRound=ref(""),
+            ScriptSpellAt=ref("hvd_sonic_guard" if role == 1 else ""), ScriptDisturbed=ref(""), ScriptEndRound=ref(""),
             ScriptDialogue=ref("hvd_guard_talk" if role == 7 else ""), ScriptRested=ref(""),
             ScriptUserDefine=ref(""), ScriptOnBlocked=ref(""),
             VarTable=variables(**traits), PaletteID=bite(CREATURE_FOLDER_ID), Comment=string("Hvězdárna druhého nebe"),

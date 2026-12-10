@@ -20,7 +20,7 @@ Sněhové Sedlo leží v atlasu jihovýchodně od Sněhového Údolí. Z **horn�
 
 ## Pracovna správkyně
 
-Vlevo je průchod od římsy po Visuté ochozy. Výřezy ukazují oba přístupy, polohu vnitřních pák, pracovní stůl a sejf v mapovém archivu. Zelená plocha vyznačuje dosah plynu v každé chodbě. Na obou cestách je pořadí výboj, mráz, dveře s plynem. [Mechanismy pracovny a sejfu](../pruvodce.md#odbočky-a-odměny)
+Vlevo je průchod od římsy po Visuté ochozy. Výřezy ukazují oba přístupy, polohu vnitřních pák, pracovní stůl a sejf v mapovém archivu. Zelená plocha vyznačuje dosah plynu v každé chodbě. Na obou cestách je pořadí výboj, mráz, dveře s plynem. Klíč správkyně deaktivuje všechny tři pasti v chodbě u odemykaných dveří. Ke skutečnému přechodu na Visuté ochozy vede služební štola. [Mechanismy pracovny a sejfu](../pruvodce.md#odbočky-a-odměny)
 
 [![Detail pracovny s popisky, pastmi, stolem a sejfem](pudorys-pracovny.png)](pudorys-pracovny.png)
 

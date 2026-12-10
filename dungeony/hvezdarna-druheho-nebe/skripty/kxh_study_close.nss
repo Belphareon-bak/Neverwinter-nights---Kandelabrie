@@ -2,6 +2,7 @@
 
 void main()
 {
-    if (GetLocalInt(OBJECT_SELF, "kxh_study_rearm"))
-        KXH_ArmStudyDoor(OBJECT_SELF);
+    if (!GetLocalInt(OBJECT_SELF, "kxh_study_rearm")) return;
+    KXH_ArmStudyDoor(OBJECT_SELF);
+    KXH_ResetStudyCover();
 }
