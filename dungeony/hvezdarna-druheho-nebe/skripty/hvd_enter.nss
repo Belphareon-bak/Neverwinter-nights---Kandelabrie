@@ -6,7 +6,7 @@ void main()
     if (!HVD_IsPlayer(player)) return;
     HVD_ClearTokens(player);
     HVD_PlaceBooks(OBJECT_SELF);
-    HVD_UpdateUpperWind(player, OBJECT_SELF);
+    HVD_UpdateUpperWind(player, OBJECT_SELF, TRUE);
     string area = GetTag(OBJECT_SELF);
     if (area == "hvd_camp") HVD_PlaceDifficultyBoard();
     else HVD_LockDifficulty();

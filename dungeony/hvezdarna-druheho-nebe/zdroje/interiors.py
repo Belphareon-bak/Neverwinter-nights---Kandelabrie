@@ -6,7 +6,8 @@ from struct import pack
 from architecture import BASALT, LIMESTONE, MASONRY, PALE, SLATE, SNOW, surface
 from art import BRASS, CROWN, TRIM, Material, Mesh, arch, star
 from flights import as_tile, parapet
-from opticky_plan import ACCESS_DOOR, BEAM_HEIGHT, BREACH, OPTICAL_SLOT, R1_FRAME, R1_WIDTH, SLOT_WIDTH
+from opticky_plan import (ACCESS_DOOR, ACCESS_TURN, BEAM_HEIGHT, BREACH, HALL_ACCESS, HALL_PREVIEW,
+                          OPTICAL_SLOT, R1_FRAME, R1_WIDTH, SLOT_WIDTH)
 from plan import (DIRECTIONS, ENTRY_X, JOINS, THRESHOLD_INSET, TILE,
                   WORK_BRIDGE_LANDING, WORK_SHELF, WORK_YARD_WALLS, ZONES)
 
@@ -34,6 +35,7 @@ HALL_ROOFS = {(0,y//10): ((1.95,y,90,width,3.9),) for y,width in ((15,5.8),(55,5
 DOME_ROOFS = {(3,0): ((30,3.94,0,6.0,7.88),)}
 R1_VAULT = {(4,3): ((*R1_FRAME,0,R1_WIDTH,3.15),)}
 INTERIOR_ROOFS = {'hvd_halls': HALL_ROOFS | R1_VAULT, 'hvd_dome': DOME_ROOFS, 'hvd_service': R1_VAULT}
+REPAIR_DOOR_TILES = ((4, 2), (4, 3))
 YARD_MODELS = {f'hvd_yardw{index}': span for index,span in enumerate(WORK_YARD_WALLS)}
 
 # Frames share the width of an actual corridor and appear on its walkmesh.
@@ -61,7 +63,17 @@ WALL = Material((.69,.69,.70),'hvd_ashlar',shadow=1)
 
 
 def tile_assignments(key):
-    return {(x,y):(number,0) for number,(area,x,y) in enumerate(all_cells()) if area==key}
+    tiles = {(x,y):(number,0) for number,(area,x,y) in enumerate(all_cells()) if area==key}
+    if key == 'hvd_halls':
+        for x, y, _, closed in repair_door_tiles():
+            tiles[x, y] = (closed, 0)
+    return tiles
+
+
+def repair_door_tiles():
+    indices = list(all_cells())
+    return [(x, y, indices.index(('hvd_halls', x, y)), len(indices) + offset)
+            for offset, (x, y) in enumerate(REPAIR_DOOR_TILES)]
 
 
 def all_cells():
@@ -397,18 +409,30 @@ def tileset(game):
     header=header.replace('Name=tni02','Name='+TILESET).replace('UnlocalizedName=TNO: Castle Interior',
                                                               'UnlocalizedName=Observatory interiors')
     indices=list(all_cells())
-    settings=[header,f'[TILES]\r\nCount={len(indices)}\r\n']
+    closed_variants = [('hvd_halls', x, y) for x, y in REPAIR_DOOR_TILES]
+    settings=[header,f'[TILES]\r\nCount={len(indices) + len(closed_variants)}\r\n']
     slot_edges = tuple(OPTICAL_SLOT[1]+side*SLOT_WIDTH/2 for side in (-1,1))
     occupied={area:grid(size,rooms,y_cuts=slot_edges if area=='hvd_service' else ())
               for area,(size,rooms,_,_) in PLANS.items()}
+    hall_size, hall_rooms, _, _ = PLANS['hvd_halls']
+    _, door_bottom, access_right, door_top = HALL_ACCESS
+    door_x = ACCESS_DOOR[0]
+    visible_hall = grid(hall_size, tuple(room for room in hall_rooms
+                                       if room not in (HALL_ACCESS, ACCESS_TURN, HALL_PREVIEW)) +
+                        ((door_x, door_bottom, access_right, door_top),))
     resources={}
-    for i,(area,x,y) in enumerate(indices):
+    for i,(area,x,y) in enumerate(indices + closed_variants):
         name=f'hvd_i{i:02d}'
         size,_,height,frames=PLANS[area]
         optical = area=='hvd_service'
         model,wok,cells=chamber_tile(x,y,occupied[area],height,frames,size,
                                     wing=optical or area=='hvd_halls', optical=optical,
                                     roofs=INTERIOR_ROOFS.get(area,{}).get((x,y),()))
+        if i >= len(indices):
+            # Keep the native walkmesh and door. Only the scenery beyond the threshold is absent.
+            model, _, cells = chamber_tile(x, y, visible_hall, height,
+                tuple(frame for frame in frames if frame[:2] != R1_FRAME), size, wing=True,
+                roofs=HALL_ROOFS.get((x,y),()), openings=((0, door_x, door_bottom, door_top),))
         resources.update(as_tile(name,model,wok))
         resources[f'mi_{name}.tga']=minimap(cells)
         corners=''.join(f'{corner}=stone\r\n{corner}Height=0\r\n' for corner in (

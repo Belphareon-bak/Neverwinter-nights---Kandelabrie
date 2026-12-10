@@ -6,7 +6,7 @@ Mapy obsahují místa zápisů a skryté odbočky. Na půdorysech jedno pole odp
 
 ## Půdorys dungeonu
 
-Nástup po trase **1 → 2** vede z tábora přes Výstupovou římsu do vstupní síně Dílen. Zkušebna má do Chodeb clon spojku **3**, horní dílna k Archivu samostatnou spojku **4**. Kopule je mezi dolním a horním okruhem. Brány **6** a **10** vyžadují seřízení. **S1** značí skálu do pracovny, **S2** dveře z pracovny na Ochozy a dvojice **R1** přístup do Světelného servisu. **B1–B9** jsou knihy v pořadí legendy na mapě.
+Nástup po trase **1 → 2** vede z tábora přes Výstupovou římsu do vstupní síně Dílen. Zkušebna má do Chodeb clon spojku **3**, horní dílna k Archivu samostatnou spojku **4**. Kopule je mezi dolním a horním okruhem. Brány **6** a **10** vyžadují seřízení. **S1** značí skálu do pracovny, **S2** dveře z pracovny na Ochozy a dvojice **R1** přístup do Světelného servisu. **B1–B9** jsou knihy v pořadí legendy. Značka **H** ukazuje novou hlídku na konci Ochozů. Oba oranžově ohraničené nástupy spouštějí tutéž skupinu.
 
 Půdorys zobrazuje tábor samostatného vydání. V Kandelábrii tábor navazuje na Rozsedlinu přes lávku. Vnitřní trasy dungeonu a místa knih B2–B9 platí pro obě sestavy.
 

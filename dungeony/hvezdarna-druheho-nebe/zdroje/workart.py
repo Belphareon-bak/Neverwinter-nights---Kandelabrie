@@ -220,8 +220,6 @@ def shutter_panel():
     for x in (-1.71,0,1.71):
         mesh.disc(BRASS,(x,-.10,2.22),(x,-.18,2.22),.49,sides=16)
         mesh.disc(IRON,(x,-.18,2.22),(x,-.205,2.22),.405,sides=16)
-        mesh.disc(BRASS,(x,-.09,2.87),(x,-.156,2.87),.119,sides=10)
-        mesh.disc(BLANK,(x,-.156,2.87),(x,-.177,2.87),.079,sides=10)
         mesh.tube(BRASS,(x,-.098,1.32),(x,-.098,1.64),.028,sides=7)
     # Straight inlet, two-pronged outlet, and the angled reflection path.
     for x,segments in (
@@ -238,13 +236,15 @@ def shutter_button():
     mesh = Mesh()
     mesh.disc(BRASS,(0,.08,0),(0,-.094,0),.245,sides=12)
     mesh.disc(TRIM,(0,-.087,0),(0,-.175,0),.169,sides=12)
-    mesh.disc(PALE,(0,-.174,0),(0,-.203,0),.105,sides=10)
+    mesh.disc(DARK,(0,-.174,0),(0,-.203,0),.105,sides=10)
     return mesh
 
 
 def shutter_lamp():
     mesh = Mesh()
-    mesh.disc(RAY_AMBER,(0,.015,0),(0,-.042,0),.083,sides=12)
+    glass = Material((1,.78,.31), 'hvd_brass', (.98,.73,.26))
+    mesh.tube(glass, (0,0,-.065), (0,0,0), .044, .079, sides=12, open_ends=True)
+    mesh.tube(glass, (0,0,0), (0,0,.065), .079, .044, sides=12)
     return mesh
 
 

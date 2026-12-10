@@ -41,6 +41,7 @@ void HVD_TrapBurst(object trigger, int kind, int run)
     if (HVD_Run() != run || HVD_TrapDisabled(trigger)) return;
     object area = GetArea(trigger);
     int rayMode = GetLocalInt(trigger, "ray_mode");
+    int multiplier = GetLocalInt(trigger, "branch") ? 3 : 1;
     HVD_TrapLine(trigger, VFX_IMP_PULSE_COLD);
     object player = GetFirstPC();
     while (GetIsObjectValid(player))
@@ -49,9 +50,9 @@ void HVD_TrapBurst(object trigger, int kind, int run)
             !HVD_Covered(area, GetPosition(trigger), GetPosition(player)))
         {
             if (kind == 1) HVD_Strike(player, trigger, 26, DAMAGE_TYPE_BLUDGEONING, 27, TRUE);
-            else if (rayMode == 1) HVD_Strike(player, trigger, 31, DAMAGE_TYPE_COLD, 28);
-            else if (rayMode == 2) HVD_Strike(player, trigger, 36, DAMAGE_TYPE_FIRE, 29);
-            else HVD_Strike(player, trigger, 34, DAMAGE_TYPE_DIVINE, 29);
+            else if (rayMode == 1) HVD_Strike(player, trigger, 31 * multiplier, DAMAGE_TYPE_COLD, 28);
+            else if (rayMode == 2) HVD_Strike(player, trigger, 36 * multiplier, DAMAGE_TYPE_FIRE, 29);
+            else HVD_Strike(player, trigger, 34 * multiplier, DAMAGE_TYPE_DIVINE, 29);
         }
         player = GetNextPC();
     }
@@ -61,19 +62,22 @@ void HVD_Trap(object trigger, int kind)
 {
     if (!GetIsObjectValid(trigger) || !kind || HVD_TrapDisabled(trigger) ||
         GetLocalInt(trigger, "hvd_busy") == HVD_Run()) return;
-    object area = GetArea(trigger);
-    SetLocalInt(trigger, "hvd_busy", HVD_Run());
-    if (kind == 1) HVD_AreaMessage(area, "Praporky se napnuly. Kameny ukryjí družinu před poryvem.");
-    else HVD_AreaMessage(area, "Po dlažbě běží bledá čára. Ustup z vyznačeného pruhu.");
+    int run = HVD_Run();
+    SetLocalInt(trigger, "hvd_busy", run);
     if (GetLocalInt(trigger, "branch"))
     {
         float facing = GetLocalInt(trigger, "axis") ? 90.0 : 180.0;
-        location span = Location(area, GetPosition(trigger), facing);
+        location span = Location(GetArea(trigger), GetPosition(trigger), facing);
         object warning = CreateObject(OBJECT_TYPE_PLACEABLE, "hvd_rayflash", span);
-        if (GetIsObjectValid(warning)) DestroyObject(warning, 2.8);
+        if (GetIsObjectValid(warning)) DestroyObject(warning, 0.65);
+        HVD_TrapBurst(trigger, kind, run);
     }
-    HVD_TrapLine(trigger, VFX_IMP_SONIC);
-    DelayCommand(2.8, HVD_TrapBurst(trigger, kind, HVD_Run()));
+    else
+    {
+        if (kind == 1) HVD_AreaMessage(GetArea(trigger), "Praporky se napnuly. Kameny ukryjí družinu před poryvem.");
+        HVD_TrapLine(trigger, VFX_IMP_SONIC);
+        DelayCommand(2.8, HVD_TrapBurst(trigger, kind, run));
+    }
     DelayCommand(8.5, DeleteLocalInt(trigger, "hvd_busy"));
 }
 
@@ -106,7 +110,7 @@ void HVD_ResolveGate(int run, int attempt, int seals, int lenses)
         lenses != GetLocalInt(module,"hvd_lens_order"))
     {
         HVD_EndProjection(run,attempt);
-        HVD_AreaMessage(area,"Světlo se v ostění rozlomilo. Srovnej stopy o pečetích se zápisem o clonách.");
+        HVD_AreaMessage(area,"Tato kombinace není správná.");
         HVD_Trap(GetObjectByTag("hvd_gatespark"),2);
         return;
     }
@@ -135,7 +139,7 @@ void HVD_OpenGate(object player)
     int east = HVD_FilterAt(3);
     if (west == center || west == east || center == east)
     {
-        SendMessageToPC(player,"V každém sloupu musí svítit jiný znak. Seřiď clony páčkami na bocích.");
+        SendMessageToPC(player,"Tato kombinace není správná. Na každém sloupu nastav jiný znak.");
         return;
     }
     int attempt = GetLocalInt(module,"hvd_gate_attempt") + 1;
@@ -149,7 +153,6 @@ void HVD_OpenGate(object player)
                       "hvd_final_gate",0.0);
     }
     HVD_ShowSeal(4);
-    HVD_AreaMessage(GetArea(player),"Čočky zachytily světlo. Paprsky stoupají po schodech.");
     DelayCommand(1.8,HVD_ResolveGate(HVD_Run(),attempt,seals,HVD_FilterCode()));
     DelayCommand(5.2,HVD_EndProjection(HVD_Run(),attempt));
 }
@@ -198,7 +201,6 @@ void HVD_Optics(object player)
         SendMessageToPC(player, "Kopule míří na druhé nebe. Přejdi k průchodu za objektivem.");
         return;
     }
-    SendMessageToPC(player, "Stupnice objektivu – západ " + IntToString(left) + ", východ " + IntToString(right) + ".");
     if (left == HVD_OpticMark(1) && right == HVD_OpticMark(2))
     {
         HVD_OpenPassage("hvd_aligned");
@@ -206,7 +208,7 @@ void HVD_Optics(object player)
     }
     else
     {
-        SendMessageToPC(player, "Obrazy se míjejí. O zkoušce píše deník u západní stěny.");
+        SendMessageToPC(player, "Tato kombinace není správná. O měření píše deník u západní stěny.");
         HVD_Trap(GetObjectByTag("hvd_domeray"), 2);
     }
 }

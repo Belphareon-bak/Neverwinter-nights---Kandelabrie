@@ -12,8 +12,6 @@ void main()
             SendMessageToPC(player,"V patici jsou dvě raznice. Vyjmi jednu, aby dosedla ta druhá.");
         else if (!HVD_SealSign(GetInventoryDisturbItem()))
             SendMessageToPC(player,"Převod snímá pouze platnou pečeť nebeské hlídky z této výpravy.");
-        else
-            SendMessageToPC(player,"Do mosazné objímky dosedla pečeť se znakem " + HVD_Sign(contents) + ".");
     }
     HVD_ShowSeal(slot);
 }

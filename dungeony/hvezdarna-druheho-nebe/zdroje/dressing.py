@@ -6,7 +6,7 @@ from aurora import bite, flt, integer
 from furnishings import SCENERY as ROOM_FURNISHINGS
 from interiors import YARD_MODELS
 from lightart import SCENERY as LINK_SCENERY
-from opticky_plan import HALL_ACCESS, HALL_PREVIEW
+from opticky_plan import HALL_ACCESS
 from plan import (ENTRY_X, GATE_CLERK, GATE_EAST_BAY, GATE_WEST_BAY, RIM_ENTRY_X,
                   STORM_WICKTABLE, TEMPLE_ORIGIN, WING_POST, WORK_STATIONS)
 from workart import SCENERY as SHOP_FURNISHINGS
@@ -195,10 +195,6 @@ def service_vestibule(s):
 
 def halls(s):
     s.area.lighting.update(MoonAmbientColor=color(81,88,109), MoonDiffuseColor=color(193,183,170))
-    service_vestibule(s)
-    end_y = HALL_PREVIEW[3]
-    s.put('hvd_sconce',43.7,end_y-.09,lift=2.11)
-    s.lamp(43.7,end_y-.43,2.43,'amber')
     # Ohlašovna. Zápis a nástroj obsluhy jsou na stejné bezpečné straně.
     s.put('hvd_register',12.30,11.64,direction=180,name='Pult služby a kniha střídání')
     s.put(383,13.43,12.05,lift=.89,name='Svíce ohlašovny')
@@ -418,6 +414,7 @@ def gate(s):
     s.bay(east_x,east_y,'amber',180,5)
     s.set(east_x,east_y,GUARD,180,5)
     s.put('hvd_wicktable',56.92,37.84,direction=0,base=5,name='Pult pro údržbu výzbroje stráže')
+    s.put(179,56.92,36.16,base=5,name='Židle u pultu stráže')
     s.put(287,3.09,24.54,direction=90,name='Lavice západní obchůzky')
     s.put(91,66.19,26.54,direction=225,name='Nebeský hlídač východního nástupu')
     for x in (20.8,49.2):

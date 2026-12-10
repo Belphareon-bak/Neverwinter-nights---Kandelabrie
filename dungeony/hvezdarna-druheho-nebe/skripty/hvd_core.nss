@@ -88,15 +88,22 @@ void HVD_RemoveUpperWind(object player)
     }
 }
 
-void HVD_UpdateUpperWind(object player, object area)
+int HVD_UpperWindApplies(object player, object area)
+{
+    return HVD_WindyArea(area) && HVD_PlayerIn(player, area) &&
+        !GetLocalInt(HVD_Module(), "hvd_repair_done") &&
+        !GetHasSpellEffect(SPELL_FREEDOM_OF_MOVEMENT, player) &&
+        !GetIsImmune(player, IMMUNITY_TYPE_MOVEMENT_SPEED_DECREASE);
+}
+
+void HVD_UpdateUpperWind(object player, object area, int entering = FALSE)
 {
     HVD_RemoveUpperWind(player);
-    if (!HVD_WindyArea(area) || !HVD_PlayerIn(player, area) ||
-        GetLocalInt(HVD_Module(), "hvd_repair_done") ||
-        GetIsImmune(player, IMMUNITY_TYPE_MOVEMENT_SPEED_DECREASE)) return;
+    if (!HVD_UpperWindApplies(player, area)) return;
 
     effect wind = TagEffect(ExtraordinaryEffect(EffectMovementSpeedDecrease(15)), HVD_WIND_EFFECT);
     ApplyEffectToObject(DURATION_TYPE_TEMPORARY, wind, player, 12.0);
+    if (entering) SendMessageToPC(player, "Zde fouká silný vítr, hůře se ti pohybuje.");
 }
 
 void HVD_UpdateAreaWind(object area)
@@ -440,7 +447,7 @@ int HVD_ShutterSign(int order)
 
 string HVD_FilterName(int index)
 {
-    if (index == 1) return "Srpek";
+    if (index == 1) return "Srpek měsíce";
     if (index == 2) return "Hvězda";
     return "Slunce";
 }
@@ -487,18 +494,41 @@ object HVD_CreateBook(object source, object holder)
 
 void HVD_TakeBook(object player, object display)
 {
+    object spot = GetLocalObject(display, "hvd_book_spot");
+    if (!GetIsObjectValid(spot) || GetLocalInt(spot, "hvd_book_taken") == HVD_Run()) return;
     object existing = GetItemPossessedBy(player, GetLocalString(display, "find"));
     if (GetIsObjectValid(existing) && GetLocalInt(existing, "hvd_run") == HVD_Run())
     {
         SendMessageToPC(player, "Tenhle zápis už máš v inventáři.");
         return;
     }
-    HVD_CreateBook(display, player);
+    object book = HVD_CreateBook(spot, player);
+    if (GetItemPossessor(book) != player)
+    {
+        if (GetIsObjectValid(book)) DestroyObject(book);
+        SendMessageToPC(player, "Uvolni místo v inventáři pro zápis.");
+        return;
+    }
+    SetLocalInt(spot, "hvd_book_taken", HVD_Run());
+    DeleteLocalObject(spot, "hvd_book_object");
+    DestroyObject(display);
 }
 
 void HVD_EnsureBook(object spot)
 {
-    if (GetLocalInt(spot, "hvd_book_display")) return;
+    string display = GetLocalString(spot, "hvd_book_display");
+    if (display != "")
+    {
+        if (GetLocalInt(spot, "hvd_book_taken") == HVD_Run() ||
+            GetIsObjectValid(GetLocalObject(spot, "hvd_book_object"))) return;
+        object cover = CreateObject(OBJECT_TYPE_PLACEABLE, display, GetLocation(spot));
+        if (GetIsObjectValid(cover))
+        {
+            SetLocalObject(cover, "hvd_book_spot", spot);
+            SetLocalObject(spot, "hvd_book_object", cover);
+        }
+        return;
+    }
     object module = HVD_Module();
     int run = HVD_Run();
     string resource = GetLocalString(spot, "find");
@@ -530,6 +560,28 @@ void HVD_PlaceBooks(object area = OBJECT_INVALID)
         if (area == OBJECT_INVALID || GetArea(spot) == area) HVD_EnsureBook(spot);
         spot = GetObjectByTag("hvd_find", ++index);
     }
+}
+
+void HVD_ClueCopies(object player)
+{
+    int index;
+    int copied;
+    object spot = GetObjectByTag("hvd_find", index);
+    while (GetIsObjectValid(spot))
+    {
+        int clue = GetLocalInt(spot, "clue");
+        object book = GetItemPossessedBy(player, GetLocalString(spot, "find"));
+        if (clue && GetLocalInt(spot, "hvd_book_taken") == HVD_Run() &&
+            (!GetIsObjectValid(book) || GetLocalInt(book, "hvd_run") != HVD_Run()))
+        {
+            book = HVD_CreateBook(spot, player);
+            if (GetItemPossessor(book) == player) ++copied;
+            else if (GetIsObjectValid(book)) DestroyObject(book);
+        }
+        spot = GetObjectByTag("hvd_find", ++index);
+    }
+    if (!copied) SendMessageToPC(player,
+        "Písař uchovává opisy stop, které už výprava našla. Pro rozpis se vrať do tábora, pro zápis seřizovače k patě Schodů do nebe.");
 }
 
 int HVD_ValidSeal(object item, int sign)
@@ -624,7 +676,6 @@ void HVD_Seal(object player, int sign)
     SetLocalInt(item, "hvd_serial", serial);
     SetLocalInt(item, "hvd_run", HVD_Run());
     SetLocalInt(module, "hvd_earned" + IntToString(sign), TRUE);
-    SendMessageToPC(player, "Získána pečeť " + HVD_Sign(sign) + ".");
 }
 
 int HVD_SocketContents(int slot)
@@ -679,7 +730,6 @@ void HVD_RotateFilter(object player,int slot)
     int index = HVD_FilterAt(slot) % 3 + 1;
     SetLocalInt(module,"hvd_filter_state" + IntToString(slot),index);
     HVD_ShowFilter(slot);
-    SendMessageToPC(player,"V okruží zaklapla clona se znakem " + HVD_FilterName(index) + ".");
 }
 
 int HVD_GateContents()
@@ -731,11 +781,16 @@ void HVD_Recap(object player)
 {
     object module = HVD_Module();
     int step;
+    int missing;
     for (step = 1; step <= 4; ++step)
     {
         if (GetLocalInt(module, "hvd_earned" + IntToString(step)) && !GetIsObjectValid(HVD_ActiveSeal(step)))
+        {
+            ++missing;
             HVD_Seal(player, step);
+        }
     }
+    if (!missing) SendMessageToPC(player, "Mechanismus vrací dříve získané pečetě, které výpravě chybějí.");
 }
 
 void HVD_DestroyMobs(object area, string group = "")
@@ -988,8 +1043,6 @@ void HVD_NewRun()
     DeleteLocalInt(module, "hvd_secret_rim");
     DeleteLocalInt(module, "hvd_secret_exit");
     DeleteLocalInt(module, "hvd_lab_trial");
-    DeleteLocalInt(module, "hvd_chest_off");
-    DeleteLocalInt(module, "hvd_notes");
     DeleteLocalInt(module, "hvd_mounted");
     DeleteLocalInt(module, "hvd_guard_state");
     DeleteLocalInt(module, "hvd_lamp_diverted");

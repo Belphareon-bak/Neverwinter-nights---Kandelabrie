@@ -39,12 +39,43 @@ string HVD_RepairKeyTag()
     return HVD_ITHREN_KEY + "_" + IntToString(HVD_Run());
 }
 
+void HVD_RepairDoorView(object door)
+{
+    int open = GetIsOpen(door);
+    if (!open)
+    {
+        object area = GetArea(door);
+        object player = GetFirstPC();
+        while (GetIsObjectValid(player))
+        {
+            vector point = GetPosition(player);
+            if (HVD_PlayerIn(player, area) && point.x >= 41.0 && point.x < GetPosition(door).x &&
+                point.y >= 25.6 && point.y <= 34.4)
+            {
+                open = TRUE;
+                break;
+            }
+            player = GetNextPC();
+        }
+    }
+    int index;
+    object marker = GetWaypointByTag("hvd_repair_tile");
+    while (GetIsObjectValid(marker))
+    {
+        int tile = GetLocalInt(marker, open ? "tile_open" : "tile_closed");
+        location center = GetLocation(marker);
+        if (GetTileID(center) != tile) SetTile(center, tile, 0);
+        marker = GetObjectByTag("hvd_repair_tile", ++index);
+    }
+}
+
 void HVD_ResetRepairDoor()
 {
     object door = GetObjectByTag("hvd_repairdoor");
     if (GetIsOpen(door)) AssignCommand(door, ActionCloseDoor(door));
     SetLockKeyTag(door, HVD_RepairKeyTag());
     SetLocked(door, TRUE);
+    HVD_RepairDoorView(door);
 }
 
 void HVD_RepairDoorHint(object player)

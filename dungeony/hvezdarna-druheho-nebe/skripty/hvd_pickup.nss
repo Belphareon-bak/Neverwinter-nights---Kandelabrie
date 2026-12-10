@@ -32,6 +32,4 @@ void main()
     }
     int clue = GetLocalInt(item, "hvd_clue");
     if (clue) SetLocalInt(module, "hvd_clue" + IntToString(clue), TRUE);
-    if (resource == "hvd_book_return" || resource == "hvd_book_optic")
-        SetLocalInt(module, "hvd_notes", TRUE);
 }

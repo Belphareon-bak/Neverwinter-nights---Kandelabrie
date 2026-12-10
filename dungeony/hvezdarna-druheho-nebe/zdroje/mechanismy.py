@@ -163,7 +163,7 @@ def install_book_displays(resources, assets):
     display_count = 0
     for zone in ZONES:
         key = "hvd_" + zone
-        git, gic = (edit(resources, key, kind) for kind in ("git", "gic"))
+        git = edit(resources, key, "git")
         placed = git.value("Placeable List")
         scene = Area(key, "", "", 0, 0, [], "")
         for spot in git.value("WaypointList"):
@@ -193,13 +193,12 @@ def install_book_displays(resources, assets):
             display.fields.update(TemplateResRef=ref(tag), LocName=book.fields["LocalizedName"])
             template = {name: data for name, data in display.fields.items() if name not in ("X", "Y", "Z", "Bearing")}
             put(resources, tag, "utp", Record(PaletteID=bite(0), **template))
-            spot.fields.update(XPosition=flt(x), YPosition=flt(y), ZPosition=flt(z))
-            spot.value("VarTable").extend(variables(hvd_book_display=1)[1])
+            spot.fields.update(XPosition=flt(x), YPosition=flt(y), ZPosition=flt(z),
+                               XOrientation=flt(cos(angle)), YOrientation=flt(sin(angle)))
+            spot.value("VarTable").extend(variables(hvd_book_display=tag)[1])
             display_count += 1
         if scene.places:
-            append(git, gic, "Placeable List", scene.places)
             put(resources, key, "git", git)
-            put(resources, key, "gic", gic)
     if display_count != len(BOOK_SURFACES):
         raise ValueError(f"Expected {len(BOOK_SURFACES)} book displays, got {display_count}")
     assets["placeables.2da"] = table_data(columns, rows)
@@ -246,21 +245,13 @@ def update_areas(resources, assets, inherited_looks, draft_path):
         elif area == "gate":
             erase(git, gic, "WaypointList", {"hvd_gate_rest"})
         elif area == "halls":
-            panel = by_tag["hvd_ray_lock"]
-            panel.fields.update(VarTable=variables(action="hall_status"), Description=loc(
-                "Zleva Paprsková chodba, Stará filtrovna a Archiv. "
-                "Rozsvícená kontrolka znamená odstávku. Každá větev má páku za posledním pásem."))
-            for index in range(1, 4):
-                button = by_tag[f"hvd_hall_cmd{index}"]
-                button.fields.update(Static=bite(1), Useable=bite(0), OnUsed=ref(""))
-                button.fields.pop("VarTable", None)
             hall = Area(key, "", "hvd_interior", 7, 6, [], "")
             for index, (name, x, y, bearing) in enumerate(LEVER_POSITIONS, 1):
                 if not any(x0 < x < x1 and y0 < y < y1 for x0, y0, x1, y1 in ZONES["halls"].rooms):
                     raise ValueError(f"Service lever outside the corridor {name}")
                 hall.prop(looks["kxh_lever_plate"], f"Páka odstávky · {name}", x, y, bearing=bearing,
                           tag=f"kxh_hall_lever{index}", action="hall_switch", control=index,
-                          text="Protizávaží udrží uzávěr v odstávce jednu herní hodinu.", z=0.)
+                          text="Ovládá tutéž větev jako její tlačítko v ohlašovně. Odstávka trvá jednu herní hodinu.", z=0.)
                 hall.point(f"kxh_lever_home{index}", x, y, bearing + 90, z=0.)
             append(git, gic, "Placeable List", hall.places)
             append(git, gic, "WaypointList", hall.waypoints)

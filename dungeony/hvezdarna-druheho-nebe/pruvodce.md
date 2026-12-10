@@ -6,7 +6,7 @@ Průvodce popisuje funkci zařízení a průběh střetů. [Přehled dungeonu](R
 
 ### Dolní okruh
 
-- **Chodby clon.** Paprsková chodba, Stará filtrovna a Archiv mají každý vlastní nebezpečný pás. Světlá ryska předem vyznačí dráhu výboje. Za posledním pásem větve je páka, která tuto větev vypne na **jednu herní hodinu**. Tři kontrolky rozvaděče v ohlašovně ukazují odstávky zleva ve stejném pořadí.
+- **Chodby clon.** V označeném pásu výboj udeří okamžitě. Paprsková chodba dává 102 božského zranění, Stará filtrovna 93 mrazivého a Archiv 108 ohnivého. Reflex DC 29, 28 a 29 v uvedeném pořadí půlí zranění. Tři samostatná tlačítka rozvaděče odstaví zleva Paprskovou chodbu, Starou filtrovnu a Archiv. Svítí pouze tlačítko odstavené větve. Opětovný stisk nebo uplynutí jedné herní hodiny větev obnoví. Každou větev ovládá i místní páka za posledním pásem.
 - **Zkušebna a Kopule.** Spoušť zkušební optiky na pět sekund promítne zlatavé a bledé rysky. Každá clona v Kopuli má pět poloh **I–V**. Refraktor zkontroluje obě strany. Při shodě otevře průchod na Schody a při chybě vyšle výboj.
 
 ### Horní okruh
@@ -18,7 +18,9 @@ Průvodce popisuje funkci zařízení a průběh střetů. [Přehled dungeonu](R
 | Kopí | Svatyně Kopí na Visutých ochozech. Hlídá ji Kopiník. |
 | Lucerna | Svatyně Lucerny na Visutých ochozech. Hlídá ji Světlonoš. |
 
-**Brána tří paprsků.** Vlož tři pečetě do sloupů, čtvrtou do závory. Každý sloup musí mít jiný znak. Los pro výpravu určí sestavu a rozepíše tři vodítka do zápisů v táboře, na schodech a u písaře. Když se paprsky spojí, zjeví se brána. U písaře lze znovu vyzvednout ztracené pečetě, které výprava už získala. [Logika losu a pečetí](skripty/hvd_core.nss)
+**Brána tří paprsků.** Čelem k bráně je západ vlevo. Rozpis z tábora určuje pečeť závory a druhou z dvojice pro západní sloup. Zápis od paty schodů určuje prostřední dvojici a východní pečeť. Protokol u brány říká, jaký znak nastavit na západě a východě. U každého sloupu nastav páčkou jeden ze znaků Srpek měsíce, Hvězda a Slunce. Písařův pult uchovává opisy nalezených stop a vedlejší mechanismus vrací ztracené pečetě, které výprava už získala. Sestava se losuje pro každou výpravu. [Logika losu a pečetí](skripty/hvd_core.nss)
+
+**Ochozy a schody.** Protivítr zpomaluje o 15 %. Volnost pohybu zpomalení ruší. Na posledním úseku Visutých ochozů před východním vstupem do Předbraní čeká jedna další elitní hlídka.
 
 **Zápisy.** Kliknutím na knihu na stole nebo pultu získáš opis do inventáře. V pracovně je zápis v psacím stole, kde se po vyzvednutí objeví další výtisk. Každá postava může získat výtisk pro aktuální výpravu. Tři vodítka k bráně odpovídají jejímu losu.
 
@@ -26,7 +28,7 @@ Průvodce popisuje funkci zařízení a průběh střetů. [Přehled dungeonu](R
 
 ### Odbočky a odměny
 
-- **Světelný servis.** Ithrenův klíč otevírá dveře v Chodbách clon. Soustavou zrcadel se vede světlo kolem závalu. Červená s modrou dávají purpurovou pro lucernu. Zelené světlo osvítí čidlo a otevře výstupní clonu. Tabulka zvlášť potvrdí otevření clony a odeslání světla. Úspěch utiší vítr a skriptované větrné hlídky do konce výpravy. [Oprava světla](skripty/hvd_refraction.nss)
+- **Světelný servis.** Ithrenův klíč otevírá dveře v Chodbách clon. Otevření dveří odhalí dosud černou servisní chodbu. Soustavou zrcadel se vede světlo kolem závalu. Červená s modrou dávají purpurovou pro lucernu. Zelené světlo osvítí čidlo a otevře výstupní clonu. Tabulka zvlášť potvrdí otevření clony a odeslání světla. Úspěch utiší vítr a skriptované větrné hlídky do konce výpravy. [Oprava světla](skripty/hvd_refraction.nss)
 - **Pracovna a sejf.** Spáru na Výstupové římse otevře klíč správkyně nebo aktivní Hledání s DC 55. Pracovna se odkryje otevřením prvních dveří. Klíč funguje z obou stran a vypne plyn i podlahové pasti v přilehlé chodbě. Použití klíče ve skalní spáře vypne ochranu na straně římsy ještě před vstupem. Od římsy i od Visutých ochozů chrání vstup řetězový blesk 60d6, mráz 75d6 a žíravý plyn za 50d4 kyselinou každé kolo po dobu 20 kol. Podlahové pasti mají DC 25 na odhalení a 60 na zneškodnění. Dveře mají DC 23 na odhalení plynu, 70 na jeho zneškodnění a 75 na vypáčení zámku z chodby. Pákou zevnitř lze přívod plynu zavřít. Devět knih odkazuje trojicemi čísel na slovo a písmeno ve společném deníku a určuje pořadí písmen v hesle. Každá živá postava do osmi metrů od otevřeného sejfu dostane jednou za výpravu 6 000–8 000 zl., drahokam a svitek. Svůj předmět +5 si vyzvedne ze sejfu podle jména na předmětu. Los zohledňuje převládající povolání a poměr Obratnosti k Síle. [Detail pracovny](podklady/README.md#pracovna-správkyně) · [Výpočet kořisti](skripty/hvd_treasure.nss)
 - **Kořist v zařízení.** Otevři vybrané police, stoly, koše a bedny. V některých policích je svitek kouzla 6.–9. stupně, v zásuvkách a stolech drahokam a v koších nebo bednách 150–450 zl. Obsah se znovu losuje při nové výpravě. [Soupis prohledávatelných míst](zdroje/loot.py)
 

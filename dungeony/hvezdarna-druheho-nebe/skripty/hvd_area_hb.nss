@@ -14,7 +14,11 @@ object PlayerOnTrigger(object trigger, int searching)
 
 void main()
 {
-    if (GetTag(OBJECT_SELF) == "hvd_halls") KXH_SyncHall();
+    if (GetTag(OBJECT_SELF) == "hvd_halls")
+    {
+        KXH_SyncHall();
+        HVD_RepairDoorView(GetObjectByTag("hvd_repairdoor"));
+    }
     HVD_UpdateAreaWind(OBJECT_SELF);
     HVD_RefreshStormMusic(OBJECT_SELF);
     if (!HVD_AreaCount(OBJECT_SELF))

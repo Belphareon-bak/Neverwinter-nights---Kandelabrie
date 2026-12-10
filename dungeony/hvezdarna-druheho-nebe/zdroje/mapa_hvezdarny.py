@@ -29,6 +29,7 @@ DOOR = "#236367"
 LOCK = "#97552a"
 SECRET = "#3b6a54"
 BOOK = "#73345b"
+PATROL = "#9c5522"
 WALL = "#858591"
 FLOORS = {
     "camp": "#d9e3e3", "rim": "#d9e3e3", "halls": "#e7ddc9", "works": "#d3dfdf",
@@ -119,6 +120,7 @@ def read_module(path):
         raise ValueError("Use the current standalone Observatory module.")
 
     titles, triggers, arrivals, books = {}, {}, {}, {}
+    approaches, patrol = [], []
     book_ids = ["hvd_book_" + kind for kind, _ in BOOKS]
     for zone, geometry in ZONES.items():
         key = "hvd_" + zone
@@ -129,13 +131,19 @@ def read_module(path):
         props = {obj.value("Tag"): obj for obj in objects.value("Placeable List")}
         for trigger in objects.value("TriggerList"):
             tag = trigger.value("Tag")
+            settings = locals_of(trigger)
+            if settings.get("encounter") == "rim_end":
+                approaches.append((ZONES[zone].world(settings["x0"], settings["y0"]),
+                                   ZONES[zone].world(settings["x1"], settings["y1"])))
             if tag.startswith("hvt_"):
-                target = locals_of(trigger).get("target") or trigger.value("LinkedTo")
+                target = settings.get("target") or trigger.value("LinkedTo")
                 triggers[tag.removeprefix("hvt_")] = zone, world(zone, trigger), target
         for point in objects.value("WaypointList"):
             tag = point.value("Tag")
             if tag.startswith("hvd_land_"):
                 arrivals[tag] = zone
+            if tag.startswith("hvs_rim_end_"):
+                patrol.append(world(zone, point))
             book = locals_of(point).get("find")
             if tag == "hvd_find" and book in book_ids:
                 container = locals_of(point).get("find_in")
@@ -153,7 +161,9 @@ def read_module(path):
                 raise ValueError(f"Unexpected threshold from {source} to {dest}")
     if arrivals[triggers["repair_halls"][2]] != "service" or arrivals[triggers["repair_service"][2]] != "halls":
         raise ValueError("Unexpected portals for the Light Service")
-    return titles, triggers, [books[book] for book in book_ids]
+    if len(approaches) != 2 or len(patrol) != 4:
+        raise ValueError("The end of the walkways needs two approaches and four spawn points.")
+    return titles, triggers, [books[book] for book in book_ids], approaches, patrol
 
 
 def floor(c, code):
@@ -290,7 +300,7 @@ def mark_link(canvas, a, b, number, color):
 
 
 def draw(target, module, font_dir):
-    titles, triggers, books = read_module(module)
+    titles, triggers, books, approaches, patrol = read_module(module)
     for name, font in (("Regular", "DejaVuSans.ttf"), ("Bold", "DejaVuSans-Bold.ttf")):
         pdfmetrics.registerFont(TTFont(name, str(font_dir / font)))
 
@@ -310,6 +320,16 @@ def draw(target, module, font_dir):
         draw_area(canvas, code, title)
     for number, first, second, _, color in LINKS:
         mark_link(canvas, triggers[first][1], triggers[second][1], number, color)
+    ink(canvas, PATROL, 1.15)
+    for lower, upper in approaches:
+        left, bottom = px(*lower)
+        right, top = px(*upper)
+        canvas.rect(left, bottom, right-left, top-bottom, fill=0)
+    fill(canvas, PATROL)
+    for point in patrol:
+        canvas.circle(*px(*point), 2.4, stroke=0, fill=1)
+    last_x, last_y = px(*patrol[-1])
+    badge(canvas, last_x - 20, last_y - 6, "H", PATROL)
 
     for number, (_, position) in enumerate(books, 1):
         x, y = px(*position)
@@ -341,6 +361,9 @@ def draw(target, module, font_dir):
     text(canvas, 42, 687, "Dolní okruh", 15, bold=True)
     text(canvas, 42, 666, "Úrovně 35–37", 12, color=MUTED)
     text(canvas, LEGEND_X, 367, "Světelný servis je odsazený kvůli čitelnosti.", 10, color=MUTED)
+    badge(canvas, LEGEND_X + 9, 799, "H", PATROL)
+    text(canvas, LEGEND_X + 28, 796, "Hlídka na konci Visutých ochozů", 10.2, bold=True)
+    text(canvas, LEGEND_X + 28, 781, "Obdélníky spouštějí střet, body označují příchod hlídky.", 8.6, color=MUTED)
     text(canvas, 42, 30, "Půdorysy ze zdrojů stavby · prahy a nálezy knih z vydaného modulu", 10, color=MUTED)
     canvas.showPage()
     canvas.save()

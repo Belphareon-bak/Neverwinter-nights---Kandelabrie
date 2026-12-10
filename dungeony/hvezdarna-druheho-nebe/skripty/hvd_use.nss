@@ -38,6 +38,11 @@ void main()
         HVD_Recap(player);
         return;
     }
+    if (operation == "clue_copies")
+    {
+        HVD_ClueCopies(player);
+        return;
+    }
     if (operation == "seal")
     {
         HVD_Seal(player, GetLocalInt(target, "seal"));
@@ -109,31 +114,8 @@ void main()
         HVD_TestOptics(player);
         return;
     }
-    if (operation == "hall_status")
-    {
-        KXH_HallStatus(player);
-        return;
-    }
     if (operation == "hall_switch")
     {
-        HVD_HallSwitch(player, GetLocalInt(target,"control"));
-        return;
-    }
-    if (operation == "disarm")
-    {
-        string flag = GetLocalString(target, "flag");
-        if (GetSkillRank(SKILL_DISABLE_TRAP, player) >= GetLocalInt(target, "skill") ||
-            GetLocalInt(module, "hvd_notes") || GetTag(GetArea(player)) == "hvd_gate")
-        {
-            if (flag == "hvd_chest_off" && !GetLocalInt(module, flag))
-            {
-                HVD_Stock(GetObjectByTag("hvd_guard_cache"), "hvd_glass");
-                SendMessageToPC(player, "Pojistka odsunula falešné dno ve schránce strážnice.");
-            }
-            SetLocalInt(module, flag, TRUE);
-            SendMessageToPC(player, "Clona přerušila zdroj výboje.");
-        }
-        else SendMessageToPC(player,"Západku seřiď se zneškodňováním pastí 15 nebo podle sešitu ze zkušebního stolu v dolní dílně.");
-        return;
+        HVD_HallSwitch(GetLocalInt(target,"control"));
     }
 }

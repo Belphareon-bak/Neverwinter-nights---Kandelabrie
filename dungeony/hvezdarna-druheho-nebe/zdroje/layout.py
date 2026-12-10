@@ -4,7 +4,7 @@ from collections import defaultdict
 
 from aurora import bite, flt, integer, ref
 from gateart import GATE, SHUTTER, SOCKETS
-from interiors import TILESET, tile_assignments
+from interiors import TILESET, repair_door_tiles, tile_assignments
 from lightart import (ADIT_CENTER, LAST_LANTERN, LAST_TOWER, LANTERN_SINK, LANTERN_TURN,
                       REFRACTOR, STAIR_PORTAL)
 from opticky_plan import ACCESS_DOOR, ACCESS_SIGN, OUTLET, PRISM, R1_SAFE_RETURN, REPAIR_PASSAGES, SHRINES, SOURCE
@@ -156,16 +156,18 @@ def halls(art):
             feature(a,"hvd_ray_case",f"{name} · dvojice clon",x,y,bearing=0 if axis else 90)
             a.trap(f"{name} · pásmo {index}",f"hvd_hallray{index}",bounds,
                    hazard=2,branch=ray_mode+1,axis=axis,ray_mode=ray_mode)
-    feature(a,"hvd_clonpanel","Rozvaděč chodeb clon",13,23.96,action="read",tag="hvd_ray_lock",
-            text="Zleva Paprsková chodba, Stará filtrovna a Archiv. Vybranou větev převezme záchyt ve spodní liště. "
-                 "Její čočky zaklopí víčka a rozsvítí se příslušná kontrolka. Ostatní dvě větve zůstávají v provozu.")
+    feature(a,"hvd_clonpanel","Rozvaděč chodeb clon",13,23.96,tag="hvd_ray_lock")
     for x,code,label in ((11.29,1,"Paprsková chodba"),(13,2,"Stará filtrovna"),(14.71,3,"Archiv")):
         feature(a,"hvd_clon_knob",f"Rozvaděč · {label}",x,23.79,z=1.46,
-                action="hall_switch",control=code,tag=f"hvd_hall_cmd{code}")
-        a.point(f"hvd_hall_led{code}",x,23.76,90,z=2.87)
-    a.point("hvd_hall_sink_home",13,23.84,90,z=.86)
+                action="hall_switch",control=code,tag=f"hvd_hall_cmd{code}",
+                text=f"Tlačítko ovládá větev {label}. Svítí po dobu odstávky.")
+        a.point(f"hvd_hall_led{code}",x,23.51,0,z=1.46)
     a.find("hvd_book_halls",12.05,12.12,height=.88,bearing=180)
     a.door('hvd_repairdoor','Kamenné dveře Filtrovny světla',*ACCESS_DOOR,key='hvd_ithrenkey',bearing=90)
+    a.doors[-1].fields.update(OnOpen=ref("hvd_repair_view"), OnClosed=ref("hvd_repair_view"))
+    for x, y, opened, closed in repair_door_tiles():
+        a.point("hvd_repair_tile", 10*x+5, 10*y+5, 0, tile_open=opened, tile_closed=closed)
+    a.lighting.update(SunFogColor=color(0,0,0), MoonFogColor=color(0,0,0))
     feature(a,'hvd_sunglyph','Značení zapečetěné Filtrovny',*ACCESS_SIGN,action='repair_door',
             text='Servis světla pro Poslední stupeň. Klíč od kamenných dveří nosí Ithren, strážce průchodu.')
     wind_pack(a,"clony","Průvan za první clonou",((22,12.5,26,17.5),(44,12.5,47,17.5)),
@@ -342,6 +344,8 @@ def walks(art, terrain):
               ((24.9,55.7),(25.9,58.0),(22.1,57.2),(24.3,59.8)),leash=8)
     wind_pack(a,"rim_east","Proud pod východní svatyní",((50.8,52.1,64,55),(50,60.25,64,62.3)),
               ((54.5,55.15),(56.9,58.1),(60.0,57.0),(61.9,59.6)),leash=8,bearing=250)
+    wind_pack(a,"rim_end","Hlídka na konci ochozu",((13,94,25.6,96.1),(10.7,105,19.3,107)),
+              ((14.7,99.2),(17.2,100.8),(13.1,101.7),(16.4,102.8)),leash=12)
     feature(a,"hvd_adit_mouth","Ústí zarostlého odvodňovacího kanálu",*ADIT_CENTER,bearing=180)
     a.point("hvd_walks_cover_home",75,4.96,270)
     a.trigger("Závětří za výběžkem","hvd_scan_walks",(72.71,5.26,77.42,8.0),"hvd_zone",
@@ -374,28 +378,28 @@ def gate(art, terrain, *, test_guide):
         if slot <= 3:
             feature(a, "hvd_filter_arm", f"{name} · páčka clony", x + .82, y - .12, z=a.z_at(y) + .38,
                     action="gate_filter", slot=slot, tag=f"hvd_filter_{slot}",
-                    text="Přestavuje clonu mezi Srpkem, Hvězdou a Sluncem. Znak se ukáže na čele sloupu.")
+                    text="Přestavuje clonu mezi Srpkem měsíce, Hvězdou a Sluncem. Znak se ukáže na čele sloupu.")
     feature(a, "hvd_gatepull", "Spoušť tří paprsků", 37.05, 37.45, action="gate", tag="hvd_gate_control",
             text="Spojí světlo tří seřízených sloupů, pokud správná pečeť drží závoru převodu.")
-    feature(a, "hvd_register", "Přijímací místo písaře pečetí", *GATE_CLERK,bearing=90)
+    feature(a, "hvd_register", "Přijímací místo písaře pečetí", *GATE_CLERK, bearing=90,
+            action="clue_copies", tag="hvd_clue_copies",
+            text="U písaře jsou opisy rozpisu z tábora, zápisu od paty schodů a zdejšího protokolu, "
+                 "jakmile je někdo z výpravy vyzvedne.")
     a.find("hvd_book_gate",clerk_x+.60,clerk_y-.22,height=.88,bearing=90,clue=3)
     feature(a, "hvd_dial", "Mechanismus výměny ztracených pečetí", west_x-.61,west_y-2.37,
-            action="recap", tag="hvd_recap")
+            action="recap", tag="hvd_recap",
+            text="Vrátí pečeť z této výpravy, kterou už hlídka získala a která právě chybí u družiny i v paticích.")
     if test_guide:
         a.stash(7, "TEST · Pouzdro s řešením brány", west_x-.62,west_y+2.37, "hvd_test_case",
                 bearing=90,text="Zkušební list obsahuje přesnou sestavu pro tuto výpravu.")
-    a.stash(8, "Schránka poslední hlídky", 52, 34.4, "hvd_guard_cache")
-    feature(a, "hvd_dial", "Zakrytí proudu ve strážnici", 48.1, 30.6, action="disarm",
-            flag="hvd_chest_off", skill=15, tag="hvd_guard_lock")
-    a.trap("Závora světla ve strážnici", "hvd_gatechest", (50, 31, 55, 36), hazard=2, flag="hvd_chest_off")
+    a.stash(8, "Schránka poslední hlídky", 54.45, 37.55, "hvd_guard_cache")
     a.trap("Výboj optických sloupů", "hvd_gatespark", (26, 24, 44, 36), hazard=0)
     fixture(a, [(453,"Socha navracejícího světlo",27.8,55.6,178),
                 (453,"Socha vítající příchozí",42.2,55.6,182),
                 (311,"Skříň na výstroj",58.97,36.8,270), (49,"Olej pod policí",58.94,34.51,0)])
     for x, y in ((20,11.35),(50,11.35),(31.3,51.5),(38.7,51.5)):
         lantern(a, x, y)
-    for x,y,bearing in ((20.65,33.8,10),(47.86,33.8,350)):
-        feature(a, "hvd_raybaffle", "Stínicí blok optického dvora", x, y, bearing=bearing, cover=1)
+    feature(a, "hvd_raybaffle", "Stínicí blok optického dvora", 20.65, 33.8, bearing=10, cover=1)
     return a
 
 
