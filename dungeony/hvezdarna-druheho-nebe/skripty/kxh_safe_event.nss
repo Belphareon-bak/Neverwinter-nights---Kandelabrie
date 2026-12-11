@@ -5,7 +5,7 @@ void main()
     if (NuiGetEventType() != "click" || NuiGetEventElement() != "unlock") return;
     object player = NuiGetEventPlayer();
     int token = NuiGetEventWindow();
-    object safe = GetObjectByTag("hvd_study_cache");
+    object safe = GetObjectByTag(KXH_SAFE_TAG);
     if (token != NuiFindWindow(player, "kxhSafe")) return;
     if (!HVD_PlayerIn(player, GetArea(safe)) || GetDistanceBetween(player, safe) > 3.6 ||
         JsonGetInt(NuiGetUserData(player, token)) != HVD_Run())
@@ -15,8 +15,8 @@ void main()
     }
     if (GetLocked(safe))
     {
-        string entered = GetStringUpperCase(JsonGetString(NuiGetBind(player, token, "phrase")));
-        if (entered != "SLUNOVRAT")
+        string entered = JsonGetString(NuiGetBind(player, token, "phrase"));
+        if (!KXH_SafeAccepts(safe, entered))
         {
             NuiSetBind(player, token, "notice", JsonString("Západka nepovolila."));
             return;

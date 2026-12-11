@@ -30,6 +30,11 @@ BOOKS = (
     ("study", (25, 1, 5)),
     ("top", (17, 4, 1)),
 )
+SAFE_PASSWORDS = (
+    "Souhvězdí", "Večernice", "Hvězdopis", "Rozednění",
+    "Srpek noci", "Záře hvězd", "Druhé nebe", "Zlatý svit",
+    "Stín clony", "Hvězdárna", "Pečeť nebe", "Nebe v mlze",
+)
 # Offsets to the tabletop in furniture-local coordinates. The study uses its desk drawer.
 BOOK_SURFACES = {
     "camp": ("Stůl výpravy pod zadní stěnou", -.25, 0., .90),
@@ -45,7 +50,8 @@ SAFE_INSCRIPTION = (
     "Na mosazné liště jsou iniciály S. V. a několik řádků.\n\n"
     "Můj deník z Kopule začíná slovy Za druhé noci měření. "
     "Od těch slov se počítá. První číslo dojde ke slovu, druhé k písmenu v něm "
-    "a poslední mu najde místo v hesle.\n\nS. V."
+    "a poslední mu najde místo v hesle. Seber všech devět trojic z téže výpravy. "
+    "Devět písmen můžeš zapsat bez mezer a háčků.\n\nS. V."
 )
 
 
@@ -132,6 +138,38 @@ def assets_and_blueprints(resources, assets, inherited_looks):
     return new_looks
 
 
+def safe_password(text):
+    letters = unicodedata.normalize("NFD", text.upper())
+    return "".join(char for char in letters if not (char.isspace() or unicodedata.combining(char)))
+
+
+def safe_codes(words):
+    passwords = tuple(map(safe_password, SAFE_PASSWORDS))
+    if not 1 <= len(passwords) <= 25 or len(set(passwords)) != len(passwords):
+        raise ValueError("The safe needs a pool of 1–25 distinct passwords")
+    if any(not re.fullmatch(r"[A-Z]{9}", word) for word in passwords):
+        raise ValueError("Each safe password must normalize to nine letters")
+
+    positions = {}
+    for word, text in enumerate(words, 1):
+        for letter, char in enumerate(text, 1):
+            positions.setdefault(safe_password(char), []).append((word, letter))
+    codes = {"kxh_safe_count": len(passwords)}
+    for variant, password in enumerate(passwords, 1):
+        codes[f"kxh_safe_word_{variant}"] = password
+        used = set()
+        for kind, (_, _, slot) in BOOKS:
+            char = password[slot - 1]
+            available = [point for point in positions.get(char, ()) if point not in used]
+            if not available:
+                raise ValueError(f"The diary opening lacks a letter {char} for {SAFE_PASSWORDS[variant - 1]}")
+            early = [point for point in available if point[0] <= 34] or available
+            word, letter = early[(variant - 1) % len(early)]
+            used.add((word, letter))
+            codes[f"kxh_safe_mark_{variant}_hvd_book_{kind}"] = f"{word}-{letter}-{slot}"
+    return codes
+
+
 def install_books(resources, draft):
     text = draft.read_text(encoding="utf-8").split("\nAUTORSKÝ KLÍČ KE STOPÁM\n")[0]
     sections = re.split(r"(?m)^\d\d  [^\n]+\n", text)[1:]
@@ -141,10 +179,8 @@ def install_books(resources, draft):
     diary = pages[4]
     if not diary.startswith("Za druhé noci měření"):
         raise ValueError("The diary opening carries the safe cipher")
-    words = re.findall(r"[^\W\d_]+", diary)
-    decoded = [""] * len(BOOKS)
+    words = re.findall(r"[^\W\d_]+", diary.split("\n\n", 1)[0])
     for (kind, (word, letter, slot)), page in zip(BOOKS, pages):
-        decoded[slot - 1] = words[word - 1][letter - 1]
         if kind != "dome":
             page = "[Opis ze svazku správkyně clon]\n\n" + page
         book_id = "hvd_book_" + kind
@@ -152,10 +188,7 @@ def install_books(resources, draft):
         description = loc(page + f"\n\nS. V. · {word}-{letter}-{slot}")
         book.fields.update(Description=description, DescIdentified=description)
         put(resources, book_id, "uti", book)
-    password = unicodedata.normalize("NFD", "".join(decoded).upper())
-    password = "".join(char for char in password if not unicodedata.combining(char))
-    if password != "SLUNOVRAT":
-        raise ValueError(f"The safe cipher resolved to {password}")
+    return safe_codes(words)
 
 
 def install_book_displays(resources, assets):
@@ -224,6 +257,7 @@ def strip_transition_labels(git, gic, sill_looks):
 
 def update_areas(resources, assets, inherited_looks, draft_path):
     looks = assets_and_blueprints(resources, assets, inherited_looks)
+    codes = install_books(resources, draft_path)
     sill_looks = {index for name, index in inherited_looks.items() if name.startswith("hvd_sill")}
     if not sill_looks:
         raise ValueError("Missing Observatory threshold appearances")
@@ -264,6 +298,7 @@ def update_areas(resources, assets, inherited_looks, draft_path):
                                Locked=bite(1), Lockable=bite(1), KeyRequired=bite(1),
                                OpenLockDC=bite(255), KeyName=string("kxh_safe_code"),
                                OnClick=ref("kxh_safe_open"))
+            safe.fields.setdefault("VarTable", variables())[1].extend(variables(**codes)[1])
         for kind, data in (("git", git), ("gic", gic)):
             put(resources, key, kind, data)
 
@@ -279,5 +314,4 @@ def update_areas(resources, assets, inherited_looks, draft_path):
         "Otevře také skalní západku ve spáře na Výstupové římse.")
     workkey.fields.update(Description=description, DescIdentified=description)
     put(resources, "hvd_workkey", "uti", workkey)
-    install_books(resources, draft_path)
     install_book_displays(resources, assets)

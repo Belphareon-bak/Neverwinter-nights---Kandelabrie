@@ -1,3 +1,5 @@
+#include "kxh_safe_cipher"
+
 const int HVD_GUARD_IDLE = 0;
 const int HVD_GUARD_DUEL = 1;
 const int HVD_GUARD_OFFER = 2;
@@ -483,12 +485,14 @@ object HVD_CreateBook(object source, object holder)
         : CreateObject(OBJECT_TYPE_ITEM, resource, GetLocation(source));
     if (!GetIsObjectValid(book)) return OBJECT_INVALID;
     SetLocalInt(book, "hvd_run", HVD_Run());
+    string description = KXH_SafeBookText(GetDescription(book), resource);
     int clue = GetLocalInt(source, "clue");
     if (clue)
     {
         SetLocalInt(book, "hvd_clue", clue);
-        SetDescription(book, KXH_BookClue(GetDescription(book), clue));
+        description = KXH_BookClue(description, clue);
     }
+    SetDescription(book, description);
     return book;
 }
 
@@ -1023,6 +1027,7 @@ void HVD_NewRun()
     SetCampaignInt("hvezdarna_nebe", "last_optics_pair", optics);
     SetCampaignInt("hvezdarna_nebe", "last_run", run);
     SetLocalInt(module, "hvd_run", run);
+    KXH_DrawSafePassword();
     DeleteLocalInt(module, "hvd_hard_mode");
     DeleteLocalInt(module, "hvd_difficulty_lock");
     HVD_PlaceDifficultyBoard();
