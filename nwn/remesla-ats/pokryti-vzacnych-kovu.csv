@@ -1,0 +1,679 @@
+Obor;Výrobek;Kov;Brus;Kvalita;Recept ATS;ResRef;Stav;Ingoty na pokus;Další vstupy;Minimum ATS;Triviální od;Zdroj receptu
+Zbroje;Šupinové brnění;Mithril;;Běžná;ats_c_a002;ats_c_a002_n_mit;CHYBÍ;6;1× ats_c_t902_n_clo;322;470;ats_recipes_armo.nss:7
+Zbroje;Šupinové brnění;Mithril;;Výjimečná;ats_c_a002;ats_c_a002_e_mit;CHYBÍ;6;1× ats_c_t902_n_clo;322;470;ats_recipes_armo.nss:7
+Zbroje;Šupinové brnění;Adamantin;;Běžná;ats_c_a002;ats_c_a002_n_ada;CHYBÍ;6;1× ats_c_t902_n_clo;330;497;ats_recipes_armo.nss:7
+Zbroje;Šupinové brnění;Adamantin;;Výjimečná;ats_c_a002;ats_c_a002_e_ada;CHYBÍ;6;1× ats_c_t902_n_clo;330;497;ats_recipes_armo.nss:7
+Zbroje;Šupinové brnění;Myrkandit;;Běžná;ats_c_a002;ats_c_a002_n_myr;CHYBÍ;6;1× ats_c_t902_n_clo;337;522;ats_recipes_armo.nss:7
+Zbroje;Šupinové brnění;Myrkandit;;Výjimečná;ats_c_a002;ats_c_a002_e_myr;CHYBÍ;6;1× ats_c_t902_n_clo;337;522;ats_recipes_armo.nss:7
+Zbroje;Kroužková košile;Mithril;;Běžná;ats_c_a001;ats_c_a001_n_mit;V KATALOGU;8;1× ats_c_t902_n_clo;324;476;ats_recipes_armo.nss:14
+Zbroje;Kroužková košile;Mithril;;Výjimečná;ats_c_a001;ats_c_a001_e_mit;V KATALOGU;8;1× ats_c_t902_n_clo;324;476;ats_recipes_armo.nss:14
+Zbroje;Kroužková košile;Adamantin;;Běžná;ats_c_a001;ats_c_a001_n_ada;V KATALOGU;8;1× ats_c_t902_n_clo;332;503;ats_recipes_armo.nss:14
+Zbroje;Kroužková košile;Adamantin;;Výjimečná;ats_c_a001;ats_c_a001_e_ada;V KATALOGU;8;1× ats_c_t902_n_clo;332;503;ats_recipes_armo.nss:14
+Zbroje;Kroužková košile;Myrkandit;;Běžná;ats_c_a001;ats_c_a001_n_myr;V KATALOGU;8;1× ats_c_t902_n_clo;339;528;ats_recipes_armo.nss:14
+Zbroje;Kroužková košile;Myrkandit;;Výjimečná;ats_c_a001;ats_c_a001_e_myr;V KATALOGU;8;1× ats_c_t902_n_clo;339;528;ats_recipes_armo.nss:14
+Zbroje;Kroužkové brnění;Mithril;;Běžná;ats_c_a003;ats_c_a003_n_mit;CHYBÍ;16;1× ats_c_t902_n_clo;330;485;ats_recipes_armo.nss:21
+Zbroje;Kroužkové brnění;Mithril;;Výjimečná;ats_c_a003;ats_c_a003_e_mit;CHYBÍ;16;1× ats_c_t902_n_clo;330;485;ats_recipes_armo.nss:21
+Zbroje;Kroužkové brnění;Adamantin;;Běžná;ats_c_a003;ats_c_a003_n_ada;CHYBÍ;16;1× ats_c_t902_n_clo;338;512;ats_recipes_armo.nss:21
+Zbroje;Kroužkové brnění;Adamantin;;Výjimečná;ats_c_a003;ats_c_a003_e_ada;CHYBÍ;16;1× ats_c_t902_n_clo;338;512;ats_recipes_armo.nss:21
+Zbroje;Kroužkové brnění;Myrkandit;;Běžná;ats_c_a003;ats_c_a003_n_myr;CHYBÍ;16;1× ats_c_t902_n_clo;345;537;ats_recipes_armo.nss:21
+Zbroje;Kroužkové brnění;Myrkandit;;Výjimečná;ats_c_a003;ats_c_a003_e_myr;CHYBÍ;16;1× ats_c_t902_n_clo;345;537;ats_recipes_armo.nss:21
+Zbroje;Hrudní plát;Mithril;;Běžná;ats_c_a004;ats_c_a004_n_mit;CHYBÍ;22;1× ats_c_t902_n_clo;345;503;ats_recipes_armo.nss:28
+Zbroje;Hrudní plát;Mithril;;Výjimečná;ats_c_a004;ats_c_a004_e_mit;CHYBÍ;22;1× ats_c_t902_n_clo;345;503;ats_recipes_armo.nss:28
+Zbroje;Hrudní plát;Adamantin;;Běžná;ats_c_a004;ats_c_a004_n_ada;CHYBÍ;22;1× ats_c_t902_n_clo;353;530;ats_recipes_armo.nss:28
+Zbroje;Hrudní plát;Adamantin;;Výjimečná;ats_c_a004;ats_c_a004_e_ada;CHYBÍ;22;1× ats_c_t902_n_clo;353;530;ats_recipes_armo.nss:28
+Zbroje;Hrudní plát;Myrkandit;;Běžná;ats_c_a004;ats_c_a004_n_myr;CHYBÍ;22;1× ats_c_t902_n_clo;360;555;ats_recipes_armo.nss:28
+Zbroje;Hrudní plát;Myrkandit;;Výjimečná;ats_c_a004;ats_c_a004_e_myr;CHYBÍ;22;1× ats_c_t902_n_clo;360;555;ats_recipes_armo.nss:28
+Zbroje;Plátové brnění;Mithril;;Běžná;ats_c_a005;ats_c_a005_n_mit;CHYBÍ;26;1× ats_c_t902_n_clo;360;528;ats_recipes_armo.nss:35
+Zbroje;Plátové brnění;Mithril;;Výjimečná;ats_c_a005;ats_c_a005_e_mit;CHYBÍ;26;1× ats_c_t902_n_clo;360;528;ats_recipes_armo.nss:35
+Zbroje;Plátové brnění;Adamantin;;Běžná;ats_c_a005;ats_c_a005_n_ada;CHYBÍ;26;1× ats_c_t902_n_clo;368;555;ats_recipes_armo.nss:35
+Zbroje;Plátové brnění;Adamantin;;Výjimečná;ats_c_a005;ats_c_a005_e_ada;CHYBÍ;26;1× ats_c_t902_n_clo;368;555;ats_recipes_armo.nss:35
+Zbroje;Plátové brnění;Myrkandit;;Běžná;ats_c_a005;ats_c_a005_n_myr;CHYBÍ;26;1× ats_c_t902_n_clo;375;580;ats_recipes_armo.nss:35
+Zbroje;Plátové brnění;Myrkandit;;Výjimečná;ats_c_a005;ats_c_a005_e_myr;CHYBÍ;26;1× ats_c_t902_n_clo;375;580;ats_recipes_armo.nss:35
+Zbroje;Pancíř;Mithril;;Běžná;ats_c_a006;ats_c_a006_n_mit;CHYBÍ;30;1× ats_c_t902_n_clo;370;528;ats_recipes_armo.nss:42
+Zbroje;Pancíř;Mithril;;Výjimečná;ats_c_a006;ats_c_a006_e_mit;CHYBÍ;30;1× ats_c_t902_n_clo;370;528;ats_recipes_armo.nss:42
+Zbroje;Pancíř;Adamantin;;Běžná;ats_c_a006;ats_c_a006_n_ada;CHYBÍ;30;1× ats_c_t902_n_clo;378;555;ats_recipes_armo.nss:42
+Zbroje;Pancíř;Adamantin;;Výjimečná;ats_c_a006;ats_c_a006_e_ada;CHYBÍ;30;1× ats_c_t902_n_clo;378;555;ats_recipes_armo.nss:42
+Zbroje;Pancíř;Myrkandit;;Běžná;ats_c_a006;ats_c_a006_n_myr;CHYBÍ;30;1× ats_c_t902_n_clo;385;580;ats_recipes_armo.nss:42
+Zbroje;Pancíř;Myrkandit;;Výjimečná;ats_c_a006;ats_c_a006_e_myr;CHYBÍ;30;1× ats_c_t902_n_clo;385;580;ats_recipes_armo.nss:42
+Zbroje;Poloviční rytířská zbroj;Mithril;;Běžná;ats_c_a007;ats_c_a007_n_mit;CHYBÍ;35;1× ats_c_l201_n_llh;385;548;ats_recipes_armo.nss:49
+Zbroje;Poloviční rytířská zbroj;Mithril;;Výjimečná;ats_c_a007;ats_c_a007_e_mit;CHYBÍ;35;1× ats_c_l201_n_llh;385;548;ats_recipes_armo.nss:49
+Zbroje;Poloviční rytířská zbroj;Adamantin;;Běžná;ats_c_a007;ats_c_a007_n_ada;CHYBÍ;35;1× ats_c_l201_n_llh;393;575;ats_recipes_armo.nss:49
+Zbroje;Poloviční rytířská zbroj;Adamantin;;Výjimečná;ats_c_a007;ats_c_a007_e_ada;CHYBÍ;35;1× ats_c_l201_n_llh;393;575;ats_recipes_armo.nss:49
+Zbroje;Poloviční rytířská zbroj;Myrkandit;;Běžná;ats_c_a007;ats_c_a007_n_myr;CHYBÍ;35;1× ats_c_l201_n_llh;400;600;ats_recipes_armo.nss:49
+Zbroje;Poloviční rytířská zbroj;Myrkandit;;Výjimečná;ats_c_a007;ats_c_a007_e_myr;CHYBÍ;35;1× ats_c_l201_n_llh;400;600;ats_recipes_armo.nss:49
+Zbroje;Rytířská zbroj;Mithril;;Běžná;ats_c_a008;ats_c_a008_n_mit;CHYBÍ;40;2× ats_c_l201_n_llh;400;568;ats_recipes_armo.nss:56
+Zbroje;Rytířská zbroj;Mithril;;Výjimečná;ats_c_a008;ats_c_a008_e_mit;CHYBÍ;40;2× ats_c_l201_n_llh;400;568;ats_recipes_armo.nss:56
+Zbroje;Rytířská zbroj;Adamantin;;Běžná;ats_c_a008;ats_c_a008_n_ada;CHYBÍ;40;2× ats_c_l201_n_llh;408;595;ats_recipes_armo.nss:56
+Zbroje;Rytířská zbroj;Adamantin;;Výjimečná;ats_c_a008;ats_c_a008_e_ada;CHYBÍ;40;2× ats_c_l201_n_llh;408;595;ats_recipes_armo.nss:56
+Zbroje;Rytířská zbroj;Myrkandit;;Běžná;ats_c_a008;ats_c_a008_n_myr;CHYBÍ;40;2× ats_c_l201_n_llh;415;620;ats_recipes_armo.nss:56
+Zbroje;Rytířská zbroj;Myrkandit;;Výjimečná;ats_c_a008;ats_c_a008_e_myr;JEN VÝJIMEČNÁ;40;2× ats_c_l201_n_llh;415;620;ats_recipes_armo.nss:56
+Helmy;Helma s hřívou;Mithril;;Běžná;ats_c_a101;ats_c_a101_n_mit;V KATALOGU;8;1× ats_c_l202_n_mlh;330;488;ats_recipes_armo.nss:62
+Helmy;Helma s hřívou;Mithril;;Výjimečná;ats_c_a101;ats_c_a101_e_mit;V KATALOGU;8;1× ats_c_l202_n_mlh;330;488;ats_recipes_armo.nss:62
+Helmy;Helma s hřívou;Adamantin;;Běžná;ats_c_a101;ats_c_a101_n_ada;V KATALOGU;8;1× ats_c_l202_n_mlh;338;515;ats_recipes_armo.nss:62
+Helmy;Helma s hřívou;Adamantin;;Výjimečná;ats_c_a101;ats_c_a101_e_ada;V KATALOGU;8;1× ats_c_l202_n_mlh;338;515;ats_recipes_armo.nss:62
+Helmy;Helma s hřívou;Myrkandit;;Běžná;ats_c_a101;ats_c_a101_n_myr;V KATALOGU;8;1× ats_c_l202_n_mlh;345;540;ats_recipes_armo.nss:62
+Helmy;Helma s hřívou;Myrkandit;;Výjimečná;ats_c_a101;ats_c_a101_e_myr;V KATALOGU;8;1× ats_c_l202_n_mlh;345;540;ats_recipes_armo.nss:62
+Helmy;Korunka;Mithril;;Běžná;ats_c_a104;ats_c_a104_n_mit;V KATALOGU;8;1× ats_c_l202_n_mlh;332;490;ats_recipes_armo.nss:68
+Helmy;Korunka;Mithril;;Výjimečná;ats_c_a104;ats_c_a104_e_mit;V KATALOGU;8;1× ats_c_l202_n_mlh;332;490;ats_recipes_armo.nss:68
+Helmy;Korunka;Adamantin;;Běžná;ats_c_a104;ats_c_a104_n_ada;V KATALOGU;8;1× ats_c_l202_n_mlh;340;517;ats_recipes_armo.nss:68
+Helmy;Korunka;Adamantin;;Výjimečná;ats_c_a104;ats_c_a104_e_ada;V KATALOGU;8;1× ats_c_l202_n_mlh;340;517;ats_recipes_armo.nss:68
+Helmy;Korunka;Myrkandit;;Běžná;ats_c_a104;ats_c_a104_n_myr;V KATALOGU;8;1× ats_c_l202_n_mlh;347;542;ats_recipes_armo.nss:68
+Helmy;Korunka;Myrkandit;;Výjimečná;ats_c_a104;ats_c_a104_e_myr;V KATALOGU;8;1× ats_c_l202_n_mlh;347;542;ats_recipes_armo.nss:68
+Helmy;Helma s hroty;Mithril;;Běžná;ats_c_a105;ats_c_a105_n_mit;V KATALOGU;8;1× ats_c_l202_n_mlh;335;493;ats_recipes_armo.nss:74
+Helmy;Helma s hroty;Mithril;;Výjimečná;ats_c_a105;ats_c_a105_e_mit;V KATALOGU;8;1× ats_c_l202_n_mlh;335;493;ats_recipes_armo.nss:74
+Helmy;Helma s hroty;Adamantin;;Běžná;ats_c_a105;ats_c_a105_n_ada;V KATALOGU;8;1× ats_c_l202_n_mlh;343;520;ats_recipes_armo.nss:74
+Helmy;Helma s hroty;Adamantin;;Výjimečná;ats_c_a105;ats_c_a105_e_ada;V KATALOGU;8;1× ats_c_l202_n_mlh;343;520;ats_recipes_armo.nss:74
+Helmy;Helma s hroty;Myrkandit;;Běžná;ats_c_a105;ats_c_a105_n_myr;V KATALOGU;8;1× ats_c_l202_n_mlh;350;545;ats_recipes_armo.nss:74
+Helmy;Helma s hroty;Myrkandit;;Výjimečná;ats_c_a105;ats_c_a105_e_myr;V KATALOGU;8;1× ats_c_l202_n_mlh;350;545;ats_recipes_armo.nss:74
+Helmy;Gladiatorská helma;Mithril;;Běžná;ats_c_a108;ats_c_a108_n_mit;V KATALOGU;8;1× ats_c_l202_n_mlh;338;496;ats_recipes_armo.nss:80
+Helmy;Gladiatorská helma;Mithril;;Výjimečná;ats_c_a108;ats_c_a108_e_mit;V KATALOGU;8;1× ats_c_l202_n_mlh;338;496;ats_recipes_armo.nss:80
+Helmy;Gladiatorská helma;Adamantin;;Běžná;ats_c_a108;ats_c_a108_n_ada;V KATALOGU;8;1× ats_c_l202_n_mlh;346;523;ats_recipes_armo.nss:80
+Helmy;Gladiatorská helma;Adamantin;;Výjimečná;ats_c_a108;ats_c_a108_e_ada;V KATALOGU;8;1× ats_c_l202_n_mlh;346;523;ats_recipes_armo.nss:80
+Helmy;Gladiatorská helma;Myrkandit;;Běžná;ats_c_a108;ats_c_a108_n_myr;V KATALOGU;8;1× ats_c_l202_n_mlh;353;548;ats_recipes_armo.nss:80
+Helmy;Gladiatorská helma;Myrkandit;;Výjimečná;ats_c_a108;ats_c_a108_e_myr;V KATALOGU;8;1× ats_c_l202_n_mlh;353;548;ats_recipes_armo.nss:80
+Helmy;Helma Hvězda;Mithril;;Běžná;ats_c_a109;ats_c_a109_n_mit;V KATALOGU;8;1× ats_c_l202_n_mlh;341;499;ats_recipes_armo.nss:86
+Helmy;Helma Hvězda;Mithril;;Výjimečná;ats_c_a109;ats_c_a109_e_mit;V KATALOGU;8;1× ats_c_l202_n_mlh;341;499;ats_recipes_armo.nss:86
+Helmy;Helma Hvězda;Adamantin;;Běžná;ats_c_a109;ats_c_a109_n_ada;V KATALOGU;8;1× ats_c_l202_n_mlh;349;526;ats_recipes_armo.nss:86
+Helmy;Helma Hvězda;Adamantin;;Výjimečná;ats_c_a109;ats_c_a109_e_ada;V KATALOGU;8;1× ats_c_l202_n_mlh;349;526;ats_recipes_armo.nss:86
+Helmy;Helma Hvězda;Myrkandit;;Běžná;ats_c_a109;ats_c_a109_n_myr;V KATALOGU;8;1× ats_c_l202_n_mlh;356;551;ats_recipes_armo.nss:86
+Helmy;Helma Hvězda;Myrkandit;;Výjimečná;ats_c_a109;ats_c_a109_e_myr;V KATALOGU;8;1× ats_c_l202_n_mlh;356;551;ats_recipes_armo.nss:86
+Helmy;Okřídlená helma;Mithril;;Běžná;ats_c_a110;ats_c_a110_n_mit;V KATALOGU;8;1× ats_c_l202_n_mlh;344;502;ats_recipes_armo.nss:92
+Helmy;Okřídlená helma;Mithril;;Výjimečná;ats_c_a110;ats_c_a110_e_mit;V KATALOGU;8;1× ats_c_l202_n_mlh;344;502;ats_recipes_armo.nss:92
+Helmy;Okřídlená helma;Adamantin;;Běžná;ats_c_a110;ats_c_a110_n_ada;V KATALOGU;8;1× ats_c_l202_n_mlh;352;529;ats_recipes_armo.nss:92
+Helmy;Okřídlená helma;Adamantin;;Výjimečná;ats_c_a110;ats_c_a110_e_ada;V KATALOGU;8;1× ats_c_l202_n_mlh;352;529;ats_recipes_armo.nss:92
+Helmy;Okřídlená helma;Myrkandit;;Běžná;ats_c_a110;ats_c_a110_n_myr;V KATALOGU;8;1× ats_c_l202_n_mlh;359;554;ats_recipes_armo.nss:92
+Helmy;Okřídlená helma;Myrkandit;;Výjimečná;ats_c_a110;ats_c_a110_e_myr;V KATALOGU;8;1× ats_c_l202_n_mlh;359;554;ats_recipes_armo.nss:92
+Helmy;Rytířská helma;Mithril;;Běžná;ats_c_a111;ats_c_a111_n_mit;V KATALOGU;8;1× ats_c_l202_n_mlh;347;505;ats_recipes_armo.nss:98
+Helmy;Rytířská helma;Mithril;;Výjimečná;ats_c_a111;ats_c_a111_e_mit;V KATALOGU;8;1× ats_c_l202_n_mlh;347;505;ats_recipes_armo.nss:98
+Helmy;Rytířská helma;Adamantin;;Běžná;ats_c_a111;ats_c_a111_n_ada;V KATALOGU;8;1× ats_c_l202_n_mlh;355;532;ats_recipes_armo.nss:98
+Helmy;Rytířská helma;Adamantin;;Výjimečná;ats_c_a111;ats_c_a111_e_ada;V KATALOGU;8;1× ats_c_l202_n_mlh;355;532;ats_recipes_armo.nss:98
+Helmy;Rytířská helma;Myrkandit;;Běžná;ats_c_a111;ats_c_a111_n_myr;V KATALOGU;8;1× ats_c_l202_n_mlh;362;557;ats_recipes_armo.nss:98
+Helmy;Rytířská helma;Myrkandit;;Výjimečná;ats_c_a111;ats_c_a111_e_myr;V KATALOGU;8;1× ats_c_l202_n_mlh;362;557;ats_recipes_armo.nss:98
+Helmy;Helma strážce;Mithril;;Běžná;ats_c_a112;ats_c_a112_n_mit;V KATALOGU;8;1× ats_c_l202_n_mlh;350;508;ats_recipes_armo.nss:104
+Helmy;Helma strážce;Mithril;;Výjimečná;ats_c_a112;ats_c_a112_e_mit;V KATALOGU;8;1× ats_c_l202_n_mlh;350;508;ats_recipes_armo.nss:104
+Helmy;Helma strážce;Adamantin;;Běžná;ats_c_a112;ats_c_a112_n_ada;V KATALOGU;8;1× ats_c_l202_n_mlh;358;535;ats_recipes_armo.nss:104
+Helmy;Helma strážce;Adamantin;;Výjimečná;ats_c_a112;ats_c_a112_e_ada;V KATALOGU;8;1× ats_c_l202_n_mlh;358;535;ats_recipes_armo.nss:104
+Helmy;Helma strážce;Myrkandit;;Běžná;ats_c_a112;ats_c_a112_n_myr;V KATALOGU;8;1× ats_c_l202_n_mlh;365;560;ats_recipes_armo.nss:104
+Helmy;Helma strážce;Myrkandit;;Výjimečná;ats_c_a112;ats_c_a112_e_myr;V KATALOGU;8;1× ats_c_l202_n_mlh;365;560;ats_recipes_armo.nss:104
+Štíty;Malý štít;Mithril;;Běžná;ats_c_a201;ats_c_a201_n_mit;V KATALOGU;3;1× ats_c_c901_n_oak;320;473;ats_recipes_armo.nss:118
+Štíty;Malý štít;Mithril;;Výjimečná;ats_c_a201;ats_c_a201_e_mit;V KATALOGU;3;1× ats_c_c901_n_oak;320;473;ats_recipes_armo.nss:118
+Štíty;Malý štít;Adamantin;;Běžná;ats_c_a201;ats_c_a201_n_ada;V KATALOGU;3;1× ats_c_c901_n_oak;328;500;ats_recipes_armo.nss:118
+Štíty;Malý štít;Adamantin;;Výjimečná;ats_c_a201;ats_c_a201_e_ada;V KATALOGU;3;1× ats_c_c901_n_oak;328;500;ats_recipes_armo.nss:118
+Štíty;Malý štít;Myrkandit;;Běžná;ats_c_a201;ats_c_a201_n_myr;V KATALOGU;3;1× ats_c_c901_n_oak;335;525;ats_recipes_armo.nss:118
+Štíty;Malý štít;Myrkandit;;Výjimečná;ats_c_a201;ats_c_a201_e_myr;V KATALOGU;3;1× ats_c_c901_n_oak;335;525;ats_recipes_armo.nss:118
+Štíty;Velký štít;Mithril;;Běžná;ats_c_a202;ats_c_a202_n_mit;V KATALOGU;6;1× ats_c_c903_n_oak;345;503;ats_recipes_armo.nss:124
+Štíty;Velký štít;Mithril;;Výjimečná;ats_c_a202;ats_c_a202_e_mit;V KATALOGU;6;1× ats_c_c903_n_oak;345;503;ats_recipes_armo.nss:124
+Štíty;Velký štít;Adamantin;;Běžná;ats_c_a202;ats_c_a202_n_ada;V KATALOGU;6;1× ats_c_c903_n_oak;353;530;ats_recipes_armo.nss:124
+Štíty;Velký štít;Adamantin;;Výjimečná;ats_c_a202;ats_c_a202_e_ada;V KATALOGU;6;1× ats_c_c903_n_oak;353;530;ats_recipes_armo.nss:124
+Štíty;Velký štít;Myrkandit;;Běžná;ats_c_a202;ats_c_a202_n_myr;V KATALOGU;6;1× ats_c_c903_n_oak;360;555;ats_recipes_armo.nss:124
+Štíty;Velký štít;Myrkandit;;Výjimečná;ats_c_a202;ats_c_a202_e_myr;V KATALOGU;6;1× ats_c_c903_n_oak;360;555;ats_recipes_armo.nss:124
+Štíty;Pavéza;Mithril;;Běžná;ats_c_a203;ats_c_a203_n_mit;V KATALOGU;12;2× ats_c_c903_n_oak;370;528;ats_recipes_armo.nss:130
+Štíty;Pavéza;Mithril;;Výjimečná;ats_c_a203;ats_c_a203_e_mit;V KATALOGU;12;2× ats_c_c903_n_oak;370;528;ats_recipes_armo.nss:130
+Štíty;Pavéza;Adamantin;;Běžná;ats_c_a203;ats_c_a203_n_ada;V KATALOGU;12;2× ats_c_c903_n_oak;378;555;ats_recipes_armo.nss:130
+Štíty;Pavéza;Adamantin;;Výjimečná;ats_c_a203;ats_c_a203_e_ada;V KATALOGU;12;2× ats_c_c903_n_oak;378;555;ats_recipes_armo.nss:130
+Štíty;Pavéza;Myrkandit;;Běžná;ats_c_a203;ats_c_a203_n_myr;V KATALOGU;12;2× ats_c_c903_n_oak;385;580;ats_recipes_armo.nss:130
+Štíty;Pavéza;Myrkandit;;Výjimečná;ats_c_a203;ats_c_a203_e_myr;V KATALOGU;12;2× ats_c_c903_n_oak;385;580;ats_recipes_armo.nss:130
+Zbraně;Dyka;Mithril;;Běžná;ats_c_w101;ats_c_w101_n_mit;CHYBÍ;2;1× ats_c_c902_n_oak;310;463;ats_recipes_weap.nss:14
+Zbraně;Dyka;Mithril;;Výjimečná;ats_c_w101;ats_c_w101_e_mit;CHYBÍ;2;1× ats_c_c902_n_oak;310;463;ats_recipes_weap.nss:14
+Zbraně;Dyka;Adamantin;;Běžná;ats_c_w101;ats_c_w101_n_ada;CHYBÍ;2;1× ats_c_c902_n_oak;318;490;ats_recipes_weap.nss:14
+Zbraně;Dyka;Adamantin;;Výjimečná;ats_c_w101;ats_c_w101_e_ada;CHYBÍ;2;1× ats_c_c902_n_oak;318;490;ats_recipes_weap.nss:14
+Zbraně;Dyka;Myrkandit;;Běžná;ats_c_w101;ats_c_w101_n_myr;CHYBÍ;2;1× ats_c_c902_n_oak;325;515;ats_recipes_weap.nss:14
+Zbraně;Dyka;Myrkandit;;Výjimečná;ats_c_w101;ats_c_w101_e_myr;CHYBÍ;2;1× ats_c_c902_n_oak;325;515;ats_recipes_weap.nss:14
+Zbraně;Kama;Mithril;;Běžná;ats_c_w401;ats_c_w401_n_mit;CHYBÍ;2;1× ats_c_c902_n_oak;317;469;ats_recipes_weap.nss:21
+Zbraně;Kama;Mithril;;Výjimečná;ats_c_w401;ats_c_w401_e_mit;CHYBÍ;2;1× ats_c_c902_n_oak;317;469;ats_recipes_weap.nss:21
+Zbraně;Kama;Adamantin;;Běžná;ats_c_w401;ats_c_w401_n_ada;CHYBÍ;2;1× ats_c_c902_n_oak;325;496;ats_recipes_weap.nss:21
+Zbraně;Kama;Adamantin;;Výjimečná;ats_c_w401;ats_c_w401_e_ada;CHYBÍ;2;1× ats_c_c902_n_oak;325;496;ats_recipes_weap.nss:21
+Zbraně;Kama;Myrkandit;;Běžná;ats_c_w401;ats_c_w401_n_myr;CHYBÍ;2;1× ats_c_c902_n_oak;332;521;ats_recipes_weap.nss:21
+Zbraně;Kama;Myrkandit;;Výjimečná;ats_c_w401;ats_c_w401_e_myr;CHYBÍ;2;1× ats_c_c902_n_oak;332;521;ats_recipes_weap.nss:21
+Zbraně;Palcat;Mithril;;Běžná;ats_c_w201;ats_c_w201_n_mit;CHYBÍ;3;1× ats_c_c902_n_oak;325;483;ats_recipes_weap.nss:28
+Zbraně;Palcat;Mithril;;Výjimečná;ats_c_w201;ats_c_w201_e_mit;CHYBÍ;3;1× ats_c_c902_n_oak;325;483;ats_recipes_weap.nss:28
+Zbraně;Palcat;Adamantin;;Běžná;ats_c_w201;ats_c_w201_n_ada;CHYBÍ;3;1× ats_c_c902_n_oak;333;510;ats_recipes_weap.nss:28
+Zbraně;Palcat;Adamantin;;Výjimečná;ats_c_w201;ats_c_w201_e_ada;CHYBÍ;3;1× ats_c_c902_n_oak;333;510;ats_recipes_weap.nss:28
+Zbraně;Palcat;Myrkandit;;Běžná;ats_c_w201;ats_c_w201_n_myr;CHYBÍ;3;1× ats_c_c902_n_oak;340;535;ats_recipes_weap.nss:28
+Zbraně;Palcat;Myrkandit;;Výjimečná;ats_c_w201;ats_c_w201_e_myr;CHYBÍ;3;1× ats_c_c902_n_oak;340;535;ats_recipes_weap.nss:28
+Zbraně;Sekerka;Mithril;;Běžná;ats_c_w001;ats_c_w001_n_mit;CHYBÍ;4;1× ats_c_c902_n_oak;335;488;ats_recipes_weap.nss:35
+Zbraně;Sekerka;Mithril;;Výjimečná;ats_c_w001;ats_c_w001_e_mit;CHYBÍ;4;1× ats_c_c902_n_oak;335;488;ats_recipes_weap.nss:35
+Zbraně;Sekerka;Adamantin;;Běžná;ats_c_w001;ats_c_w001_n_ada;CHYBÍ;4;1× ats_c_c902_n_oak;343;515;ats_recipes_weap.nss:35
+Zbraně;Sekerka;Adamantin;;Výjimečná;ats_c_w001;ats_c_w001_e_ada;CHYBÍ;4;1× ats_c_c902_n_oak;343;515;ats_recipes_weap.nss:35
+Zbraně;Sekerka;Myrkandit;;Běžná;ats_c_w001;ats_c_w001_n_myr;CHYBÍ;4;1× ats_c_c902_n_oak;350;540;ats_recipes_weap.nss:35
+Zbraně;Sekerka;Myrkandit;;Výjimečná;ats_c_w001;ats_c_w001_e_myr;CHYBÍ;4;1× ats_c_c902_n_oak;350;540;ats_recipes_weap.nss:35
+Zbraně;Kratky Mec;Mithril;;Běžná;ats_c_w102;ats_c_w102_n_mit;CHYBÍ;4;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;340;493;ats_recipes_weap.nss:42
+Zbraně;Kratky Mec;Mithril;;Výjimečná;ats_c_w102;ats_c_w102_e_mit;CHYBÍ;4;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;340;493;ats_recipes_weap.nss:42
+Zbraně;Kratky Mec;Adamantin;;Běžná;ats_c_w102;ats_c_w102_n_ada;CHYBÍ;4;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;348;520;ats_recipes_weap.nss:42
+Zbraně;Kratky Mec;Adamantin;;Výjimečná;ats_c_w102;ats_c_w102_e_ada;CHYBÍ;4;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;348;520;ats_recipes_weap.nss:42
+Zbraně;Kratky Mec;Myrkandit;;Běžná;ats_c_w102;ats_c_w102_n_myr;CHYBÍ;4;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;355;545;ats_recipes_weap.nss:42
+Zbraně;Kratky Mec;Myrkandit;;Výjimečná;ats_c_w102;ats_c_w102_e_myr;CHYBÍ;4;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;355;545;ats_recipes_weap.nss:42
+Zbraně;Dlouhy Mec;Mithril;;Běžná;ats_c_w103;ats_c_w103_n_mit;CHYBÍ;6;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;350;513;ats_recipes_weap.nss:50
+Zbraně;Dlouhy Mec;Mithril;;Výjimečná;ats_c_w103;ats_c_w103_e_mit;CHYBÍ;6;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;350;513;ats_recipes_weap.nss:50
+Zbraně;Dlouhy Mec;Adamantin;;Běžná;ats_c_w103;ats_c_w103_n_ada;CHYBÍ;6;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;358;540;ats_recipes_weap.nss:50
+Zbraně;Dlouhy Mec;Adamantin;;Výjimečná;ats_c_w103;ats_c_w103_e_ada;CHYBÍ;6;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;358;540;ats_recipes_weap.nss:50
+Zbraně;Dlouhy Mec;Myrkandit;;Běžná;ats_c_w103;ats_c_w103_n_myr;CHYBÍ;6;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;365;565;ats_recipes_weap.nss:50
+Zbraně;Dlouhy Mec;Myrkandit;;Výjimečná;ats_c_w103;ats_c_w103_e_myr;CHYBÍ;6;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;365;565;ats_recipes_weap.nss:50
+Zbraně;Obourucny Mec;Mithril;;Běžná;ats_c_w108;ats_c_w108_n_mit;CHYBÍ;8;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;370;523;ats_recipes_weap.nss:58
+Zbraně;Obourucny Mec;Mithril;;Výjimečná;ats_c_w108;ats_c_w108_e_mit;CHYBÍ;8;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;370;523;ats_recipes_weap.nss:58
+Zbraně;Obourucny Mec;Adamantin;;Běžná;ats_c_w108;ats_c_w108_n_ada;CHYBÍ;8;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;378;550;ats_recipes_weap.nss:58
+Zbraně;Obourucny Mec;Adamantin;;Výjimečná;ats_c_w108;ats_c_w108_e_ada;CHYBÍ;8;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;378;550;ats_recipes_weap.nss:58
+Zbraně;Obourucny Mec;Myrkandit;;Běžná;ats_c_w108;ats_c_w108_n_myr;CHYBÍ;8;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;385;575;ats_recipes_weap.nss:58
+Zbraně;Obourucny Mec;Myrkandit;;Výjimečná;ats_c_w108;ats_c_w108_e_myr;CHYBÍ;8;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;385;575;ats_recipes_weap.nss:58
+Zbraně;Mec Bastard;Mithril;;Běžná;ats_c_w104;ats_c_w104_n_mit;CHYBÍ;8;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;375;528;ats_recipes_weap.nss:66
+Zbraně;Mec Bastard;Mithril;;Výjimečná;ats_c_w104;ats_c_w104_e_mit;CHYBÍ;8;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;375;528;ats_recipes_weap.nss:66
+Zbraně;Mec Bastard;Adamantin;;Běžná;ats_c_w104;ats_c_w104_n_ada;CHYBÍ;8;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;383;555;ats_recipes_weap.nss:66
+Zbraně;Mec Bastard;Adamantin;;Výjimečná;ats_c_w104;ats_c_w104_e_ada;CHYBÍ;8;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;383;555;ats_recipes_weap.nss:66
+Zbraně;Mec Bastard;Myrkandit;;Běžná;ats_c_w104;ats_c_w104_n_myr;CHYBÍ;8;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;390;580;ats_recipes_weap.nss:66
+Zbraně;Mec Bastard;Myrkandit;;Výjimečná;ats_c_w104;ats_c_w104_e_myr;CHYBÍ;8;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;390;580;ats_recipes_weap.nss:66
+Zbraně;Katana;Mithril;;Běžná;ats_c_w105;ats_c_w105_n_mit;CHYBÍ;6;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;385;543;ats_recipes_weap.nss:74
+Zbraně;Katana;Mithril;;Výjimečná;ats_c_w105;ats_c_w105_e_mit;CHYBÍ;6;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;385;543;ats_recipes_weap.nss:74
+Zbraně;Katana;Adamantin;;Běžná;ats_c_w105;ats_c_w105_n_ada;CHYBÍ;6;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;393;570;ats_recipes_weap.nss:74
+Zbraně;Katana;Adamantin;;Výjimečná;ats_c_w105;ats_c_w105_e_ada;CHYBÍ;6;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;393;570;ats_recipes_weap.nss:74
+Zbraně;Katana;Myrkandit;;Běžná;ats_c_w105;ats_c_w105_n_myr;CHYBÍ;6;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;400;595;ats_recipes_weap.nss:74
+Zbraně;Katana;Myrkandit;;Výjimečná;ats_c_w105;ats_c_w105_e_myr;CHYBÍ;6;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;400;595;ats_recipes_weap.nss:74
+Zbraně;Kord;Mithril;;Běžná;ats_c_w106;ats_c_w106_n_mit;CHYBÍ;5;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;375;528;ats_recipes_weap.nss:82
+Zbraně;Kord;Mithril;;Výjimečná;ats_c_w106;ats_c_w106_e_mit;CHYBÍ;5;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;375;528;ats_recipes_weap.nss:82
+Zbraně;Kord;Adamantin;;Běžná;ats_c_w106;ats_c_w106_n_ada;CHYBÍ;5;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;383;555;ats_recipes_weap.nss:82
+Zbraně;Kord;Adamantin;;Výjimečná;ats_c_w106;ats_c_w106_e_ada;CHYBÍ;5;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;383;555;ats_recipes_weap.nss:82
+Zbraně;Kord;Myrkandit;;Běžná;ats_c_w106;ats_c_w106_n_myr;CHYBÍ;5;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;390;580;ats_recipes_weap.nss:82
+Zbraně;Kord;Myrkandit;;Výjimečná;ats_c_w106;ats_c_w106_e_myr;CHYBÍ;5;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;390;580;ats_recipes_weap.nss:82
+Zbraně;Scimitar;Mithril;;Běžná;ats_c_w107;ats_c_w107_n_mit;CHYBÍ;6;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;370;523;ats_recipes_weap.nss:90
+Zbraně;Scimitar;Mithril;;Výjimečná;ats_c_w107;ats_c_w107_e_mit;CHYBÍ;6;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;370;523;ats_recipes_weap.nss:90
+Zbraně;Scimitar;Adamantin;;Běžná;ats_c_w107;ats_c_w107_n_ada;CHYBÍ;6;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;378;550;ats_recipes_weap.nss:90
+Zbraně;Scimitar;Adamantin;;Výjimečná;ats_c_w107;ats_c_w107_e_ada;CHYBÍ;6;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;378;550;ats_recipes_weap.nss:90
+Zbraně;Scimitar;Myrkandit;;Běžná;ats_c_w107;ats_c_w107_n_myr;CHYBÍ;6;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;385;575;ats_recipes_weap.nss:90
+Zbraně;Scimitar;Myrkandit;;Výjimečná;ats_c_w107;ats_c_w107_e_myr;CHYBÍ;6;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;385;575;ats_recipes_weap.nss:90
+Zbraně;Kukri;Mithril;;Běžná;ats_c_w402;ats_c_w402_n_mit;CHYBÍ;2;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;330;483;ats_recipes_weap.nss:98
+Zbraně;Kukri;Mithril;;Výjimečná;ats_c_w402;ats_c_w402_e_mit;CHYBÍ;2;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;330;483;ats_recipes_weap.nss:98
+Zbraně;Kukri;Adamantin;;Běžná;ats_c_w402;ats_c_w402_n_ada;CHYBÍ;2;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;338;510;ats_recipes_weap.nss:98
+Zbraně;Kukri;Adamantin;;Výjimečná;ats_c_w402;ats_c_w402_e_ada;CHYBÍ;2;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;338;510;ats_recipes_weap.nss:98
+Zbraně;Kukri;Myrkandit;;Běžná;ats_c_w402;ats_c_w402_n_myr;CHYBÍ;2;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;345;535;ats_recipes_weap.nss:98
+Zbraně;Kukri;Myrkandit;;Výjimečná;ats_c_w402;ats_c_w402_e_myr;CHYBÍ;2;1× ats_c_c902_n_oak · 1× ats_c_l202_n_slh;345;535;ats_recipes_weap.nss:98
+Zbraně;Srp;Mithril;;Běžná;ats_c_w403;ats_c_w403_n_mit;CHYBÍ;3;1× ats_c_c902_n_oak;335;488;ats_recipes_weap.nss:106
+Zbraně;Srp;Mithril;;Výjimečná;ats_c_w403;ats_c_w403_e_mit;CHYBÍ;3;1× ats_c_c902_n_oak;335;488;ats_recipes_weap.nss:106
+Zbraně;Srp;Adamantin;;Běžná;ats_c_w403;ats_c_w403_n_ada;CHYBÍ;3;1× ats_c_c902_n_oak;343;515;ats_recipes_weap.nss:106
+Zbraně;Srp;Adamantin;;Výjimečná;ats_c_w403;ats_c_w403_e_ada;CHYBÍ;3;1× ats_c_c902_n_oak;343;515;ats_recipes_weap.nss:106
+Zbraně;Srp;Myrkandit;;Běžná;ats_c_w403;ats_c_w403_n_myr;CHYBÍ;3;1× ats_c_c902_n_oak;350;540;ats_recipes_weap.nss:106
+Zbraně;Srp;Myrkandit;;Výjimečná;ats_c_w403;ats_c_w403_e_myr;CHYBÍ;3;1× ats_c_c902_n_oak;350;540;ats_recipes_weap.nss:106
+Zbraně;Oboustrana Sekera;Mithril;;Běžná;ats_c_w404;ats_c_w404_n_mit;CHYBÍ;12;2× ats_c_c904_n_oak · 2× ats_c_l202_n_slh;380;533;ats_recipes_weap.nss:113
+Zbraně;Oboustrana Sekera;Mithril;;Výjimečná;ats_c_w404;ats_c_w404_e_mit;CHYBÍ;12;2× ats_c_c904_n_oak · 2× ats_c_l202_n_slh;380;533;ats_recipes_weap.nss:113
+Zbraně;Oboustrana Sekera;Adamantin;;Běžná;ats_c_w404;ats_c_w404_n_ada;CHYBÍ;12;2× ats_c_c904_n_oak · 2× ats_c_l202_n_slh;388;560;ats_recipes_weap.nss:113
+Zbraně;Oboustrana Sekera;Adamantin;;Výjimečná;ats_c_w404;ats_c_w404_e_ada;CHYBÍ;12;2× ats_c_c904_n_oak · 2× ats_c_l202_n_slh;388;560;ats_recipes_weap.nss:113
+Zbraně;Oboustrana Sekera;Myrkandit;;Běžná;ats_c_w404;ats_c_w404_n_myr;CHYBÍ;12;2× ats_c_c904_n_oak · 2× ats_c_l202_n_slh;395;585;ats_recipes_weap.nss:113
+Zbraně;Oboustrana Sekera;Myrkandit;;Výjimečná;ats_c_w404;ats_c_w404_e_myr;CHYBÍ;12;2× ats_c_c904_n_oak · 2× ats_c_l202_n_slh;395;585;ats_recipes_weap.nss:113
+Zbraně;Oboustrany Palcat;Mithril;;Běžná;ats_c_w405;ats_c_w405_n_mit;CHYBÍ;12;2× ats_c_c904_n_oak · 2× ats_c_l202_n_slh;381;534;ats_recipes_weap.nss:121
+Zbraně;Oboustrany Palcat;Mithril;;Výjimečná;ats_c_w405;ats_c_w405_e_mit;CHYBÍ;12;2× ats_c_c904_n_oak · 2× ats_c_l202_n_slh;381;534;ats_recipes_weap.nss:121
+Zbraně;Oboustrany Palcat;Adamantin;;Běžná;ats_c_w405;ats_c_w405_n_ada;CHYBÍ;12;2× ats_c_c904_n_oak · 2× ats_c_l202_n_slh;389;561;ats_recipes_weap.nss:121
+Zbraně;Oboustrany Palcat;Adamantin;;Výjimečná;ats_c_w405;ats_c_w405_e_ada;CHYBÍ;12;2× ats_c_c904_n_oak · 2× ats_c_l202_n_slh;389;561;ats_recipes_weap.nss:121
+Zbraně;Oboustrany Palcat;Myrkandit;;Běžná;ats_c_w405;ats_c_w405_n_myr;CHYBÍ;12;2× ats_c_c904_n_oak · 2× ats_c_l202_n_slh;396;586;ats_recipes_weap.nss:121
+Zbraně;Oboustrany Palcat;Myrkandit;;Výjimečná;ats_c_w405;ats_c_w405_e_myr;CHYBÍ;12;2× ats_c_c904_n_oak · 2× ats_c_l202_n_slh;396;586;ats_recipes_weap.nss:121
+Zbraně;Oboustrany Mec;Mithril;;Běžná;ats_c_w406;ats_c_w406_n_mit;CHYBÍ;12;2× ats_c_c904_n_oak · 2× ats_c_l202_n_slh;385;538;ats_recipes_weap.nss:129
+Zbraně;Oboustrany Mec;Mithril;;Výjimečná;ats_c_w406;ats_c_w406_e_mit;CHYBÍ;12;2× ats_c_c904_n_oak · 2× ats_c_l202_n_slh;385;538;ats_recipes_weap.nss:129
+Zbraně;Oboustrany Mec;Adamantin;;Běžná;ats_c_w406;ats_c_w406_n_ada;CHYBÍ;12;2× ats_c_c904_n_oak · 2× ats_c_l202_n_slh;393;565;ats_recipes_weap.nss:129
+Zbraně;Oboustrany Mec;Adamantin;;Výjimečná;ats_c_w406;ats_c_w406_e_ada;CHYBÍ;12;2× ats_c_c904_n_oak · 2× ats_c_l202_n_slh;393;565;ats_recipes_weap.nss:129
+Zbraně;Oboustrany Mec;Myrkandit;;Běžná;ats_c_w406;ats_c_w406_n_myr;CHYBÍ;12;2× ats_c_c904_n_oak · 2× ats_c_l202_n_slh;400;590;ats_recipes_weap.nss:129
+Zbraně;Oboustrany Mec;Myrkandit;;Výjimečná;ats_c_w406;ats_c_w406_e_myr;CHYBÍ;12;2× ats_c_c904_n_oak · 2× ats_c_l202_n_slh;400;590;ats_recipes_weap.nss:129
+Zbraně;Kosa;Mithril;;Běžná;ats_c_w407;ats_c_w407_n_mit;V KATALOGU;10;1× ats_c_c904_n_oak · 1× ats_c_c902_n_oak;360;523;ats_recipes_weap.nss:137
+Zbraně;Kosa;Mithril;;Výjimečná;ats_c_w407;ats_c_w407_e_mit;V KATALOGU;10;1× ats_c_c904_n_oak · 1× ats_c_c902_n_oak;360;523;ats_recipes_weap.nss:137
+Zbraně;Kosa;Adamantin;;Běžná;ats_c_w407;ats_c_w407_n_ada;CHYBÍ;10;1× ats_c_c904_n_oak · 1× ats_c_c902_n_oak;368;550;ats_recipes_weap.nss:137
+Zbraně;Kosa;Adamantin;;Výjimečná;ats_c_w407;ats_c_w407_e_ada;CHYBÍ;10;1× ats_c_c904_n_oak · 1× ats_c_c902_n_oak;368;550;ats_recipes_weap.nss:137
+Zbraně;Kosa;Myrkandit;;Běžná;ats_c_w407;ats_c_w407_n_myr;CHYBÍ;10;1× ats_c_c904_n_oak · 1× ats_c_c902_n_oak;375;575;ats_recipes_weap.nss:137
+Zbraně;Kosa;Myrkandit;;Výjimečná;ats_c_w407;ats_c_w407_e_myr;CHYBÍ;10;1× ats_c_c904_n_oak · 1× ats_c_c902_n_oak;375;575;ats_recipes_weap.nss:137
+Zbraně;Kopi;Mithril;;Běžná;ats_c_w408;ats_c_w408_n_mit;CHYBÍ;4;1× ats_c_c904_n_oak;340;493;ats_recipes_weap.nss:144
+Zbraně;Kopi;Mithril;;Výjimečná;ats_c_w408;ats_c_w408_e_mit;CHYBÍ;4;1× ats_c_c904_n_oak;340;493;ats_recipes_weap.nss:144
+Zbraně;Kopi;Adamantin;;Běžná;ats_c_w408;ats_c_w408_n_ada;CHYBÍ;4;1× ats_c_c904_n_oak;348;520;ats_recipes_weap.nss:144
+Zbraně;Kopi;Adamantin;;Výjimečná;ats_c_w408;ats_c_w408_e_ada;CHYBÍ;4;1× ats_c_c904_n_oak;348;520;ats_recipes_weap.nss:144
+Zbraně;Kopi;Myrkandit;;Běžná;ats_c_w408;ats_c_w408_n_myr;CHYBÍ;4;1× ats_c_c904_n_oak;355;545;ats_recipes_weap.nss:144
+Zbraně;Kopi;Myrkandit;;Výjimečná;ats_c_w408;ats_c_w408_e_myr;CHYBÍ;4;1× ats_c_c904_n_oak;355;545;ats_recipes_weap.nss:144
+Zbraně;Halapartna;Mithril;;Běžná;ats_c_w409;ats_c_w409_n_mit;CHYBÍ;8;1× ats_c_c904_n_oak;345;498;ats_recipes_weap.nss:150
+Zbraně;Halapartna;Mithril;;Výjimečná;ats_c_w409;ats_c_w409_e_mit;CHYBÍ;8;1× ats_c_c904_n_oak;345;498;ats_recipes_weap.nss:150
+Zbraně;Halapartna;Adamantin;;Běžná;ats_c_w409;ats_c_w409_n_ada;CHYBÍ;8;1× ats_c_c904_n_oak;353;525;ats_recipes_weap.nss:150
+Zbraně;Halapartna;Adamantin;;Výjimečná;ats_c_w409;ats_c_w409_e_ada;CHYBÍ;8;1× ats_c_c904_n_oak;353;525;ats_recipes_weap.nss:150
+Zbraně;Halapartna;Myrkandit;;Běžná;ats_c_w409;ats_c_w409_n_myr;CHYBÍ;8;1× ats_c_c904_n_oak;360;550;ats_recipes_weap.nss:150
+Zbraně;Halapartna;Myrkandit;;Výjimečná;ats_c_w409;ats_c_w409_e_myr;CHYBÍ;8;1× ats_c_c904_n_oak;360;550;ats_recipes_weap.nss:150
+Zbraně;Bitevni Sekera;Mithril;;Běžná;ats_c_w002;ats_c_w002_n_mit;CHYBÍ;6;1× ats_c_c904_n_oak;362;525;ats_recipes_weap.nss:157
+Zbraně;Bitevni Sekera;Mithril;;Výjimečná;ats_c_w002;ats_c_w002_e_mit;CHYBÍ;6;1× ats_c_c904_n_oak;362;525;ats_recipes_weap.nss:157
+Zbraně;Bitevni Sekera;Adamantin;;Běžná;ats_c_w002;ats_c_w002_n_ada;CHYBÍ;6;1× ats_c_c904_n_oak;370;552;ats_recipes_weap.nss:157
+Zbraně;Bitevni Sekera;Adamantin;;Výjimečná;ats_c_w002;ats_c_w002_e_ada;CHYBÍ;6;1× ats_c_c904_n_oak;370;552;ats_recipes_weap.nss:157
+Zbraně;Bitevni Sekera;Myrkandit;;Běžná;ats_c_w002;ats_c_w002_n_myr;CHYBÍ;6;1× ats_c_c904_n_oak;377;577;ats_recipes_weap.nss:157
+Zbraně;Bitevni Sekera;Myrkandit;;Výjimečná;ats_c_w002;ats_c_w002_e_myr;CHYBÍ;6;1× ats_c_c904_n_oak;377;577;ats_recipes_weap.nss:157
+Zbraně;Trpaslici Valecna Sekera;Mithril;;Běžná;ats_c_w003;ats_c_w003_n_mit;CHYBÍ;6;1× ats_c_c904_n_oak · 1× ats_c_l202_n_slh;382;535;ats_recipes_weap.nss:164
+Zbraně;Trpaslici Valecna Sekera;Mithril;;Výjimečná;ats_c_w003;ats_c_w003_e_mit;CHYBÍ;6;1× ats_c_c904_n_oak · 1× ats_c_l202_n_slh;382;535;ats_recipes_weap.nss:164
+Zbraně;Trpaslici Valecna Sekera;Adamantin;;Běžná;ats_c_w003;ats_c_w003_n_ada;CHYBÍ;6;1× ats_c_c904_n_oak · 1× ats_c_l202_n_slh;390;562;ats_recipes_weap.nss:164
+Zbraně;Trpaslici Valecna Sekera;Adamantin;;Výjimečná;ats_c_w003;ats_c_w003_e_ada;CHYBÍ;6;1× ats_c_c904_n_oak · 1× ats_c_l202_n_slh;390;562;ats_recipes_weap.nss:164
+Zbraně;Trpaslici Valecna Sekera;Myrkandit;;Běžná;ats_c_w003;ats_c_w003_n_myr;CHYBÍ;6;1× ats_c_c904_n_oak · 1× ats_c_l202_n_slh;397;587;ats_recipes_weap.nss:164
+Zbraně;Trpaslici Valecna Sekera;Myrkandit;;Výjimečná;ats_c_w003;ats_c_w003_e_myr;CHYBÍ;6;1× ats_c_c904_n_oak · 1× ats_c_l202_n_slh;397;587;ats_recipes_weap.nss:164
+Zbraně;Velka Sekera;Mithril;;Běžná;ats_c_w004;ats_c_w004_n_mit;CHYBÍ;8;1× ats_c_c904_n_oak;383;536;ats_recipes_weap.nss:172
+Zbraně;Velka Sekera;Mithril;;Výjimečná;ats_c_w004;ats_c_w004_e_mit;CHYBÍ;8;1× ats_c_c904_n_oak;383;536;ats_recipes_weap.nss:172
+Zbraně;Velka Sekera;Adamantin;;Běžná;ats_c_w004;ats_c_w004_n_ada;CHYBÍ;8;1× ats_c_c904_n_oak;391;563;ats_recipes_weap.nss:172
+Zbraně;Velka Sekera;Adamantin;;Výjimečná;ats_c_w004;ats_c_w004_e_ada;CHYBÍ;8;1× ats_c_c904_n_oak;391;563;ats_recipes_weap.nss:172
+Zbraně;Velka Sekera;Myrkandit;;Běžná;ats_c_w004;ats_c_w004_n_myr;CHYBÍ;8;1× ats_c_c904_n_oak;398;588;ats_recipes_weap.nss:172
+Zbraně;Velka Sekera;Myrkandit;;Výjimečná;ats_c_w004;ats_c_w004_e_myr;CHYBÍ;8;1× ats_c_c904_n_oak;398;588;ats_recipes_weap.nss:172
+Zbraně;Lehky Cep;Mithril;;Běžná;ats_c_w202;ats_c_w202_n_mit;CHYBÍ;4;1× ats_c_c904_n_oak;341;494;ats_recipes_weap.nss:179
+Zbraně;Lehky Cep;Mithril;;Výjimečná;ats_c_w202;ats_c_w202_e_mit;CHYBÍ;4;1× ats_c_c904_n_oak;341;494;ats_recipes_weap.nss:179
+Zbraně;Lehky Cep;Adamantin;;Běžná;ats_c_w202;ats_c_w202_n_ada;CHYBÍ;4;1× ats_c_c904_n_oak;349;521;ats_recipes_weap.nss:179
+Zbraně;Lehky Cep;Adamantin;;Výjimečná;ats_c_w202;ats_c_w202_e_ada;CHYBÍ;4;1× ats_c_c904_n_oak;349;521;ats_recipes_weap.nss:179
+Zbraně;Lehky Cep;Myrkandit;;Běžná;ats_c_w202;ats_c_w202_n_myr;CHYBÍ;4;1× ats_c_c904_n_oak;356;546;ats_recipes_weap.nss:179
+Zbraně;Lehky Cep;Myrkandit;;Výjimečná;ats_c_w202;ats_c_w202_e_myr;CHYBÍ;4;1× ats_c_c904_n_oak;356;546;ats_recipes_weap.nss:179
+Zbraně;Tezky Cep;Mithril;;Běžná;ats_c_w203;ats_c_w203_n_mit;CHYBÍ;6;1× ats_c_c904_n_oak;362;525;ats_recipes_weap.nss:185
+Zbraně;Tezky Cep;Mithril;;Výjimečná;ats_c_w203;ats_c_w203_e_mit;CHYBÍ;6;1× ats_c_c904_n_oak;362;525;ats_recipes_weap.nss:185
+Zbraně;Tezky Cep;Adamantin;;Běžná;ats_c_w203;ats_c_w203_n_ada;CHYBÍ;6;1× ats_c_c904_n_oak;370;552;ats_recipes_weap.nss:185
+Zbraně;Tezky Cep;Adamantin;;Výjimečná;ats_c_w203;ats_c_w203_e_ada;CHYBÍ;6;1× ats_c_c904_n_oak;370;552;ats_recipes_weap.nss:185
+Zbraně;Tezky Cep;Myrkandit;;Běžná;ats_c_w203;ats_c_w203_n_myr;CHYBÍ;6;1× ats_c_c904_n_oak;377;577;ats_recipes_weap.nss:185
+Zbraně;Tezky Cep;Myrkandit;;Výjimečná;ats_c_w203;ats_c_w203_e_myr;CHYBÍ;6;1× ats_c_c904_n_oak;377;577;ats_recipes_weap.nss:185
+Zbraně;Lehke Kladivo;Mithril;;Běžná;ats_c_w204;ats_c_w204_n_mit;CHYBÍ;5;1× ats_c_c902_n_oak;348;506;ats_recipes_weap.nss:191
+Zbraně;Lehke Kladivo;Mithril;;Výjimečná;ats_c_w204;ats_c_w204_e_mit;CHYBÍ;5;1× ats_c_c902_n_oak;348;506;ats_recipes_weap.nss:191
+Zbraně;Lehke Kladivo;Adamantin;;Běžná;ats_c_w204;ats_c_w204_n_ada;CHYBÍ;5;1× ats_c_c902_n_oak;356;533;ats_recipes_weap.nss:191
+Zbraně;Lehke Kladivo;Adamantin;;Výjimečná;ats_c_w204;ats_c_w204_e_ada;CHYBÍ;5;1× ats_c_c902_n_oak;356;533;ats_recipes_weap.nss:191
+Zbraně;Lehke Kladivo;Myrkandit;;Běžná;ats_c_w204;ats_c_w204_n_myr;CHYBÍ;5;1× ats_c_c902_n_oak;363;558;ats_recipes_weap.nss:191
+Zbraně;Lehke Kladivo;Myrkandit;;Výjimečná;ats_c_w204;ats_c_w204_e_myr;CHYBÍ;5;1× ats_c_c902_n_oak;363;558;ats_recipes_weap.nss:191
+Zbraně;Tezke Kladivo;Mithril;;Běžná;ats_c_w205;ats_c_w205_n_mit;CHYBÍ;8;1× ats_c_c904_n_oak;363;526;ats_recipes_weap.nss:197
+Zbraně;Tezke Kladivo;Mithril;;Výjimečná;ats_c_w205;ats_c_w205_e_mit;CHYBÍ;8;1× ats_c_c904_n_oak;363;526;ats_recipes_weap.nss:197
+Zbraně;Tezke Kladivo;Adamantin;;Běžná;ats_c_w205;ats_c_w205_n_ada;CHYBÍ;8;1× ats_c_c904_n_oak;371;553;ats_recipes_weap.nss:197
+Zbraně;Tezke Kladivo;Adamantin;;Výjimečná;ats_c_w205;ats_c_w205_e_ada;CHYBÍ;8;1× ats_c_c904_n_oak;371;553;ats_recipes_weap.nss:197
+Zbraně;Tezke Kladivo;Myrkandit;;Běžná;ats_c_w205;ats_c_w205_n_myr;CHYBÍ;8;1× ats_c_c904_n_oak;378;578;ats_recipes_weap.nss:197
+Zbraně;Tezke Kladivo;Myrkandit;;Výjimečná;ats_c_w205;ats_c_w205_e_myr;CHYBÍ;8;1× ats_c_c904_n_oak;378;578;ats_recipes_weap.nss:197
+Zbraně;Kyj;Mithril;;Běžná;ats_c_w206;ats_c_w206_n_mit;CHYBÍ;6;1× ats_c_c902_n_oak;330;488;ats_recipes_weap.nss:203
+Zbraně;Kyj;Mithril;;Výjimečná;ats_c_w206;ats_c_w206_e_mit;CHYBÍ;6;1× ats_c_c902_n_oak;330;488;ats_recipes_weap.nss:203
+Zbraně;Kyj;Adamantin;;Běžná;ats_c_w206;ats_c_w206_n_ada;CHYBÍ;6;1× ats_c_c902_n_oak;338;515;ats_recipes_weap.nss:203
+Zbraně;Kyj;Adamantin;;Výjimečná;ats_c_w206;ats_c_w206_e_ada;CHYBÍ;6;1× ats_c_c902_n_oak;338;515;ats_recipes_weap.nss:203
+Zbraně;Kyj;Myrkandit;;Běžná;ats_c_w206;ats_c_w206_n_myr;CHYBÍ;6;1× ats_c_c902_n_oak;345;540;ats_recipes_weap.nss:203
+Zbraně;Kyj;Myrkandit;;Výjimečná;ats_c_w206;ats_c_w206_e_myr;CHYBÍ;6;1× ats_c_c902_n_oak;345;540;ats_recipes_weap.nss:203
+Zbraně;Remdih;Mithril;;Běžná;ats_c_w207;ats_c_w207_n_mit;CHYBÍ;6;1× ats_c_c904_n_oak;360;523;ats_recipes_weap.nss:209
+Zbraně;Remdih;Mithril;;Výjimečná;ats_c_w207;ats_c_w207_e_mit;CHYBÍ;6;1× ats_c_c904_n_oak;360;523;ats_recipes_weap.nss:209
+Zbraně;Remdih;Adamantin;;Běžná;ats_c_w207;ats_c_w207_n_ada;CHYBÍ;6;1× ats_c_c904_n_oak;368;550;ats_recipes_weap.nss:209
+Zbraně;Remdih;Adamantin;;Výjimečná;ats_c_w207;ats_c_w207_e_ada;CHYBÍ;6;1× ats_c_c904_n_oak;368;550;ats_recipes_weap.nss:209
+Zbraně;Remdih;Myrkandit;;Běžná;ats_c_w207;ats_c_w207_n_myr;CHYBÍ;6;1× ats_c_c904_n_oak;375;575;ats_recipes_weap.nss:209
+Zbraně;Remdih;Myrkandit;;Výjimečná;ats_c_w207;ats_c_w207_e_myr;CHYBÍ;6;1× ats_c_c904_n_oak;375;575;ats_recipes_weap.nss:209
+Zbraně;Sipky;Mithril;;Běžná;ats_c_w501;ats_c_w501_n_mit;CHYBÍ;1;;310;453;ats_recipes_weap.nss:217
+Zbraně;Sipky;Mithril;;Výjimečná;ats_c_w501;ats_c_w501_e_mit;CHYBÍ;1;;310;453;ats_recipes_weap.nss:217
+Zbraně;Sipky;Adamantin;;Běžná;ats_c_w501;ats_c_w501_n_ada;CHYBÍ;1;;318;480;ats_recipes_weap.nss:217
+Zbraně;Sipky;Adamantin;;Výjimečná;ats_c_w501;ats_c_w501_e_ada;CHYBÍ;1;;318;480;ats_recipes_weap.nss:217
+Zbraně;Sipky;Myrkandit;;Běžná;ats_c_w501;ats_c_w501_n_myr;CHYBÍ;1;;325;505;ats_recipes_weap.nss:217
+Zbraně;Sipky;Myrkandit;;Výjimečná;ats_c_w501;ats_c_w501_e_myr;CHYBÍ;1;;325;505;ats_recipes_weap.nss:217
+Zbraně;Hvezdice;Mithril;;Běžná;ats_c_w502;ats_c_w502_n_mit;CHYBÍ;2;;325;473;ats_recipes_weap.nss:222
+Zbraně;Hvezdice;Mithril;;Výjimečná;ats_c_w502;ats_c_w502_e_mit;CHYBÍ;2;;325;473;ats_recipes_weap.nss:222
+Zbraně;Hvezdice;Adamantin;;Běžná;ats_c_w502;ats_c_w502_n_ada;CHYBÍ;2;;333;500;ats_recipes_weap.nss:222
+Zbraně;Hvezdice;Adamantin;;Výjimečná;ats_c_w502;ats_c_w502_e_ada;CHYBÍ;2;;333;500;ats_recipes_weap.nss:222
+Zbraně;Hvezdice;Myrkandit;;Běžná;ats_c_w502;ats_c_w502_n_myr;CHYBÍ;2;;340;525;ats_recipes_weap.nss:222
+Zbraně;Hvezdice;Myrkandit;;Výjimečná;ats_c_w502;ats_c_w502_e_myr;CHYBÍ;2;;340;525;ats_recipes_weap.nss:222
+Zbraně;Vrhaci Sekera;Mithril;;Běžná;ats_c_w503;ats_c_w503_n_mit;CHYBÍ;3;1× ats_c_c902_n_oak;345;493;ats_recipes_weap.nss:227
+Zbraně;Vrhaci Sekera;Mithril;;Výjimečná;ats_c_w503;ats_c_w503_e_mit;CHYBÍ;3;1× ats_c_c902_n_oak;345;493;ats_recipes_weap.nss:227
+Zbraně;Vrhaci Sekera;Adamantin;;Běžná;ats_c_w503;ats_c_w503_n_ada;CHYBÍ;3;1× ats_c_c902_n_oak;353;520;ats_recipes_weap.nss:227
+Zbraně;Vrhaci Sekera;Adamantin;;Výjimečná;ats_c_w503;ats_c_w503_e_ada;CHYBÍ;3;1× ats_c_c902_n_oak;353;520;ats_recipes_weap.nss:227
+Zbraně;Vrhaci Sekera;Myrkandit;;Běžná;ats_c_w503;ats_c_w503_n_myr;CHYBÍ;3;1× ats_c_c902_n_oak;360;545;ats_recipes_weap.nss:227
+Zbraně;Vrhaci Sekera;Myrkandit;;Výjimečná;ats_c_w503;ats_c_w503_e_myr;CHYBÍ;3;1× ats_c_c902_n_oak;360;545;ats_recipes_weap.nss:227
+Nástroje;Kovarska Kladivko;Mithril;;Běžná;ats_c_w911;ats_c_w911_n_mit;CHYBÍ;4;;345;508;ats_recipes_weap.nss:236
+Nástroje;Kovarska Kladivko;Adamantin;;Běžná;ats_c_w911;ats_c_w911_n_ada;CHYBÍ;4;;353;535;ats_recipes_weap.nss:236
+Nástroje;Kovarska Kladivko;Myrkandit;;Běžná;ats_c_w911;ats_c_w911_n_myr;CHYBÍ;4;;360;560;ats_recipes_weap.nss:236
+Nástroje;Krumpac;Mithril;;Běžná;ats_c_w908;ats_c_w908_n_mit;CHYBÍ;5;;337;498;ats_recipes_weap.nss:242
+Nástroje;Krumpac;Adamantin;;Běžná;ats_c_w908;ats_c_w908_n_ada;CHYBÍ;5;;345;525;ats_recipes_weap.nss:242
+Nástroje;Krumpac;Myrkandit;;Běžná;ats_c_w908;ats_c_w908_n_myr;CHYBÍ;5;;352;550;ats_recipes_weap.nss:242
+Nástroje;Drevorubecka Sekera;Mithril;;Běžná;ats_c_w901;ats_c_w901_n_mit;CHYBÍ;5;;337;498;ats_recipes_weap.nss:248
+Nástroje;Drevorubecka Sekera;Adamantin;;Běžná;ats_c_w901;ats_c_w901_n_ada;CHYBÍ;5;;345;525;ats_recipes_weap.nss:248
+Nástroje;Drevorubecka Sekera;Myrkandit;;Běžná;ats_c_w901;ats_c_w901_n_myr;CHYBÍ;5;;352;550;ats_recipes_weap.nss:248
+Nástroje;Nuz na Stahovani Kuzi;Mithril;;Běžná;ats_c_w902;ats_c_w902_n_mit;CHYBÍ;3;;330;483;ats_recipes_weap.nss:254
+Nástroje;Nuz na Stahovani Kuzi;Adamantin;;Běžná;ats_c_w902;ats_c_w902_n_ada;CHYBÍ;3;;338;510;ats_recipes_weap.nss:254
+Nástroje;Nuz na Stahovani Kuzi;Myrkandit;;Běžná;ats_c_w902;ats_c_w902_n_myr;CHYBÍ;3;;345;535;ats_recipes_weap.nss:254
+Nástroje;Pilka;Mithril;;Běžná;ats_c_w903;ats_c_w903_n_mit;CHYBÍ;3;;330;483;ats_recipes_weap.nss:260
+Nástroje;Pilka;Adamantin;;Běžná;ats_c_w903;ats_c_w903_n_ada;CHYBÍ;3;;338;510;ats_recipes_weap.nss:260
+Nástroje;Pilka;Myrkandit;;Běžná;ats_c_w903;ats_c_w903_n_myr;CHYBÍ;3;;345;535;ats_recipes_weap.nss:260
+Nástroje;Nuz na Sipy;Mithril;;Běžná;ats_c_w904;ats_c_w904_n_mit;CHYBÍ;3;;330;483;ats_recipes_weap.nss:266
+Nástroje;Nuz na Sipy;Adamantin;;Běžná;ats_c_w904;ats_c_w904_n_ada;CHYBÍ;3;;338;510;ats_recipes_weap.nss:266
+Nástroje;Nuz na Sipy;Myrkandit;;Běžná;ats_c_w904;ats_c_w904_n_myr;CHYBÍ;3;;345;535;ats_recipes_weap.nss:266
+Nástroje;Pilnik;Mithril;;Běžná;ats_c_w905;ats_c_w905_n_mit;CHYBÍ;3;;330;483;ats_recipes_weap.nss:272
+Nástroje;Pilnik;Adamantin;;Běžná;ats_c_w905;ats_c_w905_n_ada;CHYBÍ;3;;338;510;ats_recipes_weap.nss:272
+Nástroje;Pilnik;Myrkandit;;Běžná;ats_c_w905;ats_c_w905_n_myr;CHYBÍ;3;;345;535;ats_recipes_weap.nss:272
+Nástroje;Zlatnicka Hul;Mithril;;Běžná;ats_c_w906;ats_c_w906_n_mit;CHYBÍ;4;;335;488;ats_recipes_weap.nss:278
+Nástroje;Zlatnicka Hul;Adamantin;;Běžná;ats_c_w906;ats_c_w906_n_ada;CHYBÍ;4;;343;515;ats_recipes_weap.nss:278
+Nástroje;Zlatnicka Hul;Myrkandit;;Běžná;ats_c_w906;ats_c_w906_n_myr;CHYBÍ;4;;350;540;ats_recipes_weap.nss:278
+Nástroje;Pracovni Dyka;Mithril;;Běžná;ats_c_w907;ats_c_w907_n_mit;CHYBÍ;3;;330;483;ats_recipes_weap.nss:284
+Nástroje;Pracovni Dyka;Adamantin;;Běžná;ats_c_w907;ats_c_w907_n_ada;CHYBÍ;3;;338;510;ats_recipes_weap.nss:284
+Nástroje;Pracovni Dyka;Myrkandit;;Běžná;ats_c_w907;ats_c_w907_n_myr;CHYBÍ;3;;345;535;ats_recipes_weap.nss:284
+Střelivo;Sipy;Mithril;;Běžná;ats_c_f001;ats_c_f001_n_mit;CHYBÍ;1;1× ats_r_fbsh_n_arr · 1× ats_r_fbfl_n_arr;350;513;ats_recipes_arws.nss:8
+Střelivo;Sipy;Adamantin;;Běžná;ats_c_f001;ats_c_f001_n_ada;CHYBÍ;1;1× ats_r_fbsh_n_arr · 1× ats_r_fbfl_n_arr;358;540;ats_recipes_arws.nss:8
+Střelivo;Sipy;Myrkandit;;Běžná;ats_c_f001;ats_c_f001_n_myr;CHYBÍ;1;1× ats_r_fbsh_n_arr · 1× ats_r_fbfl_n_arr;365;565;ats_recipes_arws.nss:8
+Střelivo;Sipky do kuse;Mithril;;Běžná;ats_c_f101;ats_c_f101_n_mit;CHYBÍ;1;1× ats_r_fbsh_n_arr · 1× ats_r_fbfl_n_arr;330;493;ats_recipes_arws.nss:16
+Střelivo;Sipky do kuse;Adamantin;;Běžná;ats_c_f101;ats_c_f101_n_ada;CHYBÍ;1;1× ats_r_fbsh_n_arr · 1× ats_r_fbfl_n_arr;338;520;ats_recipes_arws.nss:16
+Střelivo;Sipky do kuse;Myrkandit;;Běžná;ats_c_f101;ats_c_f101_n_myr;CHYBÍ;1;1× ats_r_fbsh_n_arr · 1× ats_r_fbfl_n_arr;345;545;ats_recipes_arws.nss:16
+Střelivo;Kameny do praku;Mithril;;Běžná;ats_c_f201;ats_c_f201_n_mit;CHYBÍ;1;;310;473;ats_recipes_arws.nss:24
+Střelivo;Kameny do praku;Adamantin;;Běžná;ats_c_f201;ats_c_f201_n_ada;CHYBÍ;1;;318;500;ats_recipes_arws.nss:24
+Střelivo;Kameny do praku;Myrkandit;;Běžná;ats_c_f201;ats_c_f201_n_myr;CHYBÍ;1;;325;525;ats_recipes_arws.nss:24
+Tavení;Mithrilové Ingoty;Mithril;;Běžná;Tavení;ats_c_b001_n_mit;V KATALOGU;0;;310;360;ats_forge_smelt.nss
+Tavení;Adamantinové Ingoty;Adamantin;;Běžná;Tavení;ats_c_b001_n_ada;V KATALOGU;0;;340;390;ats_forge_smelt.nss
+Tavení;Myrkanditové Ingoty;Myrkandit;;Běžná;Tavení;ats_c_b001_n_myr;V KATALOGU;0;;370;420;ats_forge_smelt.nss
+Těžba;Mithrilová Ruda;Mithril;;Běžná;Těžba;ats_r_ore1_n_mit;V KATALOGU;0;;398;450;ats_inc_skill_mn.nss
+Těžba;Adamantinová Ruda;Adamantin;;Běžná;Těžba;ats_r_ore1_n_ada;V KATALOGU;0;;428;480;ats_inc_skill_mn.nss
+Těžba;Myrkanditová Ruda;Myrkandit;;Běžná;Těžba;ats_r_ore1_n_myr;V KATALOGU;0;;458;510;ats_inc_skill_mn.nss
+Zlatnictví;Prsten · ametyst;Mithril;Běžný;Běžná;ats_c_j009;ats_c_j009_n_amy;CHYBÍ;2;1× ametyst (běžný brus) · 1× Forma na prsten;90;120;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · ametyst;Mithril;Běžný;Výjimečná;ats_c_j009;ats_c_j009_e_amy;JEN VÝJIMEČNÁ;2;1× ametyst (běžný brus) · 1× Forma na prsten;90;120;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · diamant;Mithril;Běžný;Běžná;ats_c_j009;ats_c_j009_n_dia;CHYBÍ;2;1× diamant (běžný brus) · 1× Forma na prsten;420;480;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · diamant;Mithril;Běžný;Výjimečná;ats_c_j009;ats_c_j009_e_dia;CHYBÍ;2;1× diamant (běžný brus) · 1× Forma na prsten;420;480;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · jadeit;Mithril;Běžný;Běžná;ats_c_j009;ats_c_j009_n_jde;CHYBÍ;2;1× jadeit (běžný brus) · 1× Forma na prsten;155;180;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · jadeit;Mithril;Běžný;Výjimečná;ats_c_j009;ats_c_j009_e_jde;CHYBÍ;2;1× jadeit (běžný brus) · 1× Forma na prsten;155;180;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · lapis lazuli;Mithril;Běžný;Běžná;ats_c_j009;ats_c_j009_n_laz;CHYBÍ;2;1× lapis lazuli (běžný brus) · 1× Forma na prsten;110;140;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · lapis lazuli;Mithril;Běžný;Výjimečná;ats_c_j009;ats_c_j009_e_laz;CHYBÍ;2;1× lapis lazuli (běžný brus) · 1× Forma na prsten;110;140;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · malachit;Mithril;Běžný;Běžná;ats_c_j009;ats_c_j009_n_mal;CHYBÍ;2;1× malachit (běžný brus) · 1× Forma na prsten;70;80;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · malachit;Mithril;Běžný;Výjimečná;ats_c_j009;ats_c_j009_e_mal;CHYBÍ;2;1× malachit (běžný brus) · 1× Forma na prsten;70;80;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · ohnivý opál;Mithril;Běžný;Běžná;ats_c_j009;ats_c_j009_n_fop;CHYBÍ;2;1× ohnivý opál (běžný brus) · 1× Forma na prsten;295;330;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · ohnivý opál;Mithril;Běžný;Výjimečná;ats_c_j009;ats_c_j009_e_fop;CHYBÍ;2;1× ohnivý opál (běžný brus) · 1× Forma na prsten;295;330;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · onyx;Mithril;Běžný;Běžná;ats_c_j009;ats_c_j009_n_oyx;CHYBÍ;2;1× onyx (běžný brus) · 1× Forma na prsten;190;220;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · onyx;Mithril;Běžný;Výjimečná;ats_c_j009;ats_c_j009_e_oyx;CHYBÍ;2;1× onyx (běžný brus) · 1× Forma na prsten;190;220;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · opál;Mithril;Běžný;Běžná;ats_c_j009;ats_c_j009_n_opl;V KATALOGU;2;1× opál (běžný brus) · 1× Forma na prsten;170;200;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · opál;Mithril;Běžný;Výjimečná;ats_c_j009;ats_c_j009_e_opl;V KATALOGU;2;1× opál (běžný brus) · 1× Forma na prsten;170;200;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · perla;Mithril;Běžný;Běžná;ats_c_j009;ats_c_j009_n_prl;CHYBÍ;2;1× perla (běžný brus) · 1× Forma na prsten;210;260;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · perla;Mithril;Běžný;Výjimečná;ats_c_j009;ats_c_j009_e_prl;CHYBÍ;2;1× perla (běžný brus) · 1× Forma na prsten;210;260;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · rubín;Mithril;Běžný;Běžná;ats_c_j009;ats_c_j009_n_rby;V KATALOGU;2;1× rubín (běžný brus) · 1× Forma na prsten;320;380;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · rubín;Mithril;Běžný;Výjimečná;ats_c_j009;ats_c_j009_e_rby;V KATALOGU;2;1× rubín (běžný brus) · 1× Forma na prsten;320;380;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · safír;Mithril;Běžný;Běžná;ats_c_j009;ats_c_j009_n_sap;V KATALOGU;2;1× safír (běžný brus) · 1× Forma na prsten;250;305;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · safír;Mithril;Běžný;Výjimečná;ats_c_j009;ats_c_j009_e_sap;V KATALOGU;2;1× safír (běžný brus) · 1× Forma na prsten;250;305;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · smaragd;Mithril;Běžný;Běžná;ats_c_j009;ats_c_j009_n_eme;CHYBÍ;2;1× smaragd (běžný brus) · 1× Forma na prsten;370;430;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · smaragd;Mithril;Běžný;Výjimečná;ats_c_j009;ats_c_j009_e_eme;CHYBÍ;2;1× smaragd (běžný brus) · 1× Forma na prsten;370;430;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · tyrkys;Mithril;Běžný;Běžná;ats_c_j009;ats_c_j009_n_trq;V KATALOGU;2;1× tyrkys (běžný brus) · 1× Forma na prsten;130;165;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · tyrkys;Mithril;Běžný;Výjimečná;ats_c_j009;ats_c_j009_e_trq;V KATALOGU;2;1× tyrkys (běžný brus) · 1× Forma na prsten;130;165;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · černý safír;Mithril;Běžný;Běžná;ats_c_j009;ats_c_j009_n_bsp;CHYBÍ;2;1× černý safír (běžný brus) · 1× Forma na prsten;250;305;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · černý safír;Mithril;Běžný;Výjimečná;ats_c_j009;ats_c_j009_e_bsp;CHYBÍ;2;1× černý safír (běžný brus) · 1× Forma na prsten;250;305;ats_recipes_jewe.nss:154
+Zlatnictví;Prsten · ametyst;Mithril;Ideální;Běžná;ats_c_j021;ats_c_j021_n_amy;V KATALOGU;2;1× ametyst (ideální brus) · 1× Forma na prsten;130;160;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · ametyst;Mithril;Ideální;Výjimečná;ats_c_j021;ats_c_j021_e_amy;V KATALOGU;2;1× ametyst (ideální brus) · 1× Forma na prsten;130;160;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · diamant;Mithril;Ideální;Běžná;ats_c_j021;ats_c_j021_n_dia;CHYBÍ;2;1× diamant (ideální brus) · 1× Forma na prsten;460;520;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · diamant;Mithril;Ideální;Výjimečná;ats_c_j021;ats_c_j021_e_dia;CHYBÍ;2;1× diamant (ideální brus) · 1× Forma na prsten;460;520;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · jadeit;Mithril;Ideální;Běžná;ats_c_j021;ats_c_j021_n_jde;CHYBÍ;2;1× jadeit (ideální brus) · 1× Forma na prsten;195;220;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · jadeit;Mithril;Ideální;Výjimečná;ats_c_j021;ats_c_j021_e_jde;CHYBÍ;2;1× jadeit (ideální brus) · 1× Forma na prsten;195;220;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · lapis lazuli;Mithril;Ideální;Běžná;ats_c_j021;ats_c_j021_n_laz;CHYBÍ;2;1× lapis lazuli (ideální brus) · 1× Forma na prsten;150;180;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · lapis lazuli;Mithril;Ideální;Výjimečná;ats_c_j021;ats_c_j021_e_laz;CHYBÍ;2;1× lapis lazuli (ideální brus) · 1× Forma na prsten;150;180;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · malachit;Mithril;Ideální;Běžná;ats_c_j021;ats_c_j021_n_mal;CHYBÍ;2;1× malachit (ideální brus) · 1× Forma na prsten;110;120;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · malachit;Mithril;Ideální;Výjimečná;ats_c_j021;ats_c_j021_e_mal;CHYBÍ;2;1× malachit (ideální brus) · 1× Forma na prsten;110;120;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · ohnivý opál;Mithril;Ideální;Běžná;ats_c_j021;ats_c_j021_n_fop;CHYBÍ;2;1× ohnivý opál (ideální brus) · 1× Forma na prsten;335;370;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · ohnivý opál;Mithril;Ideální;Výjimečná;ats_c_j021;ats_c_j021_e_fop;CHYBÍ;2;1× ohnivý opál (ideální brus) · 1× Forma na prsten;335;370;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · onyx;Mithril;Ideální;Běžná;ats_c_j021;ats_c_j021_n_oyx;CHYBÍ;2;1× onyx (ideální brus) · 1× Forma na prsten;230;260;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · onyx;Mithril;Ideální;Výjimečná;ats_c_j021;ats_c_j021_e_oyx;CHYBÍ;2;1× onyx (ideální brus) · 1× Forma na prsten;230;260;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · opál;Mithril;Ideální;Běžná;ats_c_j021;ats_c_j021_n_opl;V KATALOGU;2;1× opál (ideální brus) · 1× Forma na prsten;210;240;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · opál;Mithril;Ideální;Výjimečná;ats_c_j021;ats_c_j021_e_opl;V KATALOGU;2;1× opál (ideální brus) · 1× Forma na prsten;210;240;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · perla;Mithril;Ideální;Běžná;ats_c_j021;ats_c_j021_n_prl;CHYBÍ;2;1× perla (ideální brus) · 1× Forma na prsten;250;300;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · perla;Mithril;Ideální;Výjimečná;ats_c_j021;ats_c_j021_e_prl;CHYBÍ;2;1× perla (ideální brus) · 1× Forma na prsten;250;300;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · rubín;Mithril;Ideální;Běžná;ats_c_j021;ats_c_j021_n_rby;V KATALOGU;2;1× rubín (ideální brus) · 1× Forma na prsten;360;420;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · rubín;Mithril;Ideální;Výjimečná;ats_c_j021;ats_c_j021_e_rby;V KATALOGU;2;1× rubín (ideální brus) · 1× Forma na prsten;360;420;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · safír;Mithril;Ideální;Běžná;ats_c_j021;ats_c_j021_n_sap;V KATALOGU;2;1× safír (ideální brus) · 1× Forma na prsten;290;345;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · safír;Mithril;Ideální;Výjimečná;ats_c_j021;ats_c_j021_e_sap;V KATALOGU;2;1× safír (ideální brus) · 1× Forma na prsten;290;345;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · smaragd;Mithril;Ideální;Běžná;ats_c_j021;ats_c_j021_n_eme;CHYBÍ;2;1× smaragd (ideální brus) · 1× Forma na prsten;410;470;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · smaragd;Mithril;Ideální;Výjimečná;ats_c_j021;ats_c_j021_e_eme;CHYBÍ;2;1× smaragd (ideální brus) · 1× Forma na prsten;410;470;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · tyrkys;Mithril;Ideální;Běžná;ats_c_j021;ats_c_j021_n_trq;V KATALOGU;2;1× tyrkys (ideální brus) · 1× Forma na prsten;170;205;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · tyrkys;Mithril;Ideální;Výjimečná;ats_c_j021;ats_c_j021_e_trq;V KATALOGU;2;1× tyrkys (ideální brus) · 1× Forma na prsten;170;205;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · černý safír;Mithril;Ideální;Běžná;ats_c_j021;ats_c_j021_n_bsp;CHYBÍ;2;1× černý safír (ideální brus) · 1× Forma na prsten;290;345;ats_recipes_jewe.nss:162
+Zlatnictví;Prsten · černý safír;Mithril;Ideální;Výjimečná;ats_c_j021;ats_c_j021_e_bsp;CHYBÍ;2;1× černý safír (ideální brus) · 1× Forma na prsten;290;345;ats_recipes_jewe.nss:162
+Zlatnictví;Amulet · ametyst;Mithril;Běžný;Běžná;ats_c_j109;ats_c_j109_n_amy;CHYBÍ;3;1× ametyst (běžný brus) · 1× Forma na amulety;110;140;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · ametyst;Mithril;Běžný;Výjimečná;ats_c_j109;ats_c_j109_e_amy;CHYBÍ;3;1× ametyst (běžný brus) · 1× Forma na amulety;110;140;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · diamant;Mithril;Běžný;Běžná;ats_c_j109;ats_c_j109_n_dia;CHYBÍ;3;1× diamant (běžný brus) · 1× Forma na amulety;440;500;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · diamant;Mithril;Běžný;Výjimečná;ats_c_j109;ats_c_j109_e_dia;CHYBÍ;3;1× diamant (běžný brus) · 1× Forma na amulety;440;500;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · jadeit;Mithril;Běžný;Běžná;ats_c_j109;ats_c_j109_n_jde;CHYBÍ;3;1× jadeit (běžný brus) · 1× Forma na amulety;175;200;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · jadeit;Mithril;Běžný;Výjimečná;ats_c_j109;ats_c_j109_e_jde;CHYBÍ;3;1× jadeit (běžný brus) · 1× Forma na amulety;175;200;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · lapis lazuli;Mithril;Běžný;Běžná;ats_c_j109;ats_c_j109_n_laz;CHYBÍ;3;1× lapis lazuli (běžný brus) · 1× Forma na amulety;130;160;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · lapis lazuli;Mithril;Běžný;Výjimečná;ats_c_j109;ats_c_j109_e_laz;CHYBÍ;3;1× lapis lazuli (běžný brus) · 1× Forma na amulety;130;160;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · malachit;Mithril;Běžný;Běžná;ats_c_j109;ats_c_j109_n_mal;CHYBÍ;3;1× malachit (běžný brus) · 1× Forma na amulety;90;100;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · malachit;Mithril;Běžný;Výjimečná;ats_c_j109;ats_c_j109_e_mal;CHYBÍ;3;1× malachit (běžný brus) · 1× Forma na amulety;90;100;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · ohnivý opál;Mithril;Běžný;Běžná;ats_c_j109;ats_c_j109_n_fop;CHYBÍ;3;1× ohnivý opál (běžný brus) · 1× Forma na amulety;315;350;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · ohnivý opál;Mithril;Běžný;Výjimečná;ats_c_j109;ats_c_j109_e_fop;CHYBÍ;3;1× ohnivý opál (běžný brus) · 1× Forma na amulety;315;350;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · onyx;Mithril;Běžný;Běžná;ats_c_j109;ats_c_j109_n_oyx;CHYBÍ;3;1× onyx (běžný brus) · 1× Forma na amulety;210;240;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · onyx;Mithril;Běžný;Výjimečná;ats_c_j109;ats_c_j109_e_oyx;CHYBÍ;3;1× onyx (běžný brus) · 1× Forma na amulety;210;240;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · opál;Mithril;Běžný;Běžná;ats_c_j109;ats_c_j109_n_opl;CHYBÍ;3;1× opál (běžný brus) · 1× Forma na amulety;190;220;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · opál;Mithril;Běžný;Výjimečná;ats_c_j109;ats_c_j109_e_opl;CHYBÍ;3;1× opál (běžný brus) · 1× Forma na amulety;190;220;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · perla;Mithril;Běžný;Běžná;ats_c_j109;ats_c_j109_n_prl;CHYBÍ;3;1× perla (běžný brus) · 1× Forma na amulety;230;280;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · perla;Mithril;Běžný;Výjimečná;ats_c_j109;ats_c_j109_e_prl;CHYBÍ;3;1× perla (běžný brus) · 1× Forma na amulety;230;280;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · rubín;Mithril;Běžný;Běžná;ats_c_j109;ats_c_j109_n_rby;CHYBÍ;3;1× rubín (běžný brus) · 1× Forma na amulety;340;400;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · rubín;Mithril;Běžný;Výjimečná;ats_c_j109;ats_c_j109_e_rby;CHYBÍ;3;1× rubín (běžný brus) · 1× Forma na amulety;340;400;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · safír;Mithril;Běžný;Běžná;ats_c_j109;ats_c_j109_n_sap;CHYBÍ;3;1× safír (běžný brus) · 1× Forma na amulety;270;325;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · safír;Mithril;Běžný;Výjimečná;ats_c_j109;ats_c_j109_e_sap;CHYBÍ;3;1× safír (běžný brus) · 1× Forma na amulety;270;325;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · smaragd;Mithril;Běžný;Běžná;ats_c_j109;ats_c_j109_n_eme;CHYBÍ;3;1× smaragd (běžný brus) · 1× Forma na amulety;390;450;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · smaragd;Mithril;Běžný;Výjimečná;ats_c_j109;ats_c_j109_e_eme;CHYBÍ;3;1× smaragd (běžný brus) · 1× Forma na amulety;390;450;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · tyrkys;Mithril;Běžný;Běžná;ats_c_j109;ats_c_j109_n_trq;CHYBÍ;3;1× tyrkys (běžný brus) · 1× Forma na amulety;150;185;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · tyrkys;Mithril;Běžný;Výjimečná;ats_c_j109;ats_c_j109_e_trq;CHYBÍ;3;1× tyrkys (běžný brus) · 1× Forma na amulety;150;185;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · černý safír;Mithril;Běžný;Běžná;ats_c_j109;ats_c_j109_n_bsp;CHYBÍ;3;1× černý safír (běžný brus) · 1× Forma na amulety;270;325;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · černý safír;Mithril;Běžný;Výjimečná;ats_c_j109;ats_c_j109_e_bsp;CHYBÍ;3;1× černý safír (běžný brus) · 1× Forma na amulety;270;325;ats_recipes_jewe.nss:278
+Zlatnictví;Amulet · ametyst;Mithril;Ideální;Běžná;ats_c_j121;ats_c_j121_n_amy;CHYBÍ;3;1× ametyst (ideální brus) · 1× Forma na amulety;150;180;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · ametyst;Mithril;Ideální;Výjimečná;ats_c_j121;ats_c_j121_e_amy;CHYBÍ;3;1× ametyst (ideální brus) · 1× Forma na amulety;150;180;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · diamant;Mithril;Ideální;Běžná;ats_c_j121;ats_c_j121_n_dia;CHYBÍ;3;1× diamant (ideální brus) · 1× Forma na amulety;480;540;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · diamant;Mithril;Ideální;Výjimečná;ats_c_j121;ats_c_j121_e_dia;CHYBÍ;3;1× diamant (ideální brus) · 1× Forma na amulety;480;540;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · jadeit;Mithril;Ideální;Běžná;ats_c_j121;ats_c_j121_n_jde;CHYBÍ;3;1× jadeit (ideální brus) · 1× Forma na amulety;215;240;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · jadeit;Mithril;Ideální;Výjimečná;ats_c_j121;ats_c_j121_e_jde;CHYBÍ;3;1× jadeit (ideální brus) · 1× Forma na amulety;215;240;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · lapis lazuli;Mithril;Ideální;Běžná;ats_c_j121;ats_c_j121_n_laz;CHYBÍ;3;1× lapis lazuli (ideální brus) · 1× Forma na amulety;170;200;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · lapis lazuli;Mithril;Ideální;Výjimečná;ats_c_j121;ats_c_j121_e_laz;CHYBÍ;3;1× lapis lazuli (ideální brus) · 1× Forma na amulety;170;200;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · malachit;Mithril;Ideální;Běžná;ats_c_j121;ats_c_j121_n_mal;CHYBÍ;3;1× malachit (ideální brus) · 1× Forma na amulety;130;140;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · malachit;Mithril;Ideální;Výjimečná;ats_c_j121;ats_c_j121_e_mal;CHYBÍ;3;1× malachit (ideální brus) · 1× Forma na amulety;130;140;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · ohnivý opál;Mithril;Ideální;Běžná;ats_c_j121;ats_c_j121_n_fop;CHYBÍ;3;1× ohnivý opál (ideální brus) · 1× Forma na amulety;355;390;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · ohnivý opál;Mithril;Ideální;Výjimečná;ats_c_j121;ats_c_j121_e_fop;CHYBÍ;3;1× ohnivý opál (ideální brus) · 1× Forma na amulety;355;390;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · onyx;Mithril;Ideální;Běžná;ats_c_j121;ats_c_j121_n_oyx;CHYBÍ;3;1× onyx (ideální brus) · 1× Forma na amulety;250;280;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · onyx;Mithril;Ideální;Výjimečná;ats_c_j121;ats_c_j121_e_oyx;CHYBÍ;3;1× onyx (ideální brus) · 1× Forma na amulety;250;280;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · opál;Mithril;Ideální;Běžná;ats_c_j121;ats_c_j121_n_opl;CHYBÍ;3;1× opál (ideální brus) · 1× Forma na amulety;230;260;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · opál;Mithril;Ideální;Výjimečná;ats_c_j121;ats_c_j121_e_opl;CHYBÍ;3;1× opál (ideální brus) · 1× Forma na amulety;230;260;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · perla;Mithril;Ideální;Běžná;ats_c_j121;ats_c_j121_n_prl;CHYBÍ;3;1× perla (ideální brus) · 1× Forma na amulety;270;320;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · perla;Mithril;Ideální;Výjimečná;ats_c_j121;ats_c_j121_e_prl;CHYBÍ;3;1× perla (ideální brus) · 1× Forma na amulety;270;320;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · rubín;Mithril;Ideální;Běžná;ats_c_j121;ats_c_j121_n_rby;CHYBÍ;3;1× rubín (ideální brus) · 1× Forma na amulety;380;440;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · rubín;Mithril;Ideální;Výjimečná;ats_c_j121;ats_c_j121_e_rby;CHYBÍ;3;1× rubín (ideální brus) · 1× Forma na amulety;380;440;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · safír;Mithril;Ideální;Běžná;ats_c_j121;ats_c_j121_n_sap;CHYBÍ;3;1× safír (ideální brus) · 1× Forma na amulety;310;365;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · safír;Mithril;Ideální;Výjimečná;ats_c_j121;ats_c_j121_e_sap;CHYBÍ;3;1× safír (ideální brus) · 1× Forma na amulety;310;365;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · smaragd;Mithril;Ideální;Běžná;ats_c_j121;ats_c_j121_n_eme;CHYBÍ;3;1× smaragd (ideální brus) · 1× Forma na amulety;430;490;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · smaragd;Mithril;Ideální;Výjimečná;ats_c_j121;ats_c_j121_e_eme;CHYBÍ;3;1× smaragd (ideální brus) · 1× Forma na amulety;430;490;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · tyrkys;Mithril;Ideální;Běžná;ats_c_j121;ats_c_j121_n_trq;CHYBÍ;3;1× tyrkys (ideální brus) · 1× Forma na amulety;190;225;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · tyrkys;Mithril;Ideální;Výjimečná;ats_c_j121;ats_c_j121_e_trq;CHYBÍ;3;1× tyrkys (ideální brus) · 1× Forma na amulety;190;225;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · černý safír;Mithril;Ideální;Běžná;ats_c_j121;ats_c_j121_n_bsp;CHYBÍ;3;1× černý safír (ideální brus) · 1× Forma na amulety;310;365;ats_recipes_jewe.nss:378
+Zlatnictví;Amulet · černý safír;Mithril;Ideální;Výjimečná;ats_c_j121;ats_c_j121_e_bsp;CHYBÍ;3;1× černý safír (ideální brus) · 1× Forma na amulety;310;365;ats_recipes_jewe.nss:378
+Zlatnictví;Prsten · ametyst;Adamantin;Běžný;Běžná;ats_c_j010;ats_c_j010_n_amy;CHYBÍ;2;1× ametyst (běžný brus) · 1× Forma na prsten;100;130;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · ametyst;Adamantin;Běžný;Výjimečná;ats_c_j010;ats_c_j010_e_amy;CHYBÍ;2;1× ametyst (běžný brus) · 1× Forma na prsten;100;130;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · diamant;Adamantin;Běžný;Běžná;ats_c_j010;ats_c_j010_n_dia;CHYBÍ;2;1× diamant (běžný brus) · 1× Forma na prsten;430;490;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · diamant;Adamantin;Běžný;Výjimečná;ats_c_j010;ats_c_j010_e_dia;CHYBÍ;2;1× diamant (běžný brus) · 1× Forma na prsten;430;490;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · jadeit;Adamantin;Běžný;Běžná;ats_c_j010;ats_c_j010_n_jde;CHYBÍ;2;1× jadeit (běžný brus) · 1× Forma na prsten;165;190;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · jadeit;Adamantin;Běžný;Výjimečná;ats_c_j010;ats_c_j010_e_jde;CHYBÍ;2;1× jadeit (běžný brus) · 1× Forma na prsten;165;190;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · lapis lazuli;Adamantin;Běžný;Běžná;ats_c_j010;ats_c_j010_n_laz;CHYBÍ;2;1× lapis lazuli (běžný brus) · 1× Forma na prsten;120;150;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · lapis lazuli;Adamantin;Běžný;Výjimečná;ats_c_j010;ats_c_j010_e_laz;CHYBÍ;2;1× lapis lazuli (běžný brus) · 1× Forma na prsten;120;150;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · malachit;Adamantin;Běžný;Běžná;ats_c_j010;ats_c_j010_n_mal;CHYBÍ;2;1× malachit (běžný brus) · 1× Forma na prsten;80;90;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · malachit;Adamantin;Běžný;Výjimečná;ats_c_j010;ats_c_j010_e_mal;CHYBÍ;2;1× malachit (běžný brus) · 1× Forma na prsten;80;90;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · ohnivý opál;Adamantin;Běžný;Běžná;ats_c_j010;ats_c_j010_n_fop;CHYBÍ;2;1× ohnivý opál (běžný brus) · 1× Forma na prsten;305;340;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · ohnivý opál;Adamantin;Běžný;Výjimečná;ats_c_j010;ats_c_j010_e_fop;CHYBÍ;2;1× ohnivý opál (běžný brus) · 1× Forma na prsten;305;340;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · onyx;Adamantin;Běžný;Běžná;ats_c_j010;ats_c_j010_n_oyx;CHYBÍ;2;1× onyx (běžný brus) · 1× Forma na prsten;200;230;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · onyx;Adamantin;Běžný;Výjimečná;ats_c_j010;ats_c_j010_e_oyx;CHYBÍ;2;1× onyx (běžný brus) · 1× Forma na prsten;200;230;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · opál;Adamantin;Běžný;Běžná;ats_c_j010;ats_c_j010_n_opl;CHYBÍ;2;1× opál (běžný brus) · 1× Forma na prsten;180;210;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · opál;Adamantin;Běžný;Výjimečná;ats_c_j010;ats_c_j010_e_opl;CHYBÍ;2;1× opál (běžný brus) · 1× Forma na prsten;180;210;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · perla;Adamantin;Běžný;Běžná;ats_c_j010;ats_c_j010_n_prl;CHYBÍ;2;1× perla (běžný brus) · 1× Forma na prsten;220;270;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · perla;Adamantin;Běžný;Výjimečná;ats_c_j010;ats_c_j010_e_prl;CHYBÍ;2;1× perla (běžný brus) · 1× Forma na prsten;220;270;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · rubín;Adamantin;Běžný;Běžná;ats_c_j010;ats_c_j010_n_rby;CHYBÍ;2;1× rubín (běžný brus) · 1× Forma na prsten;330;390;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · rubín;Adamantin;Běžný;Výjimečná;ats_c_j010;ats_c_j010_e_rby;CHYBÍ;2;1× rubín (běžný brus) · 1× Forma na prsten;330;390;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · safír;Adamantin;Běžný;Běžná;ats_c_j010;ats_c_j010_n_sap;CHYBÍ;2;1× safír (běžný brus) · 1× Forma na prsten;260;315;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · safír;Adamantin;Běžný;Výjimečná;ats_c_j010;ats_c_j010_e_sap;CHYBÍ;2;1× safír (běžný brus) · 1× Forma na prsten;260;315;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · smaragd;Adamantin;Běžný;Běžná;ats_c_j010;ats_c_j010_n_eme;CHYBÍ;2;1× smaragd (běžný brus) · 1× Forma na prsten;380;440;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · smaragd;Adamantin;Běžný;Výjimečná;ats_c_j010;ats_c_j010_e_eme;CHYBÍ;2;1× smaragd (běžný brus) · 1× Forma na prsten;380;440;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · tyrkys;Adamantin;Běžný;Běžná;ats_c_j010;ats_c_j010_n_trq;CHYBÍ;2;1× tyrkys (běžný brus) · 1× Forma na prsten;140;175;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · tyrkys;Adamantin;Běžný;Výjimečná;ats_c_j010;ats_c_j010_e_trq;CHYBÍ;2;1× tyrkys (běžný brus) · 1× Forma na prsten;140;175;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · černý safír;Adamantin;Běžný;Běžná;ats_c_j010;ats_c_j010_n_bsp;CHYBÍ;2;1× černý safír (běžný brus) · 1× Forma na prsten;260;315;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · černý safír;Adamantin;Běžný;Výjimečná;ats_c_j010;ats_c_j010_e_bsp;CHYBÍ;2;1× černý safír (běžný brus) · 1× Forma na prsten;260;315;ats_recipes_jewe.nss:170
+Zlatnictví;Prsten · ametyst;Adamantin;Ideální;Běžná;ats_c_j022;ats_c_j022_n_amy;CHYBÍ;2;1× ametyst (ideální brus) · 1× Forma na prsten;140;170;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · ametyst;Adamantin;Ideální;Výjimečná;ats_c_j022;ats_c_j022_e_amy;CHYBÍ;2;1× ametyst (ideální brus) · 1× Forma na prsten;140;170;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · diamant;Adamantin;Ideální;Běžná;ats_c_j022;ats_c_j022_n_dia;CHYBÍ;2;1× diamant (ideální brus) · 1× Forma na prsten;470;530;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · diamant;Adamantin;Ideální;Výjimečná;ats_c_j022;ats_c_j022_e_dia;CHYBÍ;2;1× diamant (ideální brus) · 1× Forma na prsten;470;530;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · jadeit;Adamantin;Ideální;Běžná;ats_c_j022;ats_c_j022_n_jde;CHYBÍ;2;1× jadeit (ideální brus) · 1× Forma na prsten;205;230;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · jadeit;Adamantin;Ideální;Výjimečná;ats_c_j022;ats_c_j022_e_jde;CHYBÍ;2;1× jadeit (ideální brus) · 1× Forma na prsten;205;230;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · lapis lazuli;Adamantin;Ideální;Běžná;ats_c_j022;ats_c_j022_n_laz;CHYBÍ;2;1× lapis lazuli (ideální brus) · 1× Forma na prsten;160;190;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · lapis lazuli;Adamantin;Ideální;Výjimečná;ats_c_j022;ats_c_j022_e_laz;CHYBÍ;2;1× lapis lazuli (ideální brus) · 1× Forma na prsten;160;190;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · malachit;Adamantin;Ideální;Běžná;ats_c_j022;ats_c_j022_n_mal;CHYBÍ;2;1× malachit (ideální brus) · 1× Forma na prsten;120;130;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · malachit;Adamantin;Ideální;Výjimečná;ats_c_j022;ats_c_j022_e_mal;CHYBÍ;2;1× malachit (ideální brus) · 1× Forma na prsten;120;130;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · ohnivý opál;Adamantin;Ideální;Běžná;ats_c_j022;ats_c_j022_n_fop;CHYBÍ;2;1× ohnivý opál (ideální brus) · 1× Forma na prsten;345;380;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · ohnivý opál;Adamantin;Ideální;Výjimečná;ats_c_j022;ats_c_j022_e_fop;CHYBÍ;2;1× ohnivý opál (ideální brus) · 1× Forma na prsten;345;380;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · onyx;Adamantin;Ideální;Běžná;ats_c_j022;ats_c_j022_n_oyx;CHYBÍ;2;1× onyx (ideální brus) · 1× Forma na prsten;240;270;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · onyx;Adamantin;Ideální;Výjimečná;ats_c_j022;ats_c_j022_e_oyx;CHYBÍ;2;1× onyx (ideální brus) · 1× Forma na prsten;240;270;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · opál;Adamantin;Ideální;Běžná;ats_c_j022;ats_c_j022_n_opl;CHYBÍ;2;1× opál (ideální brus) · 1× Forma na prsten;220;250;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · opál;Adamantin;Ideální;Výjimečná;ats_c_j022;ats_c_j022_e_opl;CHYBÍ;2;1× opál (ideální brus) · 1× Forma na prsten;220;250;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · perla;Adamantin;Ideální;Běžná;ats_c_j022;ats_c_j022_n_prl;CHYBÍ;2;1× perla (ideální brus) · 1× Forma na prsten;260;310;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · perla;Adamantin;Ideální;Výjimečná;ats_c_j022;ats_c_j022_e_prl;CHYBÍ;2;1× perla (ideální brus) · 1× Forma na prsten;260;310;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · rubín;Adamantin;Ideální;Běžná;ats_c_j022;ats_c_j022_n_rby;CHYBÍ;2;1× rubín (ideální brus) · 1× Forma na prsten;370;430;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · rubín;Adamantin;Ideální;Výjimečná;ats_c_j022;ats_c_j022_e_rby;CHYBÍ;2;1× rubín (ideální brus) · 1× Forma na prsten;370;430;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · safír;Adamantin;Ideální;Běžná;ats_c_j022;ats_c_j022_n_sap;CHYBÍ;2;1× safír (ideální brus) · 1× Forma na prsten;300;355;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · safír;Adamantin;Ideální;Výjimečná;ats_c_j022;ats_c_j022_e_sap;CHYBÍ;2;1× safír (ideální brus) · 1× Forma na prsten;300;355;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · smaragd;Adamantin;Ideální;Běžná;ats_c_j022;ats_c_j022_n_eme;CHYBÍ;2;1× smaragd (ideální brus) · 1× Forma na prsten;420;480;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · smaragd;Adamantin;Ideální;Výjimečná;ats_c_j022;ats_c_j022_e_eme;CHYBÍ;2;1× smaragd (ideální brus) · 1× Forma na prsten;420;480;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · tyrkys;Adamantin;Ideální;Běžná;ats_c_j022;ats_c_j022_n_trq;CHYBÍ;2;1× tyrkys (ideální brus) · 1× Forma na prsten;180;215;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · tyrkys;Adamantin;Ideální;Výjimečná;ats_c_j022;ats_c_j022_e_trq;CHYBÍ;2;1× tyrkys (ideální brus) · 1× Forma na prsten;180;215;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · černý safír;Adamantin;Ideální;Běžná;ats_c_j022;ats_c_j022_n_bsp;CHYBÍ;2;1× černý safír (ideální brus) · 1× Forma na prsten;300;355;ats_recipes_jewe.nss:178
+Zlatnictví;Prsten · černý safír;Adamantin;Ideální;Výjimečná;ats_c_j022;ats_c_j022_e_bsp;CHYBÍ;2;1× černý safír (ideální brus) · 1× Forma na prsten;300;355;ats_recipes_jewe.nss:178
+Zlatnictví;Amulet · ametyst;Adamantin;Běžný;Běžná;ats_c_j110;ats_c_j110_n_amy;V KATALOGU;3;1× ametyst (běžný brus) · 1× Forma na amulety;130;160;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · ametyst;Adamantin;Běžný;Výjimečná;ats_c_j110;ats_c_j110_e_amy;CHYBÍ;3;1× ametyst (běžný brus) · 1× Forma na amulety;130;160;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · diamant;Adamantin;Běžný;Běžná;ats_c_j110;ats_c_j110_n_dia;V KATALOGU;3;1× diamant (běžný brus) · 1× Forma na amulety;460;520;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · diamant;Adamantin;Běžný;Výjimečná;ats_c_j110;ats_c_j110_e_dia;CHYBÍ;3;1× diamant (běžný brus) · 1× Forma na amulety;460;520;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · jadeit;Adamantin;Běžný;Běžná;ats_c_j110;ats_c_j110_n_jde;V KATALOGU;3;1× jadeit (běžný brus) · 1× Forma na amulety;195;220;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · jadeit;Adamantin;Běžný;Výjimečná;ats_c_j110;ats_c_j110_e_jde;CHYBÍ;3;1× jadeit (běžný brus) · 1× Forma na amulety;195;220;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · lapis lazuli;Adamantin;Běžný;Běžná;ats_c_j110;ats_c_j110_n_laz;V KATALOGU;3;1× lapis lazuli (běžný brus) · 1× Forma na amulety;150;180;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · lapis lazuli;Adamantin;Běžný;Výjimečná;ats_c_j110;ats_c_j110_e_laz;CHYBÍ;3;1× lapis lazuli (běžný brus) · 1× Forma na amulety;150;180;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · malachit;Adamantin;Běžný;Běžná;ats_c_j110;ats_c_j110_n_mal;V KATALOGU;3;1× malachit (běžný brus) · 1× Forma na amulety;110;120;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · malachit;Adamantin;Běžný;Výjimečná;ats_c_j110;ats_c_j110_e_mal;CHYBÍ;3;1× malachit (běžný brus) · 1× Forma na amulety;110;120;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · ohnivý opál;Adamantin;Běžný;Běžná;ats_c_j110;ats_c_j110_n_fop;V KATALOGU;3;1× ohnivý opál (běžný brus) · 1× Forma na amulety;335;370;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · ohnivý opál;Adamantin;Běžný;Výjimečná;ats_c_j110;ats_c_j110_e_fop;CHYBÍ;3;1× ohnivý opál (běžný brus) · 1× Forma na amulety;335;370;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · onyx;Adamantin;Běžný;Běžná;ats_c_j110;ats_c_j110_n_oyx;V KATALOGU;3;1× onyx (běžný brus) · 1× Forma na amulety;230;260;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · onyx;Adamantin;Běžný;Výjimečná;ats_c_j110;ats_c_j110_e_oyx;CHYBÍ;3;1× onyx (běžný brus) · 1× Forma na amulety;230;260;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · opál;Adamantin;Běžný;Běžná;ats_c_j110;ats_c_j110_n_opl;V KATALOGU;3;1× opál (běžný brus) · 1× Forma na amulety;210;240;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · opál;Adamantin;Běžný;Výjimečná;ats_c_j110;ats_c_j110_e_opl;CHYBÍ;3;1× opál (běžný brus) · 1× Forma na amulety;210;240;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · perla;Adamantin;Běžný;Běžná;ats_c_j110;ats_c_j110_n_prl;V KATALOGU;3;1× perla (běžný brus) · 1× Forma na amulety;250;300;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · perla;Adamantin;Běžný;Výjimečná;ats_c_j110;ats_c_j110_e_prl;CHYBÍ;3;1× perla (běžný brus) · 1× Forma na amulety;250;300;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · rubín;Adamantin;Běžný;Běžná;ats_c_j110;ats_c_j110_n_rby;V KATALOGU;3;1× rubín (běžný brus) · 1× Forma na amulety;360;420;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · rubín;Adamantin;Běžný;Výjimečná;ats_c_j110;ats_c_j110_e_rby;CHYBÍ;3;1× rubín (běžný brus) · 1× Forma na amulety;360;420;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · safír;Adamantin;Běžný;Běžná;ats_c_j110;ats_c_j110_n_sap;V KATALOGU;3;1× safír (běžný brus) · 1× Forma na amulety;290;345;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · safír;Adamantin;Běžný;Výjimečná;ats_c_j110;ats_c_j110_e_sap;CHYBÍ;3;1× safír (běžný brus) · 1× Forma na amulety;290;345;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · smaragd;Adamantin;Běžný;Běžná;ats_c_j110;ats_c_j110_n_eme;V KATALOGU;3;1× smaragd (běžný brus) · 1× Forma na amulety;410;470;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · smaragd;Adamantin;Běžný;Výjimečná;ats_c_j110;ats_c_j110_e_eme;CHYBÍ;3;1× smaragd (běžný brus) · 1× Forma na amulety;410;470;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · tyrkys;Adamantin;Běžný;Běžná;ats_c_j110;ats_c_j110_n_trq;V KATALOGU;3;1× tyrkys (běžný brus) · 1× Forma na amulety;170;205;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · tyrkys;Adamantin;Běžný;Výjimečná;ats_c_j110;ats_c_j110_e_trq;CHYBÍ;3;1× tyrkys (běžný brus) · 1× Forma na amulety;170;205;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · černý safír;Adamantin;Běžný;Běžná;ats_c_j110;ats_c_j110_n_bsp;V KATALOGU;3;1× černý safír (běžný brus) · 1× Forma na amulety;290;345;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · černý safír;Adamantin;Běžný;Výjimečná;ats_c_j110;ats_c_j110_e_bsp;CHYBÍ;3;1× černý safír (běžný brus) · 1× Forma na amulety;290;345;ats_recipes_jewe.nss:286
+Zlatnictví;Amulet · ametyst;Adamantin;Ideální;Běžná;ats_c_j122;ats_c_j122_n_amy;CHYBÍ;3;1× ametyst (ideální brus) · 1× Forma na amulety;160;190;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · ametyst;Adamantin;Ideální;Výjimečná;ats_c_j122;ats_c_j122_e_amy;CHYBÍ;3;1× ametyst (ideální brus) · 1× Forma na amulety;160;190;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · diamant;Adamantin;Ideální;Běžná;ats_c_j122;ats_c_j122_n_dia;CHYBÍ;3;1× diamant (ideální brus) · 1× Forma na amulety;490;550;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · diamant;Adamantin;Ideální;Výjimečná;ats_c_j122;ats_c_j122_e_dia;CHYBÍ;3;1× diamant (ideální brus) · 1× Forma na amulety;490;550;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · jadeit;Adamantin;Ideální;Běžná;ats_c_j122;ats_c_j122_n_jde;CHYBÍ;3;1× jadeit (ideální brus) · 1× Forma na amulety;225;250;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · jadeit;Adamantin;Ideální;Výjimečná;ats_c_j122;ats_c_j122_e_jde;CHYBÍ;3;1× jadeit (ideální brus) · 1× Forma na amulety;225;250;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · lapis lazuli;Adamantin;Ideální;Běžná;ats_c_j122;ats_c_j122_n_laz;CHYBÍ;3;1× lapis lazuli (ideální brus) · 1× Forma na amulety;180;210;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · lapis lazuli;Adamantin;Ideální;Výjimečná;ats_c_j122;ats_c_j122_e_laz;CHYBÍ;3;1× lapis lazuli (ideální brus) · 1× Forma na amulety;180;210;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · malachit;Adamantin;Ideální;Běžná;ats_c_j122;ats_c_j122_n_mal;CHYBÍ;3;1× malachit (ideální brus) · 1× Forma na amulety;140;150;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · malachit;Adamantin;Ideální;Výjimečná;ats_c_j122;ats_c_j122_e_mal;CHYBÍ;3;1× malachit (ideální brus) · 1× Forma na amulety;140;150;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · ohnivý opál;Adamantin;Ideální;Běžná;ats_c_j122;ats_c_j122_n_fop;CHYBÍ;3;1× ohnivý opál (ideální brus) · 1× Forma na amulety;365;400;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · ohnivý opál;Adamantin;Ideální;Výjimečná;ats_c_j122;ats_c_j122_e_fop;CHYBÍ;3;1× ohnivý opál (ideální brus) · 1× Forma na amulety;365;400;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · onyx;Adamantin;Ideální;Běžná;ats_c_j122;ats_c_j122_n_oyx;CHYBÍ;3;1× onyx (ideální brus) · 1× Forma na amulety;260;290;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · onyx;Adamantin;Ideální;Výjimečná;ats_c_j122;ats_c_j122_e_oyx;CHYBÍ;3;1× onyx (ideální brus) · 1× Forma na amulety;260;290;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · opál;Adamantin;Ideální;Běžná;ats_c_j122;ats_c_j122_n_opl;CHYBÍ;3;1× opál (ideální brus) · 1× Forma na amulety;240;270;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · opál;Adamantin;Ideální;Výjimečná;ats_c_j122;ats_c_j122_e_opl;CHYBÍ;3;1× opál (ideální brus) · 1× Forma na amulety;240;270;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · perla;Adamantin;Ideální;Běžná;ats_c_j122;ats_c_j122_n_prl;CHYBÍ;3;1× perla (ideální brus) · 1× Forma na amulety;280;330;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · perla;Adamantin;Ideální;Výjimečná;ats_c_j122;ats_c_j122_e_prl;CHYBÍ;3;1× perla (ideální brus) · 1× Forma na amulety;280;330;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · rubín;Adamantin;Ideální;Běžná;ats_c_j122;ats_c_j122_n_rby;CHYBÍ;3;1× rubín (ideální brus) · 1× Forma na amulety;390;450;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · rubín;Adamantin;Ideální;Výjimečná;ats_c_j122;ats_c_j122_e_rby;CHYBÍ;3;1× rubín (ideální brus) · 1× Forma na amulety;390;450;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · safír;Adamantin;Ideální;Běžná;ats_c_j122;ats_c_j122_n_sap;CHYBÍ;3;1× safír (ideální brus) · 1× Forma na amulety;320;375;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · safír;Adamantin;Ideální;Výjimečná;ats_c_j122;ats_c_j122_e_sap;CHYBÍ;3;1× safír (ideální brus) · 1× Forma na amulety;320;375;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · smaragd;Adamantin;Ideální;Běžná;ats_c_j122;ats_c_j122_n_eme;CHYBÍ;3;1× smaragd (ideální brus) · 1× Forma na amulety;440;500;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · smaragd;Adamantin;Ideální;Výjimečná;ats_c_j122;ats_c_j122_e_eme;CHYBÍ;3;1× smaragd (ideální brus) · 1× Forma na amulety;440;500;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · tyrkys;Adamantin;Ideální;Běžná;ats_c_j122;ats_c_j122_n_trq;CHYBÍ;3;1× tyrkys (ideální brus) · 1× Forma na amulety;200;235;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · tyrkys;Adamantin;Ideální;Výjimečná;ats_c_j122;ats_c_j122_e_trq;CHYBÍ;3;1× tyrkys (ideální brus) · 1× Forma na amulety;200;235;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · černý safír;Adamantin;Ideální;Běžná;ats_c_j122;ats_c_j122_n_bsp;CHYBÍ;3;1× černý safír (ideální brus) · 1× Forma na amulety;320;375;ats_recipes_jewe.nss:386
+Zlatnictví;Amulet · černý safír;Adamantin;Ideální;Výjimečná;ats_c_j122;ats_c_j122_e_bsp;CHYBÍ;3;1× černý safír (ideální brus) · 1× Forma na amulety;320;375;ats_recipes_jewe.nss:386
+Zlatnictví;Prsten · ametyst;Myrkandit;Běžný;Běžná;ats_c_j011;ats_c_j011_n_amy;V KATALOGU;2;1× ametyst (běžný brus) · 1× Forma na prsten;110;140;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · ametyst;Myrkandit;Běžný;Výjimečná;ats_c_j011;ats_c_j011_e_amy;CHYBÍ;2;1× ametyst (běžný brus) · 1× Forma na prsten;110;140;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · diamant;Myrkandit;Běžný;Běžná;ats_c_j011;ats_c_j011_n_dia;V KATALOGU;2;1× diamant (běžný brus) · 1× Forma na prsten;440;500;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · diamant;Myrkandit;Běžný;Výjimečná;ats_c_j011;ats_c_j011_e_dia;CHYBÍ;2;1× diamant (běžný brus) · 1× Forma na prsten;440;500;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · jadeit;Myrkandit;Běžný;Běžná;ats_c_j011;ats_c_j011_n_jde;V KATALOGU;2;1× jadeit (běžný brus) · 1× Forma na prsten;175;200;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · jadeit;Myrkandit;Běžný;Výjimečná;ats_c_j011;ats_c_j011_e_jde;CHYBÍ;2;1× jadeit (běžný brus) · 1× Forma na prsten;175;200;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · lapis lazuli;Myrkandit;Běžný;Běžná;ats_c_j011;ats_c_j011_n_laz;V KATALOGU;2;1× lapis lazuli (běžný brus) · 1× Forma na prsten;130;160;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · lapis lazuli;Myrkandit;Běžný;Výjimečná;ats_c_j011;ats_c_j011_e_laz;CHYBÍ;2;1× lapis lazuli (běžný brus) · 1× Forma na prsten;130;160;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · malachit;Myrkandit;Běžný;Běžná;ats_c_j011;ats_c_j011_n_mal;V KATALOGU;2;1× malachit (běžný brus) · 1× Forma na prsten;90;100;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · malachit;Myrkandit;Běžný;Výjimečná;ats_c_j011;ats_c_j011_e_mal;CHYBÍ;2;1× malachit (běžný brus) · 1× Forma na prsten;90;100;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · ohnivý opál;Myrkandit;Běžný;Běžná;ats_c_j011;ats_c_j011_n_fop;V KATALOGU;2;1× ohnivý opál (běžný brus) · 1× Forma na prsten;315;350;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · ohnivý opál;Myrkandit;Běžný;Výjimečná;ats_c_j011;ats_c_j011_e_fop;CHYBÍ;2;1× ohnivý opál (běžný brus) · 1× Forma na prsten;315;350;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · onyx;Myrkandit;Běžný;Běžná;ats_c_j011;ats_c_j011_n_oyx;V KATALOGU;2;1× onyx (běžný brus) · 1× Forma na prsten;210;240;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · onyx;Myrkandit;Běžný;Výjimečná;ats_c_j011;ats_c_j011_e_oyx;CHYBÍ;2;1× onyx (běžný brus) · 1× Forma na prsten;210;240;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · opál;Myrkandit;Běžný;Běžná;ats_c_j011;ats_c_j011_n_opl;V KATALOGU;2;1× opál (běžný brus) · 1× Forma na prsten;190;220;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · opál;Myrkandit;Běžný;Výjimečná;ats_c_j011;ats_c_j011_e_opl;CHYBÍ;2;1× opál (běžný brus) · 1× Forma na prsten;190;220;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · perla;Myrkandit;Běžný;Běžná;ats_c_j011;ats_c_j011_n_prl;V KATALOGU;2;1× perla (běžný brus) · 1× Forma na prsten;230;280;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · perla;Myrkandit;Běžný;Výjimečná;ats_c_j011;ats_c_j011_e_prl;CHYBÍ;2;1× perla (běžný brus) · 1× Forma na prsten;230;280;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · rubín;Myrkandit;Běžný;Běžná;ats_c_j011;ats_c_j011_n_rby;V KATALOGU;2;1× rubín (běžný brus) · 1× Forma na prsten;340;400;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · rubín;Myrkandit;Běžný;Výjimečná;ats_c_j011;ats_c_j011_e_rby;CHYBÍ;2;1× rubín (běžný brus) · 1× Forma na prsten;340;400;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · safír;Myrkandit;Běžný;Běžná;ats_c_j011;ats_c_j011_n_sap;V KATALOGU;2;1× safír (běžný brus) · 1× Forma na prsten;270;325;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · safír;Myrkandit;Běžný;Výjimečná;ats_c_j011;ats_c_j011_e_sap;CHYBÍ;2;1× safír (běžný brus) · 1× Forma na prsten;270;325;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · smaragd;Myrkandit;Běžný;Běžná;ats_c_j011;ats_c_j011_n_eme;V KATALOGU;2;1× smaragd (běžný brus) · 1× Forma na prsten;390;450;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · smaragd;Myrkandit;Běžný;Výjimečná;ats_c_j011;ats_c_j011_e_eme;CHYBÍ;2;1× smaragd (běžný brus) · 1× Forma na prsten;390;450;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · tyrkys;Myrkandit;Běžný;Běžná;ats_c_j011;ats_c_j011_n_trq;V KATALOGU;2;1× tyrkys (běžný brus) · 1× Forma na prsten;150;185;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · tyrkys;Myrkandit;Běžný;Výjimečná;ats_c_j011;ats_c_j011_e_trq;CHYBÍ;2;1× tyrkys (běžný brus) · 1× Forma na prsten;150;185;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · černý safír;Myrkandit;Běžný;Běžná;ats_c_j011;ats_c_j011_n_bsp;CHYBÍ;2;1× černý safír (běžný brus) · 1× Forma na prsten;270;325;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · černý safír;Myrkandit;Běžný;Výjimečná;ats_c_j011;ats_c_j011_e_bsp;CHYBÍ;2;1× černý safír (běžný brus) · 1× Forma na prsten;270;325;ats_recipes_jewe.nss:186
+Zlatnictví;Prsten · ametyst;Myrkandit;Ideální;Běžná;ats_c_j023;ats_c_j023_n_amy;CHYBÍ;2;1× ametyst (ideální brus) · 1× Forma na prsten;150;180;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · ametyst;Myrkandit;Ideální;Výjimečná;ats_c_j023;ats_c_j023_e_amy;CHYBÍ;2;1× ametyst (ideální brus) · 1× Forma na prsten;150;180;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · diamant;Myrkandit;Ideální;Běžná;ats_c_j023;ats_c_j023_n_dia;CHYBÍ;2;1× diamant (ideální brus) · 1× Forma na prsten;480;540;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · diamant;Myrkandit;Ideální;Výjimečná;ats_c_j023;ats_c_j023_e_dia;CHYBÍ;2;1× diamant (ideální brus) · 1× Forma na prsten;480;540;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · jadeit;Myrkandit;Ideální;Běžná;ats_c_j023;ats_c_j023_n_jde;CHYBÍ;2;1× jadeit (ideální brus) · 1× Forma na prsten;215;240;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · jadeit;Myrkandit;Ideální;Výjimečná;ats_c_j023;ats_c_j023_e_jde;CHYBÍ;2;1× jadeit (ideální brus) · 1× Forma na prsten;215;240;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · lapis lazuli;Myrkandit;Ideální;Běžná;ats_c_j023;ats_c_j023_n_laz;CHYBÍ;2;1× lapis lazuli (ideální brus) · 1× Forma na prsten;170;200;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · lapis lazuli;Myrkandit;Ideální;Výjimečná;ats_c_j023;ats_c_j023_e_laz;CHYBÍ;2;1× lapis lazuli (ideální brus) · 1× Forma na prsten;170;200;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · malachit;Myrkandit;Ideální;Běžná;ats_c_j023;ats_c_j023_n_mal;CHYBÍ;2;1× malachit (ideální brus) · 1× Forma na prsten;130;140;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · malachit;Myrkandit;Ideální;Výjimečná;ats_c_j023;ats_c_j023_e_mal;CHYBÍ;2;1× malachit (ideální brus) · 1× Forma na prsten;130;140;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · ohnivý opál;Myrkandit;Ideální;Běžná;ats_c_j023;ats_c_j023_n_fop;CHYBÍ;2;1× ohnivý opál (ideální brus) · 1× Forma na prsten;355;390;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · ohnivý opál;Myrkandit;Ideální;Výjimečná;ats_c_j023;ats_c_j023_e_fop;CHYBÍ;2;1× ohnivý opál (ideální brus) · 1× Forma na prsten;355;390;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · onyx;Myrkandit;Ideální;Běžná;ats_c_j023;ats_c_j023_n_oyx;CHYBÍ;2;1× onyx (ideální brus) · 1× Forma na prsten;250;280;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · onyx;Myrkandit;Ideální;Výjimečná;ats_c_j023;ats_c_j023_e_oyx;CHYBÍ;2;1× onyx (ideální brus) · 1× Forma na prsten;250;280;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · opál;Myrkandit;Ideální;Běžná;ats_c_j023;ats_c_j023_n_opl;CHYBÍ;2;1× opál (ideální brus) · 1× Forma na prsten;230;260;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · opál;Myrkandit;Ideální;Výjimečná;ats_c_j023;ats_c_j023_e_opl;CHYBÍ;2;1× opál (ideální brus) · 1× Forma na prsten;230;260;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · perla;Myrkandit;Ideální;Běžná;ats_c_j023;ats_c_j023_n_prl;CHYBÍ;2;1× perla (ideální brus) · 1× Forma na prsten;270;320;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · perla;Myrkandit;Ideální;Výjimečná;ats_c_j023;ats_c_j023_e_prl;CHYBÍ;2;1× perla (ideální brus) · 1× Forma na prsten;270;320;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · rubín;Myrkandit;Ideální;Běžná;ats_c_j023;ats_c_j023_n_rby;CHYBÍ;2;1× rubín (ideální brus) · 1× Forma na prsten;380;440;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · rubín;Myrkandit;Ideální;Výjimečná;ats_c_j023;ats_c_j023_e_rby;CHYBÍ;2;1× rubín (ideální brus) · 1× Forma na prsten;380;440;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · safír;Myrkandit;Ideální;Běžná;ats_c_j023;ats_c_j023_n_sap;CHYBÍ;2;1× safír (ideální brus) · 1× Forma na prsten;310;365;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · safír;Myrkandit;Ideální;Výjimečná;ats_c_j023;ats_c_j023_e_sap;CHYBÍ;2;1× safír (ideální brus) · 1× Forma na prsten;310;365;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · smaragd;Myrkandit;Ideální;Běžná;ats_c_j023;ats_c_j023_n_eme;CHYBÍ;2;1× smaragd (ideální brus) · 1× Forma na prsten;430;490;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · smaragd;Myrkandit;Ideální;Výjimečná;ats_c_j023;ats_c_j023_e_eme;CHYBÍ;2;1× smaragd (ideální brus) · 1× Forma na prsten;430;490;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · tyrkys;Myrkandit;Ideální;Běžná;ats_c_j023;ats_c_j023_n_trq;CHYBÍ;2;1× tyrkys (ideální brus) · 1× Forma na prsten;190;225;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · tyrkys;Myrkandit;Ideální;Výjimečná;ats_c_j023;ats_c_j023_e_trq;CHYBÍ;2;1× tyrkys (ideální brus) · 1× Forma na prsten;190;225;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · černý safír;Myrkandit;Ideální;Běžná;ats_c_j023;ats_c_j023_n_bsp;CHYBÍ;2;1× černý safír (ideální brus) · 1× Forma na prsten;310;365;ats_recipes_jewe.nss:194
+Zlatnictví;Prsten · černý safír;Myrkandit;Ideální;Výjimečná;ats_c_j023;ats_c_j023_e_bsp;CHYBÍ;2;1× černý safír (ideální brus) · 1× Forma na prsten;310;365;ats_recipes_jewe.nss:194
+Zlatnictví;Amulet · ametyst;Myrkandit;Běžný;Běžná;ats_c_j111;ats_c_j111_n_amy;CHYBÍ;3;1× ametyst (běžný brus) · 1× Forma na amulety;140;170;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · ametyst;Myrkandit;Běžný;Výjimečná;ats_c_j111;ats_c_j111_e_amy;CHYBÍ;3;1× ametyst (běžný brus) · 1× Forma na amulety;140;170;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · diamant;Myrkandit;Běžný;Běžná;ats_c_j111;ats_c_j111_n_dia;CHYBÍ;3;1× diamant (běžný brus) · 1× Forma na amulety;470;530;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · diamant;Myrkandit;Běžný;Výjimečná;ats_c_j111;ats_c_j111_e_dia;CHYBÍ;3;1× diamant (běžný brus) · 1× Forma na amulety;470;530;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · jadeit;Myrkandit;Běžný;Běžná;ats_c_j111;ats_c_j111_n_jde;CHYBÍ;3;1× jadeit (běžný brus) · 1× Forma na amulety;205;230;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · jadeit;Myrkandit;Běžný;Výjimečná;ats_c_j111;ats_c_j111_e_jde;CHYBÍ;3;1× jadeit (běžný brus) · 1× Forma na amulety;205;230;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · lapis lazuli;Myrkandit;Běžný;Běžná;ats_c_j111;ats_c_j111_n_laz;CHYBÍ;3;1× lapis lazuli (běžný brus) · 1× Forma na amulety;160;190;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · lapis lazuli;Myrkandit;Běžný;Výjimečná;ats_c_j111;ats_c_j111_e_laz;CHYBÍ;3;1× lapis lazuli (běžný brus) · 1× Forma na amulety;160;190;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · malachit;Myrkandit;Běžný;Běžná;ats_c_j111;ats_c_j111_n_mal;CHYBÍ;3;1× malachit (běžný brus) · 1× Forma na amulety;120;130;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · malachit;Myrkandit;Běžný;Výjimečná;ats_c_j111;ats_c_j111_e_mal;CHYBÍ;3;1× malachit (běžný brus) · 1× Forma na amulety;120;130;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · ohnivý opál;Myrkandit;Běžný;Běžná;ats_c_j111;ats_c_j111_n_fop;CHYBÍ;3;1× ohnivý opál (běžný brus) · 1× Forma na amulety;345;380;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · ohnivý opál;Myrkandit;Běžný;Výjimečná;ats_c_j111;ats_c_j111_e_fop;CHYBÍ;3;1× ohnivý opál (běžný brus) · 1× Forma na amulety;345;380;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · onyx;Myrkandit;Běžný;Běžná;ats_c_j111;ats_c_j111_n_oyx;CHYBÍ;3;1× onyx (běžný brus) · 1× Forma na amulety;240;270;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · onyx;Myrkandit;Běžný;Výjimečná;ats_c_j111;ats_c_j111_e_oyx;CHYBÍ;3;1× onyx (běžný brus) · 1× Forma na amulety;240;270;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · opál;Myrkandit;Běžný;Běžná;ats_c_j111;ats_c_j111_n_opl;CHYBÍ;3;1× opál (běžný brus) · 1× Forma na amulety;220;250;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · opál;Myrkandit;Běžný;Výjimečná;ats_c_j111;ats_c_j111_e_opl;CHYBÍ;3;1× opál (běžný brus) · 1× Forma na amulety;220;250;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · perla;Myrkandit;Běžný;Běžná;ats_c_j111;ats_c_j111_n_prl;CHYBÍ;3;1× perla (běžný brus) · 1× Forma na amulety;260;310;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · perla;Myrkandit;Běžný;Výjimečná;ats_c_j111;ats_c_j111_e_prl;CHYBÍ;3;1× perla (běžný brus) · 1× Forma na amulety;260;310;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · rubín;Myrkandit;Běžný;Běžná;ats_c_j111;ats_c_j111_n_rby;CHYBÍ;3;1× rubín (běžný brus) · 1× Forma na amulety;370;430;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · rubín;Myrkandit;Běžný;Výjimečná;ats_c_j111;ats_c_j111_e_rby;CHYBÍ;3;1× rubín (běžný brus) · 1× Forma na amulety;370;430;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · safír;Myrkandit;Běžný;Běžná;ats_c_j111;ats_c_j111_n_sap;CHYBÍ;3;1× safír (běžný brus) · 1× Forma na amulety;300;355;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · safír;Myrkandit;Běžný;Výjimečná;ats_c_j111;ats_c_j111_e_sap;CHYBÍ;3;1× safír (běžný brus) · 1× Forma na amulety;300;355;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · smaragd;Myrkandit;Běžný;Běžná;ats_c_j111;ats_c_j111_n_eme;CHYBÍ;3;1× smaragd (běžný brus) · 1× Forma na amulety;420;480;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · smaragd;Myrkandit;Běžný;Výjimečná;ats_c_j111;ats_c_j111_e_eme;CHYBÍ;3;1× smaragd (běžný brus) · 1× Forma na amulety;420;480;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · tyrkys;Myrkandit;Běžný;Běžná;ats_c_j111;ats_c_j111_n_trq;CHYBÍ;3;1× tyrkys (běžný brus) · 1× Forma na amulety;180;215;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · tyrkys;Myrkandit;Běžný;Výjimečná;ats_c_j111;ats_c_j111_e_trq;CHYBÍ;3;1× tyrkys (běžný brus) · 1× Forma na amulety;180;215;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · černý safír;Myrkandit;Běžný;Běžná;ats_c_j111;ats_c_j111_n_bsp;CHYBÍ;3;1× černý safír (běžný brus) · 1× Forma na amulety;300;355;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · černý safír;Myrkandit;Běžný;Výjimečná;ats_c_j111;ats_c_j111_e_bsp;CHYBÍ;3;1× černý safír (běžný brus) · 1× Forma na amulety;300;355;ats_recipes_jewe.nss:294
+Zlatnictví;Amulet · ametyst;Myrkandit;Ideální;Běžná;ats_c_j123;ats_c_j123_n_amy;CHYBÍ;3;1× ametyst (ideální brus) · 1× Forma na amulety;170;200;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · ametyst;Myrkandit;Ideální;Výjimečná;ats_c_j123;ats_c_j123_e_amy;CHYBÍ;3;1× ametyst (ideální brus) · 1× Forma na amulety;170;200;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · diamant;Myrkandit;Ideální;Běžná;ats_c_j123;ats_c_j123_n_dia;CHYBÍ;3;1× diamant (ideální brus) · 1× Forma na amulety;500;560;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · diamant;Myrkandit;Ideální;Výjimečná;ats_c_j123;ats_c_j123_e_dia;CHYBÍ;3;1× diamant (ideální brus) · 1× Forma na amulety;500;560;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · jadeit;Myrkandit;Ideální;Běžná;ats_c_j123;ats_c_j123_n_jde;CHYBÍ;3;1× jadeit (ideální brus) · 1× Forma na amulety;235;260;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · jadeit;Myrkandit;Ideální;Výjimečná;ats_c_j123;ats_c_j123_e_jde;CHYBÍ;3;1× jadeit (ideální brus) · 1× Forma na amulety;235;260;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · lapis lazuli;Myrkandit;Ideální;Běžná;ats_c_j123;ats_c_j123_n_laz;CHYBÍ;3;1× lapis lazuli (ideální brus) · 1× Forma na amulety;190;220;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · lapis lazuli;Myrkandit;Ideální;Výjimečná;ats_c_j123;ats_c_j123_e_laz;CHYBÍ;3;1× lapis lazuli (ideální brus) · 1× Forma na amulety;190;220;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · malachit;Myrkandit;Ideální;Běžná;ats_c_j123;ats_c_j123_n_mal;CHYBÍ;3;1× malachit (ideální brus) · 1× Forma na amulety;150;160;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · malachit;Myrkandit;Ideální;Výjimečná;ats_c_j123;ats_c_j123_e_mal;CHYBÍ;3;1× malachit (ideální brus) · 1× Forma na amulety;150;160;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · ohnivý opál;Myrkandit;Ideální;Běžná;ats_c_j123;ats_c_j123_n_fop;CHYBÍ;3;1× ohnivý opál (ideální brus) · 1× Forma na amulety;375;410;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · ohnivý opál;Myrkandit;Ideální;Výjimečná;ats_c_j123;ats_c_j123_e_fop;CHYBÍ;3;1× ohnivý opál (ideální brus) · 1× Forma na amulety;375;410;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · onyx;Myrkandit;Ideální;Běžná;ats_c_j123;ats_c_j123_n_oyx;CHYBÍ;3;1× onyx (ideální brus) · 1× Forma na amulety;270;300;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · onyx;Myrkandit;Ideální;Výjimečná;ats_c_j123;ats_c_j123_e_oyx;CHYBÍ;3;1× onyx (ideální brus) · 1× Forma na amulety;270;300;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · opál;Myrkandit;Ideální;Běžná;ats_c_j123;ats_c_j123_n_opl;CHYBÍ;3;1× opál (ideální brus) · 1× Forma na amulety;250;280;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · opál;Myrkandit;Ideální;Výjimečná;ats_c_j123;ats_c_j123_e_opl;CHYBÍ;3;1× opál (ideální brus) · 1× Forma na amulety;250;280;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · perla;Myrkandit;Ideální;Běžná;ats_c_j123;ats_c_j123_n_prl;CHYBÍ;3;1× perla (ideální brus) · 1× Forma na amulety;290;340;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · perla;Myrkandit;Ideální;Výjimečná;ats_c_j123;ats_c_j123_e_prl;CHYBÍ;3;1× perla (ideální brus) · 1× Forma na amulety;290;340;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · rubín;Myrkandit;Ideální;Běžná;ats_c_j123;ats_c_j123_n_rby;CHYBÍ;3;1× rubín (ideální brus) · 1× Forma na amulety;400;460;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · rubín;Myrkandit;Ideální;Výjimečná;ats_c_j123;ats_c_j123_e_rby;CHYBÍ;3;1× rubín (ideální brus) · 1× Forma na amulety;400;460;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · safír;Myrkandit;Ideální;Běžná;ats_c_j123;ats_c_j123_n_sap;CHYBÍ;3;1× safír (ideální brus) · 1× Forma na amulety;330;385;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · safír;Myrkandit;Ideální;Výjimečná;ats_c_j123;ats_c_j123_e_sap;CHYBÍ;3;1× safír (ideální brus) · 1× Forma na amulety;330;385;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · smaragd;Myrkandit;Ideální;Běžná;ats_c_j123;ats_c_j123_n_eme;CHYBÍ;3;1× smaragd (ideální brus) · 1× Forma na amulety;450;510;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · smaragd;Myrkandit;Ideální;Výjimečná;ats_c_j123;ats_c_j123_e_eme;CHYBÍ;3;1× smaragd (ideální brus) · 1× Forma na amulety;450;510;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · tyrkys;Myrkandit;Ideální;Běžná;ats_c_j123;ats_c_j123_n_trq;CHYBÍ;3;1× tyrkys (ideální brus) · 1× Forma na amulety;210;245;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · tyrkys;Myrkandit;Ideální;Výjimečná;ats_c_j123;ats_c_j123_e_trq;CHYBÍ;3;1× tyrkys (ideální brus) · 1× Forma na amulety;210;245;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · černý safír;Myrkandit;Ideální;Běžná;ats_c_j123;ats_c_j123_n_bsp;CHYBÍ;3;1× černý safír (ideální brus) · 1× Forma na amulety;330;385;ats_recipes_jewe.nss:394
+Zlatnictví;Amulet · černý safír;Myrkandit;Ideální;Výjimečná;ats_c_j123;ats_c_j123_e_bsp;CHYBÍ;3;1× černý safír (ideální brus) · 1× Forma na amulety;330;385;ats_recipes_jewe.nss:394

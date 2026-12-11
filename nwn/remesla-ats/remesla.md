@@ -1,0 +1,111 @@
+# Návrh řemesel K1
+
+Základ je stávající řetězec ATS. Hráč postupuje od suroviny k výrobku a může si cíleně zvolit jeho využití. Nové hodnoty níže jsou určeny pro zkoušku na současných předlohách a jejich doplněních.
+
+## Výroba od surovin k výstroji
+
+| Obor v K1 | Řádků v katalogu | Výchozí pravidlo návrhu |
+| --- | ---: | --- |
+| **Těžba** | 26 | Žíla určuje rudu a těžební práh. U drahokamů určuje surovina druh výsledného kamene. Výdrž krumpáče určuje počet možných použití nástroje. Dostupnost rudy se měří za celý cyklus výprava, těžba a návrat k výhni. |
+| **Kovařina a tavení** | 12 | Výheň převádí rudu na ingoty téhož kovu. U tří vzácných kovů je z jednoho kusu rudy při úspěchu podle fáze malého, středního a velkého plamene **3–5 / 2–4 / 1–3** ingotů. Recyklace se posuzuje spolu s výnosem těžby. |
+| **Broušení** | 28 | Ze surového kamene vzniká běžný nebo ideální brus podle existující výroby. Ideální brus zesiluje účinek příslušného kamene ve zlatnictví. |
+| **Koželužství** | 39 | Velikost, druh a tvrzení kůže určují, ke kterému střihu, podšívce nebo zbroji se polotovar hodí. Oběhovou spotřebu testovat i u zbrojí z nových kovů. |
+| **Výroba zbroje** | 412 | Typ zbroje určuje základní AC, omezení DEX a nároky na nošení. Typ helmy určuje svoji roli. Štít poskytuje ochranu daného kovu podle velikosti. Roli celé trojice spojuje [setový bonus](kovy-a-sety.md). |
+| **Výroba zbraní** | 583 | Tvar určuje základ zranění, kritický zásah a použití. Kov určuje doplňkové zranění nebo užitnou vlastnost. Srovnávat normální a výjimečný kus stejného typu. U vrhacích zbraní ověřit i počet kusů a přetavení rozdělené zásoby. |
+| **Výroba luků a dřevěných polotovarů** | 196 | Dřevo určuje výchozí třídu luku nebo kuše a šňůra jejich konkrétní provedení. Prkna, násady a štítové základy zásobují kováře. Kovová vlastnost se ke střelbě připojuje zejména střelivem. Testovat spolu útok, skutečné zranění vystřelené střely a existující průzkumné bonusy zbraně. |
+| **Výroba střeliva** | 27 | Tři skupiny šarží jsou šípy, šipky a střely do praku. Použít stejný recept a velikost šarže odpovídajícího typu. Kov určuje doplňkové zranění. |
+| **Zlatnictví** | 598 | Kámen určuje atribut nebo účel. Kov určuje jeho stupeň a druh ochrany. Dovednostní šperk má vlastní účel v názvu a popisu. |
+| **Krejčovství** | 589 | Střih a zpracovaná látka nebo kůže určují vlastnosti. Zaměření oděvu určuje dovednost. Stávající stupně typu lehký, střední a velký tvoří přirozenou stupnici. |
+| **Alchymie** | 90 | Léčivé sady, lektvary, jedy, bomby a alkohol mají vlastní stupnice dávky, počtu použití, účinnosti nebo trvání. Při zkoušce zlepšovat příslušnou vlastnost stejného přípravku. Léčivé sady se posuzují se skutečným výsledkem ověření Heal. |
+
+Řemeslné nástroje tvoří vlastní skupinu receptů v kovařině. Pila a další pomůcky podporují dřevařské práce a polotovary. Místní ATS eviduje 11 řemeslných dovedností. Nástrojařství je zde výrobní skupina pro devět existujících kovových receptů.
+
+Zlatý, rubicitový, verdicitový a syenitový dlouhý meč už mají v K1 společnou stupnici **vylepšení +2 a 1k4 živlu** v běžné kvalitě a **+3 a 1k8 živlu** ve výjimečné. Výjimečný kus přidává také 1k6 kritického zranění. Další typy zbraní lze porovnat stejným způsobem v obou kvalitách. U zbrojí se při stejném porovnání sleduje skutečné AC, záchrany a úbytek životů.
+
+U alchymie jsou výchozím měřítkem léčitelské sady **+1 / +3 / +6 / +10**. Skript K1 přičítá jejich kvalitu k hodu na počet vyléčených životů a vyhodnocuje Heal. Lehká léčivá sada patří do dostupné výroby, vyšší použije svůj stávající recept. U lektvarů se stejným účelem porovnat sílu nebo trvání, u jedu úspěšnost vůči cílové záchraně a u bomb účinek jedné šarže na reprezentativního protivníka. Alchymistický bonus k vlastnosti se při zkoušce počítá se šperkem do stejného hráčského stropu.
+
+## Zlatnictví
+
+### Atribut a ochrana
+
+| Kámen | Vlastnost | Kámen | Vlastnost |
+| --- | --- | --- | --- |
+| Malachit | STR | Ametyst | CHA |
+| Lapis lazuli | DEX | Tyrkys | CON |
+| Jadeit | INT | Opál | WIS |
+
+Na standardním atributovém prstenu dává obyčejný kámen bonus podle [stupně kovu](kovy-a-sety.md#materiálové-profily). Ideální kámen přidá **+1 k témuž atributu**. Výjimečná práce zlepší profil kovu. U amuletu může mít specializovaná varianta dovednost, pokud odpovídá jeho pojmenovanému účelu a rozpočtu výbavy.
+
+| Varianta prstenu s ametystem | Zlato II | Rubicit III |
+| --- | --- | --- |
+| Běžný | CHA +2, záchrany proti elektřině +2 | CHA +3, záchrany proti ohni +2 |
+| Výjimečný | CHA +2, záchrany proti elektřině +3 | CHA +3, záchrany proti ohni +3 |
+| Ideální běžný | CHA +3, záchrany proti elektřině +4 | CHA +4, záchrany proti ohni +4 |
+| Ideální výjimečný | CHA +3, záchrany proti elektřině +5 | CHA +4, záchrany proti ohni +5 |
+
+Ideální zlato a obyčejný rubicit se potkají u CHA +3. K odlišení slouží kovová ochrana a odpovídající výstroj pro další činnosti. **Spot v hlavní nabídce patří průzkumnému plášti.** Stávající zlatý ametyst se Spotem je součástí srovnávací sestavy při rozhodování o převodu starších řad.
+
+### Účelové kameny
+
+| Kámen | Pracovní doporučení pro hlavní řadu | Posun ideálního brusu |
+| --- | --- | --- |
+| **Onyx** | Obrana podle slotu. Prsten používá AC z odklonění a amulet přirozené AC. Základ před zkouškou je +1 ve stupni I, +2 ve II a +3 od III. | +1 ke stejnému typu AC. Porovnat skutečný účinek s Kůrou a dalším prstenem. |
+| **Perla** | Prsten má slabší léčivé kouzlo. Perlový amulet je hlavní šperk pro léčení a Heal. U pásma III začít dovedností **+4 / +4 / +4 / +6** podle syenitu. | Silnější seslání téhož kouzla. U III je v K1 sesilatelská úroveň 7 / 7 / 12 / 12 a počet použití 1 / 3 / 3 / 5. |
+| **Safír** | Magie zvoleného povolání. Jedno volné kouzlo příslušného kruhu na šperk je výchozí rozpočet. | Zesílení soustředění při sesílání o +1. Kov a výjimečnost přidají odpovídající ochranu. |
+
+U safíru má stejný stupeň stejný počet slotů a stejný kruh pro **barda, klerika, druida, paladina, hraničáře, zaklínače i čaroděje**. Kruh pro I / II / III / IV–V je **I / II / III / IV**, takže platí i pro paladina a hraničáře. Zvolený recept určí **jedno povolání**. Zkouška zahrnuje odpočinek, sejmutí šperku, dva prsteny, amulet a chování vícetřídní postavy. U existujícího stříbrného safíru evidovat zvláštní řadu s obranným účelem a schopností `Extra Turning`.
+
+Matice pokrývá všechny tři vzácné kovy, 2 druhy šperku, 14 kamenů, 2 brusy a 2 kvality. To je **336 kombinací**, z nichž 216 tvoří šest atributových a tři účelové kameny. **24** z kombinací patří safíru. Při realizaci samostatnou šablonou pro každé povolání odpovídají **168 výstupům** a celkem **480 šperkovým výstupům** u těchto tří kovů. Tabulka CSV eviduje výchozí ResRefy K1 kompatibilní s dnešními recepty. Rozšíření o třídní varianty vyžaduje samostatně rozpoznatelnou volbu povolání.
+
+### Rozšířené kameny
+
+Tyto kameny tvoří konkrétní alternativy k hlavním atributovým řadám. Silnější obranné vlastnosti nebo kouzla se porovnávají s analogickým šperkem stejného kovu. Výchozí účel je návrh pro K1.
+
+| Kámen | Účel |
+| --- | --- |
+| **Smaragd** | Atributový šperk s DEX pro vybranou průzkumnou řadu. Zvažuje se malý doplněk k Reflexům ve specializovaném amuletu. Lapis je běžná atributová řada. |
+| **Rubín** | Pasivní ochrana proti ohnivému zranění. Ideální brus zvýší ochranu ve stejné kategorii. Rozpočet se počítá s rubicitovým kovem a další ohnivou výbavou. |
+| **Ohnivý opál** | Aktivně sesílaný ohnivý štít. Výchozí volba je jedno použití za den a dvě pro ideální kámen. |
+| **Diamant** | Pasivní ochrana proti chladu. Sílu ověřit proti syenitu a již nošeným ochranným předmětům. |
+| **Černý safír** | Temná ochranná varianta typu `Death Armor`. Ideální brus zlepší počet použití téhož účinku. V návrhu posoudit stávající omezení přesvědčením podle konkrétní řady. |
+
+Měděné prsteny jsou přístupná světelná nebo dovednostní výroba. Bronz přidává jednodušší dovednostní šperky a ve vybrané atributové řadě první bod atributu z ideálního kamene. U světelného prstenu lze výjimečnost vyjádřit například o 5 m delším dosahem.
+
+## Krejčovství a běžné dovednostní řady
+
+Výrobek získá název podle použití. Bílá látka ve stávající řadě plášťů může prostřednictvím receptu vybrat **plášť Všímavosti**. Střih a velikost vstupů určí příslušný stupeň. U výstupu, který má jen běžnou šablonu, tvoří růst existující rozdíl lehký, střední a velký.
+
+| Pilotní výrobek | Účel | Východisko z K1 |
+| --- | --- | --- |
+| Bílý průzkumný plášť | Všímavost vůči tvorům | Spot **+6 / +9 / +13** podle velikosti. Současný Listen a Search započítat při srovnání se specializovanými výrobky těchto dovedností. |
+| Tiché boty | Tichý pohyb | Modré boty mají Move Silently **+5 / +12 / +20** a stejně vysoký Hide. Zkoušet jako dvojici s maskovacím pláštěm a započítat stávající postihy větších bot. |
+| Jemné rukavice | Práce se zámky nebo pastmi | Černé rukavice mají Open Lock i Disable Trap **+6 / +10 / +15**. Samostatné varianty dávají jasnou volbu účelu. Dvojici bonusů v univerzálním kusu posoudit s jedním společným rozpočtem. |
+
+Každý nový dovednostní vzor vychází z [mapy dovedností](dovednosti.md). U třídních rouch například bardova róba poskytuje Perform a hraničářský oděv Animal Empathy. Třídu, vlastnosti a barvu popsat jako čitelnou součást výrobku.
+
+## Vzácné kovy ve všech příslušných řadách
+
+| Vstup nebo výrobek | Mithril | Adamantin | Myrkandit |
+| --- | --- | --- | --- |
+| Minimum těžby | 398 ATS | 428 ATS | 458 ATS |
+| Minimum tavení | 310 ATS | 340 ATS | 370 ATS |
+| Zbraň běžná / výjimečná | Vylepšení +4/+5, 1k4 základního fyzického typu a 60 % hmotnosti | Vylepšení +4/+5 a 1k4/1k6 zvuku | Vylepšení +4/+5 a 1k4/1k6 magie |
+| Střelivo na zkoušku | 1k4 fyzického typu střely | 1k4 zvuku | 1k4 magie |
+| Výdrž nástroje vůči zlatému | 110 % | 130 % | 120 % |
+| Zlatý krumpáč s výdrží 135 jako vzor | 148 | 175 | 162 |
+| Atribut šperku obyčejný / ideální kámen | +4/+5 | +5/+6 | +5/+6 a kovová ochrana proti magickému zranění |
+
+Jako zdroj materiálů návrh počítá s Bílou Žílou pro mithril, Černým kráterem pro adamantin a Krvavou puklinou pro myrkandit. Tabulka minima vychází z konfigurace ATS. Skutečná dostupnost se proměří v sestavě s těmito nalezišti, včetně času na zpracování a ztrát při výrobě.
+
+U zbraní se použije vyšší stupeň nativního vylepšení. U luku nebo kuše se porovnává útok a vlastnosti střeliva. U mithrilové kosy jsou v K1 dvě funkční předlohy se specializací proti zlu. V návrhu tvoří vlastní větev zbraně. Referenční zkouška porovná zbraně různých rychlostí včetně obouruční zbraně a dvojice zbraní. U střeliva měřit šarži, shodné zásahy a různá cílová zranění proti skutečným syenitovým šípům s 2k8 chladu.
+
+U nástrojů se výdrž zaokrouhluje dolů. Vyšší výdrž znamená delší používání jedné pomůcky. Výtěžnost suroviny nadále vychází z těžební nebo výrobní mechaniky. U šperků +6 jde o otevřenou zkoušku nejvyššího ideálního výsledku. Dva takové kusy už samy vyčerpají ověřený magický strop **+12 na atribut**. Nižší alternativa používá +5 na atribut a u ideálního vrcholu zvyšuje jeho specializovanou ochranu. Dovednostní myrkanditový amulet s bonusem +20 by byl samostatná zkouška zaměřeného výrobku a jeho sestavy.
+
+Do rozšíření patří **31 typů zbraní, 8 zbrojí, 8 helem, 3 štíty, 9 nástrojů, 3 typy střeliva a šperky z matice**. Koželuh, zpracování dřeva, krejčí, brusič a alchymista poskytují související suroviny, polotovary a spotřební předměty. Tím vzniká společný řetězec bez potřeby stavět recept na ingotu u každého druhu práce. [Pokrytí vzácných kovů](pokryti-vzacnych-kovu.csv)
+
+## Zkouška návrhu před zavedením
+
+1. Připravit srovnatelné šablony pro zlatý a rubicitový atributový prsten se všemi čtyřmi kombinacemi. Zkontrolovat stejné role atributů, profil příslušného kovu a rozdíl mezi ideálním brusem a výjimečnou prací.
+2. Srovnat průzkumníka a plížící se postavu v celé výbavě. Vzít původní výrobky, nové vzory, helmu, luk a kouzla. Totéž udělat pro mága a dva výstupy s Čarozpytem. Porovnat výslednou dovednost, minimální úroveň hotového kusu a skutečný hod.
+3. Vybavit syenitový set a ověřit 0 až 3 kvalifikované kusy. Po úpravě použít prototypy kroužkové košile, gladiátorské helmy a pavézy všech tří vyšších kovů. Spárovat bojové měření se zkouškou od rudy po běžnou a výjimečnou výrobu.
+4. Pro další řady vycházet z matice, kde jsou vidět chybějící běžné protějšky a přesné kandidátní ResRefy. U vybavení uloženého u postav navrhnout cílenou obnovu u mistra. Zkouška převodu zahrnuje zachování jména, osazených kamenů, podporovaných individuálních úprav a opotřebení.

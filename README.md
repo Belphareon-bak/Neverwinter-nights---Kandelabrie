@@ -24,6 +24,10 @@ Horská cesta od vesnice a monumentální brány do osmi pater. Samostatný modu
 
 Samostatný modul pro tvorbu a zkoušení postav. Nabízí nastavení zkušeností a přesvědčení, zbrojnici, kolbiště s bestiářem a deset připravených postav na 40. úrovni. [Modul Zkušebny a návod](nastroje/xp-maker/README.md)
 
+## Řemesla ATS v Kandelábrii I
+
+Návrh vlastností výrobků, výstrojních dovedností a setů. Zahrnuje plán výroby z mithrilu, adamantinu a myrkanditu i varianty syenitového kompletu. [Návrh řemesel ATS](nwn/remesla-ats/README.md)
+
 ## Stažení a technické podklady
 
 | Sestava | Co je potřeba | Návod |
