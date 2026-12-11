@@ -41,7 +41,7 @@ U mithrilové gladiátorské helmy je dnes **Discipline +15 u běžného a +12 u
 
 Set má tři sloty **hlava, trup a štít v levé ruce**. Každý kus musí pocházet ze schválené řady ATS daného kovu a jeho verze výstroje musí být způsobilá pro set. Pro první návrh se počítá malý štít, velký štít i pavéza. Volba štítu mění jeho vlastní ochranu a dosažitelné AC. Běžné a výjimečné kusy lze kombinovat. Charakter setu určuje jejich počet a kov, kvalita dále zlepšuje jednotlivé předměty.
 
-Při 0 a 1 kusu je setový účinek 0. Při 2 kusech platí sloupec **Dva kusy** a při 3 kusech sloupec **Tři kusy celkem**. Hlava s trupem je využitelná i pro obouruční zbraň. Dva kusy z jednoho kovu a třetí z jiného tvoří dvoudílný stupeň. Všechny účinky v tabulce patří tomuto setu nad rámec vlastností jednotlivých kusů.
+Při 0 kusech je setový účinek 0. Syenit má za jeden díl **5 procentních bodů imunity vůči chladu**. Při 2 kusech platí sloupec **Dva kusy** a při 3 kusech sloupec **Tři kusy celkem**. Hlava s trupem je využitelná i pro obouruční zbraň. Dva kusy z jednoho kovu a třetí z jiného tvoří dvoudílný stupeň. Všechny účinky v tabulce patří tomuto setu nad rámec vlastností jednotlivých kusů.
 
 ## Doporučené sety
 
@@ -55,7 +55,7 @@ Při 0 a 1 kusu je setový účinek 0. Při 2 kusech platí sloupec **Dva kusy**
 | Zlato | +1 záchrany proti elektřině | +2 proti elektřině a 5 procentních bodů imunity vůči elektřině |
 | Rubicit | +1 záchrany proti ohni | +2 proti ohni a 5 procentních bodů imunity vůči ohni |
 | Verdicit | +1 záchrany proti jedu | +2 proti jedu a 5 procentních bodů imunity vůči kyselině |
-| **Syenit** | **+1 Reflexy** | **+2 Reflexy a 5 procentních bodů imunity vůči chladu** |
+| **Syenit** | **+1 Reflexy a 10 procentních bodů imunity vůči chladu** | **+2 Reflexy a 30 procentních bodů imunity vůči chladu** |
 | Mithril | +2 Reflexy | +2 Reflexy, 10 procentních bodů imunity a bodová odolnost 5 proti každému ze tří fyzických typů |
 | Adamantin | +4 Discipline | +4 Discipline a 10 procentních bodů imunity vůči zvuku |
 | Myrkandit | +2 k záchranám proti kouzlům | +2 k záchranám proti kouzlům, SR alespoň 44 a odolnost 10 proti magickému zranění |
@@ -76,15 +76,15 @@ Tabulka uvádí vlastnosti důležité pro samotné chladové zranění. Napří
 
 | Varianta setu | Dva kusy | Tři kusy celkem | Po zásahu 100 chladu v běžné / výjimečné sestavě |
 | --- | --- | --- | --- |
-| **A · Stráž na ledu** | +1 Reflexy | +2 Reflexy a 5 procentních bodů imunity vůči chladu | **80 / 65** |
+| **A · Stráž na ledu** | +1 Reflexy a 10 procentních bodů imunity vůči chladu | +2 Reflexy a 30 procentních bodů imunity vůči chladu | **55 / 40** |
 | **B · Ochrana proti mrazu** | +2 záchrany proti chladu | +2 proti chladu a 10 procentních bodů imunity vůči chladu | **75 / 60** |
 | **C · Pohyb v mrazu** | +1 Reflexy | +2 Reflexy a aktivace osobní ochrany proti zpomalení na 3 kola jednou za odpočinek | **85 / 70** |
 
-**Pro první zkoušku volím A.** Po dvou kusech je přínos použitelný v běžném boji. Třetí kus přidává ochranu ve specializaci syenitu. B je volba pro střety převážně s chladovým zraněním. C je volba pro střety, ve kterých zpomalení vytváří nebezpečí. U C ověřit dopad na omezení pohybu, obnovu po odpočinku a trvání po sundání dílu.
+Varianta A používá pracovní výklad zadání **5 / 10 / 30 procentních bodů za 1 / 2 / 3 díly**. Bonus setu se přičte k imunitě na samotných kusech. Celá běžná sestava pak má 40 % imunity a odolnost 5 vůči chladu, výjimečná má 50 % imunity a odolnost 10. U variant B a C jsou v tabulce starší srovnávací návrhy. Přepočet pro všechny kombinace dílů najdeš na listu **Syenit 0 až 3 díly**. [Řemesla ATS k potvrzení](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>)
 
 ## Výpočet a ověření
 
-V místní izolované zkoušce NWN:EE 8193.37-17 se dvě procentní imunity 10 % sečetly na 20 % a ze dvou bodových odolností proti témuž typu platila nejvyšší. Při kombinaci imunity a bodové odolnosti se nejdřív snížilo zranění procentem. Pro výjimečnou variantu syenitu A tak vychází `100 × (1 − 0,25) − 10 = 65`. Jde o výpočet nad dnešními předlohami. Herní zkouška nového syenitového setu navazuje na zavedení setových účinků.
+V místní izolované zkoušce NWN:EE 8193.37-17 se dvě procentní imunity 10 % sečetly na 20 % a ze dvou bodových odolností proti témuž typu platila nejvyšší. Při kombinaci imunity a bodové odolnosti se nejdřív snížilo zranění procentem. Pro výjimečnou variantu syenitu A s bonusem setu 30 bodů tak vychází `100 × (1 − 0,50) − 10 = 40`. Jde o výpočet nad dnešními předlohami. Herní zkouška nového syenitového setu navazuje na zavedení setových účinků.
 
 Izolované vzorky výjimečného mithrilu, adamantinu a myrkanditu z 3. prosince 2026 daly z 100 příslušného zranění **75 fyzického**, **65 zvukového** a **80 magického**. Myrkandit dosáhl SR 44 a samostatný efekt SR 46 měl přednost. Bodová odolnost je účinná při sérii menších ran. Procentní imunita odebírá větší podíl z velkého zásahu. U AC stejného typu zpravidla platí vyšší bonus a úhybové AC se řídí pravidly pro sčítání. [Skládání efektů v NWN:EE](https://nwn.wiki/spaces/NWN1/pages/53670100/Stacking%2BEffects) · [Typy AC](https://nwn.fandom.com/wiki/Armor_class)
 

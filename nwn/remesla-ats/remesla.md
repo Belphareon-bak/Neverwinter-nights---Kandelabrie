@@ -2,6 +2,8 @@
 
 Základ je stávající řetězec ATS. Hráč postupuje od suroviny k výrobku a může si cíleně zvolit jeho využití. Nové hodnoty níže jsou určeny pro zkoušku na současných předlohách a jejich doplněních.
 
+Pracovní čísla k potvrzení jsou v sešitu s porovnáním současné K1. Zlatnické listy uvádějí všech 14 kamenů a všechna pojmenovaná dovednostní provedení mají konkrétní vzory z dostupných receptů. [Řemesla ATS k potvrzení](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>)
+
 ## Výroba od surovin k výstroji
 
 | Obor v K1 | Řádků v katalogu | Výchozí pravidlo návrhu |
@@ -53,7 +55,9 @@ Ideální zlato a obyčejný rubicit se potkají u CHA +3. K odlišení slouží
 | **Perla** | Prsten má slabší léčivé kouzlo. Perlový amulet je hlavní šperk pro léčení a Heal. U pásma III začít dovedností **+4 / +4 / +4 / +6** podle syenitu. | Silnější seslání téhož kouzla. U III je v K1 sesilatelská úroveň 7 / 7 / 12 / 12 a počet použití 1 / 3 / 3 / 5. |
 | **Safír** | Magie zvoleného povolání. Jedno volné kouzlo příslušného kruhu na šperk je výchozí rozpočet. | Zesílení soustředění při sesílání o +1. Kov a výjimečnost přidají odpovídající ochranu. |
 
-U safíru má stejný stupeň stejný počet slotů a stejný kruh pro **barda, klerika, druida, paladina, hraničáře, zaklínače i čaroděje**. Kruh pro I / II / III / IV–V je **I / II / III / IV**, takže platí i pro paladina a hraničáře. Zvolený recept určí **jedno povolání**. Zkouška zahrnuje odpočinek, sejmutí šperku, dva prsteny, amulet a chování vícetřídní postavy. U existujícího stříbrného safíru evidovat zvláštní řadu s obranným účelem a schopností `Extra Turning`.
+U safíru má stejný stupeň stejný počet slotů a stejný kruh pro **barda, klerika, druida, paladina, hraničáře, zaklínače i čaroděje**. Kruh pro I / II / III / IV–V je **I / II / III / IV**, takže platí i pro paladina a hraničáře. Z běžné nabídky hráč vybere prsten nebo amulet, kov a brus. Před spotřebou vstupů zvolí **jedno povolání** pro výsledný šperk. Zkouška zahrnuje odpočinek, sejmutí šperku, dva prsteny, amulet a chování vícetřídní postavy. U existujícího stříbrného safíru evidovat zvláštní řadu s obranným účelem a schopností `Extra Turning`.
+
+Dnešní výběr předlohy čte deset znaků identifikátoru receptu, příponu kvality a kód kamene nebo materiálu. Volba povolání proto potřebuje vlastní určení výsledku. Sedm samostatných receptů pro každý z deseti odstupňovaných kovů a dva brusy by dalo 140 receptů pro prsteny a 140 pro amulety. Každá dnešní kategorie používá čísla 00–99. Podklady jsou `ats_inc_menu_cr.nss:71–112` a `ats_inc_recipe_f.nss:47–81`.
 
 Matice pokrývá všechny tři vzácné kovy, 2 druhy šperku, 14 kamenů, 2 brusy a 2 kvality. To je **336 kombinací**, z nichž 216 tvoří šest atributových a tři účelové kameny. **24** z kombinací patří safíru. Při realizaci samostatnou šablonou pro každé povolání odpovídají **168 výstupům** a celkem **480 šperkovým výstupům** u těchto tří kovů. Tabulka CSV eviduje výchozí ResRefy K1 kompatibilní s dnešními recepty. Rozšíření o třídní varianty vyžaduje samostatně rozpoznatelnou volbu povolání.
 
@@ -99,7 +103,7 @@ Jako zdroj materiálů návrh počítá s Bílou Žílou pro mithril, Černým k
 
 U zbraní se použije vyšší stupeň nativního vylepšení. U luku nebo kuše se porovnává útok a vlastnosti střeliva. U mithrilové kosy jsou v K1 dvě funkční předlohy se specializací proti zlu. V návrhu tvoří vlastní větev zbraně. Referenční zkouška porovná zbraně různých rychlostí včetně obouruční zbraně a dvojice zbraní. U střeliva měřit šarži, shodné zásahy a různá cílová zranění proti skutečným syenitovým šípům s 2k8 chladu.
 
-U nástrojů se výdrž zaokrouhluje dolů. Vyšší výdrž znamená delší používání jedné pomůcky. Výtěžnost suroviny nadále vychází z těžební nebo výrobní mechaniky. U šperků +6 jde o otevřenou zkoušku nejvyššího ideálního výsledku. Dva takové kusy už samy vyčerpají ověřený magický strop **+12 na atribut**. Nižší alternativa používá +5 na atribut a u ideálního vrcholu zvyšuje jeho specializovanou ochranu. Dovednostní myrkanditový amulet s bonusem +20 by byl samostatná zkouška zaměřeného výrobku a jeho sestavy.
+U nástrojů se výdrž zaokrouhluje dolů. Vyšší výdrž znamená delší používání jedné pomůcky. Výtěžnost suroviny nadále vychází z těžební nebo výrobní mechaniky. Pro adamantin a myrkandit je zvolený atributový vrchol **+6 s ideálním kamenem**. Dva takové kusy už samy vyčerpají ověřený magický strop **+12 na atribut**. Zkouška proto zahrnuje celý inventář postavy a působení kouzel. Dovednostní myrkanditový amulet s bonusem +20 by byl samostatná zkouška zaměřeného výrobku a jeho sestavy.
 
 Do rozšíření patří **31 typů zbraní, 8 zbrojí, 8 helem, 3 štíty, 9 nástrojů, 3 typy střeliva a šperky z matice**. Koželuh, zpracování dřeva, krejčí, brusič a alchymista poskytují související suroviny, polotovary a spotřební předměty. Tím vzniká společný řetězec bez potřeby stavět recept na ingotu u každého druhu práce. [Pokrytí vzácných kovů](pokryti-vzacnych-kovu.csv)
 

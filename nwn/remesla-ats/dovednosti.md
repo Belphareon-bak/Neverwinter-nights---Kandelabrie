@@ -2,6 +2,8 @@
 
 Přímou dovednost určuje pojmenovaný účel výrobku. Atribut ze šperku může dovednosti pomoct prostřednictvím pravidel hodu. Spot používá WIS, Persuade používá CHA. V místním K1 má zlatý prsten s ametystem samostatný efekt Spot přímo v předloze. Pro standardní nabídku patří Spot výstroji průzkumníka.
 
+List **Mapa dovedností** uvádí pro každou dovednost slot, pojmenovaný výrobek, návrhovou stupnici a dva srovnávací zdroje z K1. Navazující listy rozepisují konkrétní krejčovské střihy a zlatnické recepty. [Řemesla ATS k potvrzení](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>)
+
 V katalogu je 24 různých dovedností s přímým bonusem. Krejčovství pokrývá všech 24 ve 102 řádcích, zlatnictví 15 ve 101 řádcích. Jako hlavní zdroj jsou níže uvedeny výrobky, na které se lze při nové výrobě spolehnout. Stávající vedlejší účinky helem, zbraní a dalších předmětů jsou důležité pro srovnání kompletních sestav. [Vztah dovednosti a atributu v NWN:EE](https://nwn.wiki/spaces/NWN1/pages/38175840/skills.2da)
 
 | Dovednost | Herní použití | Výchozí výrobek |
