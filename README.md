@@ -20,6 +20,10 @@ Strážci Kandaháru, Žoldáci, Odpadlíci, Rod Olath a Druidové bojují o pě
 
 Horská cesta od vesnice a monumentální brány do osmi pater. Samostatný modul obsahuje trpasličí síně, kovárny, dvě mithrilové čelby a dva vodní zdvihy s vlastním řízením. [Patra, obsluha zdvihů a sestavení](dungeony/erebor/README.md)
 
+## Bílá Žíla
+
+Mithrilové doly napojené na Kandelábrii I pro úrovně 29–31. Od sběrné nádrže a trpasličího města vedou schody a vodní výtahy k podzemním kovárnám a mithrilovým žilám. [Obsluha výtahů a rozmístění Maugů a golemů](dungeony/bila-zila/README.md)
+
 ## Zkušebna dobrodruhů
 
 Samostatný modul pro tvorbu a zkoušení postav. Nabízí nastavení zkušeností a přesvědčení, zbrojnici, kolbiště s bestiářem a deset připravených postav na 40. úrovni. [Modul Zkušebny a návod](nastroje/xp-maker/README.md)
