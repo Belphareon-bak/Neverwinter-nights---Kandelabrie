@@ -4,6 +4,7 @@ Návrh sjednocuje vlastnosti výrobků v existujícím ATS. Hráč si vybírá *
 
 | Podklad | Obsah |
 | --- | --- |
+| [Excelový sešit návrhu](<Kandelábrie I – Návrh řemesel ATS.xlsx>) | 3 153 řádků podle řemesel, vstupy, prahy ATS a vlastnosti K1 vedle návrhu. Roletky a filtry, srovnání šperků, dovednosti, safíry podle povolání a setové bonusy |
 | [Návrh jednotlivých řemesel](remesla.md) | Výrobky, návaznost surovin, pravidla kvality, atributové kameny, kouzlící povolání a vzácné kovy |
 | [Dovednosti a jejich výrobky](dovednosti.md) | Všech 28 pojmenovaných dovedností v K1, vhodný druh výbavy a podmínky účinku |
 | [Kovy a setové bonusy](kovy-a-sety.md) | Materiálové profily, helma + štít + zbroj, tři varianty syenitového setu a zkouška ochrany |
