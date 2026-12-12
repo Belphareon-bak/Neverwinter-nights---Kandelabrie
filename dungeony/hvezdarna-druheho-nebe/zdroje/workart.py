@@ -288,10 +288,10 @@ def light_trial(west, east):
     target=(sx-x,sy-y-.18,1.76)
     m.tube(RAY_AMBER,source,reflection,.025,.040,sides=8,open_ends=True)
     m.tube(RAY_BLUE,reflection,target,.039,.023,sides=8,open_ends=True)
-    for i,(dx,count) in enumerate(((-.37,west),(.29,east))):
+    for dx,count,material in ((-.37,east,PALE),(.29,west,GILT)):
         for tick in range(count):
             u=target[0]+dx+.15*(tick-(count-1)/2)
-            m.tube(PALE if i else GILT,(u,target[1],1.44),(u,target[1],1.93),.035,sides=6)
+            m.tube(material,(u,target[1],1.44),(u,target[1],1.93),.035,sides=6)
     return m
 
 

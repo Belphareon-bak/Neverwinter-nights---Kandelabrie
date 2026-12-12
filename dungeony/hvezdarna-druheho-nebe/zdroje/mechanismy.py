@@ -30,6 +30,11 @@ BOOKS = (
     ("study", (25, 1, 5)),
     ("top", (17, 4, 1)),
 )
+GATE_BOOK_CLUES = {
+    "camp": ("dvojice raznic", "pečeť do západního sloupu"),
+    "steps": ("clona nad levou pečetí", "levá sousední pečeť", "pravá sousední pečeť"),
+    "gate": ("clona s otiskem", "clona východně od otisku"),
+}
 SAFE_PASSWORDS = (
     "Souhvězdí", "Večernice", "Hvězdopis", "Rozednění",
     "Srpek noci", "Záře hvězd", "Druhé nebe", "Zlatý svit",
@@ -81,7 +86,8 @@ def optical_trace(west, east, source=LAB_SOURCE):
     screen = (sx - x, sy - y - .18, 1.76)
     mesh.tube(RAY_AMBER, (-.52, .224, 1.51), mirror, .025, .04, sides=8, open_ends=True)
     mesh.tube(RAY_BLUE, mirror, screen, .039, .023, sides=8, open_ends=True)
-    for offset, count, material in ((-.37, west, GILT), (.37, east, PALE)):
+    # Reflected readings appear on the opposite side of the glass.
+    for offset, count, material in ((-.37, east, PALE), (.37, west, GILT)):
         for mark in range(count):
             tick = screen[0] + offset + .119 * (mark - (count - 1) / 2)
             mesh.tube(material, (tick, screen[1] - .018, 1.46),
@@ -172,15 +178,19 @@ def safe_codes(words):
 
 def install_books(resources, draft):
     text = draft.read_text(encoding="utf-8").split("\nAUTORSKÝ KLÍČ KE STOPÁM\n")[0]
-    sections = re.split(r"(?m)^\d\d  [^\n]+\n", text)[1:]
-    if len(sections) != len(BOOKS) + 1:
-        raise ValueError("The Observatory draft must contain its nine books and the test sheet")
-    pages = [section.split("\n\n", 1)[1].strip() for section in sections]
+    sections = re.split(r"(?m)^(\d\d)  [^\n]+\n", text)[1:]
+    expected_numbers = [f"{number:02}" for number in range(1, len(BOOKS) + 2)]
+    if sections[::2] != expected_numbers:
+        raise ValueError("Number the nine books and the test sheet from 01 through 10 in order")
+    pages = [section.split("\n\n", 1)[1].strip() for section in sections[1::2]]
     diary = pages[4]
     if not diary.startswith("Za druhé noci měření"):
         raise ValueError("The diary opening carries the safe cipher")
     words = re.findall(r"[^\W\d_]+", diary.split("\n\n", 1)[0])
     for (kind, (word, letter, slot)), page in zip(BOOKS, pages):
+        clues = re.findall(r"\{([^{}]+)\}", page)
+        if sorted(clues) != sorted(GATE_BOOK_CLUES.get(kind, ())):
+            raise ValueError(f"Unexpected gate clue markers in the {kind} book")
         if kind != "dome":
             page = "[Opis ze svazku správkyně clon]\n\n" + page
         book_id = "hvd_book_" + kind

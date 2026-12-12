@@ -7,7 +7,7 @@ Průvodce popisuje funkci zařízení a průběh střetů. [Přehled dungeonu](R
 ### Dolní okruh
 
 - **Chodby clon.** V označeném pásu výboj udeří okamžitě. Paprsková chodba dává 102 božského zranění, Stará filtrovna 93 mrazivého a Archiv 108 ohnivého. Reflex DC 29, 28 a 29 v uvedeném pořadí půlí zranění. Tři samostatná tlačítka rozvaděče odstaví zleva Paprskovou chodbu, Starou filtrovnu a Archiv. Svítí pouze tlačítko odstavené větve. Opětovný stisk nebo uplynutí jedné herní hodiny větev obnoví. Každou větev ovládá i místní páka za posledním pásem.
-- **Zkušebna a Kopule.** Spoušť zkušební optiky na pět sekund promítne zlatavé a bledé rysky. Každá clona v Kopuli má pět poloh **I–V**. Refraktor zkontroluje obě strany. Při shodě otevře průchod na Schody a při chybě vyšle výboj.
+- **Zkušebna a Kopule.** Spoušť zkušební optiky na pět sekund promítne dvě skupiny čárek. Čelem ke stupnici platí levá bledá skupina pro východní clonu a pravá zlatavá pro západní. Počet čárek určuje jednu z poloh **I–V**. Záměnu stran popisuje optikův sešit. Refraktor zkontroluje obě strany. Při shodě otevře průchod na Schody a při chybě vyšle výboj.
 
 ### Horní okruh
 
@@ -18,7 +18,7 @@ Průvodce popisuje funkci zařízení a průběh střetů. [Přehled dungeonu](R
 | Kopí | Svatyně Kopí na Visutých ochozech. Hlídá ji Kopiník. |
 | Lucerna | Svatyně Lucerny na Visutých ochozech. Hlídá ji Světlonoš. |
 
-**Brána tří paprsků.** Čelem k bráně je západ vlevo. Rozpis z tábora určuje pečeť závory a druhou z dvojice pro západní sloup. Zápis od paty schodů určuje prostřední dvojici a východní pečeť. Protokol u brány říká, jaký znak nastavit na západě a východě. U každého sloupu nastav páčkou jeden ze znaků Srpek měsíce, Hvězda a Slunce. Písařův pult uchovává opisy nalezených stop a vedlejší mechanismus vrací ztracené pečetě, které výprava už získala. Sestava se losuje pro každou výpravu. [Logika losu a pečetí](skripty/hvd_core.nss)
+**Brána tří paprsků.** Čelem k bráně je západ vlevo. Rozpis z tábora určuje Ravelovu pečeť pro západní sloup. Druhá z uvedené dvojice je Petrova pečeť pro závoru. Zápis od paty schodů určuje prostřední dvojici a východní pečeť. Protokol u brány říká, jaký znak nastavit na západě a východě. U každého sloupu nastav páčkou jeden ze znaků Srpek měsíce, Hvězda a Slunce. Písařův pult uchovává opisy nalezených stop a vedlejší mechanismus vrací ztracené pečetě, které výprava už získala. Sestava se losuje pro každou výpravu. [Logika losu a pečetí](skripty/hvd_core.nss)
 
 **Ochozy a schody.** Protivítr zpomaluje o 15 %. Volnost pohybu zpomalení ruší. Na posledním úseku Visutých ochozů před východním vstupem do Předbraní čeká jedna další elitní hlídka.
 

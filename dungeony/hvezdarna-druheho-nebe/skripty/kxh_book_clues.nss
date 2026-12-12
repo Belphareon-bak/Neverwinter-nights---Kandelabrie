@@ -18,6 +18,7 @@ string KXH_BookClue(string text, int clue)
         string pair = west < latch ? HVD_Sign(west) + " a " + HVD_Sign(latch)
                                    : HVD_Sign(latch) + " a " + HVD_Sign(west);
         text = KXH_BookWord(text, "{dvojice raznic}", pair);
+        text = KXH_BookWord(text, "{pečeť do západního sloupu}", HVD_Sign(west));
         return KXH_BookWord(text, "{pečeť se zákazem}", HVD_Sign(latch));
     }
     if (clue == 2)
