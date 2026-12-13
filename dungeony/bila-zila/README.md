@@ -2,6 +2,10 @@
 
 Mithrilové doly pro Kandelábrii I v Neverwinter Nights: Enhanced Edition, navržené pro úrovně 29–31. Z osady Na Rovině vede hlavní brána do P0. Schodiště S propojuje všech osm pater. Za provozu náhonu slouží VA k osobní i nákladní přepravě a VB k přepravě osob.
 
+## Vykácené údolí a cesta na Hradiště
+
+Pěšina spojuje Cestu do Větrova s osadou Na Rovině. Od ní odbočuje u dřevěného přístřešku stezka k Severnímu hradišti. Mezi tesanými mezníky vede přes pěší sedlo a pokračuje lesem. Prošlapaná půda pozvolna přechází do porostu a suti. Pařezy zůstaly ve skupinách na okrajích mýtin se zbylými smrky.
+
 ## Spuštění výtahů
 
 1. Z P0 vyjdi schodištěm S ke sběrné nádrži v P+2. Na ochozu u nádrže je páka **Otevřít přítok k oběma výtahům** (68,05 / 78,05 m). Výchozí stav je zavřeno.
@@ -72,4 +76,7 @@ Blackrock je společný vzácný střet pro P−4 a P−5. Hra losuje jednou za 
 
 Pro místní spuštění je potřeba modul `Kandelabrie - Bila Zila.mod`, jeho HAK `wb_bila_kamen.hak`, HAKy původní Kandelábrie I včetně CEP a její český TLK. V nabídce **Nová hra → Local** vyber **Kandelábrie · Bílá Žíla**. U Oprah vede **Zkušební cesta k dolům** na jednotlivá patra.
 
-SHA-256 místní instalační sestavy z 11. prosince 2026 je `1645aab85b9702829a0e7a2bd1dcb0211ee6acba510590a1c56962c70dc46376`.
+| Soubor místní sestavy z 13. prosince 2026 | SHA-256 |
+| --- | --- |
+| Modul | `9a872caf8943bbfd713aaa03791c30e3701b97ff8642943346ac5d2496237b76` |
+| HAK | `2272f8002ae2ca4000c3604f5b6753623375ba7a17aebb5149cdc029c9cfe166` |
