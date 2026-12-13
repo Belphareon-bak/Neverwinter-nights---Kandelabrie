@@ -6,6 +6,8 @@ Mithrilové doly pro Kandelábrii I v Neverwinter Nights: Enhanced Edition, navr
 
 Pěšina spojuje Cestu do Větrova s osadou Na Rovině. Od ní odbočuje u dřevěného přístřešku stezka k Severnímu hradišti. Mezi tesanými mezníky vede přes pěší sedlo a pokračuje lesem. Prošlapaná půda pozvolna přechází do porostu a suti. Pařezy zůstaly ve skupinách na okrajích mýtin se zbylými smrky.
 
+U ohniště při odbočce k Severnímu hradišti lze přespat. Použij ohniště nebo příkaz **Odpočívat** v jeho okolí. Táboření používá pokrývku a jednu dávku zásob.
+
 ## Spuštění výtahů
 
 1. Z P0 vyjdi schodištěm S ke sběrné nádrži v P+2. Na ochozu u nádrže je páka **Otevřít přítok k oběma výtahům** (68,05 / 78,05 m). Výchozí stav je zavřeno.
@@ -78,5 +80,5 @@ Pro místní spuštění je potřeba modul `Kandelabrie - Bila Zila.mod`, jeho H
 
 | Soubor místní sestavy z 13. prosince 2026 | SHA-256 |
 | --- | --- |
-| Modul | `9a872caf8943bbfd713aaa03791c30e3701b97ff8642943346ac5d2496237b76` |
+| Modul | `ed40579aa86396d5c15e8449d5f8ca84e03ee845d8f95902a831c296aa143bc3` |
 | HAK | `2272f8002ae2ca4000c3604f5b6753623375ba7a17aebb5149cdc029c9cfe166` |
