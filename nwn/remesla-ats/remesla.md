@@ -114,23 +114,23 @@ Každý nový dovednostní vzor vychází z [mapy dovedností](dovednosti.md). U
 
 ## Kovářství a navazující střelivo
 
-Přehled porovnává vlastnosti každé kvality v K1 s návrhem. Nová řada mithrilu, adamantinu a myrkanditu používá stejnou stupnici útoku a zranění. Od syenitu roste nativní vylepšení i kritický přídavek. Kov určuje druh přídavného zranění a případnou další vlastnost. [Úplný soupis v sešitu](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>)
+Přehled porovnává vlastnosti každé kvality v K1 s návrhem. Běžná a výjimečná kvalita mají v základní živelné řadě rubicitu, verdicitu a syenitu vylepšení +2/+3. Mithril navazuje +3/+4 a adamantin i myrkandit mají +4/+5. Kvalita zvyšuje kostku zranění a přídavek ke kritickému zásahu. Kov určuje typ zranění a případnou další vlastnost. [Úplný soupis v sešitu](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>)
 
 | Ruční sekera | Vylepšení | Zranění navíc | Navíc na kritický zásah | Další účinek |
 | --- | ---: | --- | --- | --- |
 | Syenit, výjimečná v K1 | +3 | 1k8 chladu | 1k6 |  |
-| Mithril, běžná | +4 | 1k8 sečného | 1k8 | 60 % hmotnosti |
-| Mithril, výjimečná | +5 | 1k10 sečného | 1k10 | 60 % hmotnosti |
+| Mithril, běžná | +3 | 1k8 sečného | 1k8 | 60 % hmotnosti |
+| Mithril, výjimečná | +4 | 1k10 sečného | 1k10 | 60 % hmotnosti |
 | Adamantin, běžná / výjimečná | +4/+5 | 1k8/1k10 zvuku | 1k8/1k10 |  |
 | Myrkandit, běžná / výjimečná | +4/+5 | 1k8/1k10 magie | 1k8/1k10 | Vůle +1 |
 
-Základ ruční sekery je 1k6 a kritika 20/×3. U ostatních tvarů platí jejich vlastní základ. Při běžném zásahu bez dalších bonusů a odolností má syenitová sekera očekávaný výsledek 11 zranění, běžná mithrilová 12, pokud se uplatní vylepšení i fyzická kostka. NWN započítává vylepšení i jako zranění základního typu a bonusy stejného typu se překrývají. Předloha mithrilu proto dostane přídavek pod jiným fyzickým typem. U ruční sekery se použije drtivý přídavek, který má hra při zásahu přepočítat na sečné zranění sekery. U zbraní se dvěma fyzickými typy použije předloha třetí fyzický typ. Ověřit kontrolním útokem v K1, včetně dvojitých a vrhacích zbraní. [Pravidla zranění v NWN](https://nwn.fandom.com/wiki/Damage_bonus) · [Dokumentace vlastnosti zranění](https://www.nwnlexicon.com/ItemPropertyDamageBonus)
+Základ ruční sekery je 1k6 a kritika 20/×3. U ostatních tvarů platí jejich vlastní základ. Při běžném zásahu bez dalších bonusů a odolností dává výjimečná syenitová i běžná mithrilová sekera průměrně 11 zranění, pokud se u mithrilu uplatní vylepšení i fyzická kostka. Běžný mithril má vyšší bonus na kritický zásah a 60 % hmotnosti. NWN započítává vylepšení i jako zranění základního typu a bonusy stejného typu se překrývají. Předloha mithrilu proto dostane přídavek pod jiným fyzickým typem. U ruční sekery se použije drtivý přídavek, který má hra při zásahu přepočítat na sečné zranění sekery. U zbraní se dvěma fyzickými typy použije předloha třetí fyzický typ. Ověřit kontrolním útokem v K1, včetně dvojitých a vrhacích zbraní. [Pravidla zranění v NWN](https://nwn.fandom.com/wiki/Damage_bonus) · [Dokumentace vlastnosti zranění](https://www.nwnlexicon.com/ItemPropertyDamageBonus)
 
-Pracovní cíle úrovní postavy jsou 19/22 pro nové mithrilové a adamantinové zbraně a 20/23 pro myrkandit. Vrhací zbraně používají šarži 50 kusů podle typu. Obecná mithrilová kosa má vlastní recept `ats_c_w410` se stejnou spotřebou 10 ingotů, jedné velké a jedné malé dubové násady. Kosa proti zlu používá dnešní recept `ats_c_w407`, zranění pozitivní energií a omezení na dobré přesvědčení.
+Pracovní cíle úrovní postavy jsou 19/22 pro nové mithrilové a adamantinové zbraně a 20/23 pro myrkandit. Vrhací zbraně používají šarži 50 kusů podle typu. Obecná mithrilová kosa má vlastní recept `ats_c_w410` se stejnou spotřebou 10 ingotů, jedné velké a jedné malé dubové násady. Kosa proti zlu používá dnešní recept `ats_c_w407`, zranění pozitivní energií a omezení na dobré přesvědčení. Má základní vylepšení +3/+4 a při útoku proti zlému protivníkovi cílové vylepšení +5.
 
 | Příklad | Suroviny na pokus | Minimum / triviální ATS | Návrh |
 | --- | --- | ---: | --- |
-| Výjimečný mithrilový dlouhý meč | 6 ingotů, malá dubová násada, ztvrzená malá černá kůže | 350 / 513 | Vylepšení +5, 1k10 sečného zranění, 1k10 na kritický zásah a 60 % hmotnosti |
+| Výjimečný mithrilový dlouhý meč | 6 ingotů, malá dubová násada, ztvrzená malá černá kůže | 350 / 513 | Vylepšení +4, 1k10 sečného zranění, 1k10 na kritický zásah a 60 % hmotnosti |
 | Výjimečná myrkanditová rytířská zbroj | 40 ingotů, 2 ztvrzené velké kůže | 415 / 620 | Základní AC 8, bonus AC +5, SR 32, Vůle +1 a imunita 5 % vůči magickému zranění |
 | Výjimečná myrkanditová róba | 2 velké žluté látky, 2 ingoty | 365 / 550 | Základní AC 0, bonus AC +5, SR 32, Vůle +1 a imunita 5 % vůči magickému zranění |
 | Myrkanditové šipky do kuše | 1 ingot, násada střeliva, letky | 345 / 545 | Šarže 99, 2k10 magického zranění |
@@ -146,7 +146,7 @@ Kovářské prahy a spotřeba pocházejí z registrovaných receptů. Vzácné n
 | --- | --- | --- | --- |
 | Minimum těžby | 398 ATS | 428 ATS | 458 ATS |
 | Minimum tavení | 310 ATS | 340 ATS | 370 ATS |
-| Zbraň běžná / výjimečná | Vylepšení +4/+5, 1k8/1k10 fyzického zranění, 1k8/1k10 na kritiku a 60 % hmotnosti | Vylepšení +4/+5, 1k8/1k10 zvuku a 1k8/1k10 na kritiku | Vylepšení +4/+5, 1k8/1k10 magie, 1k8/1k10 na kritiku a Vůle +1 |
+| Zbraň běžná / výjimečná | Vylepšení +3/+4, 1k8/1k10 fyzického zranění, 1k8/1k10 na kritiku a 60 % hmotnosti | Vylepšení +4/+5, 1k8/1k10 zvuku a 1k8/1k10 na kritiku | Vylepšení +4/+5, 1k8/1k10 magie, 1k8/1k10 na kritiku a Vůle +1 |
 | Střelivo · šíp a šipka / prak | 2k8 bodného / 2k6 drtivého | 2k8 / 2k6 zvuku | 2k10 / 2k8 magie |
 | Výdrž nástroje při výrobě · zlatý vzor má 135 bodů | 148 bodů | 148 bodů | 155 bodů |
 | Atribut šperku obyčejný / ideální kámen | +4/+5 | +5/+6 | +5/+6 a kovová ochrana proti magickému zranění |
