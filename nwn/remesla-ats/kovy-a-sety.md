@@ -2,24 +2,26 @@
 
 ## Materiálové profily
 
-Kov určuje stupeň výrobku a jeho specializaci. V každém stupni řady je materiálový účinek pro srovnatelné výrobky stejný. Zbraň může vyjadřovat specializaci zraněním a zbroj odolností. Pořadí hodnot u šperku je **běžná práce, výjimečná práce, ideální kámen s běžnou prací, ideální kámen s výjimečnou prací**.
+Kov určuje stupeň výrobku a jeho specializaci. **Prsten dává procentní imunitu vůči příslušnému typu zranění. Amulet dává kovovou záchranu nebo specializované AC.** Pořadí hodnot u šperku je běžná práce, výjimečná práce, ideální kámen s běžnou prací a ideální kámen s výjimečnou prací.
 
-| Kov | Stupeň | Atribut obyčejný / ideální kámen | Kovový účinek šperku | Úloha výstroje |
-| --- | --- | --- | --- | --- |
-| Měď | Vstupní | — | Světlo nebo přístupná dovednost podle řady | Základní výroba a nízká hmotnost |
-| Bronz | Vstupní | — / +1 ve vybrané řadě | Úvodní dovednostní a obranné řady | Ochrana při výpravách do přírody |
-| Železo | I | +1/+2 | Výdrž +1 / +2 / +3 / +4 | Robustní základní výstroj |
-| Stříbro | I | +1/+2 | AC proti nemrtvým +2 / +3 / +4 / +5 | Ochrana před negativní energií a pozitivní zranění zbraně proti nemrtvým |
-| Magnetit | I | +1/+2 | Záchrany proti pozitivní energii +1 / +2 / +3 / +4 | Temná ochrana, u zbraně kandidát na negativní zranění proti dobrému přesvědčení |
-| Zlato | II | +2/+3 | Záchrany proti elektřině +2 / +3 / +4 / +5 | Elektřina |
-| Rubicit | III | +3/+4 | Záchrany proti ohni +2 / +3 / +4 / +5 | Oheň |
-| Verdicit | III | +3/+4 | Záchrany proti jedu +2 / +3 / +4 / +5 | Jed u šperků, kyselina u zbraní a obranné výstroje |
-| Syenit | III | +3/+4 | Záchrany proti chladu +2 / +3 / +4 / +5 | Chlad |
-| Mithril | IV | +4/+5 | Reflexy +1 / +2 / +3 / +4 | Lehké provedení a ochrana proti fyzickým zásahům |
-| Adamantin | V | +5/+6 | Záchrany proti zvuku +2 / +3 / +4 / +5 | Tlumení úderů a zvuku |
-| Myrkandit | V | +5/+6 | Vůle +1 / +2 / +3 / +4. Bodová odolnost proti magickému zranění 5/10 podle kvality práce. | Magické zranění a průnik kouzla |
+| Kov | Stupeň | Atribut obyčejný / ideální kámen | Prsten | Amulet | Úloha výstroje |
+| --- | --- | --- | --- | --- | --- |
+| Měď | Vstupní | 0 / +1 u atributového kamene | Světlo 10 / 15 / 10 / 15 m | Učňovská dovednost +2 / +3 / +2 / +3 | Základní výroba a nízká hmotnost |
+| Bronz | Vstupní | 0 / +1 u atributového kamene | Kyselina 1 / 2 / 3 / 4 % | Záchrany proti nemoci +1 / +2 / +1 / +2 | Ochrana při výpravách do přírody |
+| Železo | I | +1/+2 | Drtivé zranění 1 / 2 / 3 / 4 % | Výdrž +1 / +2 / +3 / +4 | Robustní základní výstroj |
+| Stříbro | I | +1/+2 | Negativní energie 1 / 2 / 3 / 4 % | AC proti nemrtvým +2 / +3 / +4 / +5 | Ochrana před negativní energií a pozitivní zranění zbraně proti nemrtvým |
+| Magnetit | I | +1/+2 | Pozitivní energie 1 / 2 / 3 / 4 % | Záchrany proti pozitivní energii +1 / +2 / +3 / +4 | Temná ochrana, u zbraně kandidát na negativní zranění proti dobrému přesvědčení |
+| Zlato | II | +2/+3 | Elektřina 2 / 3 / 4 / 5 % | Záchrany proti elektřině +2 / +3 / +4 / +5 | Elektřina |
+| Rubicit | III | +3/+4 | Oheň 3 / 4 / 5 / 6 % | Záchrany proti ohni +2 / +3 / +4 / +5 | Oheň |
+| Verdicit | III | +3/+4 | Kyselina 3 / 4 / 5 / 6 % | Záchrany proti jedu +2 / +3 / +4 / +5 | Jed u amuletu a kyselina u výstroje |
+| Syenit | III | +3/+4 | Chlad 3 / 4 / 5 / 6 % | Záchrany proti chladu +2 / +3 / +4 / +5 | Chlad |
+| Mithril | IV | +4/+5 | Každý fyzický typ 4 / 5 / 6 / 7 % | Reflexy +1 / +2 / +3 / +4 | Lehké provedení a ochrana proti fyzickým zásahům |
+| Adamantin | V | +5/+6 | Zvuk 5 / 6 / 7 / 8 % | Záchrany proti zvuku +2 / +3 / +4 / +5 | Tlumení úderů a zvuku |
+| Myrkandit | V | +5/+6 | Magické zranění 5 / 6 / 7 / 8 % | Vůle +1 / +2 / +3 / +4 | Magické zranění a průnik kouzla |
 
-Verdicit je vědomá volba pro návaznost na K1. V katalogu mají záchranu proti jedu všechny jeho šperky a zbraně dávají kyselinu. Varianta sjednocená výhradně na kyselinu by změnila účel stávajících šperků. Adamantin a myrkandit sdílejí nejvyšší atributový stupeň a volí se podle odlišné ochrany. Hodnota +6 za ideální kámen se měří se stropem +12 z magických zdrojů.
+Imunita obou prstenů se sčítá pro každý typ zranění samostatně. Dva vrcholné myrkanditové prsteny dávají **16 % imunity vůči magickému zranění**. Pro hodnoty 1–8 % se doplní příslušné hodnoty předloh v `iprp_immuncost.2da`, kde základní instalace začíná na 5 % a pak nabízí 10 %. Záchrana proti jedu na verdicitovém amuletu navazuje na K1. Hodnota +6 za ideální kámen se měří se stropem +12 z magických zdrojů. [Skládání imunity v NWN:EE](https://nwn.wiki/spaces/NWN1/pages/53670100/Stacking%2BEffects) · [Přidávání hodnot do tabulky imunity](https://nwn.wiki/spaces/NWN1/pages/38174875/2da+Files)
+
+IGMS po průniku SR v K1 aplikuje každou střelu zvlášť za 2k6 magického zranění. Bodová odolnost 10 zcela pohltí 33 ze 36 možných hodů jedné střely. Procentní imunita odebírá podíl z každého zásahu. U myrkanditu proto na řadách zbrojí a helem s bodovou magickou odolností používá návrh 5 % za díl. Se štítem do 10 %, celým setem 10 % a dvojicí vrcholných prstenů 16 % je součet těchto řemeslných příspěvků nejvýše 46 %. Podklad je `x0_s0_missstorm2.nss:41` a `x0_i0_spells.nss:752–790` z místního modulu K1.
 
 ### Výstroj z mithrilu, adamantinu a myrkanditu
 
@@ -58,7 +60,7 @@ Při 0 kusech je setový účinek 0. Syenit má za jeden díl **5 procentních b
 | **Syenit** | **+1 Reflexy a 10 procentních bodů imunity vůči chladu** | **+2 Reflexy a 30 procentních bodů imunity vůči chladu** |
 | Mithril | +2 Reflexy | +2 Reflexy, 10 procentních bodů imunity a bodová odolnost 5 proti každému ze tří fyzických typů |
 | Adamantin | +4 Discipline | +4 Discipline a 10 procentních bodů imunity vůči zvuku |
-| Myrkandit | +2 k záchranám proti kouzlům | +2 k záchranám proti kouzlům, SR alespoň 44 a odolnost 10 proti magickému zranění |
+| Myrkandit | +2 k záchranám proti kouzlům | +2 k záchranám proti kouzlům, SR alespoň 44 a 10 procentních bodů imunity vůči magickému zranění |
 
 U myrkanditu se +2 do záchran proti kouzlům řeší efektem setu s příslušným typem záchrany. Použitelnost a text v klientu vyžadují zkoušku s konkrétním kouzlem. SR 44 je zkušební hodnota pro epické pásmo. Pokud postava už dostává vyšší SR, rozhoduje vyšší hodnota. Pro slabší magickou variantu setu ověřit SR 42 a porovnat proti kouzlům, která používají průnik SR. [Typované záchrany NWN](https://www.nwnlexicon.com/EffectSavingThrowIncrease) · [Pravidla skládání efektů](https://nwn.wiki/spaces/NWN1/pages/53670100/Stacking%2BEffects)
 
@@ -86,7 +88,7 @@ Varianta A používá pracovní výklad zadání **5 / 10 / 30 procentních bod�
 
 V místní izolované zkoušce NWN:EE 8193.37-17 se dvě procentní imunity 10 % sečetly na 20 % a ze dvou bodových odolností proti témuž typu platila nejvyšší. Při kombinaci imunity a bodové odolnosti se nejdřív snížilo zranění procentem. Pro výjimečnou variantu syenitu A s bonusem setu 30 bodů tak vychází `100 × (1 − 0,50) − 10 = 40`. Jde o výpočet nad dnešními předlohami. Herní zkouška nového syenitového setu navazuje na zavedení setových účinků.
 
-Izolované vzorky výjimečného mithrilu, adamantinu a myrkanditu z 3. prosince 2026 daly z 100 příslušného zranění **75 fyzického**, **65 zvukového** a **80 magického**. Myrkandit dosáhl SR 44 a samostatný efekt SR 46 měl přednost. Bodová odolnost je účinná při sérii menších ran. Procentní imunita odebírá větší podíl z velkého zásahu. U AC stejného typu zpravidla platí vyšší bonus a úhybové AC se řídí pravidly pro sčítání. [Skládání efektů v NWN:EE](https://nwn.wiki/spaces/NWN1/pages/53670100/Stacking%2BEffects) · [Typy AC](https://nwn.fandom.com/wiki/Armor_class)
+Izolované vzorky původního návrhu výjimečného mithrilu, adamantinu a myrkanditu z 3. prosince 2026 daly z 100 příslušného zranění **75 fyzického**, **65 zvukového** a **80 magického**. Myrkandit dosáhl SR 44 a samostatný efekt SR 46 měl přednost. U AC stejného typu zpravidla platí vyšší bonus a úhybové AC se řídí pravidly pro sčítání. [Skládání efektů v NWN:EE](https://nwn.wiki/spaces/NWN1/pages/53670100/Stacking%2BEffects) · [Typy AC](https://nwn.fandom.com/wiki/Armor_class)
 
 Při budoucí implementaci bude výstroj rozhodovat podle aktuálního stavu slotů po nasazení, sejmutí, přihlášení, obnově postavy, opravě a rozbití. Systém setu používá vlastní označené účinky. Po změně nejprve odebere původní setový efekt a potom použije odpovídající stupeň podle právě vybavených kusů. Izolovaná zkouška ochrany měla správné výsledky s oddělením těchto kroků o 0,5 s a s vyřazením starší čekající žádosti. Ověřit je třeba i rychlou výměnu štítu a zbraní, kombinaci s kouzlem a stávající ochrany cizího původu.
 

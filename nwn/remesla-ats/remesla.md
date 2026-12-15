@@ -36,14 +36,14 @@ U alchymie jsou výchozím měřítkem léčitelské sady **+1 / +3 / +6 / +10**
 | Lapis lazuli | DEX | Tyrkys | CON |
 | Jadeit | INT | Opál | WIS |
 
-Na standardním atributovém prstenu dává obyčejný kámen bonus podle [stupně kovu](kovy-a-sety.md#materiálové-profily). Ideální kámen přidá **+1 k témuž atributu**. Výjimečná práce zlepší profil kovu. U amuletu může mít specializovaná varianta dovednost, pokud odpovídá jeho pojmenovanému účelu a rozpočtu výbavy.
+Na standardním atributovém šperku dává obyčejný kámen bonus podle [stupně kovu](kovy-a-sety.md#materiálové-profily). Ideální kámen přidá **+1 k témuž atributu**. Prsten používá procentní imunitu kovu a amulet kovovou záchranu nebo specializované AC. Výjimečná práce přidává 1 procentní bod imunity prstenu nebo 1 bod téže ochrany amuletu. Pojmenovaný dovednostní amulet může místo atributu poskytovat přímý bonus ke konkrétní dovednosti.
 
 | Varianta prstenu s ametystem | Zlato II | Rubicit III |
 | --- | --- | --- |
-| Běžný | CHA +2, záchrany proti elektřině +2 | CHA +3, záchrany proti ohni +2 |
-| Výjimečný | CHA +2, záchrany proti elektřině +3 | CHA +3, záchrany proti ohni +3 |
-| Ideální běžný | CHA +3, záchrany proti elektřině +4 | CHA +4, záchrany proti ohni +4 |
-| Ideální výjimečný | CHA +3, záchrany proti elektřině +5 | CHA +4, záchrany proti ohni +5 |
+| Běžný | CHA +2, imunita 2 % vůči elektřině | CHA +3, imunita 3 % vůči ohni |
+| Výjimečný | CHA +2, imunita 3 % vůči elektřině | CHA +3, imunita 4 % vůči ohni |
+| Ideální běžný | CHA +3, imunita 4 % vůči elektřině | CHA +4, imunita 5 % vůči ohni |
+| Ideální výjimečný | CHA +3, imunita 5 % vůči elektřině | CHA +4, imunita 6 % vůči ohni |
 
 Ideální zlato a obyčejný rubicit se potkají u CHA +3. K odlišení slouží kovová ochrana a odpovídající výstroj pro další činnosti. **Spot v hlavní nabídce patří průzkumnému plášti.** Stávající zlatý ametyst se Spotem je součástí srovnávací sestavy při rozhodování o převodu starších řad.
 
@@ -53,9 +53,19 @@ Ideální zlato a obyčejný rubicit se potkají u CHA +3. K odlišení slouží
 | --- | --- | --- |
 | **Onyx** | Obrana podle slotu. Prsten používá AC z odklonění a amulet přirozené AC. Základ před zkouškou je +1 ve stupni I, +2 ve II a +3 od III. | +1 ke stejnému typu AC. Porovnat skutečný účinek s Kůrou a dalším prstenem. |
 | **Perla** | Prsten má slabší léčivé kouzlo. Perlový amulet je hlavní šperk pro léčení a Heal. U pásma III začít dovedností **+4 / +4 / +4 / +6** podle syenitu. | Silnější seslání téhož kouzla. U III je v K1 sesilatelská úroveň 7 / 7 / 12 / 12 a počet použití 1 / 3 / 3 / 5. |
-| **Safír** | Magie zvoleného povolání. Jedno volné kouzlo příslušného kruhu na šperk je výchozí rozpočet. | Zesílení soustředění při sesílání o +1. Kov a výjimečnost přidají odpovídající ochranu. |
+| **Safír** | Magie zvoleného povolání. Jeden slot v každém kruhu od prvního do stupně kovu. | Soustředění +1. Kovový účinek závisí na slotu a kvalitě šperku. |
 
-U safíru má stejný stupeň stejný počet slotů a stejný kruh pro **barda, klerika, druida, paladina, hraničáře, zaklínače i čaroděje**. Kruh pro I / II / III / IV–V je **I / II / III / IV**, takže platí i pro paladina a hraničáře. Z běžné nabídky hráč vybere prsten nebo amulet, kov a brus. Před spotřebou vstupů zvolí **jedno povolání** pro výsledný šperk. Zkouška zahrnuje odpočinek, sejmutí šperku, dva prsteny, amulet a chování vícetřídní postavy. U existujícího stříbrného safíru evidovat zvláštní řadu s obranným účelem a schopností `Extra Turning`.
+Z běžné nabídky hráč vybere prsten nebo amulet, kov a brus. Před spotřebou vstupů zvolí **barda, klerika, druida, paladina, hraničáře, zaklínače nebo čaroděje**. Počet slotů roste od jednoho po pět.
+
+| Stupeň kovu | Kruhy bonusových slotů |
+| --- | --- |
+| I | I |
+| II | I, II |
+| III | I, II, III |
+| IV | I, II, III, IV |
+| V | I, II, III, IV, V. Paladin a hraničář dostanou I, II, III a dva sloty IV. kruhu. |
+
+Paladin a hraničář mají v `cls_spgn_pal.2da` a `cls_spgn_rang.2da` nejvýše IV. kruh. Herní zkouška ověří oba sloty IV. kruhu z jednoho šperku na stupni V, kombinaci prstenů a amuletu, odpočinek, sejmutí i vícetřídní postavu. Stříbrný safír má i zvláštní řadu s obranným účelem a schopností `Extra Turning`.
 
 Dnešní výběr předlohy čte deset znaků identifikátoru receptu, příponu kvality a kód kamene nebo materiálu. Volba povolání proto potřebuje vlastní určení výsledku. Sedm samostatných receptů pro každý z deseti odstupňovaných kovů a dva brusy by dalo 140 receptů pro prsteny a 140 pro amulety. Každá dnešní kategorie používá čísla 00–99. Podklady jsou `ats_inc_menu_cr.nss:71–112` a `ats_inc_recipe_f.nss:47–81`.
 
@@ -69,9 +79,11 @@ Tyto kameny tvoří konkrétní alternativy k hlavním atributovým řadám. Sil
 | --- | --- |
 | **Smaragd** | Atributový šperk s DEX pro vybranou průzkumnou řadu. Zvažuje se malý doplněk k Reflexům ve specializovaném amuletu. Lapis je běžná atributová řada. |
 | **Rubín** | Pasivní ochrana proti ohnivému zranění. Ideální brus zvýší ochranu ve stejné kategorii. Rozpočet se počítá s rubicitovým kovem a další ohnivou výbavou. |
-| **Ohnivý opál** | Aktivně sesílaný ohnivý štít. Výchozí volba je jedno použití za den a dvě pro ideální kámen. |
+| **Ohnivý opál** | Elemental Shield má úroveň sesilatele 7 / 7 / 7 / 12 / 12 a 1 / 2 / 3 / 3 / 4 použití za odpočinek ve stupních I–V. Ideální brus přidá jedno použití. |
 | **Diamant** | Pasivní ochrana proti chladu. Sílu ověřit proti syenitu a již nošeným ochranným předmětům. |
-| **Černý safír** | Temná ochranná varianta typu `Death Armor`. Ideální brus zlepší počet použití téhož účinku. V návrhu posoudit stávající omezení přesvědčením podle konkrétní řady. |
+| **Černý safír** | Death Armor má úroveň sesilatele 3 a 1 / 2 / 3 / 4 / 5 použití za odpočinek ve stupních I–V. Ideální brus přidá jedno použití. Šperk používají postavy zlého přesvědčení. |
+
+V účinné tabulce `iprp_spells.2da` má Death Armor jedinou předlohu na úrovni sesilatele 3 na řádku 457. `iprp_chargecost.2da` nabízí 1 až 5 použití. Ideální V má šest použití na šperk s počítadlem, které se obnoví odpočinkem a sleduje konkrétní kus při výměně výstroje nebo přihlášení.
 
 Měděné prsteny jsou přístupná světelná nebo dovednostní výroba. Bronz přidává jednodušší dovednostní šperky a ve vybrané atributové řadě první bod atributu z ideálního kamene. U světelného prstenu lze výjimečnost vyjádřit například o 5 m delším dosahem.
 

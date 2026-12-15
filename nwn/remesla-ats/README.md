@@ -4,7 +4,7 @@ Návrh sjednocuje vlastnosti výrobků v existujícím ATS. Hráč si vybírá *
 
 | Podklad | Obsah |
 | --- | --- |
-| [Řemesla ATS k potvrzení](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>) | Rozhodnutí 1–10, konkrétní účinky kamenů vedle K1, mapa dovedností, přepočet syenitu, srovnání ATS receptů a žluté měřítko pro úrovně postav |
+| [Řemesla ATS k potvrzení](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>) | Rozhodnutí 1–10, účinky prstenů a amuletů vedle K1, kumulativní safír, stupnice aktivních kamenů, mapa dovedností, sety a srovnání receptů |
 | [Excelový sešit návrhu](<Kandelábrie I – Návrh řemesel ATS.xlsx>) | 3 153 řádků podle řemesel, vstupy, prahy ATS a vlastnosti K1 vedle návrhu. Roletky a filtry, srovnání šperků, dovednosti, safíry podle povolání a setové bonusy |
 | [Návrh jednotlivých řemesel](remesla.md) | Výrobky, návaznost surovin, pravidla kvality, atributové kameny, kouzlící povolání a vzácné kovy |
 | [Dovednosti a jejich výrobky](dovednosti.md) | Všech 28 pojmenovaných dovedností v K1, vhodný druh výbavy a podmínky účinku |
