@@ -20,22 +20,24 @@ Tři vozíky s vlastními inventáři stojí na začátku v P−3, P−4 a P−5
 
 ## Stanoviště protivníků
 
-Souřadnice uvádějí bod, kde se protivník objeví. Sever je nahoře na půdorysu. Celkem je v hoře **devět běžných stanovišť**.
+V hoře je **42 běžných stanovišť**. Na každém patře je jeden střet na přístupové chodbě od VA, druhý od VB, třetí u schodiště a podle velikosti patra jeden až tři v místnostech či dobývkách. Spouštěcí plocha nejblíž výtahu je 9,22 m od bodu, kde hráč vystoupí z klece.
 
-| Patro | Počet | Stanoviště a obsazení |
-| --- | ---: | --- |
-| P+2 · Nádrž a strojovny | 1 | Údržba a náhradní díly (75,5 / 39 m · místnost 5 · pole H7) · hlídka Maugů |
-| P+1 · Správa a archiv | 1 | Pokladnice za okovanými dveřmi (27,2 / 13,8 m · místnost 7 · pole C9) · hlídka Maugů |
-| P0 · Brána a síň předáků | 1 | Zbrojnice za zamčenými dveřmi strážnice (24 / 35,9 m · místnost 20 · pole C8) · hlídka Maugů |
-| P−1 · Podzemní město | 0 | Čtvrti a tržiště |
-| P−2 · Kovárny a slévárny | 1 | Jižní část nástrojárny (29,5 / 72 m · místnost 7 · pole C4) · hlídka Maugů |
-| P−3 · Staré dobývky | 0 | Železné a zlaté žíly |
-| P−4 · Svrchní mithrilové štoly | 2 | Západní mithrilová žíla (30,4 / 86) · nejdřív poškozený, poté klasický mithrilový golem. Východní mithrilová žíla (122,6 / 82,6) · stejní protivníci v opačném pořadí |
-| P−5 · Spodní mithrilové štoly | 3 | Západní hlubinná štola (30 / 32,8) · poškozený či klasický mithrilový golem. Jihovýchodní přístup k dobývce (102 / 36,4) · klasický či poškozený, k oběma se v družině přidává smaragdový. Jihovýchodní koncová smyčka (122,2 / 18,2) · nejdřív smaragdový, poté klasický mithrilový s poškozeným jako posilou pro družinu |
+| Patro | Střety | U schodiště | V místnostech a dobývkách |
+| --- | ---: | --- | --- |
+| P+2 · Nádrž a strojovny | 4 | Nástup pod galerií | Údržba a náhradní díly |
+| P+1 · Správa a archiv | 5 | Předsíň u schodišťového jádra | Pokladnice za okovanými dveřmi, archivy |
+| P0 · Brána a síň předáků | 5 | Odbočka z rozcestí | Zbrojnice za zamčenými dveřmi, přijímací komnaty |
+| P−1 · Podzemní město | 5 | Tržiště u schodiště | Sklad naložených puten, výdej a překládka zásob |
+| P−2 · Kovárny a slévárny | 6 | Rozcestí nad dílnami | Nástrojárna, velká kovárna, slévárna |
+| P−3 · Staré dobývky | 6 | Obchůzná galerie | Staré železné doly, zlaté štoly, sklady rud |
+| P−4 · Svrchní mithrilové štoly | 5 | Severní spojka třídírny | Západní a východní mithrilová žíla |
+| P−5 · Spodní mithrilové štoly | 6 | Odbočka v severní spojce | Západní hlubinná štola, jihovýchodní přístup k dobývce a koncová smyčka |
+
+Průchod s jednou postavou ověřil všech 42 spouštěcích ploch. Při zkoušce VA i VB na všech osmi patrech proběhl výstup a první kroky od klece bez aktivace.
 
 ### Maugové
 
-V každé ze čtyř místností je nativní encounter s rozsahem **1–5 Maugů**. NWN vybírá sestavu podle úrovně příchozích a výběrového CR každého typu. Každý z pěti typů se může v jedné skupině objevit jednou. Pokladnice a zbrojnice vybírají kapitána dříve, nástrojárna kladivouna. U těžkých typů mimo jejich domovské pracoviště používá encounter výběrové CR 36. Jejich bojové CR uvádí tabulka.
+V P+2 až P−3 je 31 nativních encounterů s rozsahem **1–5 Maugů**. NWN vybírá sestavu podle úrovně příchozích a výběrového CR každého typu. Každý z pěti typů se může v jedné skupině objevit jednou. Pokladnice a zbrojnice vybírají kapitána dříve, nástrojárna kladivouna. U těžkých typů mimo jejich domovské pracoviště používá encounter výběrové CR 36. Jejich bojové CR uvádí tabulka.
 
 Aktivovaní Maugové sledují živý cíl v téže oblasti a vyběhnou za ním také do chodby otevřenými dveřmi. Po ztrátě cíle mohou napadnout dalšího viditelného hráče. Encounter má nastavenou obnovu po 600 sekundách.
 
@@ -59,11 +61,11 @@ AB je nastavení před bonusy výzbroje a postihy za boj dvěma zbraněmi. Už z
 | 31 | 3 | 4 | 4 | 4 |
 | 40 | 5 | 5 | 5 | 5 |
 
-Tabulka uvádí počty z místních zkoušek. Samostatný Maug na úrovni 10 byl pěšák. Samostatný Maug v pokladnici a zbrojnici na úrovni 29 byl kapitán. Na úrovni 40 se v každé hlídce objevil po jednom Maugu od každého typu.
+Tabulka uvádí počty z místních zkoušek čtyř původních hlídek. Samostatný Maug na úrovni 10 byl pěšák. Samostatný Maug v pokladnici a zbrojnici na úrovni 29 byl kapitán. Na úrovni 40 se v každé původní hlídce objevil po jednom Maugu od každého typu. Pět Maugů měla na úrovni 40 také nová hlídka v chodbě od VA v P+2.
 
 ### Důlní golemové
 
-Každé běžné stanoviště golemů vyvolá při sólo průchodu jednoho protivníka. Dvě jihovýchodní stanoviště v P−5 podmíněně přidávají druhého golema, jsou-li poblíž alespoň dvě postavy stejné družiny. Při další aktivaci po obnově se střídají uvedené varianty. Západní hlídky P−4 a P−5 se obnovují po 10 minutách bez hráčů v dosahu, ostatní tři důlní stanoviště po 12 minutách.
+Každé z jedenácti běžných stanovišť golemů vyvolá při sólo průchodu jednoho protivníka. V přístupech od výtahů a u schodů se po obnově střídají klasičtí a poškození mithriloví golemové. Stejné typy hlídají obě žíly v P−4 a západní hlubinnou štolu v P−5. Ve dvou jihovýchodních stanovištích P−5 se objevuje také smaragdový golem. Tato dvě stanoviště přidávají posilu, jsou-li poblíž alespoň dvě postavy stejné družiny. U výtahů, schodů a západních dobývek běží obnova po 10 minutách bez hráčů v dosahu, u východní žíly v P−4 a jihovýchodních stanovišť v P−5 po 12 minutách.
 
 ### Blackrock
 
@@ -80,5 +82,5 @@ Pro místní spuštění je potřeba modul `Kandelabrie - Bila Zila.mod`, jeho H
 
 | Soubor místní sestavy z 15. prosince 2026 | SHA-256 |
 | --- | --- |
-| Modul | `403117ed6ab099f784af86a7470844f11f9ba7bb5da598ca3f6fc20f1576a297` |
+| Modul | `a8f2693dc3f6b622873a08c82d85b07c8a7560ee2fd531c4b881f376f2743817` |
 | HAK | `a7e72e43b9718eebe74ca8d0e2dd153b9bf24c32999f95ed9c43cf1816cccf42` |
