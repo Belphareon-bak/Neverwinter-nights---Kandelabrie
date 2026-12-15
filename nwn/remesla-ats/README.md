@@ -7,7 +7,7 @@ Návrh sjednocuje vlastnosti výrobků v existujícím ATS. Hráč si vybírá *
 | [Řemesla ATS k potvrzení](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>) | Aktuální návrh. Rozhodnutí 1–10, Esence odolnosti pro prsteny, amulety, kumulativní safír, stupnice aktivních kamenů, mapa dovedností, sety a srovnání receptů |
 | [První Excelový návrh](<Kandelábrie I – Návrh řemesel ATS.xlsx>) | 3 153 řádků podle řemesel, vstupy, prahy ATS a vlastnosti K1 vedle prvního návrhu. Obsahuje roletky, filtry a srovnání výrobků |
 | [Návrh jednotlivých řemesel](remesla.md) | Výrobky, návaznost surovin, pravidla kvality, atributové kameny, kouzlící povolání a vzácné kovy |
-| [Dovednosti a jejich výrobky](dovednosti.md) | Všech 28 pojmenovaných dovedností v K1, vhodný druh výbavy a podmínky účinku |
+| [Dovednosti a jejich výrobky](dovednosti.md) | 28 dovedností K1, krejčovská stupnice +5 / +10 / +15 a limit +45 z celé výbavy |
 | [Kovy a setové bonusy](kovy-a-sety.md) | Materiálové profily, helma + štít + zbroj, tři varianty syenitového setu a zkouška ochrany |
 | [Matice vzácných kovů](pokryti-vzacnych-kovu.csv) | Výstupy pro mithril, adamantin a myrkandit včetně vstupů, prahů ATS, kvalit a dostupnosti předloh v místní sestavě |
 

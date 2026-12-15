@@ -101,11 +101,14 @@ Měděné prsteny jsou přístupná světelná nebo dovednostní výroba. Bronz 
 
 Výrobek získá název podle použití. Bílá látka ve stávající řadě plášťů může prostřednictvím receptu vybrat **plášť Všímavosti**. Střih a velikost vstupů určí příslušný stupeň. U výstupu, který má jen běžnou šablonu, tvoří růst existující rozdíl lehký, střední a velký.
 
+Pojmenované dovednostní střihy mají jednu stupnici **+5 / +10 / +15**. Součet přímých vlastností celé výbavy se pro každou dovednost omezí na **+45** před bardovou písní a jinými dočasnými účinky. [Krejčovská stupnice a součty výbavy](dovednosti.md#součet-výbavy-a-písně)
+
 | Pilotní výrobek | Účel | Východisko z K1 |
 | --- | --- | --- |
-| Bílý průzkumný plášť | Všímavost vůči tvorům | Spot **+6 / +9 / +13** podle velikosti. Současný Listen a Search započítat při srovnání se specializovanými výrobky těchto dovedností. |
-| Tiché boty | Tichý pohyb | Modré boty mají Move Silently **+5 / +12 / +20** a stejně vysoký Hide. Zkoušet jako dvojici s maskovacím pláštěm a započítat stávající postihy větších bot. |
-| Jemné rukavice | Práce se zámky nebo pastmi | Černé rukavice mají Open Lock i Disable Trap **+6 / +10 / +15**. Samostatné varianty dávají jasnou volbu účelu. Dvojici bonusů v univerzálním kusu posoudit s jedním společným rozpočtem. |
+| Bílý průzkumný plášť | Všímavost vůči tvorům | K1 dává Spot, Listen i Search **+6 / +9 / +13**. Plášť Všímavosti má hlavní bonus Spot **+5 / +10 / +15**. |
+| Tmavě modrý opasek průzkumníka | Hledání pastí a průchodů | K1 dává Search, Spot i Listen **+5 / +10 / +15**. Opasek průzkumníka má hlavní bonus Search. |
+| Tiché boty | Tichý pohyb | Modré boty mají v K1 Move Silently **+5 / +12 / +20** a stejně vysoký Hide. Návrhový hlavní bonus je Move Silently **+5 / +10 / +15**. Zkoušet s maskovacím pláštěm a započítat postihy větších bot. |
+| Rukavice zámečníka nebo na odstraňování pastí | Práce se zámky nebo pastmi | Černé rukavice mají v K1 Open Lock i Disable Trap **+6 / +10 / +15**. Pojmenovaný střih má **+5 / +10 / +15** k hlavní dovednosti. |
 
 Každý nový dovednostní vzor vychází z [mapy dovedností](dovednosti.md). U třídních rouch například bardova róba poskytuje Perform a hraničářský oděv Animal Empathy. Třídu, vlastnosti a barvu popsat jako čitelnou součást výrobku.
 

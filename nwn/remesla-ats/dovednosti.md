@@ -2,7 +2,7 @@
 
 Přímou dovednost určuje pojmenovaný účel výrobku. Atribut ze šperku může dovednosti pomoct prostřednictvím pravidel hodu. Spot používá WIS, Persuade používá CHA. V místním K1 má zlatý prsten s ametystem samostatný efekt Spot přímo v předloze. Pro standardní nabídku patří Spot výstroji průzkumníka.
 
-List **Mapa dovedností** uvádí pro každou dovednost slot, pojmenovaný výrobek, návrhovou stupnici a dva srovnávací zdroje z K1. Navazující listy rozepisují konkrétní krejčovské střihy a zlatnické recepty. [Řemesla ATS k potvrzení](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>)
+List **Mapa dovedností** uvádí pro každou dovednost slot, pojmenovaný výrobek, návrhovou stupnici a dva srovnávací zdroje z K1. Pod seznamem je přepočet výbavy, dočasných bonusů a bardovy písně. Navazující listy rozepisují konkrétní krejčovské střihy a zlatnické recepty. [Řemesla ATS k potvrzení](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>)
 
 V katalogu je 24 různých dovedností s přímým bonusem. Krejčovství pokrývá všech 24 ve 102 řádcích, zlatnictví 15 ve 101 řádcích. Jako hlavní zdroj jsou níže uvedeny výrobky, na které se lze při nové výrobě spolehnout. Stávající vedlejší účinky helem, zbraní a dalších předmětů jsou důležité pro srovnání kompletních sestav. [Vztah dovednosti a atributu v NWN:EE](https://nwn.wiki/spaces/NWN1/pages/38175840/skills.2da)
 
@@ -42,8 +42,31 @@ Pozice Jízdy je v tabulce místního K1 prázdná. Na K2 Jízda ovlivňovala p�
 ## Jak vyvažovat přímé bonusy
 
 1. **Nejdřív doložit, který hod se mění.** Čarozpyt pomáhá vycvičené postavě také k typované záchraně proti kouzlům. U Tumble ověřit aktivní použití oproti pasivnímu AC. U Umění porovnat dosažené prahy písně a u UMD dostupnost konkrétní výbavy. [Čarozpyt](https://nwn.wiki/spaces/NWN1/pages/53670153/Saving%2BThrows) · [Tumble](https://nwn.fandom.com/wiki/Tumble) · [Bardova píseň](https://nwn.fandom.com/wiki/Bard_song) · [UMD](https://nwn.fandom.com/wiki/Use_magic_device)
-2. **Počítat stejný skill napříč výbavou.** U Spotu je v dnešním katalogu součet helma +15, plášť +13, opasek +15 a luk +10 celkem +53. Strop přímých bonusů je +50. Přidání dalšího šperku by při jiných kombinacích stále mohlo posílit tuto sestavu. Součet počítat s efekty kouzel a se skutečnými předměty. [Pravidla součtu dovedností](https://nwn.fandom.com/wiki/Skill_level)
+2. **Maximální příspěvek výbavy je +45 k jednotlivé dovednosti.** Započtou se přímé bonusy všech nasazených předmětů, oba prsteny a aktivní bonusy setů z výbavy. Potom se přičtou dočasné účinky do společného herního stropu +50. Investované body a příspěvek atributu se počítají ve vlastních složkách hodu. [Herní limit dovednostních bonusů](https://nwnlexicon.com/GetSkillBonusLimit) · [Bardova píseň](https://nwn.fandom.com/wiki/Bard_song)
 3. **Protiklady vyvažovat společně.** Spot proti Hide a Listen proti Move Silently. Při zkoušce zahrnout oba směry odhalení, aktivní a pasivní vnímání, vzdálenost, výstroj a kouzla. U zámků a pastí zkoušet reálnou obtížnost a omezení povolání. [Plížení](https://nwn.fandom.com/wiki/Stealth) · [Hledání pastí a průchodů](https://nwn.fandom.com/wiki/Search)
 4. **Pracovní horní hranice pro jednu běžnou dovednostní řadu šperku** ve stupni I až V je **+3 / +6 / +9 / +12 / +15**. Výjimečný výrobek má dosáhnout horní hodnoty, jeho běžný protějšek má o bod méně. Čísla slouží pro pojmenovaný dovednostní výrobek. Šperk s atributem a několika dalšími účinky se posoudí podle celého přínosu. U Čarozpytu, UMD, léčení a oprav rozhodují prahy konkrétních situací.
 
 Zdánlivě stejné bonusy k různým dovednostem mohou znamenat různé zlepšení. V první zkoušce se proto použijí věrné vzorky výbavy pro průzkum, plížení, ochranu proti manévrům, sesílání a léčení. Z výsledku srovnání původních a navržených sestav vyplyne síla výrobků, které se mohou navzájem doplňovat.
+
+## Jednotná krejčovská stupnice
+
+| Střih | Přímý bonus k hlavní dovednosti |
+| --- | ---: |
+| Lehký | +5 |
+| Střední | +10 |
+| Velký | +15 |
+
+Platí pro pojmenované pláště, boty, rukavice a opasky ve třech střizích. Opasek Hledání používá tmavě modrý vzor K1, který už má +5 / +10 / +15. Bardova róba Umění a hraničářský oděv mají ve svém jediném třídním střihu hodnotu středního stupně **+10**. Dílnový pilot opravářského oděvu používá **+3**. U něj se samostatně měří dosažení hranice opravy bez úbytku maximální výdrže.
+
+## Součet výbavy a písně
+
+| Sestava | Přímý součet vybavených kusů | Účinná výbava v návrhu | Přínos písně s hodnotou +19 | Přímý bonus celkem |
+| --- | ---: | ---: | ---: | ---: |
+| Hledání · helma +8, róba +10, amulet +6, opasek +15, plášť +13 | 52 | 45 | 5 | 50 |
+| Všímavost · helma +15, plášť +13, opasek +15, luk +10, róba tajemného lučištníka +10 | 63 | 45 | 5 | 50 |
+| Otevírání zámků · doložená sestava K1 | 44 | 44 | 6 | 50 |
+| Odstraňování pastí · doložená sestava K1 | 42 | 42 | 8 | 50 |
+
+Hodnota +19 odpovídá zkoušce bardovy písně při Bardovi 30 a Umění 100. Při výbavě +45 a dalším kouzlu +3 zbývají písni ve společném stropu dva body. Příklady Hledání, Zámků a Pastí vycházejí z auditu instalovaného `Kandelabrie201126.mod`. Příklad Všímavosti sečítá předlohy `ats_c_a112_e_myr`, `ats_c_t103_n_c17`, `ats_c_t004_n_c11`, `ats_c_c002_n_aka` a `ats_c_t306_n_c08`.
+
+Herní realizace musí omezit příspěvek výbavy **před** přičtením písně a dalších kouzel. `SetSkillBonusLimit` nastavuje společný strop všech přímých bonusů na straně hry. Zkouška samostatného limitu výbavy má zahrnout výměnu obou prstenů, aktivaci setu, přihlášení s nasazenou výbavou a dočasný buff. [Nastavení společného limitu](https://nwnlexicon.com/SetSkillBonusLimit)
