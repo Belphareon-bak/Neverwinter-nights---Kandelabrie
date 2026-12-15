@@ -36,14 +36,24 @@ U alchymie jsou výchozím měřítkem léčitelské sady **+1 / +3 / +6 / +10**
 | Lapis lazuli | DEX | Tyrkys | CON |
 | Jadeit | INT | Opál | WIS |
 
-Na standardním atributovém šperku dává obyčejný kámen bonus podle stupně kovu. Ideální kámen přidá **+1 k témuž atributu**. Prsten má imunitu **2 / 4 / 6 / 8 / 10 % podle stupně kovu I–V**. Amulet má kovovou záchranu nebo specializované AC. Výjimečná práce přidává prstenu +1 ke kovové záchraně či specializovanému AC. U mědi přidává dosah světla. Výjimečný amulet přidává +1 ke své ochraně. Pojmenovaný dovednostní amulet může poskytovat přímý bonus ke konkrétní dovednosti. [Materiálové profily](kovy-a-sety.md#materiálové-profily)
+Na standardním atributovém šperku dává obyčejný kámen bonus podle stupně kovu. Ideální kámen přidá **+1 k témuž atributu**. Kov určuje typ imunity prstenu a počet Esencí odolnosti její výši. Amulet má kovovou záchranu nebo specializované AC. Výjimečná práce přidává prstenu +1 ke kovové záchraně či specializovanému AC. U mědi přidává dosah světla. Výjimečný amulet přidává +1 ke své ochraně. Pojmenovaný dovednostní amulet může poskytovat přímý bonus ke konkrétní dovednosti. [Materiálové profily](kovy-a-sety.md#materiálové-profily)
 
-| Varianta prstenu s ametystem | Zlato II | Rubicit III |
+Zlatník nabízí jeden druh **Esence odolnosti**. K ingotům, kameni a formě přidá hráč **jednu až pět esencí** v jediném výrobním pokusu. Zvolený počet určí spotřebu podle pravidel ATS a ochranu na hotovém kusu. Při výrobě série se stejný počet použije na každý pokus. Vyšší imunita stojí více esencí. Do ceny výrobku se promítá také samotný kov a ostatní vstupy.
+
+| Esencí na prsten | Imunita podle typu kovu |
+| ---: | ---: |
+| 1 | 2 % |
+| 2 | 4 % |
+| 3 | 6 % |
+| 4 | 8 % |
+| 5 | 10 % |
+
+| Varianta ametystového prstenu při čtyřech esencích | Zlato II | Rubicit III |
 | --- | --- | --- |
-| Běžný | CHA +2, imunita 4 % vůči elektřině | CHA +3, imunita 6 % vůči ohni |
-| Výjimečný | CHA +2, imunita 4 % a záchrany +1 proti elektřině | CHA +3, imunita 6 % a záchrany +1 proti ohni |
-| Ideální běžný | CHA +3, imunita 4 % vůči elektřině | CHA +4, imunita 6 % vůči ohni |
-| Ideální výjimečný | CHA +3, imunita 4 % a záchrany +1 proti elektřině | CHA +4, imunita 6 % a záchrany +1 proti ohni |
+| Běžný | CHA +2, imunita 8 % vůči elektřině | CHA +3, imunita 8 % vůči ohni |
+| Výjimečný | CHA +2, imunita 8 % a záchrany +1 proti elektřině | CHA +3, imunita 8 % a záchrany +1 proti ohni |
+| Ideální běžný | CHA +3, imunita 8 % vůči elektřině | CHA +4, imunita 8 % vůči ohni |
+| Ideální výjimečný | CHA +3, imunita 8 % a záchrany +1 proti elektřině | CHA +4, imunita 8 % a záchrany +1 proti ohni |
 
 Ideální zlato a obyčejný rubicit se potkají u CHA +3. K odlišení slouží kovová ochrana a odpovídající výstroj pro další činnosti. **Spot v hlavní nabídce patří průzkumnému plášti.** Stávající zlatý ametyst se Spotem je součástí srovnávací sestavy při rozhodování o převodu starších řad.
 
@@ -67,7 +77,7 @@ Z běžné nabídky hráč vybere prsten nebo amulet, kov a brus. Před spotřeb
 
 Paladin a hraničář mají v `cls_spgn_pal.2da` a `cls_spgn_rang.2da` nejvýše IV. kruh. Druhý slot IV. kruhu u stupně V je schválený. Herní zkouška ověří oba sloty IV. kruhu z jednoho šperku, kombinaci prstenů a amuletu, odpočinek, sejmutí i vícetřídní postavu. Stříbrný safír má i zvláštní řadu s obranným účelem a schopností `Extra Turning`.
 
-Dnešní výběr předlohy čte deset znaků identifikátoru receptu, příponu kvality a kód kamene nebo materiálu. Volba povolání proto potřebuje vlastní určení výsledku. Sedm samostatných receptů pro každý z deseti odstupňovaných kovů a dva brusy by dalo 140 receptů pro prsteny a 140 pro amulety. Každá dnešní kategorie používá čísla 00–99. Podklady jsou `ats_inc_menu_cr.nss:71–112` a `ats_inc_recipe_f.nss:47–81`.
+Dnešní výběr předlohy čte deset znaků identifikátoru receptu, příponu kvality a kód kamene nebo materiálu. Volba povolání proto potřebuje vlastní určení výsledku. Sedm samostatných receptů pro každý z deseti odstupňovaných kovů a dva brusy by dalo 140 receptů pro prsteny a 140 pro amulety. Každá dnešní kategorie používá čísla 00–99. Imunitu prstenu přidá ATS na vyrobený kus podle kovu a skutečně použitých esencí. U safírového prstenu se před výrobou stanoví počet esencí i povolání. Podklady jsou `ats_inc_menu_cr.nss:71–112` a `ats_inc_recipe_f.nss:47–81`.
 
 Matice pokrývá všechny tři vzácné kovy, 2 druhy šperku, 14 kamenů, 2 brusy a 2 kvality. To je **336 kombinací**, z nichž 216 tvoří šest atributových a tři účelové kameny. **24** z kombinací patří safíru. Při realizaci samostatnou šablonou pro každé povolání odpovídají **168 výstupům** a celkem **480 šperkovým výstupům** u těchto tří kovů. Tabulka CSV eviduje výchozí ResRefy K1 kompatibilní s dnešními recepty. Rozšíření o třídní varianty vyžaduje samostatně rozpoznatelnou volbu povolání.
 
@@ -121,7 +131,7 @@ Do rozšíření patří **31 typů zbraní, 8 zbrojí, 8 helem, 3 štíty, 9 n�
 
 ## Zkouška návrhu před zavedením
 
-1. Připravit srovnatelné šablony pro zlatý a rubicitový atributový prsten se všemi čtyřmi kombinacemi. Zkontrolovat stejné role atributů, profil příslušného kovu a rozdíl mezi ideálním brusem a výjimečnou prací.
+1. Připravit zlatý a rubicitový atributový prsten se všemi čtyřmi kombinacemi. Ověřit 1, 4 a 5 esencí v obou kovech, správný počet odebraných esencí při výrobě a součet dvou prstenů stejného typu.
 2. Srovnat průzkumníka a plížící se postavu v celé výbavě. Vzít původní výrobky, nové vzory, helmu, luk a kouzla. Totéž udělat pro mága a dva výstupy s Čarozpytem. Porovnat výslednou dovednost, minimální úroveň hotového kusu a skutečný hod.
 3. Vybavit syenitový set a ověřit 0 až 3 kvalifikované kusy. Po úpravě použít prototypy kroužkové košile, gladiátorské helmy a pavézy všech tří vyšších kovů. Spárovat bojové měření se zkouškou od rudy po běžnou a výjimečnou výrobu.
 4. Pro další řady vycházet z matice, kde jsou vidět chybějící běžné protějšky a přesné kandidátní ResRefy. U vybavení uloženého u postav navrhnout cílenou obnovu u mistra. Zkouška převodu zahrnuje zachování jména, osazených kamenů, podporovaných individuálních úprav a opotřebení.

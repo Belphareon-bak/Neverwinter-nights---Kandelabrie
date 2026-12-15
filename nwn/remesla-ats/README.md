@@ -4,7 +4,7 @@ Návrh sjednocuje vlastnosti výrobků v existujícím ATS. Hráč si vybírá *
 
 | Podklad | Obsah |
 | --- | --- |
-| [Řemesla ATS k potvrzení](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>) | Aktuální návrh. Rozhodnutí 1–10, imunity prstenů I–V, amulety, kumulativní safír, stupnice aktivních kamenů, mapa dovedností, sety a srovnání receptů |
+| [Řemesla ATS k potvrzení](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>) | Aktuální návrh. Rozhodnutí 1–10, Esence odolnosti pro prsteny, amulety, kumulativní safír, stupnice aktivních kamenů, mapa dovedností, sety a srovnání receptů |
 | [První Excelový návrh](<Kandelábrie I – Návrh řemesel ATS.xlsx>) | 3 153 řádků podle řemesel, vstupy, prahy ATS a vlastnosti K1 vedle prvního návrhu. Obsahuje roletky, filtry a srovnání výrobků |
 | [Návrh jednotlivých řemesel](remesla.md) | Výrobky, návaznost surovin, pravidla kvality, atributové kameny, kouzlící povolání a vzácné kovy |
 | [Dovednosti a jejich výrobky](dovednosti.md) | Všech 28 pojmenovaných dovedností v K1, vhodný druh výbavy a podmínky účinku |
@@ -16,7 +16,7 @@ V sešitu **Řemesla ATS k potvrzení** jsou na listu **Rozhodnutí** odkazy na 
 ## Společná pravidla
 
 1. **Druh výrobku určí, jak se používá.** Tichý krok patří botám, otevírání zámků rukavicím a záchrana proti elektřině zlatu. U šperku přidává kámen atribut nebo zvláštní účel. Stejná dovednost má pro běžnou výrobu vlastní pojmenovaný výrobek.
-2. **Materiál určí stupeň a druh ochrany nebo zranění.** Rubicit, verdicit a syenit jsou stejně vysoko a mají vlastní specializace. Pro stejný kov a stejný stupeň receptu použít v dané skupině stejný typ materiálového efektu. Zbraň může používat tentýž živel jako zbroj, ale uplatní jej jako zranění.
+2. **Materiál určí stupeň a druh ochrany nebo zranění.** Rubicit, verdicit a syenit jsou stejně vysoko a mají vlastní specializace. U prstenu určí kov typ imunity a každá z jedné až pěti stejných Esencí odolnosti přidá 2 procentní body. Typ materiálového efektu odpovídá kovu v dané skupině výrobků. Zbraň může používat tentýž živel jako zbroj, ale uplatní jej jako zranění.
 3. **Brus a kvalita práce mají vlastní přínos.** Ideální brus přidává +1 k hlavnímu atributu. Výjimečná práce zlepší kovový účinek nebo užitnou vlastnost daného výrobku. U stejného kovu, kamene a brusu musí být výhoda výjimečnosti měřitelná při použití předmětu. U krejčího lze stejný účel škálovat například řadou lehký, střední a velký.
 4. **Sílu měřit na celé postavě.** Sečíst jednotlivé sloty, kouzla a dočasné účinky. Čísla pro AC, bodovou odolnost, procentní imunitu a průnik kouzla vyhodnotit jejich vlastními pravidly. Pozdější typ výrobku má nabídnout lepší výsledek ve své roli při odpovídající minimální úrovni postavy.
 
