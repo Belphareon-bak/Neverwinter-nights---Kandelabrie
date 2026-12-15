@@ -114,6 +114,8 @@ Každý nový dovednostní vzor vychází z [mapy dovedností](dovednosti.md). U
 
 ## Kovářství a navazující střelivo
 
+### Srovnání zbraní podle kovu
+
 Přehled porovnává vlastnosti každé kvality v K1 s návrhem. Běžná a výjimečná kvalita mají v základní živelné řadě rubicitu, verdicitu a syenitu vylepšení +2/+3. Mithril navazuje +3/+4 a adamantin i myrkandit mají +4/+5. Kvalita zvyšuje kostku zranění a přídavek ke kritickému zásahu. Kov určuje typ zranění a případnou další vlastnost. [Úplný soupis v sešitu](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>)
 
 | Ruční sekera | Vylepšení | Zranění navíc | Navíc na kritický zásah | Další účinek |
@@ -127,6 +129,8 @@ Přehled porovnává vlastnosti každé kvality v K1 s návrhem. Běžná a výj
 Základ ruční sekery je 1k6 a kritika 20/×3. U ostatních tvarů platí jejich vlastní základ. Při běžném zásahu bez dalších bonusů a odolností dává výjimečná syenitová i běžná mithrilová sekera průměrně 11 zranění, pokud se u mithrilu uplatní vylepšení i fyzická kostka. Běžný mithril má vyšší bonus na kritický zásah a 60 % hmotnosti. NWN započítává vylepšení i jako zranění základního typu a bonusy stejného typu se překrývají. Předloha mithrilu proto dostane přídavek pod jiným fyzickým typem. U ruční sekery se použije drtivý přídavek, který má hra při zásahu přepočítat na sečné zranění sekery. U zbraní se dvěma fyzickými typy použije předloha třetí fyzický typ. Ověřit kontrolním útokem v K1, včetně dvojitých a vrhacích zbraní. [Pravidla zranění v NWN](https://nwn.fandom.com/wiki/Damage_bonus) · [Dokumentace vlastnosti zranění](https://www.nwnlexicon.com/ItemPropertyDamageBonus)
 
 Pracovní cíle úrovní postavy jsou 19/22 pro nové mithrilové a adamantinové zbraně a 20/23 pro myrkandit. Vrhací zbraně používají šarži 50 kusů podle typu. Obecná mithrilová kosa má vlastní recept `ats_c_w410` se stejnou spotřebou 10 ingotů, jedné velké a jedné malé dubové násady. Kosa proti zlu používá dnešní recept `ats_c_w407`, zranění pozitivní energií a omezení na dobré přesvědčení. Má základní vylepšení +3/+4 a při útoku proti zlému protivníkovi cílové vylepšení +5.
+
+### Příklady kovářských receptů
 
 | Příklad | Suroviny na pokus | Minimum / triviální ATS | Návrh |
 | --- | --- | ---: | --- |

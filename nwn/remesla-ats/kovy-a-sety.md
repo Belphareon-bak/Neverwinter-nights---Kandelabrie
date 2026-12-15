@@ -25,6 +25,8 @@ Výjimečný prsten v návrhu přidává +1 ke kovové záchraně nebo specializ
 
 IGMS po průniku SR v K1 aplikuje každou střelu zvlášť za 2k6 magického zranění. Bodová odolnost 10 zcela pohltí 33 ze 36 možných hodů jedné střely. Procentní imunita odebírá podíl z každého zásahu. Myrkanditová zbroj, róba a helma mají v návrhu 5 % imunity za díl. Se štítem do 10 %, celým setem 10 % a dvojicí prstenů 20 % je součet těchto řemeslných příspěvků nejvýše 50 %. Podklad je `x0_s0_missstorm2.nss:41` a `x0_i0_spells.nss:752–790` z místního modulu K1.
 
+[Vylepšení zbraní podle kovu a kvality](README.md#vylepšení-zbraní-podle-kovu)
+
 ### Základní AC a bonus kovu
 
 Typ určuje základní AC a pravidla nošení. Róba a helma mají základní AC **0**, malý štít **1**, velký štít **2** a pavéza **3**. Kroužková košile i šupinové brnění mají základ **4**, kroužkové brnění a hrudní plát **5**, plátové brnění a pancíř **6**, poloviční rytířská zbroj **7** a rytířská zbroj **8**. Kov a kvalita ovlivňují bonus AC příslušného slotu. [Základní typy a AC v NWN:EE](https://nwn.wiki/spaces/NWN1/pages/38174935/baseitems.2da)

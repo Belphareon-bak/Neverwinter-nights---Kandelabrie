@@ -38,6 +38,16 @@ Obecné recepty dávají ve vzácných kovech stejné množství surovin na poku
 
 Kontrola instalovaného modulu našla syenitové hrudní pláty pod příponou `ser`, výjimečnou verdicitovou rytířskou helmu pod `ats_c_a111_e_001` a rubicitový srp i myrkanditovou rytířskou zbroj pouze ve výjimečném provedení. Sešit uvádí správné identifikátory a účinky běžných protějšků. Kovářské polotovary vycházejí z registrovaných receptů na kovadlině. Formy na šperky se v ATS zadávají jako vstup zlatnictví. [Pravidla kovářství a vzácných kovů](remesla.md#kovářství-a-navazující-střelivo)
 
+### Vylepšení zbraní podle kovu
+
+| Kov | Běžná kvalita | Výjimečná kvalita |
+| --- | ---: | ---: |
+| Syenit, rubicit a verdicit | +2 | +3 |
+| **Mithril** | **+3** | **+4** |
+| Adamantin a myrkandit | +4 | +5 |
+
+Běžná mithrilová ruční sekera přidává 1k8 sečného zranění a 1k8 při kritickém zásahu. Výjimečná má obě kostky 1k10. Obě mají 60 % hmotnosti. U kosy proti zlu je +5 cílová hodnota vylepšení při útoku na zlého protivníka. [Srovnání zbraní a pravidlo pro kosu proti zlu](remesla.md#srovnání-zbraní-podle-kovu)
+
 ## Automatický přehled pro vzácné kovy
 
 Matice obsahuje **678 výstupů a kandidátů**, po 226 na kov. Z toho je **125 předloh popsaných v katalogu**, **2 výjimečné předlohy jsou v archivu k dispozici bez běžného protějšku** a **551 předloh chybí**. Číslo zahrnuje také rudy a ingoty. Řádky zlatnictví popisují kombinace kovu, typu šperku, kamene, brusu a kvality. Počet případných samostatných variant safíru pro jednotlivá povolání je uveden v návrhu řemesla.
