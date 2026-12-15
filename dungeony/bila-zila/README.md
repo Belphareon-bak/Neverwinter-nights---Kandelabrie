@@ -24,11 +24,11 @@ Souřadnice uvádějí bod, kde se protivník objeví. Sever je nahoře na půdo
 
 | Patro | Počet | Stanoviště a obsazení |
 | --- | ---: | --- |
-| P+2 · Nádrž a strojovny | 1 | Údržba a náhradní díly (75,5 / 39) · hlídka Maugů |
-| P+1 · Správa a archiv | 1 | Pokladnice za okovanými dveřmi (27,2 / 13,8) · hlídka Maugů |
-| P0 · Brána a síň předáků | 1 | Zbrojnice za zamčenými dveřmi strážnice (24 / 35,9) · hlídka Maugů |
+| P+2 · Nádrž a strojovny | 1 | Údržba a náhradní díly (75,5 / 39 m · místnost 5 · pole H7) · hlídka Maugů |
+| P+1 · Správa a archiv | 1 | Pokladnice za okovanými dveřmi (27,2 / 13,8 m · místnost 7 · pole C9) · hlídka Maugů |
+| P0 · Brána a síň předáků | 1 | Zbrojnice za zamčenými dveřmi strážnice (24 / 35,9 m · místnost 20 · pole C8) · hlídka Maugů |
 | P−1 · Podzemní město | 0 | Čtvrti a tržiště |
-| P−2 · Kovárny a slévárny | 1 | Jižní část nástrojárny (29,5 / 72) · hlídka Maugů |
+| P−2 · Kovárny a slévárny | 1 | Jižní část nástrojárny (29,5 / 72 m · místnost 7 · pole C4) · hlídka Maugů |
 | P−3 · Staré dobývky | 0 | Železné a zlaté žíly |
 | P−4 · Svrchní mithrilové štoly | 2 | Západní mithrilová žíla (30,4 / 86) · nejdřív poškozený, poté klasický mithrilový golem. Východní mithrilová žíla (122,6 / 82,6) · stejní protivníci v opačném pořadí |
 | P−5 · Spodní mithrilové štoly | 3 | Západní hlubinná štola (30 / 32,8) · poškozený či klasický mithrilový golem. Jihovýchodní přístup k dobývce (102 / 36,4) · klasický či poškozený, k oběma se v družině přidává smaragdový. Jihovýchodní koncová smyčka (122,2 / 18,2) · nejdřív smaragdový, poté klasický mithrilový s poškozeným jako posilou pro družinu |
@@ -80,5 +80,5 @@ Pro místní spuštění je potřeba modul `Kandelabrie - Bila Zila.mod`, jeho H
 
 | Soubor místní sestavy z 15. prosince 2026 | SHA-256 |
 | --- | --- |
-| Modul | `95c0a69ab2479ef416bbface7cc2bace7bd5b1c30da334c2847e595c1f5d81b9` |
+| Modul | `403117ed6ab099f784af86a7470844f11f9ba7bb5da598ca3f6fc20f1576a297` |
 | HAK | `a7e72e43b9718eebe74ca8d0e2dd153b9bf24c32999f95ed9c43cf1816cccf42` |
