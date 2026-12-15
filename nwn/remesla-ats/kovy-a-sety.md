@@ -31,15 +31,13 @@ Hodnoty s lomítkem jsou běžná a výjimečná kvalita. AC zbroje vychází ze
 
 | Součást | Mithril | Adamantin | Myrkandit |
 | --- | --- | --- | --- |
-| **Malý štít** | 5 % imunity proti bodnému zranění | 5/10 % proti zvuku | 5 % proti magickému zranění |
-| **Velký štít** | 5 % ke každému fyzickému typu | 10 % proti zvuku | 5 % proti magickému zranění |
-| **Pavéza** | 10 % ke každému fyzickému typu | 10/25 % proti zvuku | 5/10 % proti magickému zranění |
-| **Zbroj** | 60 % hmotnosti a DEX +1 | Bodová odolnost 5/10 proti bodnému, sečnému i drtivému zranění | SR podle typu, pro rytířskou zbroj SR 30/32. Na zbrojích s magickou ochranou 5 % imunity |
-| **Helma** | 60 % hmotnosti a určená dovednost či atribut typu helmy | Vlastnost typu helmy a +1/+2 Výdrž | Vlastnost typu helmy a kovová obrana. Gladiátorská má 5 % imunity vůči magii |
+| **Malý štít** | AC +3/+4, imunita 5 % vůči zvuku. Výjimečný přidá bodovou odolnost 5 vůči zvuku a +1 ke všem záchranám. | AC +4/+5, redukce zranění 10/+4 až 10/+5 | AC +4/+5, SR 14/20 a imunita 5 % vůči magickému zranění |
+| **Velký štít** | AC +3/+4, imunita 5 % vůči zvuku. Výjimečný přidá bodovou odolnost 5 vůči zvuku a +1 ke všem záchranám. | AC +4/+5, redukce zranění 10/+4 až 10/+5 | AC +4/+5, SR 14/20 a imunita 5 % vůči magickému zranění |
+| **Pavéza** | AC +3/+4, imunita 5/10 % vůči zvuku. Výjimečná přidá +1 ke všem záchranám. | AC +4/+5, redukce zranění 10/+4 až 10/+5 | AC +4/+5, SR 16/28 a imunita 5/10 % vůči magickému zranění |
+| **Nová zbroj** | AC +3/+4, 60 % hmotnosti a DEX +1 | AC +4/+5, bodová odolnost 5/10 proti bodnému, sečnému i drtivému zranění | AC +4/+5, SR podle typu, Vůle +1 a imunita 5 % vůči magickému zranění |
+| **Helma** | 60 % hmotnosti a hlavní dovednost +15 v obou kvalitách | Vlastnost typu helmy a současná obrana z konkrétní předlohy | Vlastnost typu helmy a imunita 5 % vůči magickému zranění |
 
-Mithrilové štíty mají v návrhu 60 % běžné hmotnosti. U existujících předloh zbroje a helem je prvním vzorkem jejich dosažitelné AC a rozdělení typů. Pro nové zbroje je výchozí kovová úprava AC **+3/+4 u mithrilu a +4/+5 u adamantinu i myrkanditu**. U štítu s pevnou procentní ochranou posiluje výjimečnost jeho AC nebo materiálovou záchranu. Například mithrilová pavéza může růst z AC +3 na +4 při stejné 10% fyzické imunitě.
-
-U mithrilové gladiátorské helmy je dnes **Discipline +15 u běžného a +12 u výjimečného kusu**. Pilotní dvojice dává oběma Discipline +15. Běžný kus má AC +3 a STR +2, výjimečný AC +4 a STR +3. Materiál pak oběma dává lehké provedení. Tak se zlepšuje kvalita při stejné roli helmy.
+Myrkanditové štíty mají ke své imunitě +1/+3 ke všem záchranám podle kvality. U mithrilové gladiátorské helmy je dnes **Discipline +15 u běžného a +12 u výjimečného kusu**. Návrh dává všem osmi typům mithrilových helem stejnou hlavní dovednost +15 v obou kvalitách. Gladiátorský běžný kus má AC +3 a STR +2, výjimečný AC +4 a STR +3. [Úplné hodnoty obou kvalit](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>)
 
 ## Co se do setu počítá
 

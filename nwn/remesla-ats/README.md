@@ -4,7 +4,7 @@ Návrh sjednocuje vlastnosti výrobků v existujícím ATS. Hráč si vybírá *
 
 | Podklad | Obsah |
 | --- | --- |
-| [Řemesla ATS k potvrzení](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>) | Aktuální návrh. Rozhodnutí 1–10, Esence odolnosti pro prsteny, amulety, kumulativní safír, stupnice aktivních kamenů, mapa dovedností, sety a srovnání receptů |
+| [Řemesla ATS k potvrzení](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>) | Aktuální návrh. Rozhodnutí 1–10, šperky, dovednosti, sety a 1 301 položek kovářských výrobků, nástrojů, tavení a střeliva |
 | [První Excelový návrh](<Kandelábrie I – Návrh řemesel ATS.xlsx>) | 3 153 řádků podle řemesel, vstupy, prahy ATS a vlastnosti K1 vedle prvního návrhu. Obsahuje roletky, filtry a srovnání výrobků |
 | [Návrh jednotlivých řemesel](remesla.md) | Výrobky, návaznost surovin, pravidla kvality, atributové kameny, kouzlící povolání a vzácné kovy |
 | [Dovednosti a jejich výrobky](dovednosti.md) | 28 dovedností K1, krejčovská stupnice +5 / +10 / +15 a limit +45 z celé výbavy |
@@ -19,6 +19,22 @@ V sešitu **Řemesla ATS k potvrzení** jsou na listu **Rozhodnutí** odkazy na 
 2. **Materiál určí stupeň a druh ochrany nebo zranění.** Rubicit, verdicit a syenit jsou stejně vysoko a mají vlastní specializace. U prstenu určí kov typ imunity a každá z jedné až pěti stejných Esencí odolnosti přidá 2 procentní body. Typ materiálového efektu odpovídá kovu v dané skupině výrobků. Zbraň může používat tentýž živel jako zbroj, ale uplatní jej jako zranění.
 3. **Brus a kvalita práce mají vlastní přínos.** Ideální brus přidává +1 k hlavnímu atributu. Výjimečná práce zlepší kovový účinek nebo užitnou vlastnost daného výrobku. U stejného kovu, kamene a brusu musí být výhoda výjimečnosti měřitelná při použití předmětu. U krejčího lze stejný účel škálovat například řadou lehký, střední a velký.
 4. **Sílu měřit na celé postavě.** Sečíst jednotlivé sloty, kouzla a dočasné účinky. Čísla pro AC, bodovou odolnost, procentní imunitu a průnik kouzla vyhodnotit jejich vlastními pravidly. Pozdější typ výrobku má nabídnout lepší výsledek ve své roli při odpovídající minimální úrovni postavy.
+
+## Kovářské výrobky v sešitu
+
+Odkazy na listu **Rozhodnutí** otevírají čtyři filtrovatelné přehledy. Každý řádek uvádí konkrétní kov a kvalitu, účinky K1 vedle návrhu, suroviny na pokus, hranice ATS, úroveň postavy a zdrojový i cílový ResRef. Čísla ve sloupci **Cíl. úroveň** jsou návrhové cíle pro předlohy, které K1 teprve dostane nebo se upraví.
+
+| List | Položky | Rozsah |
+| --- | ---: | --- |
+| Kovářské zbraně | 722 | 31 receptů včetně vrhacích zbraní a samostatné mithrilové kosy |
+| Zbroje, helmy a štíty | 456 | 8 zbrojí, 8 helem a 3 štíty. K setům vede odkaz z přehledu. |
+| Nástroje a polotovary | 75 | 9 nástrojů, měděné cvočky, železné hřebíky a základ na bombu |
+| Tavení a střelivo | 48 | Ingoty všech 12 kovů a šípy, šipky do kuše a kameny do praku |
+| **Celkem** | **1 301** | **1 034 položek z katalogu K1, 262 dalších položek z matice vzácných kovů a 5 oprav běžných kovů** |
+
+Obecné recepty dávají ve vzácných kovech stejné množství surovin na pokus jako výchozí kov. Minimum a triviální hranice ATS jsou základy receptu s příplatkem za materiál. U tavení platí vlastní hodnoty a výnos podle plamene. Výrobek bez předlohy má v přehledu vypsané receptové údaje a navržené účinky.
+
+Kontrola instalovaného modulu našla syenitové hrudní pláty pod příponou `ser`, výjimečnou verdicitovou rytířskou helmu pod `ats_c_a111_e_001` a rubicitový srp i myrkanditovou rytířskou zbroj pouze ve výjimečném provedení. Sešit uvádí správné identifikátory a účinky běžných protějšků. Kovářské polotovary vycházejí z registrovaných receptů na kovadlině. Formy na šperky se v ATS zadávají jako vstup zlatnictví. [Pravidla kovářství a vzácných kovů](remesla.md#kovářství-a-navazující-střelivo)
 
 ## Automatický přehled pro vzácné kovy
 
