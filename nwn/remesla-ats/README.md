@@ -4,8 +4,8 @@ Návrh sjednocuje vlastnosti výrobků v existujícím ATS. Hráč si vybírá *
 
 | Podklad | Obsah |
 | --- | --- |
-| [Řemesla ATS k potvrzení](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>) | Rozhodnutí 1–10, účinky prstenů a amuletů vedle K1, kumulativní safír, stupnice aktivních kamenů, mapa dovedností, sety a srovnání receptů |
-| [Excelový sešit návrhu](<Kandelábrie I – Návrh řemesel ATS.xlsx>) | 3 153 řádků podle řemesel, vstupy, prahy ATS a vlastnosti K1 vedle návrhu. Roletky a filtry, srovnání šperků, dovednosti, safíry podle povolání a setové bonusy |
+| [Řemesla ATS k potvrzení](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>) | Aktuální návrh. Rozhodnutí 1–10, imunity prstenů I–V, amulety, kumulativní safír, stupnice aktivních kamenů, mapa dovedností, sety a srovnání receptů |
+| [První Excelový návrh](<Kandelábrie I – Návrh řemesel ATS.xlsx>) | 3 153 řádků podle řemesel, vstupy, prahy ATS a vlastnosti K1 vedle prvního návrhu. Obsahuje roletky, filtry a srovnání výrobků |
 | [Návrh jednotlivých řemesel](remesla.md) | Výrobky, návaznost surovin, pravidla kvality, atributové kameny, kouzlící povolání a vzácné kovy |
 | [Dovednosti a jejich výrobky](dovednosti.md) | Všech 28 pojmenovaných dovedností v K1, vhodný druh výbavy a podmínky účinku |
 | [Kovy a setové bonusy](kovy-a-sety.md) | Materiálové profily, helma + štít + zbroj, tři varianty syenitového setu a zkouška ochrany |

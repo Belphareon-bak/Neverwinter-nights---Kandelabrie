@@ -2,26 +2,28 @@
 
 ## Materiálové profily
 
-Kov určuje stupeň výrobku a jeho specializaci. **Prsten dává procentní imunitu vůči příslušnému typu zranění. Amulet dává kovovou záchranu nebo specializované AC.** Pořadí hodnot u šperku je běžná práce, výjimečná práce, ideální kámen s běžnou prací a ideální kámen s výjimečnou prací.
+Kov určuje stupeň a specializaci výrobku. **Prsten dává procentní imunitu vůči typu zranění svého kovu. Pro stupně I–V platí 2 / 4 / 6 / 8 / 10 % ve všech čtyřech variantách.** Amulet dává kovovou záchranu nebo specializované AC. Pořadí čtyř hodnot u amuletu je běžná práce, výjimečná práce, ideální kámen s běžnou prací a ideální kámen s výjimečnou prací.
 
 | Kov | Stupeň | Atribut obyčejný / ideální kámen | Prsten | Amulet | Úloha výstroje |
 | --- | --- | --- | --- | --- | --- |
-| Měď | Vstupní | 0 / +1 u atributového kamene | Světlo 10 / 15 / 10 / 15 m | Učňovská dovednost +2 / +3 / +2 / +3 | Základní výroba a nízká hmotnost |
-| Bronz | Vstupní | 0 / +1 u atributového kamene | Kyselina 1 / 2 / 3 / 4 % | Záchrany proti nemoci +1 / +2 / +1 / +2 | Ochrana při výpravách do přírody |
-| Železo | I | +1/+2 | Drtivé zranění 1 / 2 / 3 / 4 % | Výdrž +1 / +2 / +3 / +4 | Robustní základní výstroj |
-| Stříbro | I | +1/+2 | Negativní energie 1 / 2 / 3 / 4 % | AC proti nemrtvým +2 / +3 / +4 / +5 | Ochrana před negativní energií a pozitivní zranění zbraně proti nemrtvým |
-| Magnetit | I | +1/+2 | Pozitivní energie 1 / 2 / 3 / 4 % | Záchrany proti pozitivní energii +1 / +2 / +3 / +4 | Temná ochrana, u zbraně kandidát na negativní zranění proti dobrému přesvědčení |
-| Zlato | II | +2/+3 | Elektřina 2 / 3 / 4 / 5 % | Záchrany proti elektřině +2 / +3 / +4 / +5 | Elektřina |
-| Rubicit | III | +3/+4 | Oheň 3 / 4 / 5 / 6 % | Záchrany proti ohni +2 / +3 / +4 / +5 | Oheň |
-| Verdicit | III | +3/+4 | Kyselina 3 / 4 / 5 / 6 % | Záchrany proti jedu +2 / +3 / +4 / +5 | Jed u amuletu a kyselina u výstroje |
-| Syenit | III | +3/+4 | Chlad 3 / 4 / 5 / 6 % | Záchrany proti chladu +2 / +3 / +4 / +5 | Chlad |
-| Mithril | IV | +4/+5 | Každý fyzický typ 4 / 5 / 6 / 7 % | Reflexy +1 / +2 / +3 / +4 | Lehké provedení a ochrana proti fyzickým zásahům |
-| Adamantin | V | +5/+6 | Zvuk 5 / 6 / 7 / 8 % | Záchrany proti zvuku +2 / +3 / +4 / +5 | Tlumení úderů a zvuku |
-| Myrkandit | V | +5/+6 | Magické zranění 5 / 6 / 7 / 8 % | Vůle +1 / +2 / +3 / +4 | Magické zranění a průnik kouzla |
+| Měď | Vstupní | 0 / +1 u atributového kamene | Bodné zranění 2 %, světlo 10 / 15 m podle práce | Učňovská dovednost +2 / +3 / +2 / +3 | Základní výroba a nízká hmotnost |
+| Bronz | Vstupní | 0 / +1 u atributového kamene | Kyselina 2 % | Záchrany proti nemoci +1 / +2 / +1 / +2 | Ochrana při výpravách do přírody |
+| Železo | I | +1/+2 | Drtivé zranění 2 % | Výdrž +1 / +2 / +3 / +4 | Robustní základní výstroj |
+| Stříbro | I | +1/+2 | Negativní energie 2 % | AC proti nemrtvým +2 / +3 / +4 / +5 | Ochrana před negativní energií a pozitivní zranění zbraně proti nemrtvým |
+| Magnetit | I | +1/+2 | Pozitivní energie 2 % | Záchrany proti pozitivní energii +1 / +2 / +3 / +4 | Temná ochrana, u zbraně kandidát na negativní zranění proti dobrému přesvědčení |
+| Zlato | II | +2/+3 | Elektřina 4 % | Záchrany proti elektřině +2 / +3 / +4 / +5 | Elektřina |
+| Rubicit | III | +3/+4 | Oheň 6 % | Záchrany proti ohni +2 / +3 / +4 / +5 | Oheň |
+| Verdicit | III | +3/+4 | Kyselina 6 % | Záchrany proti jedu +2 / +3 / +4 / +5 | Jed u amuletu a kyselina u výstroje |
+| Syenit | III | +3/+4 | Chlad 6 % | Záchrany proti chladu +2 / +3 / +4 / +5 | Chlad |
+| Mithril | IV | +4/+5 | Každý fyzický typ 8 % | Reflexy +1 / +2 / +3 / +4 | Lehké provedení a ochrana proti fyzickým zásahům |
+| Adamantin | V | +5/+6 | Zvuk 10 % | Záchrany proti zvuku +2 / +3 / +4 / +5 | Tlumení úderů a zvuku |
+| Myrkandit | V | +5/+6 | Magické zranění 10 % | Vůle +1 / +2 / +3 / +4 | Magické zranění a průnik kouzla |
 
-Imunita obou prstenů se sčítá pro každý typ zranění samostatně. Dva vrcholné myrkanditové prsteny dávají **16 % imunity vůči magickému zranění**. Pro hodnoty 1–8 % se doplní příslušné hodnoty předloh v `iprp_immuncost.2da`, kde základní instalace začíná na 5 % a pak nabízí 10 %. Záchrana proti jedu na verdicitovém amuletu navazuje na K1. Hodnota +6 za ideální kámen se měří se stropem +12 z magických zdrojů. [Skládání imunity v NWN:EE](https://nwn.wiki/spaces/NWN1/pages/53670100/Stacking%2BEffects) · [Přidávání hodnot do tabulky imunity](https://nwn.wiki/spaces/NWN1/pages/38174875/2da+Files)
+Imunity obou prstenů se sčítají pro každý typ zranění samostatně. Dva myrkanditové prsteny dávají **20 % imunity vůči magickému zranění**. Do `iprp_immuncost.2da` patří nové řádky pro 2, 4, 6 a 8 %. Řádek pro 10 % je už v účinné tabulce K1. [Skládání imunity v NWN:EE](https://nwn.wiki/spaces/NWN1/pages/53670100/Stacking%2BEffects) · [Tabulky 2DA](https://nwn.wiki/spaces/NWN1/pages/38174875/2da%2BFiles)
 
-IGMS po průniku SR v K1 aplikuje každou střelu zvlášť za 2k6 magického zranění. Bodová odolnost 10 zcela pohltí 33 ze 36 možných hodů jedné střely. Procentní imunita odebírá podíl z každého zásahu. U myrkanditu proto na řadách zbrojí a helem s bodovou magickou odolností používá návrh 5 % za díl. Se štítem do 10 %, celým setem 10 % a dvojicí vrcholných prstenů 16 % je součet těchto řemeslných příspěvků nejvýše 46 %. Podklad je `x0_s0_missstorm2.nss:41` a `x0_i0_spells.nss:752–790` z místního modulu K1.
+Výjimečný prsten v návrhu přidává +1 ke kovové záchraně nebo specializovanému AC uvedenému u amuletu. Například zlatý prsten přidá +1 k záchranám proti elektřině a myrkanditový +1 k Vůli. U mědi výjimečná práce prodlouží dosah světla o 5 m. Záchrana proti jedu na verdicitovém amuletu navazuje na K1. Hodnota +6 za ideální atributový kámen se měří se stropem +12 z magických zdrojů.
+
+IGMS po průniku SR v K1 aplikuje každou střelu zvlášť za 2k6 magického zranění. Bodová odolnost 10 zcela pohltí 33 ze 36 možných hodů jedné střely. Procentní imunita odebírá podíl z každého zásahu. U myrkanditu proto na řadách zbrojí a helem s bodovou magickou odolností používá návrh 5 % za díl. Se štítem do 10 %, celým setem 10 % a dvojicí prstenů 20 % je součet těchto řemeslných příspěvků nejvýše 50 %. Podklad je `x0_s0_missstorm2.nss:41` a `x0_i0_spells.nss:752–790` z místního modulu K1.
 
 ### Výstroj z mithrilu, adamantinu a myrkanditu
 
@@ -32,8 +34,8 @@ Hodnoty s lomítkem jsou běžná a výjimečná kvalita. AC zbroje vychází ze
 | **Malý štít** | 5 % imunity proti bodnému zranění | 5/10 % proti zvuku | 5 % proti magickému zranění |
 | **Velký štít** | 5 % ke každému fyzickému typu | 10 % proti zvuku | 5 % proti magickému zranění |
 | **Pavéza** | 10 % ke každému fyzickému typu | 10/25 % proti zvuku | 5/10 % proti magickému zranění |
-| **Zbroj** | 60 % hmotnosti a DEX +1 | Bodová odolnost 5/10 proti bodnému, sečnému i drtivému zranění | SR 30/32 |
-| **Helma** | 60 % hmotnosti a určená dovednost či atribut typu helmy | Vlastnost typu helmy a +1/+2 Výdrž | Vlastnost typu helmy a +1/+2 Vůle |
+| **Zbroj** | 60 % hmotnosti a DEX +1 | Bodová odolnost 5/10 proti bodnému, sečnému i drtivému zranění | SR podle typu, pro rytířskou zbroj SR 30/32. Na zbrojích s magickou ochranou 5 % imunity |
+| **Helma** | 60 % hmotnosti a určená dovednost či atribut typu helmy | Vlastnost typu helmy a +1/+2 Výdrž | Vlastnost typu helmy a kovová obrana. Gladiátorská má 5 % imunity vůči magii |
 
 Mithrilové štíty mají v návrhu 60 % běžné hmotnosti. U existujících předloh zbroje a helem je prvním vzorkem jejich dosažitelné AC a rozdělení typů. Pro nové zbroje je výchozí kovová úprava AC **+3/+4 u mithrilu a +4/+5 u adamantinu i myrkanditu**. U štítu s pevnou procentní ochranou posiluje výjimečnost jeho AC nebo materiálovou záchranu. Například mithrilová pavéza může růst z AC +3 na +4 při stejné 10% fyzické imunitě.
 

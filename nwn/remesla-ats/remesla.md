@@ -36,14 +36,14 @@ U alchymie jsou výchozím měřítkem léčitelské sady **+1 / +3 / +6 / +10**
 | Lapis lazuli | DEX | Tyrkys | CON |
 | Jadeit | INT | Opál | WIS |
 
-Na standardním atributovém šperku dává obyčejný kámen bonus podle [stupně kovu](kovy-a-sety.md#materiálové-profily). Ideální kámen přidá **+1 k témuž atributu**. Prsten používá procentní imunitu kovu a amulet kovovou záchranu nebo specializované AC. Výjimečná práce přidává 1 procentní bod imunity prstenu nebo 1 bod téže ochrany amuletu. Pojmenovaný dovednostní amulet může místo atributu poskytovat přímý bonus ke konkrétní dovednosti.
+Na standardním atributovém šperku dává obyčejný kámen bonus podle stupně kovu. Ideální kámen přidá **+1 k témuž atributu**. Prsten má imunitu **2 / 4 / 6 / 8 / 10 % podle stupně kovu I–V**. Amulet má kovovou záchranu nebo specializované AC. Výjimečná práce přidává prstenu +1 ke kovové záchraně či specializovanému AC. U mědi přidává dosah světla. Výjimečný amulet přidává +1 ke své ochraně. Pojmenovaný dovednostní amulet může poskytovat přímý bonus ke konkrétní dovednosti. [Materiálové profily](kovy-a-sety.md#materiálové-profily)
 
 | Varianta prstenu s ametystem | Zlato II | Rubicit III |
 | --- | --- | --- |
-| Běžný | CHA +2, imunita 2 % vůči elektřině | CHA +3, imunita 3 % vůči ohni |
-| Výjimečný | CHA +2, imunita 3 % vůči elektřině | CHA +3, imunita 4 % vůči ohni |
-| Ideální běžný | CHA +3, imunita 4 % vůči elektřině | CHA +4, imunita 5 % vůči ohni |
-| Ideální výjimečný | CHA +3, imunita 5 % vůči elektřině | CHA +4, imunita 6 % vůči ohni |
+| Běžný | CHA +2, imunita 4 % vůči elektřině | CHA +3, imunita 6 % vůči ohni |
+| Výjimečný | CHA +2, imunita 4 % a záchrany +1 proti elektřině | CHA +3, imunita 6 % a záchrany +1 proti ohni |
+| Ideální běžný | CHA +3, imunita 4 % vůči elektřině | CHA +4, imunita 6 % vůči ohni |
+| Ideální výjimečný | CHA +3, imunita 4 % a záchrany +1 proti elektřině | CHA +4, imunita 6 % a záchrany +1 proti ohni |
 
 Ideální zlato a obyčejný rubicit se potkají u CHA +3. K odlišení slouží kovová ochrana a odpovídající výstroj pro další činnosti. **Spot v hlavní nabídce patří průzkumnému plášti.** Stávající zlatý ametyst se Spotem je součástí srovnávací sestavy při rozhodování o převodu starších řad.
 
@@ -65,7 +65,7 @@ Z běžné nabídky hráč vybere prsten nebo amulet, kov a brus. Před spotřeb
 | IV | I, II, III, IV |
 | V | I, II, III, IV, V. Paladin a hraničář dostanou I, II, III a dva sloty IV. kruhu. |
 
-Paladin a hraničář mají v `cls_spgn_pal.2da` a `cls_spgn_rang.2da` nejvýše IV. kruh. Herní zkouška ověří oba sloty IV. kruhu z jednoho šperku na stupni V, kombinaci prstenů a amuletu, odpočinek, sejmutí i vícetřídní postavu. Stříbrný safír má i zvláštní řadu s obranným účelem a schopností `Extra Turning`.
+Paladin a hraničář mají v `cls_spgn_pal.2da` a `cls_spgn_rang.2da` nejvýše IV. kruh. Druhý slot IV. kruhu u stupně V je schválený. Herní zkouška ověří oba sloty IV. kruhu z jednoho šperku, kombinaci prstenů a amuletu, odpočinek, sejmutí i vícetřídní postavu. Stříbrný safír má i zvláštní řadu s obranným účelem a schopností `Extra Turning`.
 
 Dnešní výběr předlohy čte deset znaků identifikátoru receptu, příponu kvality a kód kamene nebo materiálu. Volba povolání proto potřebuje vlastní určení výsledku. Sedm samostatných receptů pro každý z deseti odstupňovaných kovů a dva brusy by dalo 140 receptů pro prsteny a 140 pro amulety. Každá dnešní kategorie používá čísla 00–99. Podklady jsou `ats_inc_menu_cr.nss:71–112` a `ats_inc_recipe_f.nss:47–81`.
 
