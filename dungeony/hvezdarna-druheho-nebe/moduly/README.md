@@ -14,6 +14,8 @@ Tyto soubory tvoří úplnou místní instalaci dungeonu. CEP 2, český TLK a d
 
 Spusť **New → Local → Hvězdárna druhého nebe**. Vyber vlastního dobrodruha nebo Radana v nabídce **Select Premade Character**. Další výpravu spustíš jako novou místní hru. [Půdorys a popisky](../podklady/README.md#půdorys-dungeonu)
 
+Ithrenovy české repliky pro jednotlivce i družinu jsou součástí HAKu. Hlas vychází z předvolby M5 modelu Supertonic 3. [Použitý model](https://huggingface.co/Supertone/supertonic-3/blob/3cadd1ee6394adea1bd021217a0e650ede09a323/README.md)
+
 ## Sestavení
 
 K sestavení ze zdrojů použij Python 3.10 nebo novější, herní složku s `data/` a `ovr/` a kompilátor NWScriptu. Příkaz spusť ze složky tohoto návodu.

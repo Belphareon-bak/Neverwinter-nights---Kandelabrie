@@ -23,7 +23,7 @@ from lightart import SCENERY as LINK_SCENERY, VISUALS as LINK_VISUALS
 from plan import SECRET_LEVEL, VERSION
 from routes import SECRET_SILLS, route_assets
 from interiors import tileset as interior_tiles, workshop_tiles, yard_wall_assets
-from ithren import conversation, journal
+from ithren import conversation, journal, voices
 from layout import areas
 from skies import sky_assets
 from shrines import SCENERY as SHRINE_SCENERY
@@ -178,8 +178,10 @@ def build(game_path, compiler, directory, scripts, *, test_guide=False, xp_modul
 
     resources["module.ifo"] = gff_encode("IFO", metadata(zones, test_guide), TEXT_ENCODING)
     resources["repute.fac"] = gff_encode("FAC", factions(), TEXT_ENCODING)
-    resources["hvd_ithren.dlg"] = gff_encode("DLG", conversation(), TEXT_ENCODING)
-    resources["hvd_ithren_grp.dlg"] = gff_encode("DLG", conversation(group=True), TEXT_ENCODING)
+    for name, group in (("hvd_ithren", False), ("hvd_ithren_grp", True)):
+        dialogue = conversation(group=group)
+        resources[f"{name}.dlg"] = gff_encode("DLG", dialogue, TEXT_ENCODING)
+        art.update(voices(dialogue))
     resources["module.jrl"] = gff_encode("JRL", journal(), TEXT_ENCODING)
     visual_labels = (
         ("hvd_gateway","Světlo druhého nebe"), ("hvd_needle","Mosazný ukazatel"),

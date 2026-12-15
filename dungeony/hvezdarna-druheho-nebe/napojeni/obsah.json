@@ -1,7 +1,7 @@
 {
   "kandelabrie_sha256": "c9eea0f0f8d5bbb5205c7787a9ce2aea5741d1cf7ffe8367503f374f64da1b66",
-  "resources_sha256": "9ab61e37177496baf8e25f9e5bff1e1c76c064c89c3cb193aff1ebbcda0ca3fd",
-  "module_sha256": "6081b42922c3d5626db9daba43ae48e1b698f03e5fe9c7d178b05d6f2e55344f",
+  "resources_sha256": "c15dafaf9c26302670c9ab37422d135c3af843bbd04dbb5f64f3e384e8817549",
+  "module_sha256": "418e1bc80f0443418ed894d278f0c99354ad5455f426f31131db777bf2c4e074",
   "tlk": "kand_002.tlk",
   "haky_kandelabrie": [
     "kand_patch_1_71.hak",
@@ -26,7 +26,7 @@
     "kandelabrie12.hak"
   ],
   "haky_napojeni_sha256": {
-    "kxh_hvezdna_hora.hak": "22fccf2bba8e4ce19c7eb32e18dcc6a58d403b0d23bf13edd1d07cfbfb8546fb",
+    "kxh_hvezdna_hora.hak": "2ba587833129c7c2d9e4f836fd55f4d8c39013e13e585d07b35faca76458c1ce",
     "kxh_hora_spoje.hak": "25d577c478fad864e4eaaace5c9d7edbbb9679b7695ac11bc7425ae2278f765d",
     "kxh_hora_rimsy.hak": "fe56976c93cddee5b50ade9bab01252b9c5857630c26439e2db1207fc470e8a3",
     "kxh_vez_v1.hak": "df27ea4bdedf6bd90a44240528c9c76d39291f8855b3ec4e6cd89fc5121a096c"
