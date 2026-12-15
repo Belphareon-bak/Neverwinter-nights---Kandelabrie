@@ -1,6 +1,6 @@
 # Kandelábrie
 
-Rozšíření pro **Neverwinter Nights: Enhanced Edition**. Repozitář obsahuje dobrodružství **Hvězdárna druhého nebe**, mithrilové doly **Bílá Žíla**, **Frakční války** pro Kandelábrii I a samostatnou **Zkušebnu dobrodruhů**.
+Rozšíření pro **Neverwinter Nights: Enhanced Edition**. Repozitář obsahuje dobrodružství **Hvězdárna druhého nebe** pro úrovně **35–40**, mithrilové doly **Bílá Žíla**, **Frakční války** pro Kandelábrii I a samostatnou **Zkušebnu dobrodruhů**.
 
 ## Hvězdárna druhého nebe
 
