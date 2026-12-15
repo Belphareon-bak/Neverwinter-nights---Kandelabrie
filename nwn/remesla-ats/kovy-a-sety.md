@@ -16,28 +16,35 @@ Kov určuje typ imunity prstenu. Sílu určuje množství jediné suroviny **Ese
 | Verdicit | III | +3/+4 | Kyselina | Záchrany proti jedu +2 / +3 / +4 / +5 | Jed u amuletu a kyselina u výstroje |
 | Syenit | III | +3/+4 | Chlad | Záchrany proti chladu +2 / +3 / +4 / +5 | Chlad |
 | Mithril | IV | +4/+5 | Každý fyzický typ | Reflexy +1 / +2 / +3 / +4 | Lehké provedení a ochrana proti fyzickým zásahům |
-| Adamantin | V | +5/+6 | Zvuk | Záchrany proti zvuku +2 / +3 / +4 / +5 | Tlumení úderů a zvuku |
+| Adamantin | V | +5/+6 | Zvuk | Záchrany proti zvuku +2 / +3 / +4 / +5 | Ochrana vůči zvuku |
 | Myrkandit | V | +5/+6 | Magické zranění | Vůle +1 / +2 / +3 / +4 | Magické zranění a průnik kouzla |
 
 Imunity obou prstenů se sčítají pro každý typ zranění samostatně. Dva prsteny se stejnou imunitou a pěti esencemi na každý dávají **20 %**. Například dva myrkanditové prsteny po pěti esencích dají 20 % proti magickému zranění. Do `iprp_immuncost.2da` patří nové řádky pro 2, 4, 6 a 8 %. Řádek pro 10 % je už v účinné tabulce K1. [Skládání imunity v NWN:EE](https://nwn.wiki/spaces/NWN1/pages/53670100/Stacking%2BEffects) · [Tabulky 2DA](https://nwn.wiki/spaces/NWN1/pages/38174875/2da%2BFiles)
 
 Výjimečný prsten v návrhu přidává +1 ke kovové záchraně nebo specializovanému AC uvedenému u amuletu. Například zlatý prsten přidá +1 k záchranám proti elektřině a myrkanditový +1 k Vůli. U mědi výjimečná práce prodlouží dosah světla o 5 m. Záchrana proti jedu na verdicitovém amuletu navazuje na K1. Hodnota +6 za ideální atributový kámen se měří se stropem +12 z magických zdrojů.
 
-IGMS po průniku SR v K1 aplikuje každou střelu zvlášť za 2k6 magického zranění. Bodová odolnost 10 zcela pohltí 33 ze 36 možných hodů jedné střely. Procentní imunita odebírá podíl z každého zásahu. U myrkanditu proto na řadách zbrojí a helem s bodovou magickou odolností používá návrh 5 % za díl. Se štítem do 10 %, celým setem 10 % a dvojicí prstenů 20 % je součet těchto řemeslných příspěvků nejvýše 50 %. Podklad je `x0_s0_missstorm2.nss:41` a `x0_i0_spells.nss:752–790` z místního modulu K1.
+IGMS po průniku SR v K1 aplikuje každou střelu zvlášť za 2k6 magického zranění. Bodová odolnost 10 zcela pohltí 33 ze 36 možných hodů jedné střely. Procentní imunita odebírá podíl z každého zásahu. Myrkanditová zbroj, róba a helma mají v návrhu 5 % imunity za díl. Se štítem do 10 %, celým setem 10 % a dvojicí prstenů 20 % je součet těchto řemeslných příspěvků nejvýše 50 %. Podklad je `x0_s0_missstorm2.nss:41` a `x0_i0_spells.nss:752–790` z místního modulu K1.
 
-### Výstroj z mithrilu, adamantinu a myrkanditu
+### Základní AC a bonus kovu
 
-Hodnoty s lomítkem jsou běžná a výjimečná kvalita. AC zbroje vychází ze základního typu. Doplňková odolnost helmy nebo štítu má při různých kombinacích doplňovat použití všech tří slotů.
+Typ určuje základní AC a pravidla nošení. Róba a helma mají základní AC **0**, malý štít **1**, velký štít **2** a pavéza **3**. Kroužková košile i šupinové brnění mají základ **4**, kroužkové brnění a hrudní plát **5**, plátové brnění a pancíř **6**, poloviční rytířská zbroj **7** a rytířská zbroj **8**. Kov a kvalita ovlivňují bonus AC příslušného slotu. [Základní typy a AC v NWN:EE](https://nwn.wiki/spaces/NWN1/pages/38174935/baseitems.2da)
+
+Mithril a adamantin používají **bonus AC +3/+4**, myrkandit **+4/+5**. Pořadí je běžná a výjimečná kvalita. Stejná stupnice platí pro zbroj, róbu, helmu i štít. Například výjimečná kroužková košile má základní AC 4 a bonus +4 v mithrilu či adamantinu, v myrkanditu má bonus +5.
+
+### Ochrana vzácných kovů
 
 | Součást | Mithril | Adamantin | Myrkandit |
 | --- | --- | --- | --- |
-| **Malý štít** | AC +3/+4, imunita 5 % vůči zvuku. Výjimečný přidá bodovou odolnost 5 vůči zvuku a +1 ke všem záchranám. | AC +4/+5, redukce zranění 10/+4 až 10/+5 | AC +4/+5, SR 14/20 a imunita 5 % vůči magickému zranění |
-| **Velký štít** | AC +3/+4, imunita 5 % vůči zvuku. Výjimečný přidá bodovou odolnost 5 vůči zvuku a +1 ke všem záchranám. | AC +4/+5, redukce zranění 10/+4 až 10/+5 | AC +4/+5, SR 14/20 a imunita 5 % vůči magickému zranění |
-| **Pavéza** | AC +3/+4, imunita 5/10 % vůči zvuku. Výjimečná přidá +1 ke všem záchranám. | AC +4/+5, redukce zranění 10/+4 až 10/+5 | AC +4/+5, SR 16/28 a imunita 5/10 % vůči magickému zranění |
-| **Nová zbroj** | AC +3/+4, 60 % hmotnosti a DEX +1 | AC +4/+5, bodová odolnost 5/10 proti bodnému, sečnému i drtivému zranění | AC +4/+5, SR podle typu, Vůle +1 a imunita 5 % vůči magickému zranění |
-| **Helma** | 60 % hmotnosti a hlavní dovednost +15 v obou kvalitách | Vlastnost typu helmy a současná obrana z konkrétní předlohy | Vlastnost typu helmy a imunita 5 % vůči magickému zranění |
+| **Zbroj a róba** | Pohlcení 10/+4 až 10/+5, DEX +1 a 60 % hmotnosti | Imunita 5/10 % vůči zvuku | Imunita 5 % vůči magickému zranění, **SR 30/32** a Vůle +1 |
+| **Helma** | Pohlcení 5/+4 až 5/+5, 60 % hmotnosti | Imunita 5/10 % vůči zvuku | Imunita 5 % vůči magickému zranění, SR 28/30 |
+| **Malý a velký štít** | Pohlcení 10/+4 až 10/+5. Výjimečný přidá +1 ke všem záchranám. | Imunita 5 % vůči zvuku. Výjimečný přidá bodovou odolnost 5 vůči zvuku. | Imunita 5 % vůči magickému zranění, SR 14/20 a záchrany +1/+3 |
+| **Pavéza** | Pohlcení 10/+4 až 10/+5. Výjimečná přidá +1 ke všem záchranám. | Imunita 5/10 % vůči zvuku | Imunita 5/10 % vůči magickému zranění, SR 16/28 a záchrany +1/+3 |
 
-Myrkanditové štíty mají ke své imunitě +1/+3 ke všem záchranám podle kvality. U mithrilové gladiátorské helmy je dnes **Discipline +15 u běžného a +12 u výjimečného kusu**. Návrh dává všem osmi typům mithrilových helem stejnou hlavní dovednost +15 v obou kvalitách. Gladiátorský běžný kus má AC +3 a STR +2, výjimečný AC +4 a STR +3. [Úplné hodnoty obou kvalit](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>)
+Pohlcení 10/+4 odečte nejvýš 10 bodů fyzického zranění ze zásahu zbraní slabší než +4. Výjimečný kus proti témuž zásahu používá hranici +5. Při více zdrojích pohlcení se uplatní nejsilnější použitelný účinek. Procentní imunity stejného typu se sčítají, ze zdrojů SR platí nejvyšší hodnota. [Pohlcení v NWN](https://nwn.fandom.com/wiki/Damage_reduction) · [Skládání účinků v NWN:EE](https://nwn.wiki/spaces/NWN1/pages/53670100/Stacking%2BEffects)
+
+Typ helmy určuje dovednost. Gladiátorská má Disciplínu, korunka Čarozpyt a helma strážce Všímavost. U všech tří vyšších kovů je hlavní dovednost **+15 v obou kvalitách**. Výjimečnost zvyšuje bonus AC a podle kovu zlepšuje pohlcení, imunitu nebo SR. Při vybavení se hlavní dovednost započítá do dohodnutého stropu +45 za výbavu. [Srovnání předloh v sešitu](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>)
+
+U běžných kovů se ochrana zbroje váže na typ z kovového profilu prstenů. Na trupu má měď a bronz odolnost vyjádřenou procentní imunitou 0/5 % a kovy od železa po syenit 5/10 %. Stejný typ ochrany se u vybraných helem uplatní jako bodová odolnost 5/10. Proto syenitová zbroj a štít chrání procenty a syenitová helma může zbytek chladového zásahu snížit o 5/10 bodů.
 
 ## Co se do setu počítá
 

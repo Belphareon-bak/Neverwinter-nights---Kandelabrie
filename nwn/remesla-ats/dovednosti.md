@@ -58,6 +58,8 @@ Zdánlivě stejné bonusy k různým dovednostem mohou znamenat různé zlepšen
 
 Platí pro pojmenované pláště, boty, rukavice a opasky ve třech střizích. Opasek Hledání používá tmavě modrý vzor K1, který už má +5 / +10 / +15. Bardova róba Umění a hraničářský oděv mají ve svém jediném třídním střihu hodnotu středního stupně **+10**. Dílnový pilot opravářského oděvu používá **+3**. U něj se samostatně měří dosažení hranice opravy bez úbytku maximální výdrže.
 
+U kovových helem určuje hlavní dovednost tvar. Například korunka dává Čarozpyt, gladiátorská helma Disciplínu a helma strážce Všímavost. Mithril, adamantin a myrkandit dávají **+15 v obou kvalitách**. Kvalita zlepšuje bonus AC a kovovou ochranu. Hlavní dovednost se počítá do společného limitu výbavy +45. [Kovová výstroj a její ochrana](kovy-a-sety.md#ochrana-vzácných-kovů)
+
 ## Součet výbavy a písně
 
 | Sestava | Přímý součet vybavených kusů | Účinná výbava v návrhu | Přínos písně s hodnotou +19 | Přímý bonus celkem |

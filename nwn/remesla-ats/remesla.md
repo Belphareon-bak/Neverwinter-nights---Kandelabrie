@@ -114,16 +114,29 @@ Každý nový dovednostní vzor vychází z [mapy dovedností](dovednosti.md). U
 
 ## Kovářství a navazující střelivo
 
-Přehled po kusech vychází z katalogu a instalovaných předloh K1. Funkční řady přebírají konkrétní hodnoty. Osm výjimečných mithrilových helem dostane hlavní dovednost **+15** podle běžné verze. Výjimečný malý a velký mithrilový štít přebírá 5 % imunity vůči zvuku z běžného a přidává svou dosavadní bodovou odolnost. Stejný princip zachová bodnou a sečnou ochranu železných helem a bodnou ochranu výjimečné železné rytířské zbroje. [Úplný soupis v sešitu](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>)
+Přehled porovnává vlastnosti každé kvality v K1 s návrhem. Nová řada mithrilu, adamantinu a myrkanditu používá stejnou stupnici útoku a zranění. Od syenitu roste nativní vylepšení i kritický přídavek. Kov určuje druh přídavného zranění a případnou další vlastnost. [Úplný soupis v sešitu](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>)
 
-U nové vzácné zbraně určuje tvar základní kostku, kritický zásah a u mithrilu jeden odpovídající fyzický typ doplňkového zranění. Návrhový cíl úrovně je 17/20 pro mithril a adamantin a 18/21 pro myrkandit. Myrkandit přidává Vůli +1. Vrhací zbraně používají šarži 50 kusů podle předloh zvoleného typu. Čísla pro nové zbroje navazují na základní AC typu. U myrkanditu roste SR od 18/20 pro šupinové brnění k 30/32 pro rytířskou zbroj.
+| Ruční sekera | Vylepšení | Zranění navíc | Navíc na kritický zásah | Další účinek |
+| --- | ---: | --- | --- | --- |
+| Syenit, výjimečná v K1 | +3 | 1k8 chladu | 1k6 |  |
+| Mithril, běžná | +4 | 1k8 sečného | 1k8 | 60 % hmotnosti |
+| Mithril, výjimečná | +5 | 1k10 sečného | 1k10 | 60 % hmotnosti |
+| Adamantin, běžná / výjimečná | +4/+5 | 1k8/1k10 zvuku | 1k8/1k10 |  |
+| Myrkandit, běžná / výjimečná | +4/+5 | 1k8/1k10 magie | 1k8/1k10 | Vůle +1 |
+
+Základ ruční sekery je 1k6 a kritika 20/×3. U ostatních tvarů platí jejich vlastní základ. Při běžném zásahu bez dalších bonusů a odolností má syenitová sekera očekávaný výsledek 11 zranění, běžná mithrilová 12, pokud se uplatní vylepšení i fyzická kostka. NWN započítává vylepšení i jako zranění základního typu a bonusy stejného typu se překrývají. Předloha mithrilu proto dostane přídavek pod jiným fyzickým typem. U ruční sekery se použije drtivý přídavek, který má hra při zásahu přepočítat na sečné zranění sekery. U zbraní se dvěma fyzickými typy použije předloha třetí fyzický typ. Ověřit kontrolním útokem v K1, včetně dvojitých a vrhacích zbraní. [Pravidla zranění v NWN](https://nwn.fandom.com/wiki/Damage_bonus) · [Dokumentace vlastnosti zranění](https://www.nwnlexicon.com/ItemPropertyDamageBonus)
+
+Pracovní cíle úrovní postavy jsou 19/22 pro nové mithrilové a adamantinové zbraně a 20/23 pro myrkandit. Vrhací zbraně používají šarži 50 kusů podle typu. Obecná mithrilová kosa má vlastní recept `ats_c_w410` se stejnou spotřebou 10 ingotů, jedné velké a jedné malé dubové násady. Kosa proti zlu používá dnešní recept `ats_c_w407`, zranění pozitivní energií a omezení na dobré přesvědčení.
 
 | Příklad | Suroviny na pokus | Minimum / triviální ATS | Návrh |
 | --- | --- | ---: | --- |
-| Výjimečný mithrilový dlouhý meč | 6 ingotů, malá dubová násada, ztvrzená malá černá kůže | 350 / 513 | Vylepšení +5, 1k4 sečného zranění, 60 % hmotnosti |
-| Výjimečná myrkanditová rytířská zbroj | 40 ingotů, 2 ztvrzené velké kůže | 415 / 620 | AC předmětu 13, AC +5, SR 32, Vůle +1 a imunita 5 % vůči magickému zranění |
+| Výjimečný mithrilový dlouhý meč | 6 ingotů, malá dubová násada, ztvrzená malá černá kůže | 350 / 513 | Vylepšení +5, 1k10 sečného zranění, 1k10 na kritický zásah a 60 % hmotnosti |
+| Výjimečná myrkanditová rytířská zbroj | 40 ingotů, 2 ztvrzené velké kůže | 415 / 620 | Základní AC 8, bonus AC +5, SR 32, Vůle +1 a imunita 5 % vůči magickému zranění |
+| Výjimečná myrkanditová róba | 2 velké žluté látky, 2 ingoty | 365 / 550 | Základní AC 0, bonus AC +5, SR 32, Vůle +1 a imunita 5 % vůči magickému zranění |
 | Myrkanditové šipky do kuše | 1 ingot, násada střeliva, letky | 345 / 545 | Šarže 99, 2k10 magického zranění |
 | Myrkanditový krumpáč | 5 ingotů | 352 / 550 | Výdrž 155 bodů |
+
+Róba s kovovým lemem je nový návrh receptu `ats_c_a009` na kovadlině v mithrilu, adamantinu a myrkanditu. Dvě velké žluté látky dodá krejčí. Ingoty určí kov výsledku a jeho příplatek ATS k základu 40/50 podle žlutých rouch. Obranný oděv má základní AC 0 a obsazuje trup. [Základní AC a materiálové ochrany](kovy-a-sety.md#základní-ac-a-bonus-kovu)
 
 Kovářské prahy a spotřeba pocházejí z registrovaných receptů. Vzácné nástroje mají v návrhu vlastní nastavenou výdrž hotového kusu. Modul má pro tyto kovy obecné konstanty 200 / 250 / 300 bodů. Zlatnická hůl má vedle výdrže vlastní nabití. U střeliva se cílové zranění srovnává se syenitovým vzorem stejného typu. Střely do praku mají nižší kostku než šípy a šipky. [Zdroje a rozsah kovářského přehledu](README.md#kovářské-výrobky-v-sešitu)
 
@@ -133,18 +146,18 @@ Kovářské prahy a spotřeba pocházejí z registrovaných receptů. Vzácné n
 | --- | --- | --- | --- |
 | Minimum těžby | 398 ATS | 428 ATS | 458 ATS |
 | Minimum tavení | 310 ATS | 340 ATS | 370 ATS |
-| Zbraň běžná / výjimečná | Vylepšení +4/+5, 1k4 základního fyzického typu a 60 % hmotnosti | Vylepšení +4/+5 a 1k4/1k6 zvuku | Vylepšení +4/+5 a 1k4/1k6 magie |
+| Zbraň běžná / výjimečná | Vylepšení +4/+5, 1k8/1k10 fyzického zranění, 1k8/1k10 na kritiku a 60 % hmotnosti | Vylepšení +4/+5, 1k8/1k10 zvuku a 1k8/1k10 na kritiku | Vylepšení +4/+5, 1k8/1k10 magie, 1k8/1k10 na kritiku a Vůle +1 |
 | Střelivo · šíp a šipka / prak | 2k8 bodného / 2k6 drtivého | 2k8 / 2k6 zvuku | 2k10 / 2k8 magie |
 | Výdrž nástroje při výrobě · zlatý vzor má 135 bodů | 148 bodů | 148 bodů | 155 bodů |
 | Atribut šperku obyčejný / ideální kámen | +4/+5 | +5/+6 | +5/+6 a kovová ochrana proti magickému zranění |
 
 Jako zdroj materiálů návrh počítá s Bílou Žílou pro mithril, Černým kráterem pro adamantin a Krvavou puklinou pro myrkandit. Tabulka minima vychází z konfigurace ATS. Skutečná dostupnost se proměří v sestavě s těmito nalezišti, včetně času na zpracování a ztrát při výrobě.
 
-U zbraní se použije vyšší stupeň nativního vylepšení. U luku nebo kuše se porovnává útok a vlastnosti střeliva. U mithrilové kosy jsou v K1 dvě funkční předlohy se specializací proti zlu. V návrhu tvoří vlastní větev zbraně. Referenční zkouška porovná zbraně různých rychlostí včetně obouruční zbraně a dvojice zbraní. U střeliva měřit šarži, shodné zásahy a různá cílová zranění proti skutečným syenitovým šípům s 2k8 chladu.
+U luku nebo kuše se porovnává útok a vlastnosti střeliva. Referenční zkouška porovná zbraně různých rychlostí včetně obouruční zbraně a dvojice zbraní. U střeliva měřit šarži, shodné zásahy a různá cílová zranění proti skutečným syenitovým šípům s 2k8 chladu.
 
 U nástrojů znamená vyšší výdrž delší používání jedné pomůcky. Výtěžnost suroviny nadále vychází z těžební nebo výrobní mechaniky. Pro adamantin a myrkandit je zvolený atributový vrchol **+6 s ideálním kamenem**. Dva takové kusy už samy vyčerpají ověřený magický strop **+12 na atribut**. Zkouška proto zahrnuje celý inventář postavy a působení kouzel. Dovednostní myrkanditový amulet s bonusem +20 by byl samostatná zkouška zaměřeného výrobku a jeho sestavy.
 
-Do rozšíření patří **31 typů zbraní, 8 zbrojí, 8 helem, 3 štíty, 9 nástrojů, 3 typy střeliva a šperky z matice**. Koželuh, zpracování dřeva, krejčí, brusič a alchymista poskytují související suroviny, polotovary a spotřební předměty. Tím vzniká společný řetězec bez potřeby stavět recept na ingotu u každého druhu práce. [Pokrytí vzácných kovů](pokryti-vzacnych-kovu.csv)
+Do rozšíření patří **31 typů zbraní, 8 zbrojí, 8 helem, 3 štíty, 9 nástrojů, 3 typy střeliva a šperky z matice**. K nim patří obecná mithrilová kosa a jeden obranný střih róby ve třech kovech. Koželuh, zpracování dřeva, krejčí, brusič a alchymista poskytují související suroviny, polotovary a spotřební předměty. Tím vzniká společný řetězec bez potřeby stavět recept na ingotu u každého druhu práce. [Pokrytí vzácných kovů](pokryti-vzacnych-kovu.csv)
 
 ## Zkouška návrhu před zavedením
 
