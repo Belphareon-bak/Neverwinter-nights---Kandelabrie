@@ -4,9 +4,9 @@ Mithrilové doly pro Kandelábrii I v Neverwinter Nights: Enhanced Edition, navr
 
 ## Vykácené údolí a cesta na Hradiště
 
-Pěšina spojuje Cestu do Větrova s osadou Na Rovině. Od ní odbočuje u dřevěného přístřešku stezka k Severnímu hradišti. Mezi tesanými mezníky vede přes pěší sedlo a pokračuje lesem. Prošlapaná půda pozvolna přechází do porostu a suti. Pařezy zůstaly ve skupinách na okrajích mýtin se zbylými smrky.
+Pěšina spojuje Cestu do Větrova s osadou Na Rovině. Stezka k Severnímu hradišti se od ní odděluje, prochází mezi tesanými mezníky a pokračuje lesem. Dřevěný přístřešek s ohništěm stojí na mýtině východně od této stezky. Prošlapaná půda pozvolna přechází do porostu a suti. Pařezy zůstaly ve skupinách na okrajích mýtin se zbylými smrky.
 
-U ohniště při odbočce k Severnímu hradišti lze přespat. Použij ohniště nebo příkaz **Odpočívat** v jeho okolí. Táboření používá pokrývku a jednu dávku zásob.
+U ohniště na mýtině lze přespat. Použij ohniště nebo příkaz **Odpočívat** v jeho okolí. Táboření používá pokrývku a jednu dávku zásob.
 
 ## Spuštění výtahů
 
@@ -78,7 +78,7 @@ Blackrock je společný vzácný střet pro P−4 a P−5. Hra losuje jednou za 
 
 Pro místní spuštění je potřeba modul `Kandelabrie - Bila Zila.mod`, jeho HAK `wb_bila_kamen.hak`, HAKy původní Kandelábrie I včetně CEP a její český TLK. V nabídce **Nová hra → Local** vyber **Kandelábrie · Bílá Žíla**. U Oprah vede **Zkušební cesta k dolům** na jednotlivá patra.
 
-| Soubor místní sestavy z 13. prosince 2026 | SHA-256 |
+| Soubor místní sestavy z 15. prosince 2026 | SHA-256 |
 | --- | --- |
-| Modul | `ed40579aa86396d5c15e8449d5f8ca84e03ee845d8f95902a831c296aa143bc3` |
-| HAK | `2272f8002ae2ca4000c3604f5b6753623375ba7a17aebb5149cdc029c9cfe166` |
+| Modul | `95c0a69ab2479ef416bbface7cc2bace7bd5b1c30da334c2847e595c1f5d81b9` |
+| HAK | `a7e72e43b9718eebe74ca8d0e2dd153b9bf24c32999f95ed9c43cf1816cccf42` |
