@@ -12,7 +12,7 @@ Pracovní čísla k potvrzení jsou v sešitu s porovnáním současné K1. Zlat
 | **Kovařina a tavení** | 12 | Výheň převádí rudu na ingoty téhož kovu. U tří vzácných kovů je z jednoho kusu rudy při úspěchu podle fáze malého, středního a velkého plamene **3–5 / 2–4 / 1–3** ingotů. Recyklace se posuzuje spolu s výnosem těžby. |
 | **Broušení** | 28 | Ze surového kamene vzniká běžný nebo ideální brus podle existující výroby. Ideální brus zesiluje účinek příslušného kamene ve zlatnictví. |
 | **Koželužství** | 39 | Velikost, druh a tvrzení kůže určují, ke kterému střihu, podšívce nebo zbroji se polotovar hodí. Oběhovou spotřebu testovat i u zbrojí z nových kovů. |
-| **Výroba zbroje** | 412 | Typ zbroje určuje základní AC, omezení DEX a nároky na nošení. Typ helmy určuje svoji roli. Štít poskytuje ochranu daného kovu podle velikosti. Roli celé trojice spojuje [setový bonus](kovy-a-sety.md). |
+| **Výroba zbroje** | 412 | Typ zbroje určuje základní AC, omezení DEX a nároky na nošení. Typ helmy určuje dovednost. Zbroj, róba, helma i štít stejného kovu a kvality mají stejnou imunitu. [Ochrana jednotlivých kusů a kompletů](kovy-a-sety.md) |
 | **Výroba zbraní** | 583 | Tvar určuje základ zranění, kritický zásah a použití. Kov určuje doplňkové zranění nebo užitnou vlastnost. Srovnávat normální a výjimečný kus stejného typu. U vrhacích zbraní ověřit i počet kusů a přetavení rozdělené zásoby. |
 | **Výroba luků a dřevěných polotovarů** | 196 | Dřevo určuje výchozí třídu luku nebo kuše a šňůra jejich konkrétní provedení. Prkna, násady a štítové základy zásobují kováře. Kovová vlastnost se ke střelbě připojuje zejména střelivem. Testovat spolu útok, skutečné zranění vystřelené střely a existující průzkumné bonusy zbraně. |
 | **Výroba střeliva** | 27 | Tři skupiny šarží jsou šípy, šipky a střely do praku. Použít stejný recept a velikost šarže odpovídajícího typu. Kov určuje doplňkové zranění. |
@@ -88,9 +88,9 @@ Tyto kameny tvoří konkrétní alternativy k hlavním atributovým řadám. Sil
 | Kámen | Účel |
 | --- | --- |
 | **Smaragd** | Atributový šperk s DEX pro vybranou průzkumnou řadu. Zvažuje se malý doplněk k Reflexům ve specializovaném amuletu. Lapis je běžná atributová řada. |
-| **Rubín** | Pasivní ochrana proti ohnivému zranění. Ideální brus zvýší ochranu ve stejné kategorii. Rozpočet se počítá s rubicitovým kovem a další ohnivou výbavou. |
+| **Rubín** | Bodová odolnost proti ohni. Pracovní limit s kompletním rubicitovým setem je 5 bodů. Výši bez kompletu určuje stupeň kovu a brus. |
 | **Ohnivý opál** | Elemental Shield má úroveň sesilatele 7 / 7 / 7 / 12 / 12 a 1 / 2 / 3 / 3 / 4 použití za odpočinek ve stupních I–V. Ideální brus přidá jedno použití. |
-| **Diamant** | Pasivní ochrana proti chladu. Sílu ověřit proti syenitu a již nošeným ochranným předmětům. |
+| **Diamant** | Bodová odolnost proti chladu. Pracovní limit s kompletním syenitovým setem je 5 bodů. Výši bez kompletu určuje stupeň kovu a brus. |
 | **Černý safír** | Death Armor má úroveň sesilatele 3 a 1 / 2 / 3 / 4 / 5 použití za odpočinek ve stupních I–V. Ideální brus přidá jedno použití. Šperk používají postavy zlého přesvědčení. |
 
 V účinné tabulce `iprp_spells.2da` má Death Armor jedinou předlohu na úrovni sesilatele 3 na řádku 457. `iprp_chargecost.2da` nabízí 1 až 5 použití. Ideální V má šest použití na šperk s počítadlem, které se obnoví odpočinkem a sleduje konkrétní kus při výměně výstroje nebo přihlášení.
@@ -128,19 +128,19 @@ Přehled porovnává vlastnosti každé kvality v K1 s návrhem. Běžná a výj
 
 Základ ruční sekery je 1k6 a kritika 20/×3. U ostatních tvarů platí jejich vlastní základ. Při běžném zásahu bez dalších bonusů a odolností dává výjimečná syenitová i běžná mithrilová sekera průměrně 11 zranění, pokud se u mithrilu uplatní vylepšení i fyzická kostka. Běžný mithril má vyšší bonus na kritický zásah a 60 % hmotnosti. NWN započítává vylepšení i jako zranění základního typu a bonusy stejného typu se překrývají. Předloha mithrilu proto dostane přídavek pod jiným fyzickým typem. U ruční sekery se použije drtivý přídavek, který má hra při zásahu přepočítat na sečné zranění sekery. U zbraní se dvěma fyzickými typy použije předloha třetí fyzický typ. Ověřit kontrolním útokem v K1, včetně dvojitých a vrhacích zbraní. [Pravidla zranění v NWN](https://nwn.fandom.com/wiki/Damage_bonus) · [Dokumentace vlastnosti zranění](https://www.nwnlexicon.com/ItemPropertyDamageBonus)
 
-Pracovní cíle úrovní postavy jsou 19/22 pro nové mithrilové a adamantinové zbraně a 20/23 pro myrkandit. Vrhací zbraně používají šarži 50 kusů podle typu. Obecná mithrilová kosa má vlastní recept `ats_c_w410` se stejnou spotřebou 10 ingotů, jedné velké a jedné malé dubové násady. Kosa proti zlu používá dnešní recept `ats_c_w407`, zranění pozitivní energií a omezení na dobré přesvědčení. Má základní vylepšení +3/+4 a při útoku proti zlému protivníkovi cílové vylepšení +5.
+Pracovní cíle úrovní postavy jsou 19/22 pro nové mithrilové a adamantinové zbraně a 20/23 pro myrkandit. Vrhací zbraně používají šarži 50 kusů podle typu. Mithrilová kosa má jeden recept `ats_c_w407` za 10 ingotů, jednu velkou a jednu malou dubovou násadu. Obě kvality se řídí obecnou stupnicí mithrilu. Běžná má vylepšení +3, výjimečná +4. Zbraň je dostupná všem přesvědčením.
 
 ### Příklady kovářských receptů
 
 | Příklad | Suroviny na pokus | Minimum / triviální ATS | Návrh |
 | --- | --- | ---: | --- |
 | Výjimečný mithrilový dlouhý meč | 6 ingotů, malá dubová násada, ztvrzená malá černá kůže | 350 / 513 | Vylepšení +4, 1k10 sečného zranění, 1k10 na kritický zásah a 60 % hmotnosti |
-| Výjimečná myrkanditová rytířská zbroj | 40 ingotů, 2 ztvrzené velké kůže | 415 / 620 | Základní AC 8, bonus AC +5, SR 32, Vůle +1 a imunita 5 % vůči magickému zranění |
-| Výjimečná myrkanditová róba | 2 velké žluté látky, 2 ingoty | 365 / 550 | Základní AC 0, bonus AC +5, SR 32, Vůle +1 a imunita 5 % vůči magickému zranění |
+| Výjimečná myrkanditová rytířská zbroj | 40 ingotů, 2 ztvrzené velké kůže | 415 / 620 | Základní AC 8, bonus AC +5, SR 32 a imunita 10 % vůči magickému zranění |
+| Výjimečná myrkanditová róba | 2 velké žluté látky, 2 ingoty | 365 / 550 | Základní AC 0, bonus AC +5, SR 32 a imunita 10 % vůči magickému zranění |
 | Myrkanditové šipky do kuše | 1 ingot, násada střeliva, letky | 345 / 545 | Šarže 99, 2k10 magického zranění |
 | Myrkanditový krumpáč | 5 ingotů | 352 / 550 | Výdrž 155 bodů |
 
-Róba s kovovým lemem je nový návrh receptu `ats_c_a009` na kovadlině v mithrilu, adamantinu a myrkanditu. Dvě velké žluté látky dodá krejčí. Ingoty určí kov výsledku a jeho příplatek ATS k základu 40/50 podle žlutých rouch. Obranný oděv má základní AC 0 a obsazuje trup. [Základní AC a materiálové ochrany](kovy-a-sety.md#základní-ac-a-bonus-kovu)
+Róba s kovovým lemem má jeden navržený recept `ats_c_a009` na kovadlině, dostupný ve všech 12 kovech. Dvě velké žluté látky dodá krejčí. Dva ingoty určí kov výsledku a jeho příplatek ATS k základu 40/50 podle žlutých rouch. Róba má základní AC 0 a obsazuje trup. S korunkou stejného kovu a při volném slotu štítu dosáhne stejné imunity a setového SR jako úplný třídílný komplet. [Základní AC a materiálové ochrany](kovy-a-sety.md#základní-ac-a-bonus-kovu)
 
 Kovářské prahy a spotřeba pocházejí z registrovaných receptů. Vzácné nástroje mají v návrhu vlastní nastavenou výdrž hotového kusu. Modul má pro tyto kovy obecné konstanty 200 / 250 / 300 bodů. Zlatnická hůl má vedle výdrže vlastní nabití. U střeliva se cílové zranění srovnává se syenitovým vzorem stejného typu. Střely do praku mají nižší kostku než šípy a šipky. [Zdroje a rozsah kovářského přehledu](README.md#kovářské-výrobky-v-sešitu)
 
@@ -161,11 +161,11 @@ U luku nebo kuše se porovnává útok a vlastnosti střeliva. Referenční zkou
 
 U nástrojů znamená vyšší výdrž delší používání jedné pomůcky. Výtěžnost suroviny nadále vychází z těžební nebo výrobní mechaniky. Pro adamantin a myrkandit je zvolený atributový vrchol **+6 s ideálním kamenem**. Dva takové kusy už samy vyčerpají ověřený magický strop **+12 na atribut**. Zkouška proto zahrnuje celý inventář postavy a působení kouzel. Dovednostní myrkanditový amulet s bonusem +20 by byl samostatná zkouška zaměřeného výrobku a jeho sestavy.
 
-Do rozšíření patří **31 typů zbraní, 8 zbrojí, 8 helem, 3 štíty, 9 nástrojů, 3 typy střeliva a šperky z matice**. K nim patří obecná mithrilová kosa a jeden obranný střih róby ve třech kovech. Koželuh, zpracování dřeva, krejčí, brusič a alchymista poskytují související suroviny, polotovary a spotřební předměty. Tím vzniká společný řetězec bez potřeby stavět recept na ingotu u každého druhu práce. [Pokrytí vzácných kovů](pokryti-vzacnych-kovu.csv)
+Do rozšíření patří **31 typů zbraní, 8 zbrojí, 8 helem, 3 štíty, 9 nástrojů, 3 typy střeliva a šperky z matice**. Vedle matice se v sešitu rozepisuje obranný střih róby ve všech dvanácti kovech a obou kvalitách. Koželuh, zpracování dřeva, krejčí, brusič a alchymista poskytují související suroviny, polotovary a spotřební předměty. Tím vzniká společný řetězec bez potřeby stavět recept na ingotu u každého druhu práce. [Pokrytí vzácných kovů](pokryti-vzacnych-kovu.csv)
 
 ## Zkouška návrhu před zavedením
 
 1. Připravit zlatý a rubicitový atributový prsten se všemi čtyřmi kombinacemi. Ověřit 1, 4 a 5 esencí v obou kovech, správný počet odebraných esencí při výrobě a součet dvou prstenů stejného typu.
 2. Srovnat průzkumníka a plížící se postavu v celé výbavě. Vzít původní výrobky, nové vzory, helmu, luk a kouzla. Totéž udělat pro mága a dva výstupy s Čarozpytem. Porovnat výslednou dovednost, minimální úroveň hotového kusu a skutečný hod.
-3. Vybavit syenitový set a ověřit 0 až 3 kvalifikované kusy. Po úpravě použít prototypy kroužkové košile, gladiátorské helmy a pavézy všech tří vyšších kovů. Spárovat bojové měření se zkouškou od rudy po běžnou a výjimečnou výrobu.
+3. Vybavit syenitovou zbroj, helmu a štít a ověřit 0 až 3 díly, smíšené kvality i dva prsteny. Porovnat róbu s korunkou stejného kovu před a po nasazení štítu. U stříbra změřit negativní energii, u mithrilu fyzické zásahy různě vylepšenou zbraní a u myrkanditu průnik kouzla i zranění po průniku. Spárovat měření se zkouškou výroby.
 4. Pro další řady vycházet z matice, kde jsou vidět chybějící běžné protějšky a přesné kandidátní ResRefy. U vybavení uloženého u postav navrhnout cílenou obnovu u mistra. Zkouška převodu zahrnuje zachování jména, osazených kamenů, podporovaných individuálních úprav a opotřebení.

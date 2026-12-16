@@ -4,18 +4,18 @@ Návrh sjednocuje vlastnosti výrobků v existujícím ATS. Hráč si vybírá *
 
 | Podklad | Obsah |
 | --- | --- |
-| [Řemesla ATS k potvrzení](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>) | Aktuální návrh. Rozhodnutí 1–10, šperky, dovednosti, sety a 1 309 položek kovářských výrobků, nástrojů, tavení a střeliva |
+| [Řemesla ATS k potvrzení](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>) | Aktuální návrh. Rozhodnutí 1–10, šperky, dovednosti, sety a 1 325 položek kovářských výrobků, nástrojů, tavení a střeliva |
 | [První Excelový návrh](<Kandelábrie I – Návrh řemesel ATS.xlsx>) | 3 153 řádků podle řemesel, vstupy, prahy ATS a vlastnosti K1 vedle prvního návrhu. Obsahuje roletky, filtry a srovnání výrobků |
 | [Návrh jednotlivých řemesel](remesla.md) | Výrobky, návaznost surovin, pravidla kvality, atributové kameny, kouzlící povolání a vzácné kovy |
 | [Dovednosti a jejich výrobky](dovednosti.md) | 28 dovedností K1, krejčovská stupnice +5 / +10 / +15 a limit +45 z celé výbavy |
-| [Kovy a setové bonusy](kovy-a-sety.md) | Materiálové profily, helma + štít + zbroj, tři varianty syenitového setu a zkouška ochrany |
+| [Kovy a setové bonusy](kovy-a-sety.md) | Ochrana podle kovu, zbroj se štítem a helmou, róba s korunkou a součet se šperky |
 | [Matice vzácných kovů](pokryti-vzacnych-kovu.csv) | Výstupy pro mithril, adamantin a myrkandit včetně vstupů, prahů ATS, kvalit a dostupnosti předloh v místní sestavě |
 
 V sešitu **Řemesla ATS k potvrzení** jsou na listu **Rozhodnutí** odkazy na podrobnosti a pole pro verdikt nebo vlastní hodnotu. Kontrola prahů ATS pokrývá všech 598 záznamů šperků K1, 336 kovových výstupů podle obecných receptů a 584 krejčovských výstupů se světle modrým protějškem.
 
 ## Společná pravidla
 
-1. **Druh výrobku určí, jak se používá.** Tichý krok patří botám, otevírání zámků rukavicím a záchrana proti elektřině zlatu. U šperku přidává kámen atribut nebo zvláštní účel. Stejná dovednost má pro běžnou výrobu vlastní pojmenovaný výrobek.
+1. **Druh výrobku určí, jak se používá.** Tichý krok patří botám a otevírání zámků rukavicím. U šperku přidává kámen atribut nebo zvláštní účel. Stejná dovednost má pro běžnou výrobu vlastní pojmenovaný výrobek.
 2. **Materiál určí stupeň a druh ochrany nebo zranění.** Rubicit, verdicit a syenit jsou stejně vysoko a mají vlastní specializace. U prstenu určí kov typ imunity a každá z jedné až pěti stejných Esencí odolnosti přidá 2 procentní body. Typ materiálového efektu odpovídá kovu v dané skupině výrobků. Zbraň může používat tentýž živel jako zbroj, ale uplatní jej jako zranění.
 3. **Brus a kvalita práce mají vlastní přínos.** Ideální brus přidává +1 k hlavnímu atributu. Výjimečná práce zlepší kovový účinek nebo užitnou vlastnost daného výrobku. U stejného kovu, kamene a brusu musí být výhoda výjimečnosti měřitelná při použití předmětu. U krejčího lze stejný účel škálovat například řadou lehký, střední a velký.
 4. **Sílu měřit na celé postavě.** Sečíst jednotlivé sloty, kouzla a dočasné účinky. Čísla pro AC, bodovou odolnost, procentní imunitu a průnik kouzla vyhodnotit jejich vlastními pravidly. Pozdější typ výrobku má nabídnout lepší výsledek ve své roli při odpovídající minimální úrovni postavy.
@@ -26,13 +26,15 @@ Odkazy na listu **Rozhodnutí** otevírají čtyři filtrovatelné přehledy. Ka
 
 | List | Položky | Rozsah |
 | --- | ---: | --- |
-| Kovářské zbraně | 724 | 31 původních receptů včetně vrhacích zbraní a dvě nové varianty obecné mithrilové kosy |
-| Zbroje, helmy a štíty | 462 | 8 typů zbrojí, 8 helem, 3 štíty a 6 provedení róby s kovovým lemem. |
+| Kovářské zbraně | 722 | 31 původních receptů včetně vrhacích zbraní a mithrilové kosy |
+| Zbroje, helmy a štíty | 480 | 8 typů zbrojí, 8 helem, 3 štíty a 24 provedení róby s kovovým lemem |
 | Nástroje a polotovary | 75 | 9 nástrojů, měděné cvočky, železné hřebíky a základ na bombu |
 | Tavení a střelivo | 48 | Ingoty všech 12 kovů a šípy, šipky do kuše a kameny do praku |
-| **Celkem** | **1 309** | **1 034 položek z katalogu K1, 262 dalších položek z matice vzácných kovů, 5 oprav běžných kovů a 8 nových výstupů** |
+| **Celkem** | **1 325** | **1 034 položek z katalogu K1, 262 dalších položek z matice vzácných kovů, 5 oprav běžných kovů a 24 variant nové róby** |
 
 Na listu **Kovářské zbraně** vede odkaz ke srovnání ručních seker. Na listu **Zbroje, helmy a štíty** uvádějí dva číselné sloupce základní AC typu a bonus kovu a kvality.
+
+Na listu **Sety podle kovu** lze změnit vybavení, kvalitu a počet esencí v obou prstenech. Běžný a výjimečný komplet dávají **20/35 %** imunity, stříbrný **30/45 %**. Myrkanditový komplet dává také **SR 35/40**. Komplet může tvořit i róba s korunkou stejného kovu. [Pravidla kompletů a ochrany](kovy-a-sety.md#co-se-do-setu-počítá)
 
 Obecné recepty dávají ve vzácných kovech stejné množství surovin na pokus jako výchozí kov. Minimum a triviální hranice ATS jsou základy receptu s příplatkem za materiál. U tavení platí vlastní hodnoty a výnos podle plamene. Výrobek bez předlohy má v přehledu vypsané receptové údaje a navržené účinky.
 
@@ -46,7 +48,7 @@ Kontrola instalovaného modulu našla syenitové hrudní pláty pod příponou `
 | **Mithril** | **+3** | **+4** |
 | Adamantin a myrkandit | +4 | +5 |
 
-Běžná mithrilová ruční sekera přidává 1k8 sečného zranění a 1k8 při kritickém zásahu. Výjimečná má obě kostky 1k10. Obě mají 60 % hmotnosti. U kosy proti zlu je +5 cílová hodnota vylepšení při útoku na zlého protivníka. [Srovnání zbraní a pravidlo pro kosu proti zlu](remesla.md#srovnání-zbraní-podle-kovu)
+Běžná mithrilová ruční sekera přidává 1k8 sečného zranění a 1k8 při kritickém zásahu. Výjimečná má obě kostky 1k10. Obě mají 60 % hmotnosti. Klasická mithrilová kosa používá stejnou stupnici a stávající recept `ats_c_w407`. [Srovnání zbraní podle kovu](remesla.md#srovnání-zbraní-podle-kovu)
 
 ## Automatický přehled pro vzácné kovy
 
