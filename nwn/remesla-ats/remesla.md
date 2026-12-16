@@ -24,7 +24,7 @@ Pracovní čísla k potvrzení jsou v sešitu s porovnáním současné K1. Zlat
 
 Zlatý, rubicitový, verdicitový a syenitový dlouhý meč už mají v K1 společnou stupnici **vylepšení +2 a 1k4 živlu** v běžné kvalitě a **+3 a 1k8 živlu** ve výjimečné. Výjimečný kus přidává také 1k6 kritického zranění. Další typy zbraní lze porovnat stejným způsobem v obou kvalitách. U zbrojí se při stejném porovnání sleduje skutečné AC, záchrany a úbytek životů.
 
-U alchymie jsou výchozím měřítkem léčitelské sady **+1 / +3 / +6 / +10** po deseti dávkách z úspěšného pokusu. Rozšíření postupu nad 571 ATS stojí na mistrovských várkách běžných přípravků. Změny účinků se zkouší samostatně, včetně aktivace Živé vody, záchrany proti jedům a elementární ochrany s kompletní výbavou. [Výrobní pásma a navržené účinky](postup-ats-a-alchymie.md#co-upravit-jako-první)
+U alchymie jsou výchozím měřítkem léčitelské sady **+1 / +3 / +6 / +10** po deseti dávkách z úspěšného pokusu. Rozšíření postupu nad 571 ATS stojí na mistrovských várkách běžných přípravků. Změny účinků se zkouší samostatně, včetně CL 5/10/15/20 u Uzdrav zranění, cíle jedů TO 36 a elementární ochrany s kompletní výbavou. [Návrh alchymie](alchymie-navrh.md) · [Spotřeba a stropy pomocných řemesel](suroviny-a-zasobovani.md)
 
 ## Zlatnictví
 

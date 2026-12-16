@@ -1,6 +1,6 @@
 # Postup v ATS a návrh úprav alchymie
 
-U všech 11 řemesel je důležité rozlišit **vstup do receptu, získávání řemeslných bodů a sílu výrobku**. Krejčovství se dnes dá z receptů rozvíjet do 735 ATS. U alchymie končí dohledané recepty na 571 ATS. Největší rozdíl mezi dnešní nabídkou a stropem mají výroba střeliva, koželužství, broušení a zlatnictví. Posun se vyplatí řešit užitečnou výrobou s dostupnými vstupy a překryvem mezi sousedními pásmy.
+U všech 11 řemesel je důležité rozlišit **vstup do receptu, získávání řemeslných bodů a sílu výrobku**. Krejčovství se dnes dá z receptů rozvíjet do 735 ATS. U alchymie končí dohledané recepty na 571 ATS. Hlavní výrobní řemesla dál míří k 800 ATS. Pomocná mají cíle podle počtu dostupných stupňů, koželužství 210 a broušení 330. U výpočtu postupu rozhodují i počty zdrojů a jejich obnova. [Spotřeba a kapacita surovin](suroviny-a-zasobovani.md)
 
 Stav K1 pochází z instalovaného `Kandelabrie201126.mod` s SHA-256 `c9eea0f0f8d5bbb5205c7787a9ce2aea5741d1cf7ffe8367503f374f64da1b66`, jeho 20 HAKů a instalačních tabulek NWN:EE. Kontrola spojila registrované recepty s 1 697 běžnými výstupy a prošla těžební body ve 322 oblastech. Navržené prahy, změny účinků a náklady jsou podklad pro herní zkoušku.
 
@@ -91,7 +91,7 @@ Kovář může pro první zkoušku z jednoho ingotu vyrobit tři úlomky. Krejč
 | Velké rukavice | 656–685 | 656–735 |
 | Velké boty | 686–710 | 686–760 |
 | Velký plášť | 706–735 | 706–785 |
-| Mistrovská podšívka | Podšívka 0–20 | 700–800, dvě střední ztvrzené kůže |
+| Mistrovská podšívka | Podšívka 0–20 | 700–800, jedna střední ztvrzená kůže |
 | Velký plášť ve stupni V | Dnešní koncová látka je žlutá | 750–800, šest velkých adamantinových či myrkanditových látek |
 
 Výběr krejčího prochází `C01–C18`. Pro tři nové barvy je potřeba seznam rozšířit a přidat tři recepty na kovovou barvu a devět předloh látek. Interní čísla 53–55 už patří javoru, akátu a buku. Podkladem jsou `ats_recipes_tail.nss:148–171`, `ats_const_mat.nss:52–67,299–302` a `ats_inc_menu_cr.nss:161–172`.
@@ -125,7 +125,7 @@ V osazených oblastech je 416 míst sběru 15 druhů bylin. Počty jsou umístě
 | Heřmánek | 34 | 2–5 | 20 min | Sada +6 a odstranění kletby |
 | Vraní oko | 13 | 2–5 | 25 min | Protijed a kyselinový flakon |
 | Třezalka | 18 | 5–8 | 30 min | Olej pro koželužství a silnější ohnivý přípravek |
-| Meskalito | 9 | 1–4 | 30 min | Silnější obnova a velká kyselinová bomba |
+| Meskalito | 9 | 2–7 | 30 min | Silnější obnova a velká kyselinová bomba |
 | Konopí | 10 | 2–7 | 60 min | Léčení, Útočiště a esence pro výrobu luku |
 
 Vosk, olej a kyselina zásobují koželuha, jehož ztvrzené kůže vstupují do krejčovských látek. Konopná esence navazuje na výrobu luků a železný základ na bombu dodává výrobce zbraní. Nízké prahy těchto vstupů jsou důležité pro začátečníky v navazujících oborech. Vysoké alchymistické pásmo využívá přidané várky s dostupnějšími bylinami z běžných cest. Nejnáročnější konopné recepty slouží k výrobě konkrétních přípravků.
@@ -135,7 +135,7 @@ Vosk, olej a kyselina zásobují koželuha, jehož ztvrzené kůže vstupují do
 | Oblast | Dnešní účinek | Doporučená první změna |
 | --- | --- | --- |
 | Léčitelské výbavy | +1/+3/+6/+10 k množství léčby. Základ je další hod k20 + Léčení + kvalita sady. První k20 s Léčením ověřuje TO 5/15 mimo boj/v boji, 20 pro jed a 25 pro nemoc. Kritická dvacítka pro léčbu ztrojnásobí výsledek, hláška říká dvojnásobek. | Uvést v popisu deset dávek, správné TO a kritické **×3**. Zachovat rostoucí velikost léčení +1/+3/+6/+10 a vyzkoušet náklad a čas na vyléčený život. |
-| Přímé léčení z lahviček | Čtyři postupné verze Uzdrav zranění používají CL 2/6/10/12. Lektvar Léčení CL 11 má v K1 základ **220 ŽB** pro živý cíl. | Přepnout čtyři dávky na **CL 5/10/15/15**. Dnešní účinky a konkrétní indexy jsou v [tabulce CL](alchymie-navrh.md#1-úroveň-sesilatele). |
+| Přímé léčení z lahviček | Čtyři postupné verze Uzdrav zranění používají CL 2/6/10/12. Lektvar Léčení CL 11 má v K1 základ **220 ŽB** pro živý cíl. | Přepnout čtyři dávky na **CL 5/10/15/20** a Silnější obnovu na CL 20. [Přehled úrovní všech 51 kouzelných lektvarů](alchymie-navrh.md#1-úroveň-sesilatele). |
 | Slabší Živá voda a Živá voda | Slabší vrátí mrtvého, plná po oživení doplní životy. Obě větve vyberou nejbližšího tvora, přestože aktivace předává vybraný cíl. | Použít zvolený mrtvý platný cíl a u obou ověřit spotřebu dávky. Zkouška má zahrnout scénu se dvěma těly a živým spojencem vedle sesilatele. |
 | Mrtvá voda | Nemrtvému léčí až 300, živému připíše až 300 negativního zranění omezeného aktuálními životy mínus jeden. | Přidat jednoznačný popis pro živého a nemrtvého. Zůstává specialitou podle typu postavy. |
 | Běžné posilující lektvary | Vlastnostní lektvary mají CL 15. Soví intuice má WIS +7, Hrdinství spouští Auru slávy s CHA +4 a Útočiště spouští Éteričnost na 18 tahů. | Pojmenovat podle skutečného účinku. U vyšších várek zlepšit dostupnost nebo počet stejných dávek. Sílu ověřit s atributovými šperky a stropem atributů. |
@@ -147,7 +147,7 @@ Podklady jsou `sl_heal_kit.nss:34–51,71–127,164–223`, `_ev_onactivate.nss:
 
 ### Jedy a vrhací přípravky
 
-**Jedy.** Slabý jed z meduňky má dnes TO 26 a silný jed z vraního oka TO 20. [Přehled všech 15 jedů](alchymie-navrh.md#2-jedy-podle-síly) navrhuje stoupající TO Výdrže 13–36 a TO nanesení 10–24, pojmenování podle účinku a úpravu smrtonosných druhých fází u borůvkového jedu a kuraře.
+**Jedy.** Slabý jed z meduňky má dnes TO 26 a silný jed z vraního oka TO 20. [Přehled všech 15 jedů](alchymie-navrh.md#2-jedy-podle-síly) navrhuje stoupající TO Výdrže 13–36 a TO nanesení 10–24, pojmenování podle účinku a dvojici přípravků s TO 36 podle typu cíle. [Kuraře a nátěr proti nemrtvým](alchymie-navrh.md#dvojice-účinků-to-36).
 
 **Vrhací přípravky.** Dusivá bomba vytváří zónu kontroly na pět kol. Malý kyselinový flakon a Alchymistický oheň používají 6k6 přímého a 3k6 plošného zranění. Alchymistický oheň má při použití na zbraň vlastní aktivaci na 300 kol. Velké bomby používají 15k6 přímého a 10k6 plošného zranění a pětikolovou zónu. Přímý cíl může dostat obě dávky. Při běžném úspěšném přímém zásahu to dává v průměru **87,5 bodu před imunitou a účinkem zóny**. Kritický zásah zdvojnásobí přímou část.
 
