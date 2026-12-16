@@ -162,6 +162,7 @@ USE_POINTS = {
     "hvd_gate_pod": ((0,-1.45),(1.34,.04)),
     "hvd_clamp_pod": ((0,-1.43),(1.40,.05)),
     "hvd_gatepull": ((0,-1.22),),
+    "hvd_register": ((0,-1.40),),
     "hvd_lab_source": ((0,-1.24),(1.20,0)),
     "hvd_gong": ((0,-1.12),(0,1.08)),
     "hvd_signallamp": ((.48,-1.10),(1.11,-.48)),

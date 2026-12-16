@@ -39,6 +39,9 @@ SCROLLS = (
 # Native iprp_damagecost rows used by Massive Criticals.
 DICE = ((31, "4d4", 4, 18), (32, "4d6", 6, 24))
 
+# The stock multipart weapon models start at 011 for design 1, steel finish.
+WEAPON_STYLE = {"model": 11, "ModelPart2": 11, "ModelPart3": 11}
+
 LOOT_PLACES = {
     "hvd_camp": ((2, "Stůl výpravy pod zadní stěnou"),),
     "hvd_dome": ((2, "Pult měření polohy hvězd"), (1, "Stolec pro kontrolu cejchování okulárů")),
@@ -71,7 +74,8 @@ def reward_assets(game, prototypes):
         label = f"{name} nebeské hlídky +5"
         text = f"Ithrenova zbraň. Bonus za vylepšení +5, božské zranění {damage}, ničivý kritický zásah {burst}."
         prototypes[key] = item(key, base, label, text, plot=1,
-                               properties=(prop(6, 0, 2, 5), prop(16, 8, 4, divine), prop(74, 0, 4, critical)))
+                               properties=(prop(6, 0, 2, 5), prop(16, 8, 4, divine), prop(74, 0, 4, critical)),
+                               **WEAPON_STYLE)
         catalogue.append(("prize", key, f"Zbraň · {name} +5"))
     key = "hvw_monk"
     prototypes[key] = item(key, 36, "Rukavice nebeské hlídky +5",
@@ -126,15 +130,15 @@ def treasure_items(prototypes):
     for key, base, name, properties, style in (
         ("hvl_plate", 16, "Zbroj hvězdné stráže +5", (armor,), ARMOR),
         ("hvl_shield", 56, "Pavéza správkyně +5", (armor,), {}),
-        ("hvl_blade", 1, "Meč hvězdného prachu +5", (enhancement,), {}),
+        ("hvl_blade", 1, "Meč hvězdného prachu +5", (enhancement,), WEAPON_STYLE),
         ("hvl_robe", 16, "Róba hvězdopravce +5", (armor, prop(0, 3, 1, 2)), {"ArmorPart_Torso": 1}),
         ("hvl_ring", 52, "Prsten správkyně +5", (armor, prop(0, 5, 1, 2)), {}),
-        ("hvl_staff", 50, "Hůl hvězdných měření +5", (enhancement, prop(0, 3, 1, 2)), {}),
+        ("hvl_staff", 50, "Hůl hvězdných měření +5", (enhancement, prop(0, 3, 1, 2)), WEAPON_STYLE),
         ("hvl_boots", 26, "Boty noční hlídky +5", (armor, prop(0, 1, 1, 2)), {}),
-        ("hvl_rapier", 51, "Rapír měsíčního světla +5", (enhancement,), {}),
+        ("hvl_rapier", 51, "Rapír měsíčního světla +5", (enhancement,), WEAPON_STYLE),
         ("hvl_amulet", 19, "Amulet nebeské stezky +5", (armor, prop(0, 4, 1, 2)), {}),
         ("hvl_gloves", 36, "Rukavice tichého kroku +5", (prop(56, 0, 2, 5),), {}),
-        ("hvl_mace", 9, "Palcát posvátných rytin +5", (enhancement,), {}),
+        ("hvl_mace", 9, "Palcát posvátných rytin +5", (enhancement,), WEAPON_STYLE),
     ):
         prototypes[key] = item(key, base, name, "Osobní poklad ze sejfu správkyně.",
                                properties=properties, **style)

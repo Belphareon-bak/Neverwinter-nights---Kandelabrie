@@ -23,6 +23,7 @@ void main()
     HVD_RefreshStormMusic(OBJECT_SELF);
     if (!HVD_AreaCount(OBJECT_SELF))
     {
+        HVD_RearmWindWhenEmpty(OBJECT_SELF);
         if (GetTag(OBJECT_SELF) == "hvd_top" && !GetLocalInt(HVD_Module(), "hvd_won") &&
             (HVD_GuardState() == HVD_GUARD_COMBAT || HVD_GuardState() == HVD_GUARD_DUEL ||
              GetIsObjectValid(HVD_Guardian()))) HVD_ResetBoss();

@@ -145,9 +145,10 @@ def cell(index):
 
 def filter_handle():
     m=Mesh()
-    m.box(DARK,0,0,0,.40,.45,.58)
-    m.tube(BRASS,(0,0,.42),(0,-.25,.68),.062,sides=8)
-    m.disc(GILT,(0,-.255,.64),(0,-.255,.77),.136,sides=8)
+    m.tube(DARK,(-.63,.47,.35),(0,0,.35),.14,sides=8)
+    m.box(DARK,0,0,0,.57,.53,.58)
+    m.tube(BRASS,(0,0,.48),(0,-.33,.79),.088,sides=9)
+    m.disc(GILT,(0,-.335,.70),(0,-.335,.90),.20,sides=10)
     return m
 
 

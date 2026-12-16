@@ -48,7 +48,7 @@ BOOK_SURFACES = {
     "optic": ("Pult optika v západním výklenku", .42, -.28, .90),
     "dome": ("Pozorovací stolec s deníkem", -.11, -.29, .88),
     "steps": ("Stůl obsluhy prvního schodiště", -.20, -.06, .90),
-    "gate": ("Přijímací místo písaře pečetí", -.30, -.36, .88),
+    "gate": ("Přijímací místo písaře pečetí", -.30, -.63, .88),
     "top": ("Zápisový stůl stráže pod schody", -.26, -.05, .90),
 }
 SAFE_INSCRIPTION = (

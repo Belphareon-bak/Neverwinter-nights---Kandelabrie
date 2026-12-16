@@ -376,15 +376,14 @@ def gate(art, terrain, *, test_guide):
                 text="Otevři a přesuň do patice jednu pečeť z vlastní výpravy. Pečeť můžeš opět vyjmout.")
         a.places[-1].fields.update(VarTable=variables(slot=slot), OnInvDisturbed=ref("hvd_slot_inv"))
         if slot <= 3:
-            feature(a, "hvd_filter_arm", f"{name} · páčka clony", x + .82, y - .12, z=a.z_at(y) + .38,
+            feature(a, "hvd_filter_arm", f"{name} · páčka clony", x + 1.12, y - .85, z=a.z_at(y) + .38,
                     action="gate_filter", slot=slot, tag=f"hvd_filter_{slot}",
                     text="Přestavuje clonu mezi Srpkem měsíce, Hvězdou a Sluncem. Znak se ukáže na čele sloupu.")
     feature(a, "hvd_gatepull", "Spoušť tří paprsků", 37.05, 37.45, action="gate", tag="hvd_gate_control",
             text="Spojí světlo tří seřízených sloupů, pokud správná pečeť drží závoru převodu.")
     feature(a, "hvd_register", "Přijímací místo písaře pečetí", *GATE_CLERK, bearing=90,
             action="clue_copies", tag="hvd_clue_copies",
-            text="U písaře jsou opisy rozpisu z tábora, zápisu od paty schodů a zdejšího protokolu, "
-                 "jakmile je někdo z výpravy vyzvedne.")
+            text="Vyzvedni písařův protokol. Pak si tu můžeš vyžádat opisy už nalezených zápisů.")
     a.find("hvd_book_gate",clerk_x+.60,clerk_y-.22,height=.88,bearing=90,clue=3)
     feature(a, "hvd_dial", "Mechanismus výměny ztracených pečetí", west_x-.61,west_y-2.37,
             action="recap", tag="hvd_recap",

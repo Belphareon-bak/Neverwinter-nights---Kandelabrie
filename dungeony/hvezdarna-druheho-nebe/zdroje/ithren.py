@@ -105,7 +105,7 @@ def journal():
     texts = (
         (10, False, 'Ithrenův klíč otevře kamenné dveře ve východní části Chodeb clon. Denní světlo ve Filtrovně '
                     'povedu kolem suti, projdu průrvou a v Sále skládání napojím světlovod ochranné lucerny.'),
-        (20, False, 'Purpurové světlo dosáhlo Poslední lucerny. Další větrní elementálové se v této výpravě netvoří. Vrátím se k Ithrenovi '
+        (20, False, 'Purpurové světlo dosáhlo Poslední lucerny a rozehnalo přítomné větrné hlídky. Vrátím se k Ithrenovi '
                     'na Poslední stupeň.'),
         (30, True, 'Ithren přijal zprávu o opravě. U něj si mohu vybrat zbraň nebo knihu epického kouzla a iounský kámen.'),
     )

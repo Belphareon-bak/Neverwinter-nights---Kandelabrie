@@ -10,7 +10,7 @@ void main()
 
     if (operation == "book")
     {
-        HVD_TakeBook(player, target);
+        HVD_TakeBook(player, GetLocalObject(target, "hvd_book_spot"));
         return;
     }
     if (operation == "study_latch" || operation == "study_anchor" ||
@@ -40,7 +40,10 @@ void main()
     }
     if (operation == "clue_copies")
     {
-        HVD_ClueCopies(player);
+        object spot = GetNearestObjectByTag("hvd_find", target);
+        if (GetLocalString(spot, "find") == "hvd_book_gate" &&
+            GetLocalInt(spot, "hvd_book_taken") != HVD_Run()) HVD_TakeBook(player, spot);
+        else HVD_ClueCopies(player);
         return;
     }
     if (operation == "seal")

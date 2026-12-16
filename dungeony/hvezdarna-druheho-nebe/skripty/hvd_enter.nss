@@ -1,10 +1,12 @@
 #include "hvd_final"
+#include "hvd_reward_look"
 
 void main()
 {
     object player = GetEnteringObject();
     if (!HVD_IsPlayer(player)) return;
     HVD_ClearTokens(player);
+    HVD_RepairWeaponLooks(player);
     HVD_PlaceBooks(OBJECT_SELF);
     HVD_UpdateUpperWind(player, OBJECT_SELF, TRUE);
     string area = GetTag(OBJECT_SELF);

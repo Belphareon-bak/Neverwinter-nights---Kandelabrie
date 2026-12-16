@@ -14,8 +14,9 @@ void RespawnWhenEmpty(object area, int visit, int run)
 void main()
 {
     object player = GetExitingObject();
-    if (!GetIsPC(player)) return;
+    if (!GetIsPC(player) || GetIsDM(player)) return;
     if (HVD_WindyArea(OBJECT_SELF)) HVD_RemoveUpperWind(player);
+    HVD_RearmWindWhenEmpty(OBJECT_SELF, player);
     float delay = 450.0;
     if (GetTag(OBJECT_SELF) == "hvd_top") delay = 1.0;
     DelayCommand(delay, RespawnWhenEmpty(OBJECT_SELF, GetLocalInt(OBJECT_SELF, "hvd_visit"), HVD_Run()));
