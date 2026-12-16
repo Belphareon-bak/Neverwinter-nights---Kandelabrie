@@ -22,7 +22,7 @@ Srovnání zahrnuje **všech 11 řemesel K1**. U každého je dosažitelný kone
 
 Tavení v K1 stojí do **330 ATS 1 718 rud**. Dalších 170 bodů z téměř triviální práce stojí **28 571 rud**. Od 330 lze použít měď, protože po triviální hranici má zbytkovou šanci na bod **0,595 %** u všech tří plamenů. Pro tuto část model používá malý plamen a výnos v průměru čtyři ingoty na úspěch. Pilot doplní pásma a sníží celkovou spotřebu na **2 549 rud do 500 ATS**.
 
-**Samotné otevření dolů** nechá při referenční Síle 17 mezeru na 320 ATS. Pokud kovář rudu dostane, strop výroby zbrojí v existujících receptech posune z 515 na **580** a zbraní z 490 na **523**. Tavení se bez vlastních pozdních receptů i s těmito kovy drží zhruba na **15 591 pokusech do 500**. Zbytek oborů potřebuje vlastní návaznost receptů.
+**Samotné otevření dolů** nechá při referenční Síle 17 mezeru na 320 ATS. Pokud kovář rudu dostane, strop výroby zbrojí v existujících receptech posune z 515 na **580** a zbraní z 490 na **523**. Tavení se bez vlastních pozdních receptů i s těmito kovy drží zhruba na **15 591 pokusech do 500**. Zbytek oborů potřebuje vlastní návaznost receptů. S přísunem surových vzácných kamenů a příslušných kovů dosáhnou už registrované recepty brusiče **275 ATS po přibližně 1 228 pokusech** a zlatníka **520 ATS po přibližně 2 056 pokusech**. Tyto hranice závisí na dodávce vstupů.
 
 ### Srovnání při stejném dosaženém ATS
 
@@ -60,7 +60,7 @@ Hlavní výpočet upřednostní delší úseky s jedním receptem. Při častěj
 | Krejčovství | 3 130 / 48 | 2 993 / 118 | 3 019 / 46 |
 | Alchymie | 3 286 / 32 | 3 249 / 50 | 3 164 / 34 |
 
-U alchymie cesta s dostupnými novými bylinami vychází na **3 164 pokusů** a může spotřebovat 384× Útesová mateřídouška · 534× Stříbrná rosnatka · 735× Popelavý lišejník · 696× Puklinový mech · 1 101× Hvězdný tymián. Vypočtenou cestu s novými lektvary doplňují běžné várky. Zkušební místa sběru dávají suroviny hlavně pro užitečné lektvary jednotlivých výprav.
+U alchymie cesta s dostupnými novými bylinami vychází na **3 164 pokusů** a může spotřebovat 384× Útesová mateřídouška · 534× Stříbrná rosnatka · 735× Popelavý lišejník · 696× Puklinový mech · 1 101× Hvězdný tymián. Úspora činí 122 pokusů za přibližně 3 450 kusů nových bylin. Běžné várky mají praktičtější zásobování pro učení. Zkušební místa sběru dávají nové byliny hlavně pro užitečné lektvary jednotlivých výprav.
 
 ### Jak se čísla počítají
 
