@@ -1,5 +1,7 @@
 # Průchod řemesly od vyučení ke stropu
 
+[Doporučený výcvik od vyučení ke stropu](vycvik-ats.md) má pevné body za zaplacenou práci, konkrétní recepty a zkontrolované překryvy. Tento rozpis zachycuje K1 a předchozí model s losem o bod pro srovnání.
+
 V K1 už skripty rozlišují **sedm výrobních a čtyři pomocná řemesla**. Návrh nechává 800 ATS jako cíl hlavní výroby a u pomocných přiděluje **30 ATS na použitelný stupeň**. U každého oboru níže je cesta s konkrétní spotřebou na pokus, jeden ATS i celý úsek. [Obnovy surovin, žlutá látka a výrobní náklady](suroviny-a-zasobovani.md)
 
 ## Srovnání všech 11 řemesel

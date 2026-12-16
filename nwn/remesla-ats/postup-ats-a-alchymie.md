@@ -1,5 +1,7 @@
 # Postup v ATS a návrh úprav alchymie
 
+[Doporučený plán výcviku](vycvik-ats.md) uvádí všechny recepty a konkrétní přechody až ke stropu. Níže jsou podklady k dosavadnímu výrobnímu hodu a návrhu alchymie.
+
 U všech 11 řemesel je důležité rozlišit **vstup do receptu, získávání řemeslných bodů a sílu výrobku**. Krejčovství se dnes dá z receptů rozvíjet do 735 ATS. U alchymie končí dohledané recepty na 571 ATS. Hlavní výrobní řemesla dál míří k 800 ATS. Pomocná mají cíle podle počtu dostupných stupňů, koželužství 210 a broušení 330. U výpočtu postupu rozhodují i počty zdrojů a jejich obnova. [Spotřeba a kapacita surovin](suroviny-a-zasobovani.md)
 
 Stav K1 pochází z instalovaného `Kandelabrie201126.mod` s SHA-256 `c9eea0f0f8d5bbb5205c7787a9ce2aea5741d1cf7ffe8367503f374f64da1b66`, jeho 20 HAKů a instalačních tabulek NWN:EE. Kontrola spojila registrované recepty s 1 697 běžnými výstupy a prošla těžební body ve 322 oblastech. Navržené prahy, změny účinků a náklady jsou podklad pro herní zkoušku.

@@ -1,5 +1,7 @@
 # Suroviny a zásobování řemesel
 
+Aktuální spotřebu podle pevného tempa výcviku uvádí [plán všech 11 řemesel](vycvik-ats.md). Níže jsou doložené zdroje, jejich obnovy a srovnávací náklady z původního losování bodů.
+
 Každý rozpočet rozlišuje tři množství. **Na pokus** je zásoba v inventáři před kliknutím. **Na jeden hotový kus** se počítají i neúspěchy. **Na jeden ATS** se bere v úvahu druhý, samostatný hod o zručnost. Velký žlutý plášť při 730 ATS stojí **6 látek na pokus, 7,10 látky na hotový plášť a 42,17 látky na bod**. [Suroviny po jednotlivých krocích všech 11 řemesel](pruchod-remesly.md#rozpis-cesty-po-řemeslech)
 
 ## Pomocná řemesla po třiceti ATS
