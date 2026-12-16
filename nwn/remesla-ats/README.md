@@ -4,20 +4,21 @@ Návrh sjednocuje vlastnosti výrobků v existujícím ATS. Hráč si vybírá *
 
 | Podklad | Obsah |
 | --- | --- |
-| [Řemesla ATS k potvrzení](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>) | Aktuální návrh. Rozhodnutí 1–10, šperky, dovednosti, sety a 1 325 položek kovářských výrobků, nástrojů, tavení a střeliva |
+| [Řemesla ATS k potvrzení](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>) | Výrobkový sešit. Rozhodnutí 1–10, šperky, dovednosti, sety a 1 325 položek kovářských výrobků, nástrojů, tavení a střeliva |
 | [První Excelový návrh](<Kandelábrie I – Návrh řemesel ATS.xlsx>) | 3 153 řádků podle řemesel, vstupy, prahy ATS a vlastnosti K1 vedle prvního návrhu. Obsahuje roletky, filtry a srovnání výrobků |
 | [Návrh jednotlivých řemesel](remesla.md) | Výrobky, návaznost surovin, pravidla kvality, atributové kameny, kouzlící povolání a vzácné kovy |
-| [Dovednosti a jejich výrobky](dovednosti.md) | 28 dovedností K1, krejčovská stupnice +5 / +10 / +15 a limit +45 z celé výbavy |
+| [Dovednosti a jejich výrobky](dovednosti.md) | 28 dovedností K1, krejčovská stupnice +3 / +6 / +9 / +12 / +15 a limit +45 z celé výbavy |
+| [Postup v ATS a návrh úprav alchymie](postup-ats-a-alchymie.md) | Trénink všech 11 řemesel, prahy kovových látek, spotřeba na bod a přehled všech 90 alchymistických výstupů |
 | [Kovy a setové bonusy](kovy-a-sety.md) | Ochrana podle kovu, zbroj se štítem a helmou, róba s korunkou a součet se šperky |
 | [Matice vzácných kovů](pokryti-vzacnych-kovu.csv) | Výstupy pro mithril, adamantin a myrkandit včetně vstupů, prahů ATS, kvalit a dostupnosti předloh v místní sestavě |
 
-V sešitu **Řemesla ATS k potvrzení** jsou na listu **Rozhodnutí** odkazy na podrobnosti a pole pro verdikt nebo vlastní hodnotu. Kontrola prahů ATS pokrývá všech 598 záznamů šperků K1, 336 kovových výstupů podle obecných receptů a 584 krejčovských výstupů se světle modrým protějškem.
+V sešitu **Řemesla ATS k potvrzení** jsou na listu **Rozhodnutí** odkazy na podrobnosti a pole pro verdikt nebo vlastní hodnotu. Kontrola prahů v sešitu pokrývá všech 598 záznamů šperků K1, 336 kovových výstupů podle obecných receptů a 584 krejčovských výstupů se světle modrým protějškem. Nové tréninkové rozsahy a kandidáty alchymie popisuje [analýza postupu](postup-ats-a-alchymie.md).
 
 ## Společná pravidla
 
 1. **Druh výrobku určí, jak se používá.** Tichý krok patří botám a otevírání zámků rukavicím. U šperku přidává kámen atribut nebo zvláštní účel. Stejná dovednost má pro běžnou výrobu vlastní pojmenovaný výrobek.
 2. **Materiál určí stupeň a druh ochrany nebo zranění.** Rubicit, verdicit a syenit jsou stejně vysoko a mají vlastní specializace. U prstenu určí kov typ imunity a každá z jedné až pěti stejných Esencí odolnosti přidá 2 procentní body. Typ materiálového efektu odpovídá kovu v dané skupině výrobků. Zbraň může používat tentýž živel jako zbroj, ale uplatní jej jako zranění.
-3. **Brus a kvalita práce mají vlastní přínos.** Ideální brus přidává +1 k hlavnímu atributu. Výjimečná práce zlepší kovový účinek nebo užitnou vlastnost daného výrobku. U stejného kovu, kamene a brusu musí být výhoda výjimečnosti měřitelná při použití předmětu. U krejčího lze stejný účel škálovat například řadou lehký, střední a velký.
+3. **Brus a kvalita práce mají vlastní přínos.** Ideální brus přidává +1 k hlavnímu atributu. Výjimečná práce zlepší kovový účinek nebo užitnou vlastnost daného výrobku. U stejného kovu, kamene a brusu musí být výhoda výjimečnosti měřitelná při použití předmětu. U krejčího mají lehký, střední a velký střih z rostlinné látky stupně I–III. Kovové barvy otevírají stupně IV a V.
 4. **Sílu měřit na celé postavě.** Sečíst jednotlivé sloty, kouzla a dočasné účinky. Čísla pro AC, bodovou odolnost, procentní imunitu a průnik kouzla vyhodnotit jejich vlastními pravidly. Pozdější typ výrobku má nabídnout lepší výsledek ve své roli při odpovídající minimální úrovni postavy.
 
 ## Kovářské výrobky v sešitu

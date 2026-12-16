@@ -15,16 +15,16 @@ Pracovní čísla k potvrzení jsou v sešitu s porovnáním současné K1. Zlat
 | **Výroba zbroje** | 412 | Typ zbroje určuje základní AC, omezení DEX a nároky na nošení. Typ helmy určuje dovednost. Zbroj, róba, helma i štít stejného kovu a kvality mají stejnou imunitu. [Ochrana jednotlivých kusů a kompletů](kovy-a-sety.md) |
 | **Výroba zbraní** | 583 | Tvar určuje základ zranění, kritický zásah a použití. Kov určuje doplňkové zranění nebo užitnou vlastnost. Srovnávat normální a výjimečný kus stejného typu. U vrhacích zbraní ověřit i počet kusů a přetavení rozdělené zásoby. |
 | **Výroba luků a dřevěných polotovarů** | 196 | Dřevo určuje výchozí třídu luku nebo kuše a šňůra jejich konkrétní provedení. Prkna, násady a štítové základy zásobují kováře. Kovová vlastnost se ke střelbě připojuje zejména střelivem. Testovat spolu útok, skutečné zranění vystřelené střely a existující průzkumné bonusy zbraně. |
-| **Výroba střeliva** | 27 | Tři skupiny šarží jsou šípy, šipky a střely do praku. Použít stejný recept a velikost šarže odpovídajícího typu. Kov určuje doplňkové zranění. |
+| **Výroba střeliva** | 27 | Tři skupiny šarží jsou šípy, šipky a střely do praku. Kov určuje doplňkové zranění. Dnešní výrobní skript K1 používá dávku 33 kusů. |
 | **Zlatnictví** | 598 | Kámen určuje atribut nebo účel. Kov určuje jeho stupeň a druh ochrany. Dovednostní šperk má vlastní účel v názvu a popisu. |
-| **Krejčovství** | 589 | Střih a zpracovaná látka nebo kůže určují vlastnosti. Zaměření oděvu určuje dovednost. Stávající stupně typu lehký, střední a velký tvoří přirozenou stupnici. |
-| **Alchymie** | 90 | Léčivé sady, lektvary, jedy, bomby a alkohol mají vlastní stupnice dávky, počtu použití, účinnosti nebo trvání. Při zkoušce zlepšovat příslušnou vlastnost stejného přípravku. Léčivé sady se posuzují se skutečným výsledkem ověření Heal. |
+| **Krejčovství** | 589 | Zaměření oděvu určuje dovednost. Tři střihy z rostlinných látek doplní čtvrtý a pátý stupeň z látek barvených kovem. |
+| **Alchymie** | 90 | Léčivé sady, lektvary, jedy, bomby, alkohol a polotovary. [Celý rozpis a návrh úprav](postup-ats-a-alchymie.md#alchymie-v-k1) |
 
 Řemeslné nástroje tvoří vlastní skupinu receptů v kovařině. Pila a další pomůcky podporují dřevařské práce a polotovary. Místní ATS eviduje 11 řemeslných dovedností. Nástrojařství je zde výrobní skupina pro devět existujících kovových receptů.
 
 Zlatý, rubicitový, verdicitový a syenitový dlouhý meč už mají v K1 společnou stupnici **vylepšení +2 a 1k4 živlu** v běžné kvalitě a **+3 a 1k8 živlu** ve výjimečné. Výjimečný kus přidává také 1k6 kritického zranění. Další typy zbraní lze porovnat stejným způsobem v obou kvalitách. U zbrojí se při stejném porovnání sleduje skutečné AC, záchrany a úbytek životů.
 
-U alchymie jsou výchozím měřítkem léčitelské sady **+1 / +3 / +6 / +10**. Skript K1 přičítá jejich kvalitu k hodu na počet vyléčených životů a vyhodnocuje Heal. Lehká léčivá sada patří do dostupné výroby, vyšší použije svůj stávající recept. U lektvarů se stejným účelem porovnat sílu nebo trvání, u jedu úspěšnost vůči cílové záchraně a u bomb účinek jedné šarže na reprezentativního protivníka. Alchymistický bonus k vlastnosti se při zkoušce počítá se šperkem do stejného hráčského stropu.
+U alchymie jsou výchozím měřítkem léčitelské sady **+1 / +3 / +6 / +10** po deseti dávkách z úspěšného pokusu. Rozšíření postupu nad 571 ATS stojí na mistrovských várkách běžných přípravků. Změny účinků se zkouší samostatně, včetně aktivace Živé vody, záchrany proti jedům a elementární ochrany s kompletní výbavou. [Výrobní pásma a navržené účinky](postup-ats-a-alchymie.md#co-upravit-jako-první)
 
 ## Zlatnictví
 
@@ -99,16 +99,16 @@ Měděné prsteny jsou přístupná světelná nebo dovednostní výroba. Bronz 
 
 ## Krejčovství a běžné dovednostní řady
 
-Výrobek získá název podle použití. Bílá látka ve stávající řadě plášťů může prostřednictvím receptu vybrat **plášť Všímavosti**. Střih a velikost vstupů určí příslušný stupeň. U výstupu, který má jen běžnou šablonu, tvoří růst existující rozdíl lehký, střední a velký.
+Výrobek získá název podle použití. Střih **pláště Všímavosti** určí hlavní dovednost. Lehký, střední a velký střih z rostlinných látek tvoří první tři stupně. Kovový úlomek přidaný místo květu vytvoří barvu na látky pro stupně IV a V. [Suroviny a tréninkové prahy](postup-ats-a-alchymie.md#krejčovský-pilot-s-kovovou-barvou)
 
-Pojmenované dovednostní střihy mají jednu stupnici **+5 / +10 / +15**. Součet přímých vlastností celé výbavy se pro každou dovednost omezí na **+45** před bardovou písní a jinými dočasnými účinky. [Krejčovská stupnice a součty výbavy](dovednosti.md#součet-výbavy-a-písně)
+Pojmenované dovednostní střihy mají stupnici **+3 / +6 / +9 / +12 / +15**. Součet přímých vlastností celé výbavy se pro každou dovednost omezí na **+45** před bardovou písní a jinými dočasnými účinky. [Krejčovská stupnice a součty výbavy](dovednosti.md#jednotná-krejčovská-stupnice)
 
 | Pilotní výrobek | Účel | Východisko z K1 |
 | --- | --- | --- |
-| Bílý průzkumný plášť | Všímavost vůči tvorům | K1 dává Spot, Listen i Search **+6 / +9 / +13**. Plášť Všímavosti má hlavní bonus Spot **+5 / +10 / +15**. |
+| Bílý průzkumný plášť | Všímavost vůči tvorům | K1 dává Spot, Listen i Search **+6 / +9 / +13**. Střih Všímavosti rozvíjí Spot v pěti stupních. |
 | Tmavě modrý opasek průzkumníka | Hledání pastí a průchodů | K1 dává Search, Spot i Listen **+5 / +10 / +15**. Opasek průzkumníka má hlavní bonus Search. |
-| Tiché boty | Tichý pohyb | Modré boty mají v K1 Move Silently **+5 / +12 / +20** a stejně vysoký Hide. Návrhový hlavní bonus je Move Silently **+5 / +10 / +15**. Zkoušet s maskovacím pláštěm a započítat postihy větších bot. |
-| Rukavice zámečníka nebo na odstraňování pastí | Práce se zámky nebo pastmi | Černé rukavice mají v K1 Open Lock i Disable Trap **+6 / +10 / +15**. Pojmenovaný střih má **+5 / +10 / +15** k hlavní dovednosti. |
+| Tiché boty | Tichý pohyb | Modré boty mají v K1 Move Silently **+5 / +12 / +20** a stejně vysoký Hide. Nový střih má hlavní dovednost Move Silently. Při zkoušce se počítá i maskovací plášť a postihy větších bot. |
+| Rukavice zámečníka nebo na odstraňování pastí | Práce se zámky nebo pastmi | Černé rukavice mají v K1 Open Lock i Disable Trap **+6 / +10 / +15**. Pojmenovaný střih určí jednu hlavní dovednost. |
 
 Každý nový dovednostní vzor vychází z [mapy dovedností](dovednosti.md). U třídních rouch například bardova róba poskytuje Perform a hraničářský oděv Animal Empathy. Třídu, vlastnosti a barvu popsat jako čitelnou součást výrobku.
 
@@ -128,7 +128,7 @@ Přehled porovnává vlastnosti každé kvality v K1 s návrhem. Běžná a výj
 
 Základ ruční sekery je 1k6 a kritika 20/×3. U ostatních tvarů platí jejich vlastní základ. Při běžném zásahu bez dalších bonusů a odolností dává výjimečná syenitová i běžná mithrilová sekera průměrně 11 zranění, pokud se u mithrilu uplatní vylepšení i fyzická kostka. Běžný mithril má vyšší bonus na kritický zásah a 60 % hmotnosti. NWN započítává vylepšení i jako zranění základního typu a bonusy stejného typu se překrývají. Předloha mithrilu proto dostane přídavek pod jiným fyzickým typem. U ruční sekery se použije drtivý přídavek, který má hra při zásahu přepočítat na sečné zranění sekery. U zbraní se dvěma fyzickými typy použije předloha třetí fyzický typ. Ověřit kontrolním útokem v K1, včetně dvojitých a vrhacích zbraní. [Pravidla zranění v NWN](https://nwn.fandom.com/wiki/Damage_bonus) · [Dokumentace vlastnosti zranění](https://www.nwnlexicon.com/ItemPropertyDamageBonus)
 
-Pracovní cíle úrovní postavy jsou 19/22 pro nové mithrilové a adamantinové zbraně a 20/23 pro myrkandit. Vrhací zbraně používají šarži 50 kusů podle typu. Mithrilová kosa má jeden recept `ats_c_w407` za 10 ingotů, jednu velkou a jednu malou dubovou násadu. Obě kvality se řídí obecnou stupnicí mithrilu. Běžná má vylepšení +3, výjimečná +4. Zbraň je dostupná všem přesvědčením.
+Pracovní cíle úrovní postavy jsou 19/22 pro nové mithrilové a adamantinové zbraně a 20/23 pro myrkandit. Výrobní skript K1 používá u vrhacích zbraní dávku 10 kusů. Mithrilová kosa má jeden recept `ats_c_w407` za 10 ingotů, jednu velkou a jednu malou dubovou násadu. Obě kvality se řídí obecnou stupnicí mithrilu. Běžná má vylepšení +3, výjimečná +4. Zbraň je dostupná všem přesvědčením.
 
 ### Příklady kovářských receptů
 
@@ -137,7 +137,7 @@ Pracovní cíle úrovní postavy jsou 19/22 pro nové mithrilové a adamantinov�
 | Výjimečný mithrilový dlouhý meč | 6 ingotů, malá dubová násada, ztvrzená malá černá kůže | 350 / 513 | Vylepšení +4, 1k10 sečného zranění, 1k10 na kritický zásah a 60 % hmotnosti |
 | Výjimečná myrkanditová rytířská zbroj | 40 ingotů, 2 ztvrzené velké kůže | 415 / 620 | Základní AC 8, bonus AC +5, SR 32 a imunita 10 % vůči magickému zranění |
 | Výjimečná myrkanditová róba | 2 velké žluté látky, 2 ingoty | 365 / 550 | Základní AC 0, bonus AC +5, SR 32 a imunita 10 % vůči magickému zranění |
-| Myrkanditové šipky do kuše | 1 ingot, násada střeliva, letky | 345 / 545 | Šarže 99, 2k10 magického zranění |
+| Myrkanditové šipky do kuše | 1 ingot, násada střeliva, letky | 345 / 545 | 2k10 magického zranění. Dávku 33 kusů pro první zkoušku určuje stávající výrobní skript. |
 | Myrkanditový krumpáč | 5 ingotů | 352 / 550 | Výdrž 155 bodů |
 
 Róba s kovovým lemem má jeden navržený recept `ats_c_a009` na kovadlině, dostupný ve všech 12 kovech. Dvě velké žluté látky dodá krejčí. Dva ingoty určí kov výsledku a jeho příplatek ATS k základu 40/50 podle žlutých rouch. Róba má základní AC 0 a obsazuje trup. S korunkou stejného kovu a při volném slotu štítu dosáhne stejné imunity a setového SR jako úplný třídílný komplet. [Základní AC a materiálové ochrany](kovy-a-sety.md#základní-ac-a-bonus-kovu)
