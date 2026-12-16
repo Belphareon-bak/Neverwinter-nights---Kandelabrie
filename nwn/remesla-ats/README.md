@@ -9,7 +9,8 @@ Návrh sjednocuje vlastnosti výrobků v existujícím ATS. Hráč si vybírá *
 | [Návrh jednotlivých řemesel](remesla.md) | Výrobky, návaznost surovin, pravidla kvality, atributové kameny, kouzlící povolání a vzácné kovy |
 | [Dovednosti a jejich výrobky](dovednosti.md) | 28 dovedností K1, krejčovská stupnice +3 / +6 / +9 / +12 / +15 a limit +45 z celé výbavy |
 | [Postup v ATS a návrh úprav alchymie](postup-ats-a-alchymie.md) | Trénink všech 11 řemesel, prahy kovových látek, spotřeba na bod a přehled všech 90 alchymistických výstupů |
-| [Současný craft K1 v CSV](soucasny-craft-ats.csv) | Šance na úspěch a bod a průměrná spotřeba podle receptu a zručnosti pro všech 11 řemesel |
+| [Průchod všemi 11 řemesly](pruchod-remesly.md) | Současný K1 a cesta ke stropu s novými recepty. Pokusy, úspěchy, vyrobené kusy, počet variant a spotřeba po jednotlivých krocích |
+| [Návrh alchymie](alchymie-navrh.md) | Šest zvýšení úrovně sesilatele, návrh TO u všech 15 jedů a pět lektvarů z nových rostlin |
 | [Kovy a setové bonusy](kovy-a-sety.md) | Ochrana podle kovu, zbroj se štítem a helmou, róba s korunkou a součet se šperky |
 | [Matice vzácných kovů](pokryti-vzacnych-kovu.csv) | Výstupy pro mithril, adamantin a myrkandit včetně vstupů, prahů ATS, kvalit a dostupnosti předloh v místní sestavě |
 

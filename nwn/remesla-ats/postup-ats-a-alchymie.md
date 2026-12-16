@@ -15,7 +15,7 @@ Podklady jsou `ats_inc_cr_begin.nss:177–289`, `ats_inc_menu_cr.nss:22–58`, `
 
 ### Současný craft pro všech 11 řemesel
 
-[Celá tabulka současného K1 v CSV](soucasny-craft-ats.csv) pokrývá **1 697 výrobních variant a 63 variant těžby, sběru síry a tavení**. U výroby pracuje s běžnými předlohami, u tavení rozlišuje všechny tři plameny. Celkem má **7 037 výpočtů** na minimu, uprostřed pásma, těsně před koncem a na triviální hranici nebo stropu oboru. Sloupec **Dostupnost v K1** označuje i recepty, jejichž vzácnou surovinu osazené těžební body neposkytují. Ukázky níže používají současný craft z kontrolovaného modulu.
+[Průchod všech 11 řemesel](pruchod-remesly.md) srovnává cestu od vyučení k dosažitelné hranici K1 a k profesnímu stropu po doplnění receptů. Vychází z auditu 1 697 výrobních variant a 63 variant těžby, sběru síry a tavení. Níže jsou příklady šance a spotřeby na jeden bod pro jednotlivá řemesla.
 
 Referenční výrobce má **Inteligenci 10**, u zlatnictví **18**, protože tam ovlivňuje úspěch i učení. Výrobce výstroje má Sílu 18, krejčí, výrobce luků a střeliva Obratnost 18 a alchymista Moudrost 18. Horník má Sílu 17. Koželuhovi a brusiči základní hod výrobní vlastnost nezvyšuje. U těžby a tavení počítám přímo jejich hod `d100 / 2` a u tavení bonus konkrétního plamene. [Hod d100 v NWScriptu](https://nwnlexicon.com/D100)
 
@@ -71,41 +71,11 @@ Výrobní větev dnes zvyšuje dovednost přímým zápisem v `Direct_RaiseCraft
 
 ## Pokrytí 11 řemesel
 
-U výroby udává tabulka poslední triviální hranici dostupnou podle receptu a běžné předlohy. Statické intervaly devíti výrobních řad navazují od začátku do uvedeného konce. Dostupnost surovin a podmínky dílny zkracují využitelné pásmo. U těžby a tavení vychází první hodnota ze 83 osazených těžebních bodů ve zkoumaném modulu a příslušných parametrů suroviny.
-
-| Řemeslo | Výstupy v auditu | Konec dnešní řady | Strop | Rozdíl | Konkrétní příklad |
-| --- | ---: | ---: | ---: | ---: | --- |
-| Těžba | 83 aktivních bodů podle GIT | 400 | 510 | 110 | Syenit. Připravené hodnoty mithrilu 450, adamantinu 480 a myrkanditu 510. |
-| Kovařina a tavení | 12 nastavení rud | 330 | 500 | 170 | Syenit při úspěšném tavení. Nejvyšší připravená ruda má triviální hranici 420. |
-| Výroba zbrojí | 207 | 580 | 800 | 220 | Myrkanditová pavéza 385–580. Rytířské zbroje z běžně těžených kovů dosáhnou 515. |
-| Výroba zbraní | 316 | 523 | 800 | 277 | Mithrilová kosa 360–523. Živelná katana dosahuje 490. |
-| Koželužství | 39 | 175 | 500 | 325 | Velká ztvrzená bílá kůže 125–175. |
-| Broušení | 14 | 275 | 500 | 225 | Diamant 250–275. Nejdále ze zde osazených nalezišť vede ohnivý opál 190–215. |
-| Zlatnictví | 315 | 520 | 800 | 280 | Adamantinový amulet s diamantem 460–520. Varianta s ohnivým opálem sahá po 380. |
-| Luky a kuše | 100 | 610 | 800 | 190 | Bukovohedvábná těžká kuše 540–610. |
-| Střelivo | 27 | 460 | 800 | 340 | Živelné šípy 343–460. Úspěšný recept předává výrobnímu skriptu dávku 33 kusů. |
-| Krejčovství | 589 | 735 | 800 | 65 | Velký žlutý plášť 706–735. |
-| Alchymie | 90 | 571 | 800 | 229 | Lektvar Útočiště 552–571. |
-
-Instalovaný modul obsahuje předlohy tří vzácných žil. Mezi 83 osazenými těžebními body je **0 bodů s těmito kovy**. Praktický test vzácných výrobků proto počítá s ověřenou dodávkou z navržených dolů. Konec řady u broušení a zlatnictví zahrnuje i výrobky ze surového rubínu, smaragdu a diamantu. Tyto tři kameny se v tomto soupisu těžebních bodů nevyskytují. Návrhová pásma proto začínají také pod hranicí pro dnes těžené kameny. [Návrh krejčovství, výroby a vzácných kovů](remesla.md)
+Dosažitelná hranice závisí na tom, zda recepty navazují a zda mají dostupnou surovinu. Při Síle 17 souvislá těžba v instalovaném K1 končí na **320 ATS**. Rubicit a ohnivý opál otevřou první bod při 327 ATS. Tavení má při 330 ATS konec běžného učení z úspěchu a ke stropu 500 se může dostat přes vzácný bod z neúspěchu. Přesná cesta pro každý obor a jednotlivé alternativy jsou v [průchodu řemesly](pruchod-remesly.md).
 
 ### Návrh navazujících pásem
 
-| Řemeslo | Zkušební pásma minimum–triviální hranice | Levnější výrobek pro učení nebo podmínka |
-| --- | --- | --- |
-| Těžba | Mithril 398–450, adamantin 428–480, myrkandit 458–510 | Čísla jsou z existujícího hromadného hodu při Síle 17. Nasazení dolů doplní návaznost na syenit. |
-| Kovařina a tavení | Připravené tavení 310–360, 340–390, 370–420. Pro praktický postup dále 390–460 a 430–500. | Zkušební vysoké zpracování z části běžné vsázky. Posoudit výtěžnost na rudu za stejných fází plamene. |
-| Výroba zbrojí | 485–605, 575–710, 680–800 | Kování, štítové výztuhy a opravy. Rytířská zbroj slouží jako hotový výrobek pro mistrovský test. |
-| Výroba zbraní | 460–585, 555–695, 665–800 | Existující užitné tvary a zbraňové polotovary. Sleduje se spotřeba ingotů i zbytků po neúspěchu. |
-| Koželužství | 145–250, 220–335, 305–420, 390–500 | Přesnější vydělávání či tvrzení už používaných kůží. Běžné zásoby pro látky a zbroje mají brzké recepty. |
-| Broušení | 185–280, 250–365, 335–440, 410–500 | Cvičný výbrus dostupných kamenů a až potom zvlášť ideální brus. První pásmo naváže i na ohnivý opál. |
-| Zlatnictví | 350–460, 430–540, 510–630, 600–720, 690–800 | Jednoduché šperkařské polotovary a osazení dostupných kamenů. Počet esencí řídí ochranu prstenu. |
-| Luky a kuše | 575–705, 675–800 | Navázat na práci s náročnějším dřevem, těly luků a zakončením tětiv. Použitelnost zbraně měřit se střelivem. |
-| Střelivo | 430–555, 525–665, 635–800 | Posunout přesnost střel výroby a pozdější kovové šarže ve stávajících třech receptech. V testu sledovat cenu jednoho výstřelu. |
-| Krejčovství | Mithrilový plášť 706–785, navazující stupeň V 750–800 | Při prvním testu přidat levnější mistrovskou výrobu podšívky ve stejném vrcholném pásmu. |
-| Alchymie | 535–650, 620–740, 710–800 | Várky užitečných běžných přípravků popsané níže. |
-
-Výpočet návaznosti všech 11 navržených řad pokrývá interval až do profesního stropu. Herní zkouška ověří skutečnou spotřebu na bod včetně nepovedených pokusů, mezioborové dodavatele a kapacitu sběru. U vrhacích zbraní předává dnešní výrobní skript do inventáře dávku 10 a u střeliva 33. Velikost zásobníku předlohy a návrhová dávka se posuzují samostatně. [Výrobní dávka v NWScriptu](https://nwnlexicon.com/CreateItemOnObject)
+[Konkrétní vstupy, tréninková pásma a rozpis výrobků](pruchod-remesly.md#nové-recepty-pro-dosažení-stropu) zahrnují nové kovové zdroje, levné polotovary, alchymistické várky a samostatný návrh pěti nových lektvarů. Průměrný počet úspěšných dávek a kusů se liší podle výrobního skriptu. U vrhacích zbraní předává skript dávku 10 a u střeliva 33. [Množství vytvořeného předmětu v NWScriptu](https://nwnlexicon.com/CreateItemOnObject)
 
 ### Krejčovský pilot s kovovou barvou
 
@@ -121,6 +91,8 @@ Kovář může pro první zkoušku z jednoho ingotu vyrobit tři úlomky. Krejč
 | Velké rukavice | 656–685 | 656–735 |
 | Velké boty | 686–710 | 686–760 |
 | Velký plášť | 706–735 | 706–785 |
+| Mistrovská podšívka | Podšívka 0–20 | 700–800, dvě střední ztvrzené kůže |
+| Velký plášť ve stupni V | Dnešní koncová látka je žlutá | 750–800, šest velkých adamantinových či myrkanditových látek |
 
 Výběr krejčího prochází `C01–C18`. Pro tři nové barvy je potřeba seznam rozšířit a přidat tři recepty na kovovou barvu a devět předloh látek. Interní čísla 53–55 už patří javoru, akátu a buku. Podkladem jsou `ats_recipes_tail.nss:148–171`, `ats_const_mat.nss:52–67,299–302` a `ats_inc_menu_cr.nss:161–172`.
 
@@ -163,7 +135,7 @@ Vosk, olej a kyselina zásobují koželuha, jehož ztvrzené kůže vstupují do
 | Oblast | Dnešní účinek | Doporučená první změna |
 | --- | --- | --- |
 | Léčitelské výbavy | +1/+3/+6/+10 k množství léčby. Základ je další hod k20 + Léčení + kvalita sady. První k20 s Léčením ověřuje TO 5/15 mimo boj/v boji, 20 pro jed a 25 pro nemoc. Kritická dvacítka pro léčbu ztrojnásobí výsledek, hláška říká dvojnásobek. | Uvést v popisu deset dávek, správné TO a kritické **×3**. Zachovat rostoucí velikost léčení +1/+3/+6/+10 a vyzkoušet náklad a čas na vyléčený život. |
-| Přímé léčení z lahviček | Čtyři postupné verze Uzdrav zranění používají CL 2/6/10/12. Lektvar Léčení CL 11 má v K1 základ **220 ŽB** pro živý cíl. | Použít tyto čtyři verze jako čitelnou řadu a Léčení jako samostatnou vrcholnou dávku. Porovnat dostupnost a cenu s výbavami před úpravou síly. |
+| Přímé léčení z lahviček | Čtyři postupné verze Uzdrav zranění používají CL 2/6/10/12. Lektvar Léčení CL 11 má v K1 základ **220 ŽB** pro živý cíl. | Přepnout čtyři dávky na **CL 5/10/15/15**. Dnešní účinky a konkrétní indexy jsou v [tabulce CL](alchymie-navrh.md#1-úroveň-sesilatele). |
 | Slabší Živá voda a Živá voda | Slabší vrátí mrtvého, plná po oživení doplní životy. Obě větve vyberou nejbližšího tvora, přestože aktivace předává vybraný cíl. | Použít zvolený mrtvý platný cíl a u obou ověřit spotřebu dávky. Zkouška má zahrnout scénu se dvěma těly a živým spojencem vedle sesilatele. |
 | Mrtvá voda | Nemrtvému léčí až 300, živému připíše až 300 negativního zranění omezeného aktuálními životy mínus jeden. | Přidat jednoznačný popis pro živého a nemrtvého. Zůstává specialitou podle typu postavy. |
 | Běžné posilující lektvary | Vlastnostní lektvary mají CL 15. Soví intuice má WIS +7, Hrdinství spouští Auru slávy s CHA +4 a Útočiště spouští Éteričnost na 18 tahů. | Pojmenovat podle skutečného účinku. U vyšších várek zlepšit dostupnost nebo počet stejných dávek. Sílu ověřit s atributovými šperky a stropem atributů. |
@@ -175,25 +147,22 @@ Podklady jsou `sl_heal_kit.nss:34–51,71–127,164–223`, `_ev_onactivate.nss:
 
 ### Jedy a vrhací přípravky
 
-**Jedy.** Jed se nanáší na způsobilou zbraň nebo střelivo. Použití má vlastní TO manipulace a první platný zásah aplikuje jednu dávku. Jméno dnes často mate. „Průměrný“ jed z pampelišky paralyzuje při TO 28, „silný“ z vraního oka má TO 20 a poškozuje Odolnost. „Smrtící“ B13 má TO 36 a pozdější B14 TO 33. Navrhuji pojmenování podle účinku a pro stupňování **uvnitř stejné rodiny** začít s TO **13 / 18 / 24 / 30 / 36**. TO manipulace zůstává samostatný údaj na kartě.
-
-První test kratší kontroly má porovnat **1k4 kol oslepení, 1k6 kol zpomalení, 1k3 kol paralýzy a jedno kolo sražení**. Stávající skripty mohou držet některé kontroly desítky kol. Délku a TO testovat spolu, se stejnou zbraní a na třech cílech s různou Výdrží. U kuraře dnešní první efekt ubere dvě třetiny aktuálních ŽB a druhý vyvolá smrt. Zkušební náhrada je **třetina aktuálních ŽB do 60 v první fázi a 6k6 zranění ve druhé** se zachováním dvou fází a TO 36. Je to návrh pro bojovou zkoušku. Podklady jsou `poison_appl_weap.nss:38–79`, `poison_wpn_onhit.nss:7–19`, `poison.2da` z prvního HAKu a skripty `poison_lop`, `poison_gab`, `poison_ocas`, `poison_saman` a `poison_kurare1/2`.
+**Jedy.** Slabý jed z meduňky má dnes TO 26 a silný jed z vraního oka TO 20. [Přehled všech 15 jedů](alchymie-navrh.md#2-jedy-podle-síly) navrhuje stoupající TO Výdrže 13–36 a TO nanesení 10–24, pojmenování podle účinku a úpravu smrtonosných druhých fází u borůvkového jedu a kuraře.
 
 **Vrhací přípravky.** Dusivá bomba vytváří zónu kontroly na pět kol. Malý kyselinový flakon a Alchymistický oheň používají 6k6 přímého a 3k6 plošného zranění. Alchymistický oheň má při použití na zbraň vlastní aktivaci na 300 kol. Velké bomby používají 15k6 přímého a 10k6 plošného zranění a pětikolovou zónu. Přímý cíl může dostat obě dávky. Při běžném úspěšném přímém zásahu to dává v průměru **87,5 bodu před imunitou a účinkem zóny**. Kritický zásah zdvojnásobí přímou část.
 
 U velkých bomb bych jako první zkoušel **12k6 přímo, 6k6 plošně a tříkolovou zónu**, tedy v průměru 63 bodů na přímém cíli v prostém zásahu před ochranami a zónou. Dusivá bomba zůstává kontrolní přípravek a malá varianta levnější jednorázová dávka. Ve zkoušce oddělit přímý zásah, hod na zem, opakování zón a použití ohně na otrávenou zbraň. Podklady jsou `x0_s3_choke.nss:19–26`, `x0_s3_acid.nss:28`, `x0_s3_alchem.nss:39–76`, `x2_s3_bomb.nss:25–32` a `x0_i0_spells.nss:263–359`.
 
-### Mistrovské várky pro postup od 571 k 800
+### Várky pro postup k 800 ATS
 
-Tyto tři recepty jsou kandidáti ke zkoušce. Použijí stávající předlohy a běžnou velikost použití. Přínosem větší várky je objem výroby v jednom pokusu a návaznost tréninku.
+| Minimum–triviální ATS | Výstup várky | Návrh vstupů |
+| --- | --- | --- |
+| 405–555 | 2× Uzdrav Střední Zranění | 6 kopřiv, 4 jitrocele, 2 flakony |
+| 535–650 | 3× olej na kůže | 3 třezalky, 3 flakony |
+| 620–740 | 2× Uzdrav Vážná Zranění | 6 meduněk, 4 jitrocele, 2 flakony |
+| 710–800 | 2× lektvar proti kletbě | 4 heřmánky, 4 jitrocele, 2 flakony |
 
-| Minimum–triviální ATS | Výstup várky | Návrh vstupů | Překryv s předchozím pásmem |
-| --- | --- | --- | ---: |
-| 535–650 | 3× olej na kůže | 3 třezalky a 3 flakony | 36 bodů s koncem dnešní řady |
-| 620–740 | 2× Uzdrav Vážná Zranění | 10 meduněk a 2 flakony | 30 bodů |
-| 710–800 | 2× lektvar proti kletbě | 10 heřmánků a 2 flakony | 30 bodů |
-
-Kandidát pro nácvik ztrácí při neúspěchu **50 % bylin na každý kus** a používá dnešní pravidlo pro flakony. Jeho úspěšná dávka spotřebuje všechny vstupy. Ověřit současně dvě věci. Mistr má reálnou cestu k bodům bez povinného sběru konopí a běžný alchymista má stále přístup k jedné levné dávce. Při cenové zkoušce zaznamenat čerstvý sběr, náklady na dávku, počet pokusů na deset ATS a ztracené suroviny.
+Várky využívají stávající předlohy. Při neúspěchu podléhá každý bylinný vstup 50% ztrátě a flakony zůstávají hráči. Úspěch spotřebuje celý recept. Vyšší úroveň Uzdrav Střední a Vážná Zranění přechází do těchto várek z příslušných předloh. [Celá cesta alchymie a spotřeba](pruchod-remesly.md#alchymie) · [Nové lektvary s bylinami z rozšířených lokací](alchymie-navrh.md#3-pět-lektvarů-pro-rozšířené-lokace)
 
 ## Ověření před zavedením
 
