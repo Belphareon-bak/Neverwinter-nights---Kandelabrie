@@ -13,12 +13,52 @@ Stav K1 pochází z instalovaného `Kandelabrie201126.mod` s SHA-256 `c9eea0f0f8
 
 Podklady jsou `ats_inc_cr_begin.nss:177–289`, `ats_inc_menu_cr.nss:22–58`, `ats_config.nss:41–72` a `ats_inc_cr_comp.nss:134–196,250–263`. Těžba a tavení mají vlastní hody. Při tavení může výjimečně vzniknout bod i při neúspěchu nad triviální hranicí. Stabilní postup posuzuji podle úspěšného tavení.
 
+### Současný craft pro všech 11 řemesel
+
+[Celá tabulka současného K1 v CSV](soucasny-craft-ats.csv) pokrývá **1 697 výrobních variant a 63 variant těžby, sběru síry a tavení**. U výroby pracuje s běžnými předlohami, u tavení rozlišuje všechny tři plameny. Celkem má **7 037 výpočtů** na minimu, uprostřed pásma, těsně před koncem a na triviální hranici nebo stropu oboru. Sloupec **Dostupnost v K1** označuje i recepty, jejichž vzácnou surovinu osazené těžební body neposkytují. Ukázky níže používají současný craft z kontrolovaného modulu.
+
+Referenční výrobce má **Inteligenci 10**, u zlatnictví **18**, protože tam ovlivňuje úspěch i učení. Výrobce výstroje má Sílu 18, krejčí, výrobce luků a střeliva Obratnost 18 a alchymista Moudrost 18. Horník má Sílu 17. Koželuhovi a brusiči základní hod výrobní vlastnost nezvyšuje. U těžby a tavení počítám přímo jejich hod `d100 / 2` a u tavení bonus konkrétního plamene. [Hod d100 v NWScriptu](https://nwnlexicon.com/D100)
+
+**Průměr spotřeby na bod** je očekávaná hrubá spotřeba každého vstupu do zisku dalšího bodu při uvedené zručnosti. Započítává celý recept po úspěchu a ztrátu každé položky podle její vlastní pravděpodobnosti při nezdaru. Případné využitelné zbytky se do spotřeby neodečítají. U těžby sloupec uvádí opotřebení krumpáče. Pomlčka označuje stav, kdy pokus nemůže přidělit bod.
+
+| Recept | Zručnost | Úspěch | Bod z jednoho pokusu | Průměr pokusů na bod | Průměr spotřeby na bod |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Těžba · měděná ruda | 25 | 55,00 % | 19,35 % | 5,17 | 5,17 bodu výdrže krumpáče |
+| Těžba · syenit | 380 | 65,00 % | 18,45 % | 5,42 | 5,42 bodu výdrže krumpáče |
+| Těžba · sběr síry | 10 | 100,00 % | 0,00 % | — | — |
+| Tavení · železo, velký plamen | 95 | 65,55 % | 21,14 % | 4,73 | 4,73 železné rudy |
+| Tavení · syenit, velký plamen | 305 | 65,55 % | 21,14 % | 4,73 | 4,73 syenitové rudy |
+| Tavení · syenit na triviální hranici, velký plamen | 330 | 94,05 % | 0,60 % | 168,07 | 168,07 syenitové rudy |
+| Zbrojíř · měděné cvočky | 6 | 56,05 % | 27,94 % | 3,58 | 3,58 měděného ingotu |
+| Zbrojíř · syenitová rytířská zbroj | 454 | 53,20 % | 28,62 % | 3,49 | 107,06 syenitového ingotu, 4,04 velké ztvrzené kůže |
+| Zbrojní kovář · měděná dýka | 7 | 52,25 % | 28,29 % | 3,54 | 5,38 měděného ingotu, 1,85 malé dubové násady |
+| Zbrojní kovář · syenitová katana | 434 | 53,20 % | 28,62 % | 3,49 | 16,06 syenitového ingotu, 1,86 malé dubové násady, 1,86 malé černé ztvrzené kůže |
+| Koželuh · zpracování jezevčí kožešiny | 10 | 54,00 % | 29,98 % | 3,34 | 3,34 kožešiny, 2,57 soli, 3,34 dubové kůry |
+| Koželuh · velká ztvrzená bílá kůže | 150 | 52,00 % | 30,28 % | 3,30 | 3,30 vydělané bílé kůže, 7,53 vosku, 6,61 oleje |
+| Brusič · malachit | 12 | 48,45 % | 26,96 % | 3,71 | 3,71 surového malachitu |
+| Brusič · ohnivý opál | 202 | 48,45 % | 26,96 % | 3,71 | 3,71 surového ohnivého opálu |
+| Zlatník · měděný prsten s malachitem | 5 | 57,00 % | 27,10 % | 3,69 | 5,00 měděného ingotu, 3,29 malachitu, 3,69 formy |
+| Zlatník · zlatý prsten s lapisem lazuli | 95 | 54,15 % | 27,33 % | 3,66 | 5,64 zlatého ingotu, 3,24 lapisu, 3,66 formy |
+| Lukař · dubové prkno na štít | 5 | 57,00 % | 27,67 % | 3,61 | 3,61 krátké dubové větve |
+| Lukař · vyřezávaný bukovohedvábný dlouhý luk | 575 | 53,20 % | 28,62 % | 3,49 | 6,17 dlouhé bukové větve, 3,49 hedvábného provazu, 2,27 měděného hoblíku |
+| Výroba střeliva · měděné střely do praku | 12 | 52,25 % | 28,29 % | 3,54 | 2,69 měděného ingotu |
+| Výroba střeliva · syenitové šípy | 401 | 52,25 % | 28,29 % | 3,54 | 2,69 syenitového ingotu, 3,54 proutí, 3,54 pírka |
+| Krejčí · velký tmavě modrý opasek | 500 | 71,25 % | 22,11 % | 4,52 | 13,57 střední látky |
+| Krejčí · velký žlutý plášť | 730 | 84,55 % | 14,23 % | 7,03 | 42,17 velké žluté látky |
+| Krejčí · velký žlutý plášť na triviální hranici | 735 | 95,00 % | 0,00 % | — | — |
+| Alchymista · léčitelská výbava +1 | 25 | 54,15 % | 28,41 % | 3,52 | 35,20 jitrocele, 1,91 obinadla |
+| Alchymista · lektvar Útočiště | 561 | 52,25 % | 28,29 % | 3,54 | 28,28 konopí, 1,85 flakonu, 3,69 netopýřího křídla, 1,85 muchomůrky |
+
+Tavení syenitu při 330 ATS přidá bod pouze přes větev neúspěchu. Pravděpodobnost před zaokrouhlením je 0,595 %. Výpočet tak dává přibližně 168 rud na jeden bod. U výroby, kde je další bod dostupný, se průměr pokusů počítá jako převrácená hodnota šance na bod. Podklady pro speciální hody jsou `ats_inc_skill_mn.nss:99–138`, `ats_mrock_atk.nss:36–57`, `ats_sira_atk.nss:10–39` a `ats_forge_smelt.nss:48–84,136–145,164–177`.
+
 ### Co znamená širší rozpětí v praxi
 
 Při Obratnosti 18 a Inteligenci 10 vychází tento přepočet. Počet pokusů a látek je průměr na **jeden bod při uvedené zručnosti**, pokud se vždy používá tentýž recept se ztrátou všech šesti látek při neúspěchu.
 
 | Recept | Zručnost | Úspěch | Bod z jednoho pokusu | Průměr pokusů na bod | Průměr látek na bod |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| Žlutý velký plášť, 706–735 | 730 | 84,55 % | 14,23 % | 7,03 | 42,17 |
+| Mithrilový pilot, 706–785 | 730 | 35,15 % | 28,28 % | 3,54 | 21,22 |
 | Žlutý velký plášť, 706–735 | 735 | 95 % | 0 % | — | — |
 | Mithrilový pilot, 706–785 | 735 | 40,85 % | 28,79 % | 3,47 | 20,84 |
 | Mithrilový pilot, 706–785 | 760 | 70,30 % | 22,65 % | 4,41 | 26,49 |
