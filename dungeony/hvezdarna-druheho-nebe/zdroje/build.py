@@ -25,6 +25,7 @@ from routes import SECRET_SILLS, route_assets
 from interiors import tileset as interior_tiles, workshop_tiles, yard_wall_assets
 from ithren import conversation, journal, voices
 from layout import areas
+from loadscreens import loading_screens
 from skies import sky_assets
 from shrines import SCENERY as SHRINE_SCENERY
 from sunrepair import SCENERY as REPAIR_SCENERY, VISUALS as REPAIR_VISUALS
@@ -147,8 +148,13 @@ def build(game_path, compiler, directory, scripts, *, test_guide=False, xp_modul
     art.update(castle_tiles)
     art.update(interior_tiles(game))
     zones = areas(appearances, terrace_tiles, work_tiles, test_guide=test_guide)
+    screen_ids, screen_art = loading_screens(game)
+    if set(screen_ids) != {zone.key for zone in zones}:
+        raise ValueError("The loading-screen assignments must cover every Observatory area")
+    art.update(screen_art)
     dress_areas(zones)
     for zone in zones:
+        zone.lighting["LoadScreenID"] = word(screen_ids[zone.key])
         if zone.lighting["SkyBox"][1]:
             zone.lighting["SkyBox"] = bite(sky_ids["rim" if zone.key in ("hvd_camp", "hvd_rim", "hvd_works") else "upper"])
     tiles = {key: Tileset(game, key, art.get(f"{key}.set"), terrace_tiles.paving if key == "tcm02" else None)

@@ -1,6 +1,6 @@
 # Samostatná Hvězdárna
 
-Dobrodružství začíná přímo v Horském táboře. Pro hru stačí **Neverwinter Nights: Enhanced Edition** a dva soubory ze stejného vydání. [Stáhnout samostatnou Hvězdárnu](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/latest/download/samostatna-hvezdarna.zip)
+Dobrodružství začíná přímo v Horském táboře. Pro hru stačí **Neverwinter Nights: Enhanced Edition** a modul s HAKem. Oba soubory aktuální sestavy stáhni z tabulky ze stejné revize Gitu.
 
 ## Instalace
 
@@ -16,9 +16,11 @@ Spusť **New → Local → Hvězdárna druhého nebe**. Vyber vlastního dobrodr
 
 Ithrenovy české repliky pro jednotlivce i družinu jsou součástí HAKu. Hlas vychází z předvolby M5 modelu Supertonic 3. [Použitý model](https://huggingface.co/Supertone/supertonic-3/blob/3cadd1ee6394adea1bd021217a0e650ede09a323/README.md)
 
+HAK obsahuje devět načítacích ilustrací pro jedenáct oblastí. Chodby clon sdílejí obraz se Světelným servisem a Schody do nebe s Visutými ochozy. [Přiřazení ilustrací](../zdroje/loadscreens.py)
+
 ## Sestavení
 
-K sestavení ze zdrojů použij Python 3.10 nebo novější, herní složku s `data/` a `ovr/` a kompilátor NWScriptu. Příkaz spusť ze složky tohoto návodu.
+K sestavení ze zdrojů použij Python 3.10 nebo novější s knihovnou Pillow, herní složku s `data/` a `ovr/` a kompilátor NWScriptu. Příkaz spusť ze složky tohoto návodu.
 
 ```bash
 python3 ../zdroje/build.py --game "/cesta/k/Neverwinter Nights/game" \
