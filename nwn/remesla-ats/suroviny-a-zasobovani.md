@@ -10,10 +10,10 @@ Každý rozpočet rozlišuje tři množství. **Na pokus** je zásoba v inventá
 | --- | ---: | --- | --- |
 | Koželužství | 7 | 30, 60, 90, 120, 150, 180, **210** | Od 15, 45, 75, 105, 135, 165. Překryv je 15 bodů. |
 | Broušení | 11 | Po 30 až do **330** | Od 15 a pak po 30. Překryv je 15 bodů. |
-| Těžba | 9 v dnešních lokalitách plus 3 nové kovy | Běžné kovy do **270**, po připojení tří dolů **360** | Bod může padnout od `T − 53` při Síle 17. Mezi sousedními kovy je překryv 23 bodů. |
-| Tavení | 9 běžných kovů plus 3 pokročilé stupně | **270 / 360** | Recept připustí `T − 50`. Překryv je 20 bodů. Tři pokročilé stupně lze trénovat i na běžných rudách. |
+| Těžba | 9 v dnešních lokalitách plus 3 nové kovy | Běžné kovy do **270**, po připojení tří dolů **360** | Výcvik na další žíle se otevírá 10 ATS před koncem předchozího pásma. |
+| Tavení | 12 kovů, jeden kov na stupeň | Běžné kovy do **270**, po připojení tří dolů **360** | Výcvik tavby dalšího kovu se otevírá 10 ATS před koncem předchozího pásma. |
 
-**Doporučený přechod je deset bodů před trivialitou**. Příklad koželuha má první pásmo 0–30, druhé 15–60 a třetí 45–90. Ve 20 ATS může přejít na druhé a v 50 na třetí. Následující recept lze začít zkoušet i dřív podle zásoby. U posledního stupně koželuha a brusiče je návrhové minimum 5 % na bod po úspěchu uvnitř pásma, aby závěr zbytečně nespotřeboval velké množství vstupů.
+**Srovnávací model s losem** počítá s přechodem deset bodů před trivialitou. Příklad koželuha má první pásmo 0–30, druhé 15–60 a třetí 45–90. Ve 20 ATS může přejít na druhé a v 50 na třetí. Následující recept lze začít zkoušet i dřív podle zásoby. U posledního stupně koželuha a brusiče je návrhové minimum 5 % na bod po úspěchu uvnitř pásma, aby závěr zbytečně nespotřeboval velké množství vstupů.
 
 Čísla počítají stupeň podle **samostatné tréninkové role**, jednotlivé barvy kůží a později i vzácné výbrusy mohou obsadit stejný stupeň. Výroba střeliva patří mezi sedm hlavních oborů podle `ats_const_skill.nss:31–47`. Snížení pomocného stropu se má projevit i názvem dosažené odbornosti. Při nasazení u starších postav je vhodné zachovat záznam získané zručnosti a pro výpočet použít nejvýš nový strop.
 
@@ -61,22 +61,22 @@ Perly mají **pět mušlí a jednu bednu**. Mušle dá v průměru 4,5 perly za 
 
 Přibližná **kapacita jedné obnovy** znamená součet výstupů z celého soupisu bodů. Započtena je velikost shluku, váha materiálu, životnost horniny a 99% úspěch zkušeného těžaře. Je to očekávaná hodnota při úplném vytěžení všech zdrojů, dostupných oblastech a nově zrozené hornině. Začínající horník a jednotlivý těžební okruh dostanou méně.
 
-| Kov | Body pro kov | Obnova po vytěžení | Ø rud ze všech bodů za obnovu | Triviální ATS po úpravě | Naučit se stupeň v tavbě · Ø rud |
-| --- | ---: | ---: | ---: | ---: | --- |
-| Měď | 12 | 5–10 min | 253 | 30 | 92 · 6,15 na bod |
-| Bronz | 14 | 5–10 min | 348 | 60 | 172 · 5,72 na bod |
-| Železo | 32 | 5–10 min | 614 | 90 | 172 · 5,72 na bod |
-| Stříbro | 37 | 5–10 min | 544 | 120 | 172 · 5,72 na bod |
-| Zlato | 18 | 5–10 min | 371 | 150 | 172 · 5,72 na bod |
-| Magnetit | 5 | 5–10 min | 139 | 180 | 172 · 5,72 na bod |
-| Verdicit | 4 | 5–10 min | 317 | 210 | 172 · 5,72 na bod |
-| Rubicit | 2 | 5–10 min | 59 | 240 | 172 · 5,72 na bod |
-| Syenit | 3 | 5–10 min | 89 | 270 | 172 · 5,72 na bod |
-| Mithril | 21 | 8–12 min | 61 | 300 | 172 · 5,72 na bod · železo v přesné tavbě |
-| Adamantin | 18 | 12–18 min | 46 | 330 | 172 · 5,72 na bod · stříbro v přesné tavbě |
-| Myrkandit | 21 | 18–25 min | 37 | 360 | 279 · 6,97 na bod · železo v přesné tavbě |
+| Kov | Body pro kov | Obnova po vytěžení | Ø rud ze všech bodů za obnovu | Konec stupně ATS | Ruda pro výcvik tavení | Ø rud ve srovnání s losem |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Měď | 12 | 5–10 min | 253 | 30 | 13 | 92 · 6,15 na bod |
+| Bronz | 14 | 5–10 min | 348 | 60 | 15 | 172 · 5,72 na bod |
+| Železo | 32 | 5–10 min | 614 | 90 | 15 | 172 · 5,72 na bod |
+| Stříbro | 37 | 5–10 min | 544 | 120 | 15 | 172 · 5,72 na bod |
+| Zlato | 18 | 5–10 min | 371 | 150 | 15 | 172 · 5,72 na bod |
+| Magnetit | 5 | 5–10 min | 139 | 180 | 15 | 172 · 5,72 na bod |
+| Verdicit | 4 | 5–10 min | 317 | 210 | 15 | 172 · 5,72 na bod |
+| Rubicit | 2 | 5–10 min | 59 | 240 | 15 | 172 · 5,72 na bod |
+| Syenit | 3 | 5–10 min | 89 | 270 | 15 | 172 · 5,72 na bod |
+| Mithril | 21 | 8–12 min | 61 | 300 | 15 | 172 · 5,72 na bod |
+| Adamantin | 18 | 12–18 min | 46 | 330 | 15 | 172 · 5,72 na bod |
+| Myrkandit | 21 | 18–25 min | 37 | 360 | 15 | 279 · 6,97 na bod |
 
-S rozšířenými doly jde o přibližně **61 mithrilových, 45 adamantinových a 37 myrkanditových rud na celou obnovu** při horní šanci 99 %. Poslední stupeň tavení by spotřeboval zhruba 279 myrkanditových rud, asi sedm a půl takových obnov. Doporučená přesná tavba spotřebuje ve stejném pásmu běžnou železnou rudu a vytvoří železné ingoty. Výroba myrkanditových kusů pak má svůj vlastní omezený zdroj.
+Rozšíření dolů má podle podkladů při horní šanci 99 % kapacitu řádově **61 mithrilových, 46 adamantinových a 37 myrkanditových rud na celou obnovu**. Výcvik tavení potřebuje od každého z těchto kovů 15 rud a při úspěchu vyrábí jeho ingoty. V modelu s losem vychází jen poslední stupeň na zhruba 279 myrkanditových rud, asi sedm a půl úplné obnovy. Závěr doporučené trasy počítá s připojením všech tří dolů.
 
 | Drahokam | Body v K1 / v nových dolech | Ø kusů za celou obnovu K1 / nové doly při 99 % |
 | --- | ---: | ---: |
@@ -90,7 +90,7 @@ S rozšířenými doly jde o přibližně **61 mithrilových, 45 adamantinových
 
 Počet bodů je počet značek `ATS_MSP_WP`, kde materiál skutečně připadá v úvahu. Jedna značka může vypsat více materiálů. Místní exporty jsou Bílá Žíla, Černý kráter a Krvavá puklina. Výpočet čte konkrétní konfigurace `MSP_MST…_XST…_CLU…` a odpovídá větvi `ats_inc_msp.nss:30–85,147–215` a obnově `ats_mrock_die.nss:38–58`. Po nasazení změřit skutečné výsledky jednoho okruhu, včetně času na úder, přesun a čištění oblasti.
 
-Začínající tavič potřebuje průměrně **2 087 rud** a vytvoří přibližně **4 161 ingotů** do 360 ATS. Samotná hornická cesta do téhož ATS dá asi 1 178 rud. Proto z jednoho průchodu horníka přibližně 900 rud v úhrnu chybí a při nákupu se musí srovnat také druh rudy. Zkušený tavič s malým plamenem získá z triviální rudy průměrně `0,9405 × 4 = 3,762` ingotu. Například 6 559 železných ingotů v cestě zbrojíře do 800 znamená asi **1 744 železných rud** při tomto výnosu.
+Ve srovnávacím modelu s losem potřebuje tavič průměrně **2 087 rud** a do 360 ATS vytvoří přibližně **4 161 ingotů**. Samotná hornická cesta do téhož ATS dá asi 1 178 rud. Proto z jednoho průchodu horníka přibližně 900 rud v úhrnu chybí a při nákupu se musí srovnat také druh rudy. Zkušený tavič s malým plamenem získá z triviální rudy průměrně `0,9405 × 4 = 3,762` ingotu. Například 6 559 železných ingotů v cestě zbrojíře do 800 znamená asi **1 744 železných rud** při tomto výnosu.
 
 ## Žluté krejčovství
 

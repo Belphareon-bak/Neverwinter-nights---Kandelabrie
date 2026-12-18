@@ -31,45 +31,45 @@ U tavení je dnešních 500 ATS dostupných i přes ojedinělý bod z neúspěch
 
 ### Těžba
 
-Na jeden úder připadá jeden bod výdrže krumpáče. Úder se počítá, pokud je žíla živá a odpovídá danému pásmu. Poslední tři kovy mají alternativu z osazených běžných žil. Při ní získáš rudu ze skutečně zpracované žíly a stejný postup ATS.
+Každé pásmo má vlastní kov. Platný úder do jeho žíly spotřebuje jeden bod výdrže krumpáče a přidá dva ATS do stropu pásma. Devět kovů vede do 270 ATS. Na další tři stupně navazují mithril v Bílé Žíle, adamantin v Černém kráteru a myrkandit v Krvavé puklině.
 
-| Doporučený průchod ATS | Recept nebo žíla | Výcvik povolen od ATS | Na jeden pokus | Pokusů v úseku | Ø spotřeby na ATS | Ø spotřeby za úsek |
-| --- | --- | ---: | --- | ---: | --- | --- |
-| 0–30 | Měď | 0 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče · Ø 10,9 rudy |
-| 30–60 | Bronz | 20 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče · Ø 10,9 rudy |
-| 60–90 | Železo | 50 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče · Ø 10,9 rudy |
-| 90–120 | Stříbro | 80 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče · Ø 10,9 rudy |
-| 120–150 | Zlato | 110 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče · Ø 10,9 rudy |
-| 150–180 | Magnetit | 140 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče · Ø 10,9 rudy |
-| 180–210 | Verdicit | 170 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče · Ø 10,9 rudy |
-| 210–240 | Rubicit | 200 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče · Ø 10,9 rudy |
-| 240–270 | Syenit | 230 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče · Ø 10,9 rudy |
-| 270–300 | Mithril / syenit | 260 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče · Ø 10,9 rudy |
-| 300–330 | Adamantin / verdicit | 290 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče · Ø 10,9 rudy |
-| 330–360 | Myrkandit / syenit | 320 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče · Ø 10,9 rudy |
+| Doporučený průchod ATS | Žíla | Výcvik povolen od ATS | Na jeden pokus | Pokusů v úseku | Ø spotřeby na ATS | Spotřeba za úsek | Výstup za úsek |
+| --- | --- | ---: | --- | ---: | --- | --- | --- |
+| 0–30 | Měď | 0 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče | Měděná ruda (Ø 10,9 ks) |
+| 30–60 | Bronz | 20 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče | Bronzová ruda (Ø 10,9 ks) |
+| 60–90 | Železo | 50 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče | Železná ruda (Ø 10,9 ks) |
+| 90–120 | Stříbro | 80 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče | Stříbrná ruda (Ø 10,9 ks) |
+| 120–150 | Zlato | 110 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče | Zlatá ruda (Ø 10,9 ks) |
+| 150–180 | Magnetit | 140 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče | Magnetitová ruda (Ø 10,9 ks) |
+| 180–210 | Verdicit | 170 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče | Verdicitová ruda (Ø 10,9 ks) |
+| 210–240 | Rubicit | 200 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče | Rubicitová ruda (Ø 10,9 ks) |
+| 240–270 | Syenit | 230 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče | Syenitová ruda (Ø 10,9 ks) |
+| 270–300 | Mithril | 260 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče | Mithrilová ruda (Ø 10,9 ks) |
+| 300–330 | Adamantin | 290 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče | Adamantinová ruda (Ø 10,9 ks) |
+| 330–360 | Myrkandit | 320 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče | Myrkanditová ruda (Ø 10,9 ks) |
 
-Při trase přes uvedené výchozí materiály vychází Ø **131** získaných rud.
+Při Síle 17 vychází celý výcvik na **180 platných úderů** a průměrně **131 rud**, zhruba 11 od každého kovu.
 
 ### Tavení
 
-Výcvik je na malém plameni a platí jedna ruda na každý pokus. Jeden úspěch dá 1k3 + 2 ingoty. Na stupních 10 až 12 má přesná tavba vlastní pásmo, přestože je výstupem běžný železný či stříbrný ingot.
+Pořadí kovů je stejné jako při těžbě. Na malém plameni spotřebuje každý pokus jednu rudu z příslušného stupně, připíše dva ATS do stropu pásma a při úspěchu vyrobí 1k3 + 2 ingoty stejného kovu. Po dosažení hranice pásma pokračuje výcvik tavbou následujícího kovu.
 
-| Doporučený průchod ATS | Recept nebo žíla | Výcvik povolen od ATS | Na jeden pokus | Pokusů v úseku | Ø spotřeby na ATS | Ø spotřeby za úsek |
-| --- | --- | ---: | --- | ---: | --- | --- |
-| 5–30 | Tavení měděné rudy | 5 | 1× měděná ruda | 13 | 0,52× měděná ruda | 13× měděná ruda · Ø 36,1 ingotu |
-| 30–60 | Tavení bronzové rudy | 20 | 1× bronzová ruda | 15 | 0,50× bronzová ruda | 15× bronzová ruda · Ø 38,2 ingotu |
-| 60–90 | Tavení železné rudy | 50 | 1× železná ruda | 15 | 0,50× železná ruda | 15× železná ruda · Ø 38,2 ingotu |
-| 90–120 | Tavení stříbrné rudy | 80 | 1× stříbrná ruda | 15 | 0,50× stříbrná ruda | 15× stříbrná ruda · Ø 38,2 ingotu |
-| 120–150 | Tavení zlaté rudy | 110 | 1× zlatá ruda | 15 | 0,50× zlatá ruda | 15× zlatá ruda · Ø 38,2 ingotu |
-| 150–180 | Tavení magnetitové rudy | 140 | 1× magnetitová ruda | 15 | 0,50× magnetitová ruda | 15× magnetitová ruda · Ø 38,2 ingotu |
-| 180–210 | Tavení verdicitové rudy | 170 | 1× verdicitová ruda | 15 | 0,50× verdicitová ruda | 15× verdicitová ruda · Ø 38,2 ingotu |
-| 210–240 | Tavení rubicitové rudy | 200 | 1× rubicitová ruda | 15 | 0,50× rubicitová ruda | 15× rubicitová ruda · Ø 38,2 ingotu |
-| 240–270 | Tavení syenitové rudy | 230 | 1× syenitová ruda | 15 | 0,50× syenitová ruda | 15× syenitová ruda · Ø 38,2 ingotu |
-| 270–300 | Přesná tavba železné rudy / Mithril | 260 | 1× železná ruda | 15 | 0,50× železná ruda | 15× železná ruda · Ø 38,2 ingotu |
-| 300–330 | Přesná tavba stříbrné rudy / Adamantin | 290 | 1× stříbrná ruda | 15 | 0,50× stříbrná ruda | 15× stříbrná ruda · Ø 38,2 ingotu |
-| 330–360 | Přesná tavba železné rudy / Myrkandit | 320 | 1× železná ruda | 15 | 0,50× železná ruda | 15× železná ruda · Ø 38,2 ingotu |
+| Doporučený průchod ATS | Recept | Výcvik povolen od ATS | Na jeden pokus | Pokusů v úseku | Ø spotřeby na ATS | Spotřeba za úsek | Výstup za úsek |
+| --- | --- | ---: | --- | ---: | --- | --- | --- |
+| 5–30 | Tavení měděné rudy | 5 | 1× měděná ruda | 13 | 0,52× měděná ruda | 13× měděná ruda | Měděné ingoty (Ø 36,1 ks) |
+| 30–60 | Tavení bronzové rudy | 20 | 1× bronzová ruda | 15 | 0,50× bronzová ruda | 15× bronzová ruda | Bronzové ingoty (Ø 38,2 ks) |
+| 60–90 | Tavení železné rudy | 50 | 1× železná ruda | 15 | 0,50× železná ruda | 15× železná ruda | Železné ingoty (Ø 38,2 ks) |
+| 90–120 | Tavení stříbrné rudy | 80 | 1× stříbrná ruda | 15 | 0,50× stříbrná ruda | 15× stříbrná ruda | Stříbrné ingoty (Ø 38,2 ks) |
+| 120–150 | Tavení zlaté rudy | 110 | 1× zlatá ruda | 15 | 0,50× zlatá ruda | 15× zlatá ruda | Zlaté ingoty (Ø 38,2 ks) |
+| 150–180 | Tavení magnetitové rudy | 140 | 1× magnetitová ruda | 15 | 0,50× magnetitová ruda | 15× magnetitová ruda | Magnetitové ingoty (Ø 38,2 ks) |
+| 180–210 | Tavení verdicitové rudy | 170 | 1× verdicitová ruda | 15 | 0,50× verdicitová ruda | 15× verdicitová ruda | Verdicitové ingoty (Ø 38,2 ks) |
+| 210–240 | Tavení rubicitové rudy | 200 | 1× rubicitová ruda | 15 | 0,50× rubicitová ruda | 15× rubicitová ruda | Rubicitové ingoty (Ø 38,2 ks) |
+| 240–270 | Tavení syenitové rudy | 230 | 1× syenitová ruda | 15 | 0,50× syenitová ruda | 15× syenitová ruda | Syenitové ingoty (Ø 38,2 ks) |
+| 270–300 | Tavení mithrilové rudy | 260 | 1× mithrilová ruda | 15 | 0,50× mithrilová ruda | 15× mithrilová ruda | Mithrilové ingoty (Ø 38,2 ks) |
+| 300–330 | Tavení adamantinové rudy | 290 | 1× adamantinová ruda | 15 | 0,50× adamantinová ruda | 15× adamantinová ruda | Adamantinové ingoty (Ø 38,2 ks) |
+| 330–360 | Tavení myrkanditové rudy | 320 | 1× myrkanditová ruda | 15 | 0,50× myrkanditová ruda | 15× myrkanditová ruda | Myrkanditové ingoty (Ø 38,2 ks) |
 
-Při trase přes uvedené výchozí materiály vychází Ø **456** ingotů.
+Celý výcvik spotřebuje **178 rud** a dá průměrně **456 ingotů**. Výnos v tabulce počítá i s neúspěšnými tavbami. Poslední pásmo od 330 ATS zabere 15 pokusů. Při dřívějším přechodu už ve 320 ATS stoupne spotřeba do 360 ATS na 20 myrkanditových rud.
 
 ### Koželužství
 
@@ -219,7 +219,7 @@ Dávky používají účinky z návrhu alchymie, včetně Uzdrav 5/10/15/20 podl
 | Řemeslo | Hlavní vstupy v celé trase · očekávaná hrubá spotřeba |
 | --- | --- |
 | Těžba | 180× bod výdrže krumpáče |
-| Tavení | 45× železná ruda · 30× stříbrná ruda · 15× bronzová ruda · 15× zlatá ruda · 15× magnetitová ruda |
+| Tavení | 13× měděná ruda a 15 rud od každého z dalších 11 kovů |
 | Koželužství | 70× sůl · 48× kyselina · 36× včelí vosk · 36× olej na kůže · 15× zpracovaná malá kožešina |
 | Broušení | 30× surový opál · 15× surový ametyst · 15× surový lapis lazuli · 15× surový tyrkys · 15× surový jadeit |
 | Výroba zbrojí | 224× železný ingot · 34× bronzový ingot · 34× stříbrný ingot · 32× měděný ingot · 27× malá ztvrzená kůže |
@@ -236,7 +236,7 @@ Výrobky z jednoho řádku můžeš použít v dalším řádku. Při nákupu se
 
 | Kritický vstup | Nový rozpočet | Doložený zdroj nebo náhrada |
 | --- | --- | --- |
-| Ruda pro výcvik tavení | **178 celkem**, přibližně 45 železných a 30 stříbrných | Pro poslední tři stupně jsou zvoleny běžné železo a stříbro. Myrkandit je volitelný. |
+| Ruda pro výcvik tavení | **178 celkem**, z toho 15 mithrilových, 15 adamantinových a 15 myrkanditových | Cesta od 270 do 360 ATS vyžaduje připojení Bílé Žíly, Černého kráteru a Krvavé pukliny. |
 | Vosk a olej pro koželuha | Ø **36 vosků a 36 olejů** | Osm úlů dává úplnou sklizeň v průměru 28 pláství. Olej lze objednat od alchymisty. |
 | Kameny pro brusiče | **163 celkem** a 15 za poslední pásmo | Černý safír má přibližně 84 kusů v úplné obnově při vysoké zručnosti. Posledních 15 lze vzít z běžného opálu. |
 | Dlouhé dřevo pro lukaře | **34 akátových a 68 javorových větví** | Tři akáty a čtyři javory dají až 45 a 60 dlouhých větví na úplnou obnovu. Na celý výcvik tak stačí přibližně jedna obnova u akátu a dvě u javoru. |
@@ -247,9 +247,11 @@ Počty úplné obnovy se týkají všech osazených zdrojů daného materiálu. 
 
 Konopný provaz, pírka a základní proutí jsou v zásobách lukaře v Kandahárské dřevařské dílně a v dílnách Druidského hájku. Formy prodává kandahárský zlatník. Předlohy zásob `ats_store_mfletc` a `ats_store_mjewel` mají pro tyto položky příznak `Infinite`. Otevírá je `ats_at_openstore.nss` podle značky obchodníka.
 
+Pokud děláš těžbu i tavení na jedné postavě, výcvik těžby dodá v průměru 10,9 rudy od každého kovu. Pro tavení si připrav 13 měděných a 15 od každého dalšího kovu. Z výcviku těžby tak v rozpočtu vychází rozdíl přibližně dvou měděných rud a čtyř od každého dalšího kovu. Zbytek můžeš vytěžit v příslušné žíle běžným způsobem nebo získat obchodem.
+
 Při vlastní výrobě meziproduktů počítej i s běžnými pokusy mezi učebními stupni.
 
-- **Kovy.** Zbrojíř, výrobce zbraní a výrobce střeliva dohromady spotřebují přibližně 707 železných ingotů. Tavič získá kolem 115 při výcviku. Rozdíl odpovídá asi 158 dalším železným rudám při výnosu 3,762 ingotu za rudu v malém plameni při triviální tavbě.
+- **Kovy.** Zbrojíř, výrobce zbraní a výrobce střeliva dohromady spotřebují přibližně 707 železných ingotů. Tavič při výcviku získá průměrně 38,2 železného ingotu. Rozdíl vychází na přibližně 178 dalších železných rud při výnosu 3,762 ingotu za rudu na malém plameni po dosažení triviální hranice železa.
 - **Dřevo.** Lukař při výcviku vyrobí v průměru 26 malých dubových násad. Výrobce zbraní jich potřebuje 80. Přibližně 54 dalších vznikne běžným receptem z krátkých větví.
 - **Kůže a látka.** Krejčí po využití vlastních látek potřebuje přibližně 34 dalších malých a 7 středních látek. Při vlastní výrobě včetně těchto kusů spotřebuje asi 61 malých a 68 středních ztvrzených kůží a potřebuje dodělat přibližně 60 barev po započtení 95% úspěchu běžné výroby látek. Koželuh dodá ve svém výcviku průměrně 12 ztvrzených kůží od každé velikosti. Jezevec dává jednu malou kožešinu, jelen dvě střední a puma tři podle tagů předloh. Velkou kožešinu poskytne medvěd nebo buvol.
 
@@ -266,7 +268,7 @@ Cíle a recepty mohou zůstat stejné. Varianta **+2 u hlavních oborů** znamen
 
 ### Předlohy a zkouška přechodů
 
-Podklad je instalovaný `Kandelabrie201126.mod` s SHA-256 `c9eea0f0f8d5bbb5205c7787a9ce2aea5741d1cf7ffe8367503f374f64da1b66`. Obory a hranice vycházejí z `ats_const_skill`, přidělení bodu z `ats_inc_cr_begin`, `ats_inc_skill_mn` a `ats_forge_smelt`, výstupy dávek z `ats_inc_common`. Všechna pásma se při výpočtu prošla po jednotlivých bodech i po krocích +2 a +3.
+Podklad je instalovaný `Kandelabrie201126.mod` s SHA-256 `c9eea0f0f8d5bbb5205c7787a9ce2aea5741d1cf7ffe8367503f374f64da1b66`. Obory a hranice vycházejí z `ats_const_skill`, přidělení bodu z `ats_inc_cr_begin`, `ats_inc_skill_mn` a `ats_forge_smelt`, výstupy dávek z `ats_inc_common`. Předlohy rud a ingotů všech tří vzácných kovů jsou přímo v modulu. `ATS_SmeltOre` vybírá předlohu ingotu podle materiálu vstupní rudy. Všechna pásma se při výpočtu prošla po jednotlivých bodech i po krocích +2 a +3.
 
 <details><summary>Přiřazení předloh a navržených receptů pro dílnu</summary>
 
@@ -293,9 +295,9 @@ Podklad je instalovaný `Kandelabrie201126.mod` s SHA-256 `c9eea0f0f8d5bbb5205c7
 | Tavení | 180–210 | Tavení verdicitové rudy | `ats_c_b001_n_ver` | 1k3 + 2 · verdicitový ingot |
 | Tavení | 210–240 | Tavení rubicitové rudy | `ats_c_b001_n_rub` | 1k3 + 2 · rubicitový ingot |
 | Tavení | 240–270 | Tavení syenitové rudy | `ats_c_b001_n_sye` | 1k3 + 2 · syenitový ingot |
-| Tavení | 270–300 | Přesná tavba železné rudy | Předloha či úprava receptu pro pilot | 1k3 + 2 · železný ingot |
-| Tavení | 300–330 | Přesná tavba stříbrné rudy | Předloha či úprava receptu pro pilot | 1k3 + 2 · stříbrný ingot |
-| Tavení | 330–360 | Přesná tavba železné rudy | Předloha či úprava receptu pro pilot | 1k3 + 2 · železný ingot |
+| Tavení | 270–300 | Tavení mithrilové rudy | `ats_c_b001_n_mit` | 1k3 + 2 · mithrilový ingot |
+| Tavení | 300–330 | Tavení adamantinové rudy | `ats_c_b001_n_ada` | 1k3 + 2 · adamantinový ingot |
+| Tavení | 330–360 | Tavení myrkanditové rudy | `ats_c_b001_n_myr` | 1k3 + 2 · myrkanditový ingot |
 | Koželužství | 5–30 | Zpracování malé kožešiny | `ats_c_l001_n_slh` | 1× zpracovaná malá kožešina |
 | Koželužství | 30–60 | Vydělání malé kůže | `ats_c_l101_n_slh` | 1× malá vydělaná kůže |
 | Koželužství | 60–90 | Tvrzení malé kůže | `ats_c_l201_n_slh` | 1× malá ztvrzená kůže |
