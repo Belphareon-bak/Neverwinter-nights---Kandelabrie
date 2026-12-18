@@ -1,109 +1,115 @@
 # Výcvik ATS od vyučení ke stropu
 
-**Každé řemeslo má jednu souvislou cestu.** Při přechodu na nový recept už je několik bodů otevřený. Poslední pokus přidá přesný zbytek bodů do konce pásma. Pro hlavní řemesla počítá plán s **270 zaplacenými úkony od 5 do 800 ATS**. Koželuh má 103 a brusič 163 úkonů. Je to návrh výcviku v dílnách K1 se stávajícími nástroji a s parametry níže. [Dnešní K1 a srovnávací model dosavadního návrhu](pruchod-remesly.md)
+Návrh pokrývá všech **11 řemesel**. Každý platný pokus může přidat **jeden ATS** podle hodu o zručnost. Tabulky uvádějí průměry pro nové hranice a recepty. Rozpis slouží k posouzení před herním pilotem. [Současný K1 a dřívější srovnávací model](pruchod-remesly.md)
 
-## Společné pravidlo
+## Pravidla postupu
 
-1. **Vyrobit věc nebo vykonat práci.** Vyber uvedený recept ve své ATS dílně. Do inventáře připrav celé množství z tabulky a vezmi běžný nástroj. U těžby zpracuj uvedenou žílu, u tavení vlož jednu rudu.
-2. **Přičíst body za placený pokus.** Výcvik dává +3 ATS u hlavní výroby a +2 u těžby, tavení, koželužství a broušení. Výsledek se zastaví na horní hranici vybraného receptu a na stropu oboru. Jeden úkon připíše body pouze jednou. Pokus s chybějícím nástrojem nebo vstupem přidá 0.
-3. **Vytvořit výstup při úspěchu.** Dílenský výcvik má 80 % na uvedený běžný výstup. Po úspěchu se spotřebuje celý recept. Při neúspěchu se spotřebuje právě jeden kus první uvedené suroviny a ostatní vstupy se vrátí. Každý platný úder čerpá výdrž krumpáče a každá tavba spotřebuje rudu. Šance na získání rudy a ingotů se vyhodnotí stávajícím hodem s obtížností nového stupně.
-4. **Přejít na navazující práci.** Tabulka uvádí doporučený odchod na konci pásma a skutečné minimum výcvikového receptu. Nový recept je otevřený deset bodů před koncem předchozího. U koželuha a brusiče je překryv 15 bodů. Dlouhé bukové větve, petrklíč, šperkařské esence a vzácné byliny patří do běžné výroby podle skutečné potřeby.
+1. **Vyber recept nebo žílu.** Minimum ATS dovoluje vstoupit do následujícího pásma o 10 bodů dřív, u koželužství a broušení o 15. Rozpočty používají přechod na konci uvedeného úseku. Konec úseku je současně hranicí učení na daném receptu. Další recept má vlastní minimum, výstup a spotřebu.
+2. **Samostatný hod o jeden ATS.** Hody o úspěch a o zručnost vycházejí z oboru K1, vlastností postavy a vzdálenosti od triviální hodnoty. Na úspěšný pokus se v pilotní variantě použije stávající šance na bod s minimem **25 %**. Po neúspěchu uvnitř pásma zůstává šance na bod **10 %**. Při 359 ATS má tavba myrkanditu na velkém plameni úspěšnost 94,05 % a celkovou šanci 24,11 % na poslední bod (94,05 % × 0,25 + 5,95 % × 0,10). Dosažením 360 pásmo končí.
+3. **Započti spotřebu.** Těžba bere jednu výdrž a tavba jednu rudu při každém platném pokusu. Návrhový rozpočet dílny počítá při úspěchu s plnou sadou přísad a při neúspěchu se ztrátou jednoho kusu první položky. Stávající recepty K1 mají vlastní ztráty uvedené v [rozpisu současného craftu](postup-ats-a-alchymie.md#současný-craft-pro-všech-11-řemesel). Uvedená pravidla spotřeby a počty kusů jsou parametry výcvikových receptů.
+4. **Plánuj podle průměru a zdroje.** Šanci na bod v jednom pokusu tvoří `P(úspěch) × P(bod po úspěchu) + P(neúspěch) × 0,10`. Spotřebu i výstupy sčítáme za každý ATS zvlášť. Na jeden bod je potřeba v průměru `1 / P(bodu)` pokusů. Rozmezí v tabulce ukazuje nejnižší a nejvyšší šanci na bod uvnitř daného úseku.
 
-Výpočet je `zaokrouhlit nahoru ((konec − začátek) / body na pokus)` pro každý řádek. Příklad při 698 ATS. Pokus v pásmu 600–700 přidá dva body. Při 700 už další práce začne v pásmu 700–800. Rozsah a šance u výcviku patří označenému nácviku. Katalog skutečné výroby dál řídí prahy a kvalitu volně vyráběné výstroje.
+Model používá Sílu 17 u horníka, Sílu 18 u kovářů, Obratnost 18 u krejčího, lukaře a výrobce střeliva, Moudrost 18 a Odolnost 15 u alchymisty a Inteligenci 18 u zlatníka, jinak 10. U taviče se počítá s velkým plamenem. Sloupec **Hod K1 na nové trase** odpovídá stejným receptům, hranicím a plameni s původním výpočtem bodu po úspěchu. Pilotních 25 % dává testovací hodnotu pro zkrácení pomalých závěrů pásem.
 
-| Řemeslo | Start → strop ATS | Úseků | Placených úkonů | Dnešní dosažitelný ATS · Ø pokusů |
-| --- | ---: | ---: | ---: | ---: |
-| [Těžba](#těžba) | 0 → 360 | 12 | **180** | 320 · 1 794 |
-| [Tavení](#tavení) | 5 → 360 | 12 | **178** | 500 · 30 290 |
-| [Koželužství](#koželužství) | 5 → 210 | 7 | **103** | 175 · 772 |
-| [Broušení](#broušení) | 5 → 330 | 11 | **163** | 215 · 962 |
-| [Výroba zbrojí](#výroba-zbrojí) | 5 → 800 | 8 | **270** | 515 · 2 368 |
-| [Výroba zbraní](#výroba-zbraní) | 5 → 800 | 8 | **270** | 490 · 2 239 |
-| [Zlatnictví](#zlatnictví) | 5 → 800 | 8 | **270** | 380 · 1 495 |
-| [Výroba luků a kuší](#výroba-luků-a-kuší) | 5 → 800 | 8 | **270** | 570 · 2 544 |
-| [Výroba střeliva](#výroba-střeliva) | 5 → 800 | 8 | **270** | 460 · 2 281 |
-| [Krejčovství](#krejčovství) | 5 → 800 | 8 | **270** | 735 · 2 757 |
-| [Alchymie](#alchymie) | 5 → 800 | 8 | **270** | 571 · 2 375 |
+| Řemeslo | Start → strop ATS | Úseků | K1 dosažitelný ATS · Ø pokusů | Hod K1 na nové trase · Ø pokusů | Pilot · Ø pokusů | Pilot · Ø kusů |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Těžba](#těžba) | 0 → 360 | 12 | 320 · 1 794 | 2 650 | **1 683** | 1 218 |
+| [Tavení](#tavení) | 5 → 360 | 12 | 500 · 30 290 | 2 521 | **1 566** | 2 521 |
+| [Koželužství](#koželužství) | 5 → 210 | 7 | 175 · 772 | 1 443 | **795** | 534 |
+| [Broušení](#broušení) | 5 → 330 | 11 | 215 · 962 | 2 335 | **1 356** | 869 |
+| [Výroba zbrojí](#výroba-zbrojí) | 5 → 800 | 8 | 515 · 2 368 | 6 558 | **3 201** | 1 825 |
+| [Výroba zbraní](#výroba-zbraní) | 5 → 800 | 8 | 490 · 2 239 | 6 558 | **3 201** | 1 825 |
+| [Zlatnictví](#zlatnictví) | 5 → 800 | 8 | 380 · 1 495 | 4 420 | **3 274** | 1 851 |
+| [Výroba luků a kuší](#výroba-luků-a-kuší) | 5 → 800 | 8 | 570 · 2 544 | 6 558 | **3 201** | 1 825 |
+| [Výroba střeliva](#výroba-střeliva) | 5 → 800 | 8 | 460 · 2 281 | 6 558 | **3 201** | 12 002 |
+| [Krejčovství](#krejčovství) | 5 → 800 | 8 | 735 · 2 757 | 6 558 | **3 201** | 2 030 |
+| [Alchymie](#alchymie) | 5 → 800 | 8 | 571 · 2 375 | 6 558 | **3 201** | 2 983 |
 
-U tavení je dnešních 500 ATS dostupných i přes ojedinělý bod z neúspěchu po trivialitě. Uvedené dnešní počty jsou očekávané hodnoty ze skriptů. Nové počty úkonů jsou přesné při doporučeném přepínání. Ku příkladu 34 úkonů v hlavním stobodovém pásmu znamená v dílně průměrně 27,2 úspěšných dávek. Počet kusů se řídí velikostí dávky.
+Dnešní cesta taviče do 500 využívá i řídké body z neúspěchu po trivialitě. Obě varianty nové trasy ukončí učení z receptu na jeho triviální hranici. Počty výstupů u střeliva jsou kusy v dávkách a u zásobních receptů zahrnují polotovary.
 
 ## Pomocná řemesla
 
 ### Těžba
 
-Každé pásmo má vlastní kov. Platný úder do jeho žíly spotřebuje jeden bod výdrže krumpáče a přidá dva ATS do stropu pásma. Devět kovů vede do 270 ATS. Na další tři stupně navazují mithril v Bílé Žíle, adamantin v Černém kráteru a myrkandit v Krvavé puklině.
+Jeden úder stojí jednu výdrž krumpáče. Devět kovů vede do 270 ATS. Na další tři stupně navazují mithril v Bílé Žíle, adamantin v Černém kráteru a myrkandit v Krvavé puklině. Výcvik na celé trase při Síle 17 spotřebuje v průměru 1 683 bodů výdrže a přinese 1 218 rud. Na jeden kov vychází přibližně 101 rud. Do výnosu jsou zahrnuty neúspěšné údery.
 
-| Doporučený průchod ATS | Žíla | Výcvik povolen od ATS | Na jeden pokus | Pokusů v úseku | Ø spotřeby na ATS | Spotřeba za úsek | Výstup za úsek |
-| --- | --- | ---: | --- | ---: | --- | --- | --- |
-| 0–30 | Měď | 0 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče | Měděná ruda (Ø 10,9 ks) |
-| 30–60 | Bronz | 20 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče | Bronzová ruda (Ø 10,9 ks) |
-| 60–90 | Železo | 50 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče | Železná ruda (Ø 10,9 ks) |
-| 90–120 | Stříbro | 80 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče | Stříbrná ruda (Ø 10,9 ks) |
-| 120–150 | Zlato | 110 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče | Zlatá ruda (Ø 10,9 ks) |
-| 150–180 | Magnetit | 140 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče | Magnetitová ruda (Ø 10,9 ks) |
-| 180–210 | Verdicit | 170 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče | Verdicitová ruda (Ø 10,9 ks) |
-| 210–240 | Rubicit | 200 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče | Rubicitová ruda (Ø 10,9 ks) |
-| 240–270 | Syenit | 230 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče | Syenitová ruda (Ø 10,9 ks) |
-| 270–300 | Mithril | 260 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče | Mithrilová ruda (Ø 10,9 ks) |
-| 300–330 | Adamantin | 290 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče | Adamantinová ruda (Ø 10,9 ks) |
-| 330–360 | Myrkandit | 320 | 1× bod výdrže krumpáče | 15 | 0,50× bod výdrže krumpáče | 15× bod výdrže krumpáče | Myrkanditová ruda (Ø 10,9 ks) |
-
-Při Síle 17 vychází celý výcvik na **180 platných úderů** a průměrně **131 rud**, zhruba 11 od každého kovu.
+| Průchod ATS | Recept nebo žíla | Minimum ATS | Na jeden pokus | Šance na +1 ATS | Ø pokusů za úsek | Ø spotřeby na ATS | Ø spotřeby za úsek | Ø kusů za úsek |
+| --- | --- | ---: | --- | ---: | ---: | --- | --- | ---: |
+| 0–30 | Měď | 0 | 1× bod výdrže krumpáče | 19,1–24,9 % | 140,2 | 4,67× bod výdrže krumpáče | 140× bod výdrže krumpáče | 101,5 |
+| 30–60 | Bronz | 20 | 1× bod výdrže krumpáče | 19,1–24,9 % | 140,2 | 4,67× bod výdrže krumpáče | 140× bod výdrže krumpáče | 101,5 |
+| 60–90 | Železo | 50 | 1× bod výdrže krumpáče | 19,1–24,9 % | 140,2 | 4,67× bod výdrže krumpáče | 140× bod výdrže krumpáče | 101,5 |
+| 90–120 | Stříbro | 80 | 1× bod výdrže krumpáče | 19,1–24,9 % | 140,2 | 4,67× bod výdrže krumpáče | 140× bod výdrže krumpáče | 101,5 |
+| 120–150 | Zlato | 110 | 1× bod výdrže krumpáče | 19,1–24,9 % | 140,2 | 4,67× bod výdrže krumpáče | 140× bod výdrže krumpáče | 101,5 |
+| 150–180 | Magnetit | 140 | 1× bod výdrže krumpáče | 19,1–24,9 % | 140,2 | 4,67× bod výdrže krumpáče | 140× bod výdrže krumpáče | 101,5 |
+| 180–210 | Verdicit | 170 | 1× bod výdrže krumpáče | 19,1–24,9 % | 140,2 | 4,67× bod výdrže krumpáče | 140× bod výdrže krumpáče | 101,5 |
+| 210–240 | Rubicit | 200 | 1× bod výdrže krumpáče | 19,1–24,9 % | 140,2 | 4,67× bod výdrže krumpáče | 140× bod výdrže krumpáče | 101,5 |
+| 240–270 | Syenit | 230 | 1× bod výdrže krumpáče | 19,1–24,9 % | 140,2 | 4,67× bod výdrže krumpáče | 140× bod výdrže krumpáče | 101,5 |
+| 270–300 | Mithril | 260 | 1× bod výdrže krumpáče | 19,1–24,9 % | 140,2 | 4,67× bod výdrže krumpáče | 140× bod výdrže krumpáče | 101,5 |
+| 300–330 | Adamantin | 290 | 1× bod výdrže krumpáče | 19,1–24,9 % | 140,2 | 4,67× bod výdrže krumpáče | 140× bod výdrže krumpáče | 101,5 |
+| 330–360 | Myrkandit | 320 | 1× bod výdrže krumpáče | 19,1–24,9 % | 140,2 | 4,67× bod výdrže krumpáče | 140× bod výdrže krumpáče | 101,5 |
 
 ### Tavení
 
-Pořadí kovů je stejné jako při těžbě. Na malém plameni spotřebuje každý pokus jednu rudu z příslušného stupně, připíše dva ATS do stropu pásma a při úspěchu vyrobí 1k3 + 2 ingoty stejného kovu. Po dosažení hranice pásma pokračuje výcvik tavbou následujícího kovu.
+Každý pokus spotřebuje jednu rudu a při úspěchu vytvoří ingoty stejného kovu. Pro získávání ATS je v tabulce **velký plamen**. V K1 zvyšuje hod o úspěch o deset bodů a na úspěch dává 1k3 ingotů. Celá pilotní trasa má spotřebu v průměru 1 566 rud a výnos 2 521 ingotů.
 
-| Doporučený průchod ATS | Recept | Výcvik povolen od ATS | Na jeden pokus | Pokusů v úseku | Ø spotřeby na ATS | Spotřeba za úsek | Výstup za úsek |
-| --- | --- | ---: | --- | ---: | --- | --- | --- |
-| 5–30 | Tavení měděné rudy | 5 | 1× měděná ruda | 13 | 0,52× měděná ruda | 13× měděná ruda | Měděné ingoty (Ø 36,1 ks) |
-| 30–60 | Tavení bronzové rudy | 20 | 1× bronzová ruda | 15 | 0,50× bronzová ruda | 15× bronzová ruda | Bronzové ingoty (Ø 38,2 ks) |
-| 60–90 | Tavení železné rudy | 50 | 1× železná ruda | 15 | 0,50× železná ruda | 15× železná ruda | Železné ingoty (Ø 38,2 ks) |
-| 90–120 | Tavení stříbrné rudy | 80 | 1× stříbrná ruda | 15 | 0,50× stříbrná ruda | 15× stříbrná ruda | Stříbrné ingoty (Ø 38,2 ks) |
-| 120–150 | Tavení zlaté rudy | 110 | 1× zlatá ruda | 15 | 0,50× zlatá ruda | 15× zlatá ruda | Zlaté ingoty (Ø 38,2 ks) |
-| 150–180 | Tavení magnetitové rudy | 140 | 1× magnetitová ruda | 15 | 0,50× magnetitová ruda | 15× magnetitová ruda | Magnetitové ingoty (Ø 38,2 ks) |
-| 180–210 | Tavení verdicitové rudy | 170 | 1× verdicitová ruda | 15 | 0,50× verdicitová ruda | 15× verdicitová ruda | Verdicitové ingoty (Ø 38,2 ks) |
-| 210–240 | Tavení rubicitové rudy | 200 | 1× rubicitová ruda | 15 | 0,50× rubicitová ruda | 15× rubicitová ruda | Rubicitové ingoty (Ø 38,2 ks) |
-| 240–270 | Tavení syenitové rudy | 230 | 1× syenitová ruda | 15 | 0,50× syenitová ruda | 15× syenitová ruda | Syenitové ingoty (Ø 38,2 ks) |
-| 270–300 | Tavení mithrilové rudy | 260 | 1× mithrilová ruda | 15 | 0,50× mithrilová ruda | 15× mithrilová ruda | Mithrilové ingoty (Ø 38,2 ks) |
-| 300–330 | Tavení adamantinové rudy | 290 | 1× adamantinová ruda | 15 | 0,50× adamantinová ruda | 15× adamantinová ruda | Adamantinové ingoty (Ø 38,2 ks) |
-| 330–360 | Tavení myrkanditové rudy | 320 | 1× myrkanditová ruda | 15 | 0,50× myrkanditová ruda | 15× myrkanditová ruda | Myrkanditové ingoty (Ø 38,2 ks) |
+| Průchod ATS | Recept nebo žíla | Minimum ATS | Na jeden pokus | Šance na +1 ATS | Ø pokusů za úsek | Ø spotřeby na ATS | Ø spotřeby za úsek | Ø kusů za úsek |
+| --- | --- | ---: | --- | ---: | ---: | --- | --- | ---: |
+| 5–30 | Tavení měděné rudy | 5 | 1× měděná ruda | 20,7–24,1 % | 109,6 | 4,39× měděná ruda | 110× měděná ruda | 185,0 |
+| 30–60 | Tavení bronzové rudy | 20 | 1× bronzová ruda | 20,7–24,1 % | 132,4 | 4,41× bronzová ruda | 132× bronzová ruda | 212,4 |
+| 60–90 | Tavení železné rudy | 50 | 1× železná ruda | 20,7–24,1 % | 132,4 | 4,41× železná ruda | 132× železná ruda | 212,4 |
+| 90–120 | Tavení stříbrné rudy | 80 | 1× stříbrná ruda | 20,7–24,1 % | 132,4 | 4,41× stříbrná ruda | 132× stříbrná ruda | 212,4 |
+| 120–150 | Tavení zlaté rudy | 110 | 1× zlatá ruda | 20,7–24,1 % | 132,4 | 4,41× zlatá ruda | 132× zlatá ruda | 212,4 |
+| 150–180 | Tavení magnetitové rudy | 140 | 1× magnetitová ruda | 20,7–24,1 % | 132,4 | 4,41× magnetitová ruda | 132× magnetitová ruda | 212,4 |
+| 180–210 | Tavení verdicitové rudy | 170 | 1× verdicitová ruda | 20,7–24,1 % | 132,4 | 4,41× verdicitová ruda | 132× verdicitová ruda | 212,4 |
+| 210–240 | Tavení rubicitové rudy | 200 | 1× rubicitová ruda | 20,7–24,1 % | 132,4 | 4,41× rubicitová ruda | 132× rubicitová ruda | 212,4 |
+| 240–270 | Tavení syenitové rudy | 230 | 1× syenitová ruda | 20,7–24,1 % | 132,4 | 4,41× syenitová ruda | 132× syenitová ruda | 212,4 |
+| 270–300 | Tavení mithrilové rudy | 260 | 1× mithrilová ruda | 20,7–24,1 % | 132,4 | 4,41× mithrilová ruda | 132× mithrilová ruda | 212,4 |
+| 300–330 | Tavení adamantinové rudy | 290 | 1× adamantinová ruda | 20,7–24,1 % | 132,4 | 4,41× adamantinová ruda | 132× adamantinová ruda | 212,4 |
+| 330–360 | Tavení myrkanditové rudy | 320 | 1× myrkanditová ruda | 20,7–24,1 % | 132,4 | 4,41× myrkanditová ruda | 132× myrkanditová ruda | 212,4 |
 
-Celý výcvik spotřebuje **178 rud** a dá průměrně **456 ingotů**. Výnos v tabulce počítá i s neúspěšnými tavbami. Poslední pásmo od 330 ATS zabere 15 pokusů. Při dřívějším přechodu už ve 320 ATS stoupne spotřeba do 360 ATS na 20 myrkanditových rud.
+#### Myrkandit 330–360 ATS
+
+V instalovaném K1 je obtížnost myrkanditu **420** a rozdíl proti zručnosti smí být nejvýš 50. Tavení je tak dnes dostupné od 370 ATS. Následující srovnání dosazuje **navrženou hranici 360** do herních hodů při Inteligenci 10. K dokončení pásma je potřeba získat 30 jednotlivých bodů. Výsledky zahrnují neúspěchy.
+
+| Plamen | Hod K1 · Ø rud a pokusů | Pilot s minimem po úspěchu 25 % · Ø rud a pokusů | Pilot · Ø myrkanditových ingotů |
+| --- | ---: | ---: | ---: |
+| Malý | 227,1 | 150,6 | 380,1 |
+| Střední | 219,3 | 140,2 | 304,3 |
+| Velký | 212,0 | 132,4 | 212,4 |
+
+Na velkém plameni vychází v pilotu Ø **4,41 pokusu na bod**. Podle výpočtu dokončí 90 % průchodů tento úsek do **160 tavicích pokusů**. Přechod už při 320 ATS znamená 40 bodů a v průměru 177,6 myrkanditových rud. Při nižším testovacím minimu 15 % po úspěchu vychází velký plamen v pásmu 330–360 na Ø 173,0 rud. Malý plamen má vyšší výnos ingotů na rudu a hodí se pro doplnění zásoby po výcviku.
 
 ### Koželužství
 
 Všechna tři běžná tvrzení používají jeden vosk a jeden olej. Používej výstupy vydělávání do tvrzení. Tabulka počítá hrubou spotřebu dílny před započtením takto znovu použitých výstupů.
 
-| Doporučený průchod ATS | Recept nebo žíla | Výcvik povolen od ATS | Na jeden pokus | Pokusů v úseku | Ø spotřeby na ATS | Ø spotřeby za úsek |
-| --- | --- | ---: | --- | ---: | --- | --- |
-| 5–30 | Zpracování malé kožešiny | 5 | 1× jezevčí kožešina · 1× sůl · 1× dubová kůra | 13 | 0,52× jezevčí kožešina · 0,42× sůl · 0,42× dubová kůra | 13× jezevčí kožešina · 10× sůl · 10× dubová kůra |
-| 30–60 | Vydělání malé kůže | 15 | 1× zpracovaná malá kožešina · 1× sůl · 1× kyselina | 15 | 0,50× zpracovaná malá kožešina · 0,40× sůl · 0,40× kyselina | 15× zpracovaná malá kožešina · 12× sůl · 12× kyselina |
-| 60–90 | Tvrzení malé kůže | 45 | 1× malá vydělaná kůže · 1× včelí vosk · 1× olej na kůže | 15 | 0,50× malá vydělaná kůže · 0,40× včelí vosk · 0,40× olej na kůže | 15× malá vydělaná kůže · 12× včelí vosk · 12× olej na kůže |
-| 90–120 | Vydělání střední kůže | 75 | 1× zpracovaná střední kožešina · 2× sůl · 1× kyselina | 15 | 0,50× zpracovaná střední kožešina · 0,80× sůl · 0,40× kyselina | 15× zpracovaná střední kožešina · 24× sůl · 12× kyselina |
-| 120–150 | Tvrzení střední kůže | 105 | 1× střední vydělaná kůže · 1× včelí vosk · 1× olej na kůže | 15 | 0,50× střední vydělaná kůže · 0,40× včelí vosk · 0,40× olej na kůže | 15× střední vydělaná kůže · 12× včelí vosk · 12× olej na kůže |
-| 150–180 | Vydělání velké kůže | 135 | 1× zpracovaná velká kožešina · 2× sůl · 2× kyselina | 15 | 0,50× zpracovaná velká kožešina · 0,80× sůl · 0,80× kyselina | 15× zpracovaná velká kožešina · 24× sůl · 24× kyselina |
-| 180–210 | Tvrzení velké kůže | 165 | 1× velká vydělaná kůže · 1× včelí vosk · 1× olej na kůže | 15 | 0,50× velká vydělaná kůže · 0,40× včelí vosk · 0,40× olej na kůže | 15× velká vydělaná kůže · 12× včelí vosk · 12× olej na kůže |
+| Průchod ATS | Recept nebo žíla | Minimum ATS | Na jeden pokus | Šance na +1 ATS | Ø pokusů za úsek | Ø spotřeby na ATS | Ø spotřeby za úsek | Ø kusů za úsek |
+| --- | --- | ---: | --- | ---: | ---: | --- | --- | ---: |
+| 5–30 | Zpracování malé kožešiny | 5 | 1× jezevčí kožešina · 1× sůl · 1× dubová kůra | 14,3–30,7 % | 102,4 | 4,09× jezevčí kožešina · 2,05× sůl · 2,05× dubová kůra | 102× jezevčí kožešina · 51× sůl · 51× dubová kůra | 51,2 |
+| 30–60 | Vydělání malé kůže | 15 | 1× zpracovaná malá kožešina · 1× sůl · 1× kyselina | 21,7–30,7 % | 115,4 | 3,85× zpracovaná malá kožešina · 2,68× sůl · 2,68× kyselina | 115× zpracovaná malá kožešina · 80× sůl · 80× kyselina | 80,5 |
+| 60–90 | Tvrzení malé kůže | 45 | 1× malá vydělaná kůže · 1× včelí vosk · 1× olej na kůže | 21,7–30,7 % | 115,4 | 3,85× malá vydělaná kůže · 2,68× včelí vosk · 2,68× olej na kůže | 115× malá vydělaná kůže · 80× včelí vosk · 80× olej na kůže | 80,5 |
+| 90–120 | Vydělání střední kůže | 75 | 1× zpracovaná střední kožešina · 2× sůl · 1× kyselina | 21,7–30,7 % | 115,4 | 3,85× zpracovaná střední kožešina · 5,36× sůl · 2,68× kyselina | 115× zpracovaná střední kožešina · 161× sůl · 80× kyselina | 80,5 |
+| 120–150 | Tvrzení střední kůže | 105 | 1× střední vydělaná kůže · 1× včelí vosk · 1× olej na kůže | 21,7–30,7 % | 115,4 | 3,85× střední vydělaná kůže · 2,68× včelí vosk · 2,68× olej na kůže | 115× střední vydělaná kůže · 80× včelí vosk · 80× olej na kůže | 80,5 |
+| 150–180 | Vydělání velké kůže | 135 | 1× zpracovaná velká kožešina · 2× sůl · 2× kyselina | 21,7–30,7 % | 115,4 | 3,85× zpracovaná velká kožešina · 5,36× sůl · 5,36× kyselina | 115× zpracovaná velká kožešina · 161× sůl · 161× kyselina | 80,5 |
+| 180–210 | Tvrzení velké kůže | 165 | 1× velká vydělaná kůže · 1× včelí vosk · 1× olej na kůže | 21,7–30,7 % | 115,4 | 3,85× velká vydělaná kůže · 2,68× včelí vosk · 2,68× olej na kůže | 115× velká vydělaná kůže · 80× včelí vosk · 80× olej na kůže | 80,5 |
 
 ### Broušení
 
-Na pokus je jeden surový kámen. V závěrečném stupni můžeš stejný postup provést na běžném opálu nebo na ohnivém opálu. Výstup odpovídá použitému kameni.
+Na pokus je jeden surový kámen. Pro závěr je v rozpočtu přesný výbrus běžného opálu. Stejný výcvikový stupeň může pokrýt i ohnivý opál za stejný počet surových kamenů. Výsledek odpovídá vstupu. Celková průměrná spotřeba je 1 356 kamenů.
 
-| Doporučený průchod ATS | Recept nebo žíla | Výcvik povolen od ATS | Na jeden pokus | Pokusů v úseku | Ø spotřeby na ATS | Ø spotřeby za úsek |
-| --- | --- | ---: | --- | ---: | --- | --- |
-| 5–30 | Malachit | 5 | 1× surový malachit | 13 | 0,52× surový malachit | 13× surový malachit |
-| 30–60 | Ametyst | 15 | 1× surový ametyst | 15 | 0,50× surový ametyst | 15× surový ametyst |
-| 60–90 | Lapis lazuli | 45 | 1× surový lapis lazuli | 15 | 0,50× surový lapis lazuli | 15× surový lapis lazuli |
-| 90–120 | Tyrkys | 75 | 1× surový tyrkys | 15 | 0,50× surový tyrkys | 15× surový tyrkys |
-| 120–150 | Jadeit | 105 | 1× surový jadeit | 15 | 0,50× surový jadeit | 15× surový jadeit |
-| 150–180 | Opál | 135 | 1× surový opál | 15 | 0,50× surový opál | 15× surový opál |
-| 180–210 | Onyx | 165 | 1× surový onyx | 15 | 0,50× surový onyx | 15× surový onyx |
-| 210–240 | Perla | 195 | 1× surová perla | 15 | 0,50× surová perla | 15× surová perla |
-| 240–270 | Safír | 225 | 1× surový safír | 15 | 0,50× surový safír | 15× surový safír |
-| 270–300 | Černý safír | 255 | 1× surový černý safír | 15 | 0,50× surový černý safír | 15× surový černý safír |
-| 300–330 | Přesný výbrus běžného opálu / ohnivý opál ve stejném pásmu | 285 | 1× surový opál | 15 | 0,50× surový opál | 15× surový opál |
-
-Celá řada má **163 úkonů a 163 surových kamenů**. Každý platný výbrus spotřebuje právě jeden kámen. Závěrečný výbrus je 15 běžných opálů nebo 15 ohnivých opálů.
+| Průchod ATS | Recept nebo žíla | Minimum ATS | Na jeden pokus | Šance na +1 ATS | Ø pokusů za úsek | Ø spotřeby na ATS | Ø spotřeby za úsek | Ø kusů za úsek |
+| --- | --- | ---: | --- | ---: | ---: | --- | --- | ---: |
+| 5–30 | Malachit | 5 | 1× surový malachit | 13,7–27,6 % | 110,7 | 4,43× surový malachit | 111× surový malachit | 52,2 |
+| 30–60 | Ametyst | 15 | 1× surový ametyst | 20,7–27,6 % | 124,5 | 4,15× surový ametyst | 124× surový ametyst | 81,7 |
+| 60–90 | Lapis lazuli | 45 | 1× surový lapis lazuli | 20,7–27,6 % | 124,5 | 4,15× surový lapis lazuli | 124× surový lapis lazuli | 81,7 |
+| 90–120 | Tyrkys | 75 | 1× surový tyrkys | 20,7–27,6 % | 124,5 | 4,15× surový tyrkys | 124× surový tyrkys | 81,7 |
+| 120–150 | Jadeit | 105 | 1× surový jadeit | 20,7–27,6 % | 124,5 | 4,15× surový jadeit | 124× surový jadeit | 81,7 |
+| 150–180 | Opál | 135 | 1× surový opál | 20,7–27,6 % | 124,5 | 4,15× surový opál | 124× surový opál | 81,7 |
+| 180–210 | Onyx | 165 | 1× surový onyx | 20,7–27,6 % | 124,5 | 4,15× surový onyx | 124× surový onyx | 81,7 |
+| 210–240 | Perla | 195 | 1× surová perla | 20,7–27,6 % | 124,5 | 4,15× surová perla | 124× surová perla | 81,7 |
+| 240–270 | Safír | 225 | 1× surový safír | 20,7–27,6 % | 124,5 | 4,15× surový safír | 124× surový safír | 81,7 |
+| 270–300 | Černý safír | 255 | 1× surový černý safír | 20,7–27,6 % | 124,5 | 4,15× surový černý safír | 124× surový černý safír | 81,7 |
+| 300–330 | Přesný výbrus běžného opálu | 285 | 1× surový opál | 20,7–27,6 % | 124,5 | 4,15× surový opál | 124× surový opál | 81,7 |
 
 ## Hlavní řemesla
 
@@ -111,164 +117,156 @@ Celá řada má **163 úkonů a 163 surových kamenů**. Každý platný výbrus
 
 Nýty, lemování a kování tvoří přípravu výstroje. Spony a rámy lze použít v běžném receptu místo přesně stejných vstupů, které byly spotřebovány při výrobě polotovaru.
 
-| Doporučený průchod ATS | Recept nebo žíla | Výcvik povolen od ATS | Na jeden pokus | Pokusů v úseku | Ø spotřeby na ATS | Ø spotřeby za úsek |
-| --- | --- | ---: | --- | ---: | --- | --- |
-| 5–100 | Měděné cvočky | 5 | 1× měděný ingot | 32 | 0,34× měděný ingot | 32× měděný ingot |
-| 100–200 | Bronzové spony na zbroj | 90 | 1× bronzový ingot | 34 | 0,34× bronzový ingot | 34× bronzový ingot |
-| 200–300 | Zpevněný řemen s přezkou | 190 | 1× železný ingot · 1× malá ztvrzená kůže | 34 | 0,34× železný ingot · 0,27× malá ztvrzená kůže | 34× železný ingot · 27× malá ztvrzená kůže |
-| 300–400 | Železná výztuha štítu | 290 | 1× železný ingot · 1× dubové prkno na štít | 34 | 0,34× železný ingot · 0,27× dubové prkno na štít | 34× železný ingot · 27× dubové prkno na štít |
-| 400–500 | Železná obroučka helmy | 390 | 1× železný ingot | 34 | 0,34× železný ingot | 34× železný ingot |
-| 500–600 | Stříbrné kování štítu | 490 | 1× stříbrný ingot | 34 | 0,34× stříbrný ingot | 34× stříbrný ingot |
-| 600–700 | Dvoudílné železné kování zbroje | 590 | 2× železný ingot | 34 | 0,61× železný ingot | 61× železný ingot |
-| 700–800 | Sada nýtů pro mistrovské zbroje | 690 | 2× železný ingot | 34 | 0,61× železný ingot | 61× železný ingot |
+| Průchod ATS | Recept nebo žíla | Minimum ATS | Na jeden pokus | Šance na +1 ATS | Ø pokusů za úsek | Ø spotřeby na ATS | Ø spotřeby za úsek | Ø kusů za úsek |
+| --- | --- | ---: | --- | ---: | ---: | --- | --- | ---: |
+| 5–100 | Měděné cvočky | 5 | 1× měděný ingot | 15,3–29,2 % | 395,2 | 4,16× měděný ingot | 395× měděný ingot | 204,7 |
+| 100–200 | Bronzové spony na zbroj | 90 | 1× bronzový ingot | 20,1–29,2 % | 400,8 | 4,01× bronzový ingot | 401× bronzový ingot | 231,5 |
+| 200–300 | Zpevněný řemen s přezkou | 190 | 1× železný ingot · 1× malá ztvrzená kůže | 20,1–29,2 % | 400,8 | 4,01× železný ingot · 2,32× malá ztvrzená kůže | 401× železný ingot · 232× malá ztvrzená kůže | 231,5 |
+| 300–400 | Železná výztuha štítu | 290 | 1× železný ingot · 1× dubové prkno na štít | 20,1–29,2 % | 400,8 | 4,01× železný ingot · 2,32× dubové prkno na štít | 401× železný ingot · 232× dubové prkno na štít | 231,5 |
+| 400–500 | Železná obroučka helmy | 390 | 1× železný ingot | 20,1–29,2 % | 400,8 | 4,01× železný ingot | 401× železný ingot | 231,5 |
+| 500–600 | Stříbrné kování štítu | 490 | 1× stříbrný ingot | 20,1–29,2 % | 400,8 | 4,01× stříbrný ingot | 401× stříbrný ingot | 231,5 |
+| 600–700 | Dvoudílné železné kování zbroje | 590 | 2× železný ingot | 20,1–29,2 % | 400,8 | 6,32× železný ingot | 632× železný ingot | 231,5 |
+| 700–800 | Sada nýtů pro mistrovské zbroje | 690 | 2× železný ingot | 20,1–29,2 % | 400,8 | 6,32× železný ingot | 632× železný ingot | 231,5 |
 
 ### Výroba zbraní
 
 Dýky a hřebíky jsou existující snadné výrobky. Železná koule je vstup alchymistických bomb. Čepel, záštita a závaží mají po sestavení nahradit odpovídající kov ve výrobě zbraně.
 
-| Doporučený průchod ATS | Recept nebo žíla | Výcvik povolen od ATS | Na jeden pokus | Pokusů v úseku | Ø spotřeby na ATS | Ø spotřeby za úsek |
-| --- | --- | ---: | --- | ---: | --- | --- |
-| 5–100 | Měděná dýka | 5 | 2× měděný ingot · 1× malá dubová násada | 32 | 0,61× měděný ingot · 0,27× malá dubová násada | 58× měděný ingot · 26× malá dubová násada |
-| 100–200 | Bronzová dýka | 90 | 2× bronzový ingot · 1× malá dubová násada | 34 | 0,61× bronzový ingot · 0,27× malá dubová násada | 61× bronzový ingot · 27× malá dubová násada |
-| 200–300 | Železné hřebíky | 190 | 1× železný ingot | 34 | 0,34× železný ingot | 34× železný ingot |
-| 300–400 | Železná koule na bombu | 290 | 3× železný ingot | 34 | 0,88× železný ingot | 88× železný ingot |
-| 400–500 | Kování železné násady | 390 | 1× železný ingot · 1× malá dubová násada | 34 | 0,34× železný ingot · 0,27× malá dubová násada | 34× železný ingot · 27× malá dubová násada |
-| 500–600 | Železná záštita | 490 | 1× železný ingot | 34 | 0,34× železný ingot | 34× železný ingot |
-| 600–700 | Polotovar železné čepele | 590 | 2× železný ingot | 34 | 0,61× železný ingot | 61× železný ingot |
-| 700–800 | Sada závaží na vyvážení zbraně | 690 | 2× železný ingot | 34 | 0,61× železný ingot | 61× železný ingot |
+| Průchod ATS | Recept nebo žíla | Minimum ATS | Na jeden pokus | Šance na +1 ATS | Ø pokusů za úsek | Ø spotřeby na ATS | Ø spotřeby za úsek | Ø kusů za úsek |
+| --- | --- | ---: | --- | ---: | ---: | --- | --- | ---: |
+| 5–100 | Měděná dýka | 5 | 2× měděný ingot · 1× malá dubová násada | 15,3–29,2 % | 395,2 | 6,31× měděný ingot · 2,15× malá dubová násada | 600× měděný ingot · 205× malá dubová násada | 204,7 |
+| 100–200 | Bronzová dýka | 90 | 2× bronzový ingot · 1× malá dubová násada | 20,1–29,2 % | 400,8 | 6,32× bronzový ingot · 2,32× malá dubová násada | 632× bronzový ingot · 232× malá dubová násada | 231,5 |
+| 200–300 | Železné hřebíky | 190 | 1× železný ingot | 20,1–29,2 % | 400,8 | 4,01× železný ingot | 401× železný ingot | 231,5 |
+| 300–400 | Železná koule na bombu | 290 | 3× železný ingot | 20,1–29,2 % | 400,8 | 8,64× železný ingot | 864× železný ingot | 231,5 |
+| 400–500 | Kování železné násady | 390 | 1× železný ingot · 1× malá dubová násada | 20,1–29,2 % | 400,8 | 4,01× železný ingot · 2,32× malá dubová násada | 401× železný ingot · 232× malá dubová násada | 231,5 |
+| 500–600 | Železná záštita | 490 | 1× železný ingot | 20,1–29,2 % | 400,8 | 4,01× železný ingot | 401× železný ingot | 231,5 |
+| 600–700 | Polotovar železné čepele | 590 | 2× železný ingot | 20,1–29,2 % | 400,8 | 6,32× železný ingot | 632× železný ingot | 231,5 |
+| 700–800 | Sada závaží na vyvážení zbraně | 690 | 2× železný ingot | 20,1–29,2 % | 400,8 | 6,32× železný ingot | 632× železný ingot | 231,5 |
 
 ### Zlatnictví
 
 Používá se obyčejný brus. Obruby zásobují výrobu prstenů a amuletů. Polotovar vždy nahradí odpovídající kov a případný již osazený kámen v hotovém šperku.
 
-| Doporučený průchod ATS | Recept nebo žíla | Výcvik povolen od ATS | Na jeden pokus | Pokusů v úseku | Ø spotřeby na ATS | Ø spotřeby za úsek |
-| --- | --- | ---: | --- | ---: | --- | --- |
-| 5–100 | Měděný prsten s malachitem | 5 | 2× měděný ingot · 1× broušený malachit · 1× forma na prsteny | 32 | 0,61× měděný ingot · 0,27× broušený malachit · 0,27× forma na prsteny | 58× měděný ingot · 26× broušený malachit · 26× forma na prsteny |
-| 100–200 | Měděný amulet s lapisem | 90 | 3× měděný ingot · 1× broušený lapis lazuli · 1× forma na amulety | 34 | 0,88× měděný ingot · 0,27× broušený lapis lazuli · 0,27× forma na amulety | 88× měděný ingot · 27× broušený lapis lazuli · 27× forma na amulety |
-| 200–300 | Stříbrné očko pro osazení | 190 | 1× stříbrný ingot | 34 | 0,34× stříbrný ingot | 34× stříbrný ingot |
-| 300–400 | Jemná stříbrná obruba | 290 | 1× stříbrný ingot | 34 | 0,34× stříbrný ingot | 34× stříbrný ingot |
-| 400–500 | Zlatá obruba s lapisem | 390 | 1× zlatý ingot · 1× broušený lapis lazuli | 34 | 0,34× zlatý ingot · 0,27× broušený lapis lazuli | 34× zlatý ingot · 27× broušený lapis lazuli |
-| 500–600 | Vícedílné stříbrné osazení | 490 | 2× stříbrný ingot | 34 | 0,61× stříbrný ingot | 61× stříbrný ingot |
-| 600–700 | Zlatý závěs amuletu | 590 | 2× zlatý ingot | 34 | 0,61× zlatý ingot | 61× zlatý ingot |
-| 700–800 | Mistrovské zlaté osazení | 690 | 2× zlatý ingot | 34 | 0,61× zlatý ingot | 61× zlatý ingot |
+| Průchod ATS | Recept nebo žíla | Minimum ATS | Na jeden pokus | Šance na +1 ATS | Ø pokusů za úsek | Ø spotřeby na ATS | Ø spotřeby za úsek | Ø kusů za úsek |
+| --- | --- | ---: | --- | ---: | ---: | --- | --- | ---: |
+| 5–100 | Měděný prsten s malachitem | 5 | 2× měděný ingot · 1× broušený malachit · 1× forma na prsteny | 14,8–28,0 % | 404,8 | 6,45× měděný ingot · 2,19× broušený malachit · 2,19× forma na prsteny | 612× měděný ingot · 208× broušený malachit · 208× forma na prsteny | 207,7 |
+| 100–200 | Měděný amulet s lapisem | 90 | 3× měděný ingot · 1× broušený lapis lazuli · 1× forma na amulety | 19,4–28,0 % | 409,9 | 8,79× měděný ingot · 2,35× broušený lapis lazuli · 2,35× forma na amulety | 879× měděný ingot · 235× broušený lapis lazuli · 235× forma na amulety | 234,8 |
+| 200–300 | Stříbrné očko pro osazení | 190 | 1× stříbrný ingot | 19,4–28,0 % | 409,9 | 4,10× stříbrný ingot | 410× stříbrný ingot | 234,8 |
+| 300–400 | Jemná stříbrná obruba | 290 | 1× stříbrný ingot | 19,4–28,0 % | 409,9 | 4,10× stříbrný ingot | 410× stříbrný ingot | 234,8 |
+| 400–500 | Zlatá obruba s lapisem | 390 | 1× zlatý ingot · 1× broušený lapis lazuli | 19,4–28,0 % | 409,9 | 4,10× zlatý ingot · 2,35× broušený lapis lazuli | 410× zlatý ingot · 235× broušený lapis lazuli | 234,8 |
+| 500–600 | Vícedílné stříbrné osazení | 490 | 2× stříbrný ingot | 19,4–28,0 % | 409,9 | 6,45× stříbrný ingot | 645× stříbrný ingot | 234,8 |
+| 600–700 | Zlatý závěs amuletu | 590 | 2× zlatý ingot | 19,4–28,0 % | 409,9 | 6,45× zlatý ingot | 645× zlatý ingot | 234,8 |
+| 700–800 | Mistrovské zlaté osazení | 690 | 2× zlatý ingot | 19,4–28,0 % | 409,9 | 6,45× zlatý ingot | 645× zlatý ingot | 234,8 |
 
 ### Výroba luků a kuší
 
 Dub zásobuje zbrojíře a výrobce zbraní. Závěr tvoří akát a javor. Dlouhá buková větev je použitelná pro běžný luk při doložené dodávce.
 
-| Doporučený průchod ATS | Recept nebo žíla | Výcvik povolen od ATS | Na jeden pokus | Pokusů v úseku | Ø spotřeby na ATS | Ø spotřeby za úsek |
-| --- | --- | ---: | --- | ---: | --- | --- |
-| 5–100 | Malá dubová násada | 5 | 1× krátká dubová větev | 32 | 0,34× krátká dubová větev | 32× krátká dubová větev |
-| 100–200 | Dubové prkno na štít | 90 | 1× krátká dubová větev | 34 | 0,34× krátká dubová větev | 34× krátká dubová větev |
-| 200–300 | Jasanový krátký luk | 190 | 1× krátká jasanová větev · 1× konopný provaz | 34 | 0,34× krátká jasanová větev · 0,27× konopný provaz | 34× krátká jasanová větev · 27× konopný provaz |
-| 300–400 | Javorová lehká kuše | 290 | 1× krátká javorová větev · 1× konopný provaz | 34 | 0,34× krátká javorová větev · 0,27× konopný provaz | 34× krátká javorová větev · 27× konopný provaz |
-| 400–500 | Akátový krátký luk | 390 | 1× krátká akátová větev · 1× konopný provaz | 34 | 0,34× krátká akátová větev · 0,27× konopný provaz | 34× krátká akátová větev · 27× konopný provaz |
-| 500–600 | Opracované akátové tělo kuše | 490 | 1× dlouhá akátová větev · 1× konopný provaz | 34 | 0,34× dlouhá akátová větev · 0,27× konopný provaz | 34× dlouhá akátová větev · 27× konopný provaz |
-| 600–700 | Javorový základ těžké kuše | 590 | 1× dlouhá javorová větev | 34 | 0,34× dlouhá javorová větev | 34× dlouhá javorová větev |
-| 700–800 | Vyvážená javorová ramena | 690 | 1× dlouhá javorová větev · 1× konopný provaz | 34 | 0,34× dlouhá javorová větev · 0,27× konopný provaz | 34× dlouhá javorová větev · 27× konopný provaz |
+| Průchod ATS | Recept nebo žíla | Minimum ATS | Na jeden pokus | Šance na +1 ATS | Ø pokusů za úsek | Ø spotřeby na ATS | Ø spotřeby za úsek | Ø kusů za úsek |
+| --- | --- | ---: | --- | ---: | ---: | --- | --- | ---: |
+| 5–100 | Malá dubová násada | 5 | 1× krátká dubová větev | 15,3–29,2 % | 395,2 | 4,16× krátká dubová větev | 395× krátká dubová větev | 204,7 |
+| 100–200 | Dubové prkno na štít | 90 | 1× krátká dubová větev | 20,1–29,2 % | 400,8 | 4,01× krátká dubová větev | 401× krátká dubová větev | 231,5 |
+| 200–300 | Jasanový krátký luk | 190 | 1× krátká jasanová větev · 1× konopný provaz | 20,1–29,2 % | 400,8 | 4,01× krátká jasanová větev · 2,32× konopný provaz | 401× krátká jasanová větev · 232× konopný provaz | 231,5 |
+| 300–400 | Javorová lehká kuše | 290 | 1× krátká javorová větev · 1× konopný provaz | 20,1–29,2 % | 400,8 | 4,01× krátká javorová větev · 2,32× konopný provaz | 401× krátká javorová větev · 232× konopný provaz | 231,5 |
+| 400–500 | Akátový krátký luk | 390 | 1× krátká akátová větev · 1× konopný provaz | 20,1–29,2 % | 400,8 | 4,01× krátká akátová větev · 2,32× konopný provaz | 401× krátká akátová větev · 232× konopný provaz | 231,5 |
+| 500–600 | Opracované akátové tělo kuše | 490 | 1× dlouhá akátová větev · 1× konopný provaz | 20,1–29,2 % | 400,8 | 4,01× dlouhá akátová větev · 2,32× konopný provaz | 401× dlouhá akátová větev · 232× konopný provaz | 231,5 |
+| 600–700 | Javorový základ těžké kuše | 590 | 1× dlouhá javorová větev | 20,1–29,2 % | 400,8 | 4,01× dlouhá javorová větev | 401× dlouhá javorová větev | 231,5 |
+| 700–800 | Vyvážená javorová ramena | 690 | 1× dlouhá javorová větev · 1× konopný provaz | 20,1–29,2 % | 400,8 | 4,01× dlouhá javorová větev · 2,32× konopný provaz | 401× dlouhá javorová větev · 232× konopný provaz | 231,5 |
 
 ### Výroba střeliva
 
 Výcviková dávka základního střeliva má deset kusů. Hroty ve vyšších pásmech jsou po jednom svazku a mohou nahradit daný ingot a proutí v následné výrobě střeliva.
 
-| Doporučený průchod ATS | Recept nebo žíla | Výcvik povolen od ATS | Na jeden pokus | Pokusů v úseku | Ø spotřeby na ATS | Ø spotřeby za úsek |
-| --- | --- | ---: | --- | ---: | --- | --- |
-| 5–100 | Měděné střely do praku | 5 | 1× měděný ingot | 32 | 0,34× měděný ingot | 32× měděný ingot |
-| 100–200 | Bronzové šipky | 90 | 1× bronzový ingot · 1× proutí na šípy a šipky · 1× pírko | 34 | 0,34× bronzový ingot · 0,27× proutí na šípy a šipky · 0,27× pírko | 34× bronzový ingot · 27× proutí na šípy a šipky · 27× pírko |
-| 200–300 | Železné střely do praku | 190 | 1× železný ingot | 34 | 0,34× železný ingot | 34× železný ingot |
-| 300–400 | Železné šípy | 290 | 1× železný ingot · 1× proutí na šípy a šipky · 1× pírko | 34 | 0,34× železný ingot · 0,27× proutí na šípy a šipky · 0,27× pírko | 34× železný ingot · 27× proutí na šípy a šipky · 27× pírko |
-| 400–500 | Stříbrné střely do praku | 390 | 1× stříbrný ingot | 34 | 0,34× stříbrný ingot | 34× stříbrný ingot |
-| 500–600 | Vyvážený svazek železných hrotů | 490 | 1× železný ingot | 34 | 0,34× železný ingot | 34× železný ingot |
-| 600–700 | Tříděný svazek železných hrotů | 590 | 1× železný ingot · 1× proutí na šípy a šipky | 34 | 0,34× železný ingot · 0,27× proutí na šípy a šipky | 34× železný ingot · 27× proutí na šípy a šipky |
-| 700–800 | Mistrovský svazek železných hrotů | 690 | 1× železný ingot · 1× proutí na šípy a šipky | 34 | 0,34× železný ingot · 0,27× proutí na šípy a šipky | 34× železný ingot · 27× proutí na šípy a šipky |
+| Průchod ATS | Recept nebo žíla | Minimum ATS | Na jeden pokus | Šance na +1 ATS | Ø pokusů za úsek | Ø spotřeby na ATS | Ø spotřeby za úsek | Ø kusů za úsek |
+| --- | --- | ---: | --- | ---: | ---: | --- | --- | ---: |
+| 5–100 | Měděné střely do praku | 5 | 1× měděný ingot | 15,3–29,2 % | 395,2 | 4,16× měděný ingot | 395× měděný ingot | 2 047,0 |
+| 100–200 | Bronzové šipky | 90 | 1× bronzový ingot · 1× proutí na šípy a šipky · 1× pírko | 20,1–29,2 % | 400,8 | 4,01× bronzový ingot · 2,32× proutí na šípy a šipky · 2,32× pírko | 401× bronzový ingot · 232× proutí na šípy a šipky · 232× pírko | 2 315,1 |
+| 200–300 | Železné střely do praku | 190 | 1× železný ingot | 20,1–29,2 % | 400,8 | 4,01× železný ingot | 401× železný ingot | 2 315,1 |
+| 300–400 | Železné šípy | 290 | 1× železný ingot · 1× proutí na šípy a šipky · 1× pírko | 20,1–29,2 % | 400,8 | 4,01× železný ingot · 2,32× proutí na šípy a šipky · 2,32× pírko | 401× železný ingot · 232× proutí na šípy a šipky · 232× pírko | 2 315,1 |
+| 400–500 | Stříbrné střely do praku | 390 | 1× stříbrný ingot | 20,1–29,2 % | 400,8 | 4,01× stříbrný ingot | 401× stříbrný ingot | 2 315,1 |
+| 500–600 | Vyvážený svazek železných hrotů | 490 | 1× železný ingot | 20,1–29,2 % | 400,8 | 4,01× železný ingot | 401× železný ingot | 231,5 |
+| 600–700 | Tříděný svazek železných hrotů | 590 | 1× železný ingot · 1× proutí na šípy a šipky | 20,1–29,2 % | 400,8 | 4,01× železný ingot · 2,32× proutí na šípy a šipky | 401× železný ingot · 232× proutí na šípy a šipky | 231,5 |
+| 700–800 | Mistrovský svazek železných hrotů | 690 | 1× železný ingot · 1× proutí na šípy a šipky | 20,1–29,2 % | 400,8 | 4,01× železný ingot · 2,32× proutí na šípy a šipky | 401× železný ingot · 232× proutí na šípy a šipky | 231,5 |
 
 ### Krejčovství
 
 První stupeň dává dvě barvy na úspěch. Světlemodrá látka slouží dalším řádkům. Lehkou podšívku a řezaný lem lze zhotovit z vydělané kůže. Mistrovská podšívka vyžaduje jednu střední ztvrzenou. Žlutý plášť s petrklíčem a kovové barvy patří do běžné výroby. Při výcviku lze pro světlemodrou řadu použít také stejný černý střih či velikost z černé růže v téže dávce.
 
-| Doporučený průchod ATS | Recept nebo žíla | Výcvik povolen od ATS | Na jeden pokus | Pokusů v úseku | Ø spotřeby na ATS | Ø spotřeby za úsek |
-| --- | --- | ---: | --- | ---: | --- | --- |
-| 5–100 | Světlemodrá barva | 5 | 1× kosatec | 32 | 0,34× kosatec | 32× kosatec |
-| 100–200 | Malá světlemodrá látka | 90 | 1× světlemodrá barva · 1× malá ztvrzená kůže | 34 | 0,34× světlemodrá barva · 0,27× malá ztvrzená kůže | 34× světlemodrá barva · 27× malá ztvrzená kůže |
-| 200–300 | Střední světlemodrá látka | 190 | 1× světlemodrá barva · 1× střední ztvrzená kůže | 34 | 0,34× světlemodrá barva · 0,27× střední ztvrzená kůže | 34× světlemodrá barva · 27× střední ztvrzená kůže |
-| 300–400 | Světlemodrý lehký pásek | 290 | 1× střední světlemodrá látka | 34 | 0,34× střední světlemodrá látka | 34× střední světlemodrá látka |
-| 400–500 | Světlemodré lehké rukavice | 390 | 2× malá světlemodrá látka | 34 | 0,61× malá světlemodrá látka | 61× malá světlemodrá látka |
-| 500–600 | Lehká podšívka z vydělané kůže | 490 | 1× střední vydělaná kůže | 34 | 0,34× střední vydělaná kůže | 34× střední vydělaná kůže |
-| 600–700 | Řezaný kožený lem na oděv | 590 | 1× malá vydělaná kůže | 34 | 0,34× malá vydělaná kůže | 34× malá vydělaná kůže |
-| 700–800 | Mistrovská podšívka | 690 | 1× střední ztvrzená kůže | 34 | 0,34× střední ztvrzená kůže | 34× střední ztvrzená kůže |
+| Průchod ATS | Recept nebo žíla | Minimum ATS | Na jeden pokus | Šance na +1 ATS | Ø pokusů za úsek | Ø spotřeby na ATS | Ø spotřeby za úsek | Ø kusů za úsek |
+| --- | --- | ---: | --- | ---: | ---: | --- | --- | ---: |
+| 5–100 | Světlemodrá barva | 5 | 1× kosatec | 15,3–29,2 % | 395,2 | 4,16× kosatec | 395× kosatec | 409,4 |
+| 100–200 | Malá světlemodrá látka | 90 | 1× světlemodrá barva · 1× malá ztvrzená kůže | 20,1–29,2 % | 400,8 | 4,01× světlemodrá barva · 2,32× malá ztvrzená kůže | 401× světlemodrá barva · 232× malá ztvrzená kůže | 231,5 |
+| 200–300 | Střední světlemodrá látka | 190 | 1× světlemodrá barva · 1× střední ztvrzená kůže | 20,1–29,2 % | 400,8 | 4,01× světlemodrá barva · 2,32× střední ztvrzená kůže | 401× světlemodrá barva · 232× střední ztvrzená kůže | 231,5 |
+| 300–400 | Světlemodrý lehký pásek | 290 | 1× střední světlemodrá látka | 20,1–29,2 % | 400,8 | 4,01× střední světlemodrá látka | 401× střední světlemodrá látka | 231,5 |
+| 400–500 | Světlemodré lehké rukavice | 390 | 2× malá světlemodrá látka | 20,1–29,2 % | 400,8 | 6,32× malá světlemodrá látka | 632× malá světlemodrá látka | 231,5 |
+| 500–600 | Lehká podšívka z vydělané kůže | 490 | 1× střední vydělaná kůže | 20,1–29,2 % | 400,8 | 4,01× střední vydělaná kůže | 401× střední vydělaná kůže | 231,5 |
+| 600–700 | Řezaný kožený lem na oděv | 590 | 1× malá vydělaná kůže | 20,1–29,2 % | 400,8 | 4,01× malá vydělaná kůže | 401× malá vydělaná kůže | 231,5 |
+| 700–800 | Mistrovská podšívka | 690 | 1× střední ztvrzená kůže | 20,1–29,2 % | 400,8 | 4,01× střední ztvrzená kůže | 401× střední ztvrzená kůže | 231,5 |
 
 ### Alchymie
 
 Dávky používají účinky z návrhu alchymie, včetně Uzdrav 5/10/15/20 podle druhu léčiva. Pro novou bylinu nebo silný jed slouží výroba na zakázku. V této cestě stačí běžné byliny.
 
-| Doporučený průchod ATS | Recept nebo žíla | Výcvik povolen od ATS | Na jeden pokus | Pokusů v úseku | Ø spotřeby na ATS | Ø spotřeby za úsek |
-| --- | --- | ---: | --- | ---: | --- | --- |
-| 5–100 | Uzdrav Lehká Zranění | 5 | 5× jitrocel · 1× flakon | 32 | 1,41× jitrocel · 0,27× flakon | 134× jitrocel · 26× flakon |
-| 100–200 | Uzdrav Střední Zranění | 90 | 5× kopřiva · 1× flakon | 34 | 1,43× kopřiva · 0,27× flakon | 143× kopřiva · 27× flakon |
-| 200–300 | Uzdrav Vážná Zranění | 190 | 5× meduňka · 1× flakon | 34 | 1,43× meduňka · 0,27× flakon | 143× meduňka · 27× flakon |
-| 300–400 | Lektvar proti kletbě | 290 | 5× heřmánek · 1× flakon | 34 | 1,43× heřmánek · 0,27× flakon | 143× heřmánek · 27× flakon |
-| 400–500 | Várka oleje na kůže | 390 | 3× třezalka · 3× flakon | 34 | 0,88× třezalka · 0,82× flakon | 88× třezalka · 82× flakon |
-| 500–600 | Várka Uzdrav Střední Zranění | 490 | 6× kopřiva · 4× jitrocel · 2× flakon | 34 | 1,70× kopřiva · 1,09× jitrocel · 0,54× flakon | 170× kopřiva · 109× jitrocel · 54× flakon |
-| 600–700 | Várka Uzdrav Vážná Zranění | 590 | 6× meduňka · 4× jitrocel · 2× flakon | 34 | 1,70× meduňka · 1,09× jitrocel · 0,54× flakon | 170× meduňka · 109× jitrocel · 54× flakon |
-| 700–800 | Várka proti kletbě | 690 | 4× heřmánek · 4× jitrocel · 2× flakon | 34 | 1,16× heřmánek · 1,09× jitrocel · 0,54× flakon | 116× heřmánek · 109× jitrocel · 54× flakon |
+| Průchod ATS | Recept nebo žíla | Minimum ATS | Na jeden pokus | Šance na +1 ATS | Ø pokusů za úsek | Ø spotřeby na ATS | Ø spotřeby za úsek | Ø kusů za úsek |
+| --- | --- | ---: | --- | ---: | ---: | --- | --- | ---: |
+| 5–100 | Uzdrav Lehká Zranění | 5 | 5× jitrocel · 1× flakon | 15,3–29,2 % | 395,2 | 12,78× jitrocel · 2,15× flakon | 1 214× jitrocel · 205× flakon | 204,7 |
+| 100–200 | Uzdrav Střední Zranění | 90 | 5× kopřiva · 1× flakon | 20,1–29,2 % | 400,8 | 13,27× kopřiva · 2,32× flakon | 1 327× kopřiva · 232× flakon | 231,5 |
+| 200–300 | Uzdrav Vážná Zranění | 190 | 5× meduňka · 1× flakon | 20,1–29,2 % | 400,8 | 13,27× meduňka · 2,32× flakon | 1 327× meduňka · 232× flakon | 231,5 |
+| 300–400 | Lektvar proti kletbě | 290 | 5× heřmánek · 1× flakon | 20,1–29,2 % | 400,8 | 13,27× heřmánek · 2,32× flakon | 1 327× heřmánek · 232× flakon | 231,5 |
+| 400–500 | Várka oleje na kůže | 390 | 3× třezalka · 3× flakon | 20,1–29,2 % | 400,8 | 8,64× třezalka · 6,95× flakon | 864× třezalka · 695× flakon | 694,5 |
+| 500–600 | Várka Uzdrav Střední Zranění | 490 | 6× kopřiva · 4× jitrocel · 2× flakon | 20,1–29,2 % | 400,8 | 15,58× kopřiva · 9,26× jitrocel · 4,63× flakon | 1 558× kopřiva · 926× jitrocel · 463× flakon | 463,0 |
+| 600–700 | Várka Uzdrav Vážná Zranění | 590 | 6× meduňka · 4× jitrocel · 2× flakon | 20,1–29,2 % | 400,8 | 15,58× meduňka · 9,26× jitrocel · 4,63× flakon | 1 558× meduňka · 926× jitrocel · 463× flakon | 463,0 |
+| 700–800 | Várka proti kletbě | 690 | 4× heřmánek · 4× jitrocel · 2× flakon | 20,1–29,2 % | 400,8 | 10,95× heřmánek · 9,26× jitrocel · 4,63× flakon | 1 095× heřmánek · 926× jitrocel · 463× flakon | 463,0 |
 
 ## Rozpočet před zahájením práce
 
-**Průběžný nákup.** Sloupec spotřeby počítá s vrácením přísad při neúspěchu. Pro plný sklad na celý úsek je strop množství na pokus krát počet pokusů. Před startem si lze také nachystat materiál na deset ATS. To jsou nejvýš čtyři pokusy v hlavní výrobě nebo pět v pomocné, pokud práce zůstane uvnitř pásma.
+Množství v tabulkách jsou očekávaná hrubá spotřeba. Výstupy lze použít v dalších stupních nebo je prodat. Přesné kombinace přísad pro každý pokus jsou v řádcích u oborů.
 
-| Řemeslo | Hlavní vstupy v celé trase · očekávaná hrubá spotřeba |
+| Řemeslo | Největší položky hrubé spotřeby za celou trasu |
 | --- | --- |
-| Těžba | 180× bod výdrže krumpáče |
-| Tavení | 13× měděná ruda a 15 rud od každého z dalších 11 kovů |
-| Koželužství | 70× sůl · 48× kyselina · 36× včelí vosk · 36× olej na kůže · 15× zpracovaná malá kožešina |
-| Broušení | 30× surový opál · 15× surový ametyst · 15× surový lapis lazuli · 15× surový tyrkys · 15× surový jadeit |
-| Výroba zbrojí | 224× železný ingot · 34× bronzový ingot · 34× stříbrný ingot · 32× měděný ingot · 27× malá ztvrzená kůže |
-| Výroba zbraní | 313× železný ingot · 80× malá dubová násada · 61× bronzový ingot · 58× měděný ingot |
-| Zlatnictví | 156× zlatý ingot · 146× měděný ingot · 129× stříbrný ingot · 54× broušený lapis lazuli · 27× forma na amulety |
-| Výroba luků a kuší | 136× konopný provaz · 68× dlouhá javorová větev · 66× krátká dubová větev · 34× krátká jasanová větev · 34× krátká javorová větev |
-| Výroba střeliva | 170× železný ingot · 109× proutí na šípy a šipky · 54× pírko · 34× bronzový ingot · 34× stříbrný ingot |
-| Krejčovství | 68× světlemodrá barva · 61× střední ztvrzená kůže · 61× malá světlemodrá látka · 34× střední světlemodrá látka · 34× střední vydělaná kůže |
-| Alchymie | 461× jitrocel · 352× flakon · 313× kopřiva · 313× meduňka · 258× heřmánek |
-
-Výrobky z jednoho řádku můžeš použít v dalším řádku. Při nákupu se mají odečíst kusy, které už máš na skladě. Detail po všech surovinách je v tabulkách nahoře.
+| Těžba | 1 683× bod výdrže krumpáče |
+| Tavení | Ø 109,6 ks měděné rudy a 132,4 ks rudy od každého z dalších 11 kovů |
+| Koželužství | 454× sůl · 322× kyselina · 241× včelí vosk · 241× olej na kůže · 115× zpracovaná malá kožešina |
+| Broušení | 249× surový opál · 124× surový ametyst · 124× surový lapis lazuli · 124× surový tyrkys · 124× surový jadeit |
+| Výroba zbrojí | 2 467× železný ingot · 401× bronzový ingot · 401× stříbrný ingot · 395× měděný ingot · 232× malá ztvrzená kůže |
+| Výroba zbraní | 3 331× železný ingot · 668× malá dubová násada · 632× bronzový ingot · 600× měděný ingot |
+| Zlatnictví | 1 699× zlatý ingot · 1 492× měděný ingot · 1 465× stříbrný ingot · 470× broušený lapis lazuli · 235× forma na amulety |
+| Výroba luků a kuší | 1 158× konopný provaz · 802× dlouhá javorová větev · 796× krátká dubová větev · 401× krátká jasanová větev · 401× krátká javorová větev |
+| Výroba střeliva | 2 004× železný ingot · 926× proutí na šípy a šipky · 463× pírko · 401× bronzový ingot · 401× stříbrný ingot |
+| Krejčovství | 802× světlemodrá barva · 632× střední ztvrzená kůže · 632× malá světlemodrá látka · 401× střední světlemodrá látka · 401× střední vydělaná kůže |
+| Alchymie | 3 992× jitrocel · 2 983× flakon · 2 885× kopřiva · 2 885× meduňka · 2 422× heřmánek |
 
 ### Kontrola skutečné dostupnosti
 
-| Kritický vstup | Nový rozpočet | Doložený zdroj nebo náhrada |
+| Surovina | Ø potřeby a vlastní výstup v pilotu | Zásobování |
 | --- | --- | --- |
-| Ruda pro výcvik tavení | **178 celkem**, z toho 15 mithrilových, 15 adamantinových a 15 myrkanditových | Cesta od 270 do 360 ATS vyžaduje připojení Bílé Žíly, Černého kráteru a Krvavé pukliny. |
-| Vosk a olej pro koželuha | Ø **36 vosků a 36 olejů** | Osm úlů dává úplnou sklizeň v průměru 28 pláství. Olej lze objednat od alchymisty. |
-| Kameny pro brusiče | **163 celkem** a 15 za poslední pásmo | Černý safír má přibližně 84 kusů v úplné obnově při vysoké zručnosti. Posledních 15 lze vzít z běžného opálu. |
-| Dlouhé dřevo pro lukaře | **34 akátových a 68 javorových větví** | Tři akáty a čtyři javory dají až 45 a 60 dlouhých větví na úplnou obnovu. Na celý výcvik tak stačí přibližně jedna obnova u akátu a dvě u javoru. |
-| Světlemodrá barva | **32 kosatců** ve výcviku. Barva na dvě fáze má spotřebu 68, vlastní výcvik dodá Ø 51 | Osm kosatců má dohromady až 80 květů za úplnou obnovu. Přibližně 17 barev dodat z běžné výroby. |
-| Byliny pro alchymistu | Ø **258 heřmánků**, 313 meduněk a 313 kopřiv | 34, 37 a 50 doložených sběrných objektů. Závěr používá zásobu běžných bylin. |
+| Mithril, adamantin, myrkandit | Ø 132,4 ks rudy každého kovu pro tavení. Výcvik těžby dodá Ø 101,5 kusů každého. | Zbývá doplnit zhruba 31 kusů každé rudy. Plná obnova připravených dolů při vysoké zručnosti má kapacitu Ø 61, 46 a 37 rud. |
+| Vosk a olej | 241 vosků a 241 olejů v koželužské trase. | Osm úlů dává Ø 56 pláství za hodinu při úplném sběru. Vosk tak odpovídá 4,3 h obnovy. Olej lze vyrábět z třezalky nebo brát od alchymisty. |
+| Surové kameny | 1 356 celkem. Přesný závěrečný výbrus spotřebuje Ø 124 opálů. | Běžný opál má kapacitu Ø 262 kusů při úplné obnově a vysoké zručnosti. Černý safír v předcházejícím pásmu má potřebu Ø 124 a kapacitu Ø 84. |
+| Dlouhé větve | 401 akátových a 802 javorových větví. | Kapacita všech stromů činí až 135 akátových a 180 javorových větví za hodinu. Potřeba odpovídá 3,0 h a 4,5 h obnovy. |
+| Světlemodrá barva | 395 kosatců ve výcviku barvení. Získáš Ø 409 barev proti spotřebě 802. | Osm kosatců dává až 80 květů za úplnou obnovu. Přibližně 392 barev je třeba dodělat běžnou výrobou nebo využít černou růži pro stejné střihy. |
+| Byliny | 2 422 heřmánků, 2 885 meduněk a 2 885 kopřiv. | U 34 heřmánkových rostlin odpovídá potřeba 6,8 h obnovy při společné kapacitě 357 ks/h. |
 
-Počty úplné obnovy se týkají všech osazených zdrojů daného materiálu. Skutečná obchůzka přidá cestu, soupeření a čas sběru. [Osazené suroviny a intervaly obnovy](suroviny-a-zasobovani.md)
+Kapacity znamenají úplný sběr osazených zdrojů. Těžební okruh i sběr bylin a dřeva přidávají přesuny a vlastní práci. U surovin pro výrobu jsou přepočty orientační do měření herního okruhu. [Osazené suroviny a intervaly obnovy](suroviny-a-zasobovani.md)
 
 Konopný provaz, pírka a základní proutí jsou v zásobách lukaře v Kandahárské dřevařské dílně a v dílnách Druidského hájku. Formy prodává kandahárský zlatník. Předlohy zásob `ats_store_mfletc` a `ats_store_mjewel` mají pro tyto položky příznak `Infinite`. Otevírá je `ats_at_openstore.nss` podle značky obchodníka.
 
-Pokud děláš těžbu i tavení na jedné postavě, výcvik těžby dodá v průměru 10,9 rudy od každého kovu. Pro tavení si připrav 13 měděných a 15 od každého dalšího kovu. Z výcviku těžby tak v rozpočtu vychází rozdíl přibližně dvou měděných rud a čtyř od každého dalšího kovu. Zbytek můžeš vytěžit v příslušné žíle běžným způsobem nebo získat obchodem.
+### Meziprodukty při kombinaci řemesel
 
-Při vlastní výrobě meziproduktů počítej i s běžnými pokusy mezi učebními stupni.
-
-- **Kovy.** Zbrojíř, výrobce zbraní a výrobce střeliva dohromady spotřebují přibližně 707 železných ingotů. Tavič při výcviku získá průměrně 38,2 železného ingotu. Rozdíl vychází na přibližně 178 dalších železných rud při výnosu 3,762 ingotu za rudu na malém plameni po dosažení triviální hranice železa.
-- **Dřevo.** Lukař při výcviku vyrobí v průměru 26 malých dubových násad. Výrobce zbraní jich potřebuje 80. Přibližně 54 dalších vznikne běžným receptem z krátkých větví.
-- **Kůže a látka.** Krejčí po využití vlastních látek potřebuje přibližně 34 dalších malých a 7 středních látek. Při vlastní výrobě včetně těchto kusů spotřebuje asi 61 malých a 68 středních ztvrzených kůží a potřebuje dodělat přibližně 60 barev po započtení 95% úspěchu běžné výroby látek. Koželuh dodá ve svém výcviku průměrně 12 ztvrzených kůží od každé velikosti. Jezevec dává jednu malou kožešinu, jelen dvě střední a puma tři podle tagů předloh. Velkou kožešinu poskytne medvěd nebo buvol.
-
-### Když má být výcvik delší
-
-Cíle a recepty mohou zůstat stejné. Varianta **+2 u hlavních oborů** znamená 398 placených pokusů a přibližně o 47 % více surovin. Jako první bych ověřil +3 na hlavních a +2 na pomocných. Měřit deset ATS i celý závěrečný úsek u koželuha, brusiče a krejčího.
+- **Kovy.** Zbrojíř, výrobce zbraní a výrobce střeliva dohromady spotřebují přibližně 7 802 železných ingotů. Tavič při výcviku získá Ø 212 železných ingotů. Rozdíl odpovídá asi 2 018 dalším železným rudám při výnosu 3,762 ingotu za rudu na malém plameni po trivialitě.
+- **Dřevo.** Lukař při výcviku vyrobí Ø 205 malých dubových násad. Výrobce zbraní jich potřebuje Ø 668. Přibližně 463 dalších vznikne běžným receptem z krátkých větví.
+- **Kůže a látka.** Po započtení vlastních výstupů potřebuje krejčí v průměru ještě 401 malých a 169 středních látek. Vlastní výroba těchto látek zvýší hrubou potřebu na přibližně 632 malých a 802 středních ztvrzených kůží a rozdíl v barvě na 992 dodatečných kusů. Výpočet počítá u běžné látky s úspěchem 95 %, se spotřebou barvy při nezdařené výrobě a se ztrátou kůže při úspěchu. Koželuh při výcviku vyrobí Ø 80 ztvrzených kůží od každé velikosti.
 
 ## Přidělení bodů v K1
 
-1. U výcviku uložit obor, recept a materiál, minimum, konec, vstup, dávku a body. Při zahájení načíst zručnost a ověřit kompletní recept. Hotový pokus ověří spotřebu prvního vstupu, zapíše jeden přírůstek a použije strop. Předmět vznikne jednou podle hodu.
-2. Označený pokus přidělí body u výroby v `BeginCrafting`, u těžby v `ats_mrock_atk` a u tavby v `ATS_SmeltOre`. Počítadlo a uložený ATS musí při dávkové obsluze číst aktuální hodnotu před dalším pokusem. Test zahrne chybějící surovinu, opakovaný klik, dávku při změně pásma a postavu, která už má starou uloženou zručnost nad novým stropem.
-3. Polotovary se zařadí jako alternativní vstup. Jeden polotovar nahradí právě množství materiálu uvedené při jeho výrobě. Střelivo a alchymistické várky mají velikost dávky z receptu, výcvikové označení se nesmí splést s výchozí dávkou 33 u střeliva ani s dávkou deset u léčitelských výbav.
+1. Výcvikový recept určuje obor, materiál, vstup, minimum, triviální hranici a dávku. Na platném pokusu provést hod o výstup a potom jeden podmíněný hod o jeden ATS. Úprava šance po úspěchu patří do zkoušeného pásma. Při 360 ATS u taviče nebo na hranici konkrétní rudy končí přidělování bodů z její tavby.
+2. Body se přidělují v již používané větvi `BeginCrafting`, `ats_mrock_atk` a `ATS_CalculateSmeltingSuccess`. Při dávkové obsluze číst aktuální ATS před dalším pokusem. Při testování změřit jednotlivé pokusy, úspěchy, body a spotřebu a zkontrolovat chybějící vstup, opakovaný klik, dávku při přechodu a uložený ATS nad novým stropem.
+3. Polotovary se zařadí jako alternativní vstup. Jeden polotovar nahradí množství materiálu uvedené při výrobě. Dávka z výcvikového receptu je podklad pro výpočet. Běžné střelivo má vlastní dávku 33 a léčitelské výbavy vlastní dávku deset.
 4. Tavení pro kontrolu kvality zbraní a zbrojí použít v poměru k novému stropu, aby tavič 360 dosáhl kvalitativní hodnoty dnešního maxima 500. Ověřit i informaci o stropu a hodnosti v řemeslném deníku.
 
 ### Předlohy a zkouška přechodů
 
-Podklad je instalovaný `Kandelabrie201126.mod` s SHA-256 `c9eea0f0f8d5bbb5205c7787a9ce2aea5741d1cf7ffe8367503f374f64da1b66`. Obory a hranice vycházejí z `ats_const_skill`, přidělení bodu z `ats_inc_cr_begin`, `ats_inc_skill_mn` a `ats_forge_smelt`, výstupy dávek z `ats_inc_common`. Předlohy rud a ingotů všech tří vzácných kovů jsou přímo v modulu. `ATS_SmeltOre` vybírá předlohu ingotu podle materiálu vstupní rudy. Všechna pásma se při výpočtu prošla po jednotlivých bodech i po krocích +2 a +3.
+Podklad je instalovaný `Kandelabrie201126.mod` s SHA-256 `c9eea0f0f8d5bbb5205c7787a9ce2aea5741d1cf7ffe8367503f374f64da1b66`. Bodové podmínky jsou v `ats_inc_cr_begin.nss:216–289`, `ats_inc_skill_mn.nss:99–138`, `ats_mrock_atk.nss:36–57` a `ats_forge_smelt.nss:48–84`. Úpravy šancí udává `ats_config.nss:39–72` a plameny s výstupem `ats_forge_smelt.nss:95–114,159–177`. Vstupní předlohy a ingoty všech tří vzácných kovů jsou přímo v modulu. `ATS_SmeltOre` vybírá ingot podle materiálu vstupní rudy.
 
 <details><summary>Přiřazení předloh a navržených receptů pro dílnu</summary>
 
@@ -286,18 +284,18 @@ Podklad je instalovaný `Kandelabrie201126.mod` s SHA-256 `c9eea0f0f8d5bbb5205c7
 | Těžba | 270–300 | Mithril | `ats_r_ore1_n_mit` | 1× mithrilová ruda |
 | Těžba | 300–330 | Adamantin | `ats_r_ore1_n_ada` | 1× adamantinová ruda |
 | Těžba | 330–360 | Myrkandit | `ats_r_ore1_n_myr` | 1× myrkanditová ruda |
-| Tavení | 5–30 | Tavení měděné rudy | `ats_c_b001_n_cop` | 1k3 + 2 · měděný ingot |
-| Tavení | 30–60 | Tavení bronzové rudy | `ats_c_b001_n_bro` | 1k3 + 2 · bronzový ingot |
-| Tavení | 60–90 | Tavení železné rudy | `ats_c_b001_n_iro` | 1k3 + 2 · železný ingot |
-| Tavení | 90–120 | Tavení stříbrné rudy | `ats_c_b001_n_sil` | 1k3 + 2 · stříbrný ingot |
-| Tavení | 120–150 | Tavení zlaté rudy | `ats_c_b001_n_gol` | 1k3 + 2 · zlatý ingot |
-| Tavení | 150–180 | Tavení magnetitové rudy | `ats_c_b001_n_bla` | 1k3 + 2 · magnetitový ingot |
-| Tavení | 180–210 | Tavení verdicitové rudy | `ats_c_b001_n_ver` | 1k3 + 2 · verdicitový ingot |
-| Tavení | 210–240 | Tavení rubicitové rudy | `ats_c_b001_n_rub` | 1k3 + 2 · rubicitový ingot |
-| Tavení | 240–270 | Tavení syenitové rudy | `ats_c_b001_n_sye` | 1k3 + 2 · syenitový ingot |
-| Tavení | 270–300 | Tavení mithrilové rudy | `ats_c_b001_n_mit` | 1k3 + 2 · mithrilový ingot |
-| Tavení | 300–330 | Tavení adamantinové rudy | `ats_c_b001_n_ada` | 1k3 + 2 · adamantinový ingot |
-| Tavení | 330–360 | Tavení myrkanditové rudy | `ats_c_b001_n_myr` | 1k3 + 2 · myrkanditový ingot |
+| Tavení | 5–30 | Tavení měděné rudy | `ats_c_b001_n_cop` | 1k3 · měděný ingot |
+| Tavení | 30–60 | Tavení bronzové rudy | `ats_c_b001_n_bro` | 1k3 · bronzový ingot |
+| Tavení | 60–90 | Tavení železné rudy | `ats_c_b001_n_iro` | 1k3 · železný ingot |
+| Tavení | 90–120 | Tavení stříbrné rudy | `ats_c_b001_n_sil` | 1k3 · stříbrný ingot |
+| Tavení | 120–150 | Tavení zlaté rudy | `ats_c_b001_n_gol` | 1k3 · zlatý ingot |
+| Tavení | 150–180 | Tavení magnetitové rudy | `ats_c_b001_n_bla` | 1k3 · magnetitový ingot |
+| Tavení | 180–210 | Tavení verdicitové rudy | `ats_c_b001_n_ver` | 1k3 · verdicitový ingot |
+| Tavení | 210–240 | Tavení rubicitové rudy | `ats_c_b001_n_rub` | 1k3 · rubicitový ingot |
+| Tavení | 240–270 | Tavení syenitové rudy | `ats_c_b001_n_sye` | 1k3 · syenitový ingot |
+| Tavení | 270–300 | Tavení mithrilové rudy | `ats_c_b001_n_mit` | 1k3 · mithrilový ingot |
+| Tavení | 300–330 | Tavení adamantinové rudy | `ats_c_b001_n_ada` | 1k3 · adamantinový ingot |
+| Tavení | 330–360 | Tavení myrkanditové rudy | `ats_c_b001_n_myr` | 1k3 · myrkanditový ingot |
 | Koželužství | 5–30 | Zpracování malé kožešiny | `ats_c_l001_n_slh` | 1× zpracovaná malá kožešina |
 | Koželužství | 30–60 | Vydělání malé kůže | `ats_c_l101_n_slh` | 1× malá vydělaná kůže |
 | Koželužství | 60–90 | Tvrzení malé kůže | `ats_c_l201_n_slh` | 1× malá ztvrzená kůže |
@@ -312,7 +310,7 @@ Podklad je instalovaný `Kandelabrie201126.mod` s SHA-256 `c9eea0f0f8d5bbb5205c7
 | Broušení | 120–150 | Jadeit | `ats_c_g001_n_jde` | 1× broušený jadeit |
 | Broušení | 150–180 | Opál | `ats_c_g001_n_opl` | 1× broušený opál |
 | Broušení | 180–210 | Onyx | `ats_c_g001_n_oyx` | 1× broušený onyx |
-| Broušení | 210–240 | Perla | `ats_c_g001_n_prl` | 1× broušený perla |
+| Broušení | 210–240 | Perla | `ats_c_g001_n_prl` | 1× broušená perla |
 | Broušení | 240–270 | Safír | `ats_c_g001_n_sap` | 1× broušený safír |
 | Broušení | 270–300 | Černý safír | `ats_c_g001_n_bsp` | 1× broušený černý safír |
 | Broušení | 300–330 | Přesný výbrus běžného opálu | Předloha či úprava receptu pro pilot | 1× broušený opál |

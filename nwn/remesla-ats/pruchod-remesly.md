@@ -1,6 +1,6 @@
 # Průchod řemesly od vyučení ke stropu
 
-[Doporučený výcvik od vyučení ke stropu](vycvik-ats.md) má pevné body za zaplacenou práci, konkrétní recepty a zkontrolované překryvy. Tento rozpis zachycuje K1 a předchozí model s losem o bod pro srovnání.
+[Aktuální plán výcviku od vyučení ke stropu](vycvik-ats.md) počítá s hodem o jeden ATS, uvádí konkrétní recepty a porovnává varianty na stejných hranicích. Tento rozpis zachycuje K1 a dřívější srovnávací scénář s jinými přechody.
 
 V K1 už skripty rozlišují **sedm výrobních a čtyři pomocná řemesla**. Návrh nechává 800 ATS jako cíl hlavní výroby a u pomocných přiděluje **30 ATS na použitelný stupeň**. U každého oboru níže je cesta s konkrétní spotřebou na pokus, jeden ATS i celý úsek. [Obnovy surovin, žlutá látka a výrobní náklady](suroviny-a-zasobovani.md)
 
@@ -22,7 +22,7 @@ V K1 už skripty rozlišují **sedm výrobních a čtyři pomocná řemesla**. N
 | Krejčovství | 735 / 800 | 2 757 / 1 273 / 48 | 800 | 3 140 / 1 541 / 47 |
 | Alchymie | 571 / 800 | 2 375 / 1 324 / 33 | 800 | 3 286 / 2 682 / 32 |
 
-Při **Síle 17** se dnes souvislá těžba zastaví na 320 ATS. Hodnota 400 je hranice syenitu, kterou dosáhne například postava se Silou 30. Nově má devět běžných kovů souvislou řadu do 270 a tři vzácné žíly ji rozšíří do 360 ATS. Při tavení do dnešních 500 ATS padá od 330 už jen bod z neúspěchu. Tento úsek stojí asi **28 571 rud**. Při srovnání do stejných 360 ATS je K1 přibližně na **6 760 rudách**, model s losem na **2 087** a doporučený výcvik na **178**.
+Při **Síle 17** se dnes souvislá těžba zastaví na 320 ATS. Hodnota 400 je hranice syenitu, kterou dosáhne například postava se Silou 30. Nově má devět běžných kovů souvislou řadu do 270 a tři vzácné žíly ji rozšíří do 360 ATS. Při tavení rud z osazených ložisek do dnešních 500 ATS padá od 330 už jen bod z neúspěchu. Tento úsek stojí asi **28 571 rud**. Při srovnání do stejných 360 ATS je K1 přibližně na **6 760 rudách**, dřívější scénář na **2 087** a nová trasa s pilotním minimem šance na **1 566**.
 
 Lukař dosáhne v doložené zásobovací trase **570 ATS**. Cesta k 610 ATS předpokládá přísun asi **931 dlouhých bukových větví**. V instalovaném modulu je jeden krátký buk a přímý osazený dlouhý buk zjištěn nebyl. Se samostatnou dodávkou dlouhého buku vychází cesta do 610 na **2 394 pokusů**. Navržené akátové tělo kuše a javorová ramena navazují na dřevo s osazenými stromy.
 
@@ -30,15 +30,17 @@ Lukař dosáhne v doložené zásobovací trase **570 ATS**. Cesta k 610 ATS př
 
 U hlavních řemesel je cílem dnes dosažitelný ATS. Stejné vlastnosti postavy a srovnatelný vstup umožní oddělit zrychlení tréninku od samotného posunu stropu. Rozpočty nově přidaných pomocných pásem jsou v rozklikávacích tabulkách.
 
-| Hlavní řemeslo | Cíl ATS | Pokusů v K1 | Pokusů s pilotem |
-| --- | ---: | ---: | ---: |
-| Výroba zbrojí | 515 | 2 368 | 1 874 |
-| Výroba zbraní | 490 | 2 239 | 1 774 |
-| Zlatnictví | 380 | 1 495 | 1 451 |
-| Výroba luků a kuší | 570 | 2 544 | 2 047 |
-| Výroba střeliva | 460 | 2 281 | 1 831 |
-| Krejčovství | 735 | 2 757 | 2 711 |
-| Alchymie | 571 | 2 375 | 2 217 |
+| Hlavní řemeslo | Cíl ATS | Ø pokusů v K1 | Ø pokusů v dřívějším scénáři | Ø pokusů v novém pilotu |
+| --- | ---: | ---: | ---: | ---: |
+| Výroba zbrojí | 515 | 2 368 | 1 874 | 2 063 |
+| Výroba zbraní | 490 | 2 239 | 1 774 | 1 957 |
+| Zlatnictví | 380 | 1 495 | 1 451 | 1 550 |
+| Výroba luků a kuší | 570 | 2 544 | 2 047 | 2 268 |
+| Výroba střeliva | 460 | 2 281 | 1 831 | 1 824 |
+| Krejčovství | 735 | 2 757 | 2 711 | 2 936 |
+| Alchymie | 571 | 2 375 | 2 217 | 2 273 |
+
+Při dnešní dosažitelné zručnosti vychází nový pilot rychleji v pěti hlavních oborech. Zlatník má do 380 ATS asi o 55 pokusů víc a krejčí do 735 ATS asi o 179. Při ověřování těchto dvou tras je potřeba změřit i skutečné náklady na formy, broušené kameny, barvy a kůže. U krejčího jsou pro výcvik dostupné lehčí střihy a podšívky z vydělané kůže.
 
 ### Jak se čísla počítají
 
