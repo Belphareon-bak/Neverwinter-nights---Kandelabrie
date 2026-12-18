@@ -2,7 +2,7 @@
 
 Základ je stávající řetězec ATS. Hráč postupuje od suroviny k výrobku a může si cíleně zvolit jeho využití. Nové hodnoty níže jsou určeny pro zkoušku na současných předlohách a jejich doplněních.
 
-Pracovní čísla k potvrzení jsou v sešitu s porovnáním současné K1. Zlatnické listy uvádějí všech 14 kamenů a všechna pojmenovaná dovednostní provedení mají konkrétní vzory z dostupných receptů. [Řemesla ATS k potvrzení](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>)
+Pracovní čísla k potvrzení jsou v sešitu s porovnáním současné K1. Zlatnické listy uvádějí všech 14 kamenů a všechna pojmenovaná dovednostní provedení mají konkrétní vzory z dostupných receptů. [Sešit řemesel ATS](<Kandelábrie I – Řemesla ATS.xlsx>)
 
 ## Výroba od surovin k výstroji
 
@@ -116,7 +116,7 @@ Každý nový dovednostní vzor vychází z [mapy dovedností](dovednosti.md). U
 
 ### Srovnání zbraní podle kovu
 
-Přehled porovnává vlastnosti každé kvality v K1 s návrhem. Běžná a výjimečná kvalita mají v základní živelné řadě rubicitu, verdicitu a syenitu vylepšení +2/+3. Mithril navazuje +3/+4 a adamantin i myrkandit mají +4/+5. Kvalita zvyšuje kostku zranění a přídavek ke kritickému zásahu. Kov určuje typ zranění a případnou další vlastnost. [Úplný soupis v sešitu](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>)
+Přehled porovnává vlastnosti každé kvality v K1 s návrhem. Běžná a výjimečná kvalita mají v základní živelné řadě rubicitu, verdicitu a syenitu vylepšení +2/+3. Mithril navazuje +3/+4 a adamantin i myrkandit mají +4/+5. Kvalita zvyšuje kostku zranění a přídavek ke kritickému zásahu. Kov určuje typ zranění a případnou další vlastnost. [Úplný soupis v sešitu](<Kandelábrie I – Řemesla ATS.xlsx>)
 
 | Ruční sekera | Vylepšení | Zranění navíc | Navíc na kritický zásah | Další účinek |
 | --- | ---: | --- | --- | --- |
@@ -159,7 +159,7 @@ Jako zdroj materiálů návrh počítá s Bílou Žílou pro mithril, Černým k
 
 U luku nebo kuše se porovnává útok a vlastnosti střeliva. Referenční zkouška porovná zbraně různých rychlostí včetně obouruční zbraně a dvojice zbraní. U střeliva měřit šarži, shodné zásahy a různá cílová zranění proti skutečným syenitovým šípům s 2k8 chladu.
 
-U nástrojů znamená vyšší výdrž delší používání jedné pomůcky. Výtěžnost suroviny nadále vychází z těžební nebo výrobní mechaniky. Pro adamantin a myrkandit je zvolený atributový vrchol **+6 s ideálním kamenem**. Dva takové kusy už samy vyčerpají ověřený magický strop **+12 na atribut**. Zkouška proto zahrnuje celý inventář postavy a působení kouzel. Dovednostní myrkanditový amulet s bonusem +20 by byl samostatná zkouška zaměřeného výrobku a jeho sestavy.
+U nástrojů znamená vyšší výdrž delší používání jedné pomůcky. Výtěžnost suroviny nadále vychází z těžební nebo výrobní mechaniky. Pro adamantin a myrkandit je zvolený atributový vrchol **+6 s ideálním kamenem**. Dva takové kusy už samy vyčerpají ověřený magický strop **+12 na atribut**. Zkouška proto zahrnuje celý inventář postavy a působení kouzel. Přímý bonus řemeslného kusu k jednotlivé dovednosti má ve stupni V strop +15.
 
 Do rozšíření patří **31 typů zbraní, 8 zbrojí, 8 helem, 3 štíty, 9 nástrojů, 3 typy střeliva a šperky z matice**. Vedle matice se v sešitu rozepisuje obranný střih róby ve všech dvanácti kovech a obou kvalitách. Koželuh, zpracování dřeva, krejčí, brusič a alchymista poskytují související suroviny, polotovary a spotřební předměty. Tím vzniká společný řetězec bez potřeby stavět recept na ingotu u každého druhu práce. [Pokrytí vzácných kovů](pokryti-vzacnych-kovu.csv)
 

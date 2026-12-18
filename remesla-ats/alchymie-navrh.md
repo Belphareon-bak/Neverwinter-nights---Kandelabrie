@@ -1,6 +1,6 @@
 # Alchymie K1 · síla lektvarů, jedy a nové recepty
 
-Kouzelná dávka má jednu předem známou úroveň. **Běžný strop návrhu je CL 20**, samostatná léčivá řada má **5 / 10 / 15 / 20**. Sílu jedů určí stoupající TO a dva vrcholné přípravky s ověřením typu cíle. Nové byliny slouží hlavně k cílené výrobě a čtyři běžné várky k učení. [Průchod alchymií a náklady](pruchod-remesly.md#alchymie)
+Kouzelná dávka má jednu předem známou úroveň. Základ je **CL 20**, řada Uzdrav zranění má **5 / 10 / 15 / 20**. Sílu jedů určí stoupající TO a dva vrcholné přípravky s ověřením typu cíle. Nové byliny slouží hlavně k cílené výrobě a čtyři běžné várky k učení. [Průchod alchymií a náklady](pruchod-remesly.md#alchymie)
 
 ## 1. Úroveň sesilatele
 
@@ -23,63 +23,7 @@ Z 90 současných výstupů je **51 lektvarů s konkrétním kouzlem**. V instal
 
 Uzdrav zranění je počítáno podle běžného hodu na obtížnosti Core a vyšší. Rozptýlení s vyšším CL má stále svůj strop ověření, například **+15 u Silnějšího rozptýlení**. U vlastních aktivací Živé vody, Mrtvé vody, jedů, výbav a bomb se upravuje daný účinek. Jejich technický řádek aktivace není škálou třídy lektvaru. Ověřit také požadovanou úroveň postavy k použití, protože vyšší parametr předmětového kouzla může ovlivnit cenu a požadavek při výbavě s ILR.
 
-<details><summary>Úplný přehled CL pro 51 současných lektvarů</summary>
-
-| Lektvar | Předloha | Řádek a CL dnes | Navržené CL | Předmětový řádek pro návrh |
-| --- | --- | ---: | ---: | --- |
-| Uzdrav Lehká Zranění | `ats_c_x101_n_b01` | 66 · CL 2 | 5 | Použít 67 |
-| Uzdrav Střední Zranění | `ats_c_x101_n_b02` | 70 · CL 6 | 10 | Použít 71 |
-| Uzdrav Vážná Zranění | `ats_c_x101_n_b03` | 73 · CL 10 | 15 | Použít 74 |
-| Uzdrav Kritická Zranění | `ats_c_x101_n_b04` | 64 · CL 12 | 20 | Přidat CL 20 |
-| Lektvar proti Chorobě | `ats_c_x101_n_b05` | 231 · CL 5 | 20 | Přidat CL 20 |
-| Lektvar proti Kletbě | `ats_c_x101_n_b06` | 230 · CL 5 | 20 | Přidat CL 20 |
-| Lektvar proti Hluchotě/Slepotě | `ats_c_x101_n_b07` | 229 · CL 5 | 20 | Přidat CL 20 |
-| Protijed | `ats_c_x101_n_b08` | 204 · CL 5 | 20 | Přidat CL 20 |
-| Lektvar Slabší Obnovy | `ats_c_x101_n_b09` | 159 · CL 3 | 20 | Přidat CL 20 |
-| Lektvar Slabšího Rozptýlení | `ats_c_x101_n_b10` | 156 · CL 5 | 20 | Přidat CL 20 |
-| Lektvar Rozptýlení Kouzel | `ats_c_x101_n_b11` | 85 · CL 10 | 20 | Přidat CL 20 |
-| Lektvar Obnovy | `ats_c_x101_n_b12` | 238 · CL 7 | 20 | Přidat CL 20 |
-| Lektvar Vyčištění Mysli | `ats_c_x101_n_b13` | 188 · CL 15 | 20 | Přidat CL 20 |
-| Lektvar Silnější Obnovy | `ats_c_x101_n_b14` | 127 · CL 13 | 20 | Přidat CL 20 |
-| Lektvar Léčení | `ats_c_x101_n_b15` | 139 · CL 11 | 20 | Přidat CL 20 |
-| Lektvar Požehnání | `ats_c_x102_n_b01` | 11 · CL 2 | 20 | Přidat CL 20 |
-| Lektvar Pomoci | `ats_c_x102_n_b02` | 1 · CL 3 | 20 | Přidat CL 20 |
-| Lektvar Motlitby | `ats_c_x102_n_b03` | 211 · CL 5 | 20 | Přidat CL 20 |
-| Lektvar Ochrany | `ats_c_x102_n_b04` | 218 · CL 1 | 20 | Přidat CL 20 |
-| Lektvar Býčí Síly | `ats_c_x102_n_b05` | 17 · CL 15 | 20 | Přidat CL 20 |
-| Lektvar Kočičí Elegance | `ats_c_x102_n_b06` | 27 · CL 15 | 20 | Přidat CL 20 |
-| Lektvar Liščí Mazanosti | `ats_c_x102_n_b07` | 296 · CL 15 | 20 | Přidat CL 20 |
-| Lektvar Soví Moudrosti | `ats_c_x102_n_b08` | 293 · CL 15 | 20 | Přidat CL 20 |
-| Lektvar Orlí Nádhery | `ats_c_x102_n_b09` | 290 · CL 15 | 20 | Přidat CL 20 |
-| Lektvar Vytrvalosti | `ats_c_x102_n_b10` | 97 · CL 15 | 20 | Přidat CL 20 |
-| Lektvar Proměny | `ats_c_x102_n_b11` | 208 · CL 7 | 20 | Přidat CL 20 |
-| Lektvar Obrazu | `ats_c_x102_n_b12` | 389 · CL 9 | 20 | Přidat CL 20 |
-| Lektvar Prohlédnutí Neviditelnosti | `ats_c_x102_n_b13` | 243 · CL 3 | 20 | Přidat CL 20 |
-| Lektvar Jasnozřivosti | `ats_c_x102_n_b14` | 45 · CL 15 | 20 | Přidat CL 20 |
-| Lektvar Pravdivého Vidění | `ats_c_x102_n_b15` | 275 · CL 9 | 20 | Přidat CL 20 |
-| Lektvar Rozjasnění | `ats_c_x103_n_b01` | 46 · CL 3 | 20 | Přidat CL 20 |
-| Lektvar Železného Žaludku | `ats_c_x103_n_b02` | 460 · CL 2 | 20 | Přidat CL 20 |
-| Lektvar Kůry | `ats_c_x103_n_b03` | 7 · CL 12 | 20 | Přidat CL 20 |
-| Lektvar Ultravidění | `ats_c_x103_n_b04` | 306 · CL 6 | 20 | Přidat CL 20 |
-| Lektvar Zbroje Smrti | `ats_c_x103_n_b08` | 457 · CL 3 | 20 | Přidat CL 20 |
-| Lektvar Rychlosti | `ats_c_x103_n_b09` | 138 · CL 10 | 20 | Přidat CL 20 |
-| Lektvar Ochrany před Elementy | `ats_c_x103_n_b11` | 217 · CL 10 | 20 | Přidat CL 20 |
-| Lektvar Vzhledu Ducha | `ats_c_x103_n_b14` | 194 · CL 15 | 20 | Přidat CL 20 |
-| Lektvar Neviditelnosti | `ats_c_x103_n_b15` | 151 · CL 3 | 20 | Přidat CL 20 |
-| Lektvar Určení | `ats_c_x104_n_b01` | 147 · CL 3 | 20 | Přidat CL 20 |
-| Lektvar Kamenné kůže | `ats_c_x104_n_b02` | 260 · CL 7 | 20 | Přidat CL 20 |
-| Lektvar Soví Intuice | `ats_c_x104_n_b03` | 369 · CL 15 | 20 | Přidat CL 20 |
-| Lektvar Hrdinství | `ats_c_x104_n_b04` | 360 · CL 7 | 20 | Přidat CL 20 |
-| Slabý Lektvar Nezranitelnosti | `ats_c_x104_n_b05` | 190 · CL 7 | 20 | Přidat CL 20 |
-| Slabý Lektvar Pláště | `ats_c_x104_n_b06` | 161 · CL 9 | 20 | Přidat CL 20 |
-| Lektvar Volnosti | `ats_c_x104_n_b07` | 118 · CL 7 | 20 | Přidat CL 20 |
-| Lektvar Elementárního štítu | `ats_c_x104_n_b10` | 93 · CL 12 | 20 | Přidat CL 20 |
-| Lektvar proti Negativní Energii | `ats_c_x104_n_b12` | 203 · CL 15 | 20 | Přidat CL 20 |
-| Lektvar proti Smrti | `ats_c_x104_n_b13` | 77 · CL 7 | 20 | Přidat CL 20 |
-| Lektvar Nadpozemskosti | `ats_c_x104_n_b14` | 196 · CL 15 | 20 | Přidat CL 20 |
-| Lektvar Útočiště | `ats_c_x104_n_b15` | 374 · CL 18 | 20 | Přidat CL 20 |
-
-</details>
+V sešitu na listu **Alchymie ATS** jsou všechny řádky CL včetně předloh a navržených řádků `iprp_spells.2da`. Pro čtyři funkčně odlišné stupně **Silnější obnovy 5/10/15/20** bude potřeba určit rozsah očisty nebo léčení v každém stupni. Současný skript při všech těchto CL provede stejnou obnovu. [Sešit řemesel ATS](<Kandelábrie I – Řemesla ATS.xlsx>)
 
 Zdroje hlavních účinků jsou `nw_s0_curlgtw`, `nw_s0_curmodw`, `nw_s0_curserw`, `nw_s0_curcrwn`, `nw_s0_grrestore`, `nw_s0_heal`, `nw_s0_previl`, `nw_s0_minglobe`, `x2_s0_dtharm` a `nw_s0_fireshld`. [Úplný inventář v K1](postup-ats-a-alchymie.md#příloha-všech-90-alchymistických-výstupů) · [Čtení CL při aktivaci předmětu](https://www.nwnlexicon.com/GetCasterLevel)
 
@@ -138,8 +82,4 @@ U všech pěti návrh počítá s plnou ztrátou bylin a zachováním flakonu p�
 
 Porovnání podle `SpellIndex` a předloh ATS vychází z instalovaných `spells.2da` a `iprp_spells.2da`. Výši, druh a trvání účinků dokládají `nw_s0_rmvfear`, `x0_s0_shield`, `nw_s0_splresis`, `nw_s0_grdispel` a `nw_s0_prspells`. [Pole předmětového kouzla](https://nwn.fandom.com/wiki/Iprp_spells.2da)
 
-### Další varianty k rozhodnutí
-
-- **Postup s bylinami ze starého K1.** Várka Uzdrav Střední Zranění, olej na kůže, várka Uzdrav Vážná Zranění a várka proti kletbě pokryjí mistrovskou část. Ta jde zkoušet souběžně s výrobou různých dávek při stejné postavě. [Várky a výpočet průchodu](pruchod-remesly.md#alchymie)
-- **Druhý pilot pro těžší boj.** Ochrana před kouzly může začít na **+4 místo +8** při stejných 20 tazích a vlastním účinku. Ochrana před kouzly a SR jsou dvě rozdílné obrany, proto se při zkoušce měří zvlášť a ve společné výbavě.
-- **Olej pro slabší zbraně.** K pozdějšímu pilotu se hodí `Greater Magic Weapon` v předmětové variantě s CL 5 (ř. 125) nebo vlastní olej s dočasným vylepšením **+2 pro zbraně se slabším vylepšením** po dobu 10 tahů. Jeho účelem je pomoc levnější výzbroji. Ověřit, že při nasazení na zbraň +3 až +5 zůstane její vyšší vylepšení.
+Při zkoušce změřit sílu, dobu trvání a požadovanou úroveň postavy u nového CL. U Ochrany před kouzly porovnat +4 a +8 k záchranám v sestavě s myrkanditem. Vyzkoušet spotřebu zásob při dávce, čas sběru a účinek vůči zamýšleným cílům.

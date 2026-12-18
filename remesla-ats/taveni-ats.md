@@ -1,6 +1,6 @@
 # Tavení v Kandelábrii I a pokračování po syenitu
 
-**Běžná cesta v K1 vede od 5 do 330 ATS po devíti dostupných rudách.** Při Inteligenci 10 a velkém plameni vychází na průměrně **1 718 rud**. Skript už zná tři další rudy a jejich triviální hranice **360, 390 a 420 ATS**. Návrh využívá tyto hodnoty a u každé další rudy snižuje šanci na zisk jednoho bodu relativně o 5 % při stejné vzdálenosti od její triviální hranice.
+**Běžná cesta v K1 vede od 5 do 330 ATS po devíti dostupných rudách.** Při Inteligenci 10 a velkém plameni vychází na průměrně **1 718 rud**. Skript už zná tři další rudy a jejich triviální hranice **360, 390 a 420 ATS**. Schválené pokračování využívá tyto hodnoty a u každé další rudy snižuje šanci na zisk jednoho bodu relativně o 5 % při stejné vzdálenosti od její triviální hranice.
 
 ## Jak funguje dnešní K1
 
@@ -16,7 +16,7 @@
 
 Při Inteligenci 10 a rozdílu 30 ATS vychází na velkém plameni 56,05% šance na ingoty a 22,331% šance na bod, tedy Ø 4,48 pokusu na další bod. Jeden ATS před trivialitou vychází při stejném plameni 94,05% šance na ingoty a 6,238% šance na bod, tedy Ø 16,03 pokusu. Jak roste zručnost, výroba je spolehlivější a učení se zpomaluje.
 
-U **syenitu při 330 ATS** končí zisk bodu z úspěšné tavby. V dnešním skriptu může bod ještě padnout v 10 % ze zbývajících 5,95 % neúspěchů, tedy v **0,595 % všech pokusů**. Předchozí srovnání chybně připočetlo 170 bodů z této větve při tavení triviální mědi, což dalo zhruba **28 571 dodatečných rud**. Rozpočet běžného výcviku končí na syenitu při 330 ATS. Hodnota **500 ATS** je uložený strop oboru.
+U **syenitu při 330 ATS** končí zisk bodu z úspěšné tavby. V dnešním skriptu může bod ještě padnout v 10 % ze zbývajících 5,95 % neúspěchů, tedy v **0,595 % všech pokusů**. Z této větve vychází Ø 168 rud na jeden bod. Běžný výcvik do 330 ATS počítá s přechody mezi jednotlivými rudami podle tabulky. Hodnota **500 ATS** je uložený strop oboru.
 
 ### Běžná cesta v K1 do 330 ATS
 

@@ -26,7 +26,7 @@ Samostatný modul pro tvorbu a zkoušení postav. Nabízí nastavení zkušenost
 
 ## Řemesla ATS v Kandelábrii I
 
-Návrh vlastností výrobků, výstrojních dovedností a setů. Zahrnuje plán výroby z mithrilu, adamantinu a myrkanditu i varianty syenitového kompletu. [Návrh řemesel ATS](nwn/remesla-ats/README.md)
+Katalog současného K1, plán výcviku všech 11 řemesel a návrh výrobků z mithrilu, adamantinu a myrkanditu. [Řemesla ATS a finální sešit](remesla-ats/README.md)
 
 ## Stažení a technické podklady
 

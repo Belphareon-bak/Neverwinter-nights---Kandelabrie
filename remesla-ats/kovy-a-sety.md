@@ -50,7 +50,7 @@ Každá zbroj, róba, helma a štít používají stejnou imunitu při shodě ko
 
 Světlo vychází z dnešních předloh K1. Bonusy k atributům se u obranných dílů vyřazují. Záchrany zůstávají tam, kde je mají měděné, bronzové, železné a stříbrné provedení. Na helmách přebírá úlohu bodové odolnosti imunita. Druh helmy dál určuje dovednost. Gladiátorská má Disciplínu, korunka Čarozpyt a helma strážce Všímavost. Přímý bonus se započítá do stropu +45 z výbavy. [Dovednosti na řemeslných výrobcích](dovednosti.md)
 
-**Výjimečná železná korunka** má základní AC 0, bonus AC +2, Čarozpyt +4, redukci zranění 5/+1 a 10 % imunity vůči sečnému zranění. **Běžná zlatá kroužková košile** má základní AC 4, bonus AC +2, žluté světlo 10 m a imunitu 5 % vůči elektřině. Obě varianty jsou v sešitu vedle vlastností K1. [Řemesla ATS k potvrzení](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>)
+**Výjimečná železná korunka** má základní AC 0, bonus AC +2, Čarozpyt +4, redukci zranění 5/+1 a 10 % imunity vůči sečnému zranění. **Běžná zlatá kroužková košile** má základní AC 4, bonus AC +2, žluté světlo 10 m a imunitu 5 % vůči elektřině. Obě varianty jsou v sešitu vedle vlastností K1. [Sešit řemesel ATS](<Kandelábrie I – Řemesla ATS.xlsx>)
 
 ### Ochrana vzácných kovů
 
@@ -83,7 +83,7 @@ Rytířský pilot používá zbroj `ats_c_a008_{n,e}_sye`, gladiátorskou helmu 
 | Návrh · komplet a dva prsteny po 10 % | 60 | 45 |
 | Návrh · komplet, dva prsteny a diamant při pracovním limitu 5 | 55 | 40 |
 
-Rubín a diamant dávají bodovou odolnost proti ohni či chladu. Když je aktivní odpovídající kompletní rubicitový či syenitový set, návrh omezuje nejsilnější takovou odolnost ze šperků ATS na **5 bodů**. Samostatný šperk má plnou hodnotu podle kovu a brusu. Na listu **Sety podle kovu** lze započítat obě imunity prstenů a bodovou odolnost. Výpočty popisují úbytek životů pro jeden typ zranění před zaokrouhlením hry. [Řemesla ATS k potvrzení](<Kandelábrie I – Řemesla ATS k potvrzení.xlsx>)
+Rubín a diamant dávají bodovou odolnost proti ohni či chladu. Když je aktivní odpovídající kompletní rubicitový či syenitový set, návrh omezuje nejsilnější takovou odolnost ze šperků ATS na **5 bodů**. Samostatný šperk má plnou hodnotu podle kovu a brusu. Na listu **Sety podle kovu** lze započítat obě imunity prstenů a bodovou odolnost. Výpočty popisují úbytek životů pro jeden typ zranění před zaokrouhlením hry. [Sešit řemesel ATS](<Kandelábrie I – Řemesla ATS.xlsx>)
 
 ## Výpočet a ověření
 
