@@ -441,7 +441,7 @@ def summit(s):
     s.bay(54.90,16.42,'blue',base=5)
     s.put('hvd_oillamp',54.76,14.76,base=5,lift=.89)
     s.lamp(54.76,14.76,1.18,'amber',5)
-    s.put('hvd_temple',*TEMPLE_ORIGIN,base=10,name='Chrám posledního stupně')
+    s.put('hvd_temple',*TEMPLE_ORIGIN,base=10,name='Ithrenův chrám')
     s.put('hvd_wicktable',55.55,46.85,base=10,name='Pracovní stůl obsluhy záchytu')
     s.put('hvd_oillamp',55.65,46.63,base=10,lift=.88)
     s.lamp(55.65,46.63,1.14,'amber',10)

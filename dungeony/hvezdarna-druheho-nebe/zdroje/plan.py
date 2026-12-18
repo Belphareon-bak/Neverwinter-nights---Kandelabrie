@@ -3,10 +3,10 @@
 from dataclasses import dataclass
 from opticky_plan import (ACCESS_TURN, HALL_ACCESS, HALL_PREVIEW, R1_APPROACH, R1_FRAME, R1_SAFE_RETURN,
                        REPAIR_PASSAGES, SERVICE_PREVIEW, SERVICE_ROOMS, SERVICE_WALK, SHRINES,
-                       check_ray_paths)
+                       check_ray_paths, check_solution)
 
 
-VERSION = 30
+VERSION = 31
 TILE = 10
 THRESHOLD_INSET = 1.55
 LANDING_INSET = 5.0
@@ -186,7 +186,7 @@ ZONES = {
         (1, 1, 6, 4), (0, 1, 1, 3), (6, 1, 7, 3), (3, 4, 4, 5), (2, 5, 5, 6),
         (0, 0, 1, 1), (6, 0, 7, 1), (3, 6, 4, 7),
     ), stairs=((3, 4),)),
-    'top': ZonePlan('Poslední stupeň', (2, 38), (7, 7), (
+    'top': ZonePlan('Ithrenův chrám', (2, 38), (7, 7), (
         (3, 0, 4, 1), (1, 1, 6, 2), (2, 2, 5, 3), (1, 3, 6, 5), (2, 5, 5, 6),
     ), stairs=((2, 2),(3, 2),(4, 2))),
     'study': ZonePlan('Pracovna správkyně', (13, 4), (3, 16), (
@@ -199,7 +199,7 @@ ZONES = {
         (12, 150, 18, 160),
     ), interior=True),
     # A separate client area projected into the empty core of Chodby clon.
-    'service': ZonePlan('Světelný servis', (6, 7), (6, 4), SERVICE_ROOMS, interior=True),
+    'service': ZonePlan('Světelný servis', (6, 7), (6, 5), SERVICE_ROOMS, interior=True),
 }
 
 
@@ -251,7 +251,7 @@ JOINS = (
          ('PREDBRANI', 'SCHODY DO NEBE')),
     Join('08', 'walks', 'gate', (85, 310), 90, ('K východnímu vchodu Předbraní', 'Zpět na visuté ochozy'),
          ('PREDBRANI', 'OCHOZY')),
-    Join('09', 'gate', 'top', (55, 380), 90, ('Na Poslední stupeň', 'Ústup do předbraní'),
+    Join('09', 'gate', 'top', (55, 380), 90, ('Do Ithrenova chrámu', 'Ústup do předbraní'),
          ('POSLEDNI STUPEN', 'PREDBRANI'), 'hvd_gate_open'),
     Join('S1', 'rim', 'study', (130, 55), 0, ('Skalní spára do Pracovny', 'Skalní spára na Výstupovou římsu'),
          ('PRACOVNA', 'VYSTUPOVA RIMSA'), 'hvd_secret_rim', True),
@@ -311,6 +311,7 @@ LANDMARKS = {
 
 def check_plan():
     check_ray_paths()
+    check_solution()
     routes = [join.route(source, target) for join in JOINS
               for source, target, _, _, _ in join.destinations()]
     if len(routes) != len(set(routes)) or len(JOINS) != len({join.label for join in JOINS}):

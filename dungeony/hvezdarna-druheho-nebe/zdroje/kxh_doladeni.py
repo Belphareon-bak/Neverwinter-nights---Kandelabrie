@@ -24,7 +24,7 @@ AREA_NAMES = {
     "hvd_walks": "Hvězdárna - Visuté ochozy",
     "hvd_study": "Hvězdárna - Pracovna správkyně",
     "hvd_gate": "Hvězdárna - Předbraní Horních sfér",
-    "hvd_top": "Hvězdárna - Poslední stupeň",
+    "hvd_top": "Ithrenův chrám",
 }
 
 CAMP_CENTER = (95.65, 79.8)

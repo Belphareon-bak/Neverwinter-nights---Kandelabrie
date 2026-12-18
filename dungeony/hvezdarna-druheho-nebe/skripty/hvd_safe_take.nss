@@ -6,7 +6,7 @@ void main()
     object item = GetInventoryDisturbItem();
     string owner = GetLocalString(item, "hvd_safe_owner");
     if (owner == "") return;
-    if (GetLocalInt(item, "hvd_run") != HVD_Run())
+    if (GetLocalInt(item, "hvd_run") != HVD_LootEpoch())
     {
         DestroyObject(item);
         return;

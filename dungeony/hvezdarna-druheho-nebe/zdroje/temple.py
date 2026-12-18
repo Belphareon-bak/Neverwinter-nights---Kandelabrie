@@ -135,5 +135,5 @@ def temple_canopy():
 
 SCENERY = {
     'hvd_doric': ('Kanelovaný dórský sloup',doric_column),
-    'hvd_temple': ('Průčelí a střecha Chrámu posledního stupně',temple_canopy),
+    'hvd_temple': ('Průčelí a střecha Ithrenova chrámu',temple_canopy),
 }

@@ -51,6 +51,7 @@ void HVD_MobDefenses(object mob, int role)
             defense = EffectLinkEffects(defense, EffectDamageImmunityIncrease(DAMAGE_TYPE_ELECTRICAL, 30));
             defense = EffectLinkEffects(defense, EffectDamageImmunityIncrease(DAMAGE_TYPE_FIRE, 30));
             defense = EffectLinkEffects(defense, EffectDamageImmunityIncrease(DAMAGE_TYPE_SONIC, 30));
+            defense = EffectLinkEffects(defense, EffectDamageImmunityIncrease(DAMAGE_TYPE_DIVINE, 100));
             break;
         case 8:
             defense = EffectConcealment(50);

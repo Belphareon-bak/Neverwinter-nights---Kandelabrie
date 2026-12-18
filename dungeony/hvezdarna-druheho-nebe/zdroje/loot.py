@@ -41,6 +41,7 @@ DICE = ((31, "4d4", 4, 18), (32, "4d6", 6, 24))
 
 # The stock multipart weapon models start at 011 for design 1, steel finish.
 WEAPON_STYLE = {"model": 11, "ModelPart2": 11, "ModelPart3": 11}
+ASTRAL_VISUAL = prop(83, 5, 255, 0)  # The same silver-gold effect as the astral spear.
 
 LOOT_PLACES = {
     "hvd_camp": ((2, "Stůl výpravy pod zadní stěnou"),),
@@ -66,26 +67,25 @@ def reward_assets(game, prototypes):
     catalogue = []
     columns, rows = table(game.read("baseitems", "2da"))
     size_column = columns.index("WeaponSize")
-    tiers = {1: (8, 11, "1k8", "2k8"), 2: (8, 11, "1k8", "2k8"),
-             3: (9, 13, "1k10", "2k10"), 4: (10, 32, "2k6", "4k6")}
+    tiers = {1: (8, 11), 2: (8, 11), 3: (9, 13), 4: (10, 32)}
     for base, name in WEAPONS:
-        divine, critical, damage, burst = tiers[int(shlex.split(rows[base])[size_column])]
+        divine, critical = tiers[int(shlex.split(rows[base])[size_column])]
         key = f"hvw_{base}"
         label = f"{name} nebeské hlídky +5"
-        text = f"Ithrenova zbraň. Bonus za vylepšení +5, božské zranění {damage}, ničivý kritický zásah {burst}."
-        prototypes[key] = item(key, base, label, text, plot=1,
-                               properties=(prop(6, 0, 2, 5), prop(16, 8, 4, divine), prop(74, 0, 4, critical)),
+        prototypes[key] = item(key, base, label, "", plot=1,
+                               properties=(prop(6, 0, 2, 5), prop(16, 8, 4, divine),
+                                           prop(74, 0, 4, critical), ASTRAL_VISUAL),
                                **WEAPON_STYLE)
         catalogue.append(("prize", key, f"Zbraň · {name} +5"))
     key = "hvw_monk"
-    prototypes[key] = item(key, 36, "Rukavice nebeské hlídky +5",
-                           "Ithrenovy rukavice. Útočný bonus +5, božské zranění 2k4, ničivý kritický zásah 4k4.",
-                           plot=1, properties=(prop(56, 0, 2, 5), prop(16, 8, 4, 12), prop(74, 0, 4, 31)))
+    prototypes[key] = item(key, 36, "Rukavice nebeské hlídky +5", "",
+                           plot=1, properties=(prop(56, 0, 2, 5), prop(16, 8, 4, 12),
+                                               prop(74, 0, 4, 31), ASTRAL_VISUAL))
     catalogue.append(("prize", key, "Zbraň · Rukavice mnicha +5"))
     for spell, name in EPIC_BOOKS:
         key = f"hvb_{spell}"
         prototypes[key] = item(key, 74, f"Ithrenova kniha · {name}",
-                               f"Kniha umožňuje seslat epické kouzlo {name} jednou mezi odpočinky.",
+                               f"Kniha umožňuje seslat epické kouzlo {name} jednou mezi odpočinky. Vyžaduje Čarozpyt 20.",
                                model=6, plot=1, properties=(prop(15, spell, 3, 8),))
         catalogue.append(("prize", key, f"Kniha · {name}"))
     for index, (name, kind, value) in enumerate(STONES):
@@ -112,15 +112,16 @@ def reward_assets(game, prototypes):
             raise ValueError(f"Damage cost row {index} is already in use")
         rows[index] = f"**** {label} 1.75 4 {sides} {rank} **** 1"
     assets["iprp_damagecost.2da"] = table_data(columns, rows)
-    assets["itemprops.2da"] = allow_glove_criticals(game.read("itemprops", "2da"))
+    assets["itemprops.2da"] = allow_glove_properties(game.read("itemprops", "2da"))
     return assets
 
 
-def allow_glove_criticals(data):
+def allow_glove_properties(data):
     columns, rows = table(data)
-    row = rows[74].split()
-    row[columns.index("21_Glove")] = "1"
-    rows[74] = " ".join(row)
+    for property_id in (74, 83):  # Massive Criticals and a visual effect.
+        row = rows[property_id].split()
+        row[columns.index("21_Glove")] = "1"
+        rows[property_id] = " ".join(row)
     return table_data(columns, rows)
 
 

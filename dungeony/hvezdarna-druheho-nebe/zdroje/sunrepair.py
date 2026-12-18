@@ -5,8 +5,8 @@ from random import Random
 
 from architecture import BASALT, LIMESTONE, MASONRY
 from art import BRASS, GILT, TRIM, Material, Mesh
-from opticky_plan import (B, BEAM_HEIGHT as HEIGHT, BLUE_TO_MIX, FEED_RAY, G, IRIS,
-                       OPTICAL_SLOT, OPTICS, OUTLET, OUTLET_PANEL, PILOT, PILOT_IRIS, PILOT_STAR, R, RED_TO_MIX,
+from opticky_plan import (B, BEAM_HEIGHT as HEIGHT, FEED_RAY, G, IRIS, OLD_BLUE_PATH, OLD_WHITE_PATH,
+                       OPTICAL_SLOT, OPTICS, OUTLET, OUTLET_PANEL, PILOT, PILOT_IRIS, PILOT_STAR, R, REPAIR_LAYOUTS,
                        RUBBLE, RUBBLE_BLOCKS, SOURCE, SOURCE_LIP, WHITE, WHITE_TO_RUBBLE, BLUE_TO_RUBBLE)
 
 
@@ -66,6 +66,16 @@ def stand():
         mesh.tube(BRASS,(0,side*.29,1.37),(0,side*.39,HEIGHT-.13),.077,sides=8)
     mesh.tube(IRON,(0,0,1.42),(-.37,0,1.27),.062,sides=8)
     mesh.disc(GILT,(-.43,0,1.27),(-.35,0,1.27),.095,sides=10)
+    return mesh
+
+
+def optic_control():
+    mesh = Mesh()
+    mesh.disc(BASALT, (0,0,0), (0,0,.17), .26, sides=10)
+    mesh.tube(IRON, (0,0,.17), (0,0,.95), .095, .081, sides=9)
+    mesh.disc(BRASS, (0,0,.94), (0,0,1.08), .245, sides=12)
+    mesh.tube(BRASS, (0,0,1.08), (.13,0,1.38), .065, .082, sides=9)
+    mesh.disc(GILT, (.11,0,1.32), (.18,0,1.44), .115, sides=12)
     return mesh
 
 
@@ -265,28 +275,22 @@ def collapsed(poly):
     return mesh
 
 
-def glyphs(*, quiet=False):
+def glyphs():
     mesh=Mesh()
     mesh.box(MASONRY,0,0,1.08,.18,2.52,1.55,tile_uv=.40)
     for index,(hue,sides) in enumerate(((R,3),(B,16),(R|B,6),(G,4))):
         y=-.85+index*.56
         mesh.disc(GILT,(.095,y,1.99),(.142,y,1.99),.235,sides=sides)
-        tint = Material(LIGHT_TONES[hue],"hvd_glass") if quiet else glowing(hue,1)
-        mesh.disc(tint,(.145,y,1.99),(.172,y,1.99),.155,sides=sides)
+        mesh.disc(glowing(hue,1),(.145,y,1.99),(.172,y,1.99),.155,sides=sides)
     return mesh
 
 
 def outlet_board():
-    mesh=glyphs(quiet=True)
-    mesh.box(BASALT,.055,0,2.49,.25,1.19,.50,tile_uv=.32)
-    mesh.disc(BRASS,(.15,0,2.73),(.198,0,2.73),.214,sides=16)
-    mesh.disc(IRON,(.194,0,2.73),(.208,0,2.73),.172,sides=16)
-    return mesh
-
-
-def board_emblem(route):
     mesh=Mesh()
-    pilot_emblem(mesh,route,(.212,0,2.73),(0,1),glowing(R|G,.94),.153)
+    mesh.box(MASONRY,0,0,1.08,.18,1.74,1.55,tile_uv=.40)
+    for y, sides in ((-.36,6), (.36,4)):
+        mesh.disc(GILT,(.095,y,1.99),(.142,y,1.99),.235,sides=sides)
+        mesh.disc(IRON,(.145,y,1.99),(.172,y,1.99),.155,sides=sides)
     return mesh
 
 
@@ -304,12 +308,13 @@ def ward_glow(color=R|B):
     return mesh
 
 
-FREE_ENDPOINTS = {optic.center for optic in OPTICS} | {WHITE_TO_RUBBLE[-1], BLUE_TO_RUBBLE[-1], OUTLET, PILOT_IRIS, PILOT_STAR}
-ENDPOINTS = {path[-1]: path[-2] for optic in OPTICS for choice in optic.aims
-             for _,path in choice.rays if path[-1] not in FREE_ENDPOINTS}
+FREE_ENDPOINTS = ({optic.center for layout in REPAIR_LAYOUTS for optic in layout.optics} |
+                  {WHITE_TO_RUBBLE[-1], BLUE_TO_RUBBLE[-1], OUTLET, PILOT_IRIS, PILOT_STAR})
+ENDPOINTS = {path[-1]: path[-2] for layout in REPAIR_LAYOUTS for optic in layout.optics
+             for choice in optic.aims for _,path in choice.rays if path[-1] not in FREE_ENDPOINTS}
 
 SCENERY = {
-    'hvd_sunstand': ('Ložisko natáčecí optiky',stand),
+    'hvd_turnlever': ('Páka natáčecí optiky',optic_control),
     'hvd_suncatch': ('Pevný přijímač denního světla',solar_receiver),
     'hvd_sunshaft': ('Otevřený skalní světlík se sběrnou čočkou',lightwell),
     'hvd_daylight': ('Denní světlo ze šachty',sunlight),
@@ -321,24 +326,26 @@ SCENERY = {
     'hvd_outlet_board': ('Tabulka u světlovodu',outlet_board),
     'hvd_sunslot': ('Mosazný průzor v příčce',slot),
     'hvd_teststop': ('Plocha pro zkušební odraz',stop),
-    'hvd_fixedoptic': ('Pevný odrazný hranol',passive),
     'hvd_sunglyph': ('Rytina barevných kanálů',glyphs),
     **{f'hvd_collapse{i}': ('Rozlomený blok po sesuvu',lambda shape=shape: collapsed(shape))
        for i,shape in enumerate(RUBBLE)},
 }
 VISUALS = {
+    'hvd_sunstand': ('Ložisko natáčecí optiky',stand),
     'hvd_iris_closed': ('Zavřená výstupní clona',lambda: iris(False)),
     'hvd_iris_open': ('Otevřená výstupní clona',lambda: iris(True)),
-    'hvd_board_sun': ('Zapojeno · Slunce',lambda: board_emblem(1)),
-    'hvd_board_star': ('Zapojeno · Hvězda',lambda: board_emblem(2)),
-    'hvd_board_green': ('Zelená kontrolka clony',lambda: board_signal(G,.83,4)),
-    'hvd_board_purp': ('Purpurová kontrolka světlovodu',lambda: board_signal(R|B,.27,6)),
+    'hvd_board_green': ('Zelená kontrolka světlovodu',lambda: board_signal(G,.36,4)),
+    'hvd_board_purp': ('Purpurové světlo světlovodu',lambda: board_signal(R|B,-.36,6)),
+    'hvd_fixedoptic': ('Pevný odrazný hranol',passive),
+    'hvd_old_feed': ('Původní přívod do hranolu',lambda: ray_mesh(OPTICS[0].center,((WHITE,OLD_WHITE_PATH),))),
+    'hvd_old_blue': ('Původní modrá větev',lambda: ray_mesh(OPTICS[5].center,((B,OLD_BLUE_PATH),))),
     'hvd_wardglow': ('Světlo ochrany horské stezky',ward_glow),
     **{f'hvd_rm{index}': (optic.label,lambda index=index: optic_head(index))
        for index,optic in enumerate(OPTICS,1)},
-    **{f'hvd_rp{index}{mark}{suffix}': (choice.title,
+    **{f'hvd_rp{layout_number}{index}{mark}{suffix}': (choice.title,
           lambda position=optic.center, rays=choice.rays, hue=hue: ray_mesh(position,rays,hue))
-       for index,optic in enumerate(OPTICS,1)
+       for layout_number,layout in enumerate(REPAIR_LAYOUTS,1)
+       for index,optic in enumerate(layout.optics,1)
        for mark,choice in enumerate(optic.aims)
        for suffix,hue in (tuple((str(n),n) for n in LIGHT_TONES) if index in (7,9) else (('',0),))},
     **{f'hvd_rq{color}': ('Odraz do zavřené clony',
@@ -361,27 +368,31 @@ def furnish(area):
     prop('hvd_sun_feed','Stálý paprsek do přívodního zrcadla Z1',SOURCE,tag='hvd_sun_feed')
     prop('hvd_sunout','Světlovod ochranné lucerny',OUTLET,action='repair_outlet',tag='hvd_repair_outlet')
     prop('hvd_irisstand','Kamenná patka výstupní clony',IRIS)
-    for asset, label, sensor in (('hvd_green_eye','Slunce',PILOT_IRIS),('hvd_green_star','Hvězda',PILOT_STAR)):
+    for asset, label, sensor in (('hvd_green_eye','Čidlo výstupní clony · Slunce',PILOT_IRIS),
+                                 ('hvd_green_star','Zkušební čidlo · Hvězda',PILOT_STAR)):
         bearing=degrees(atan2(PILOT[1]-sensor[1],PILOT[0]-sensor[0]))-90
-        prop(asset,'Čidlo výstupní clony · '+label,sensor,bearing=bearing)
+        prop(asset,label,sensor,bearing=bearing)
     prop('hvd_sunslot','Průzor z Filtrovny do Sálu skládání',OPTICAL_SLOT)
     prop('hvd_outlet_board','Tabulka u světlovodu',OUTLET_PANEL,action='repair_outlet',tag='hvd_optic_board',
-         text='Trojúhelník a kruh dávají purpurovou. Horní znak určuje aktivní čidlo zelené pojistky.')
+         text='Trojúhelník a kruh dávají purpurovou. Zelená kontrolka potvrdí, že světlo dorazilo k lucerně.')
     for index,shape in enumerate(RUBBLE):
-        prop(f'hvd_collapse{index}','Rozbitý průzor a sesuté zdivo',rubble_origin(shape))
+        prop(f'hvd_collapse{index}','Rozbitý průzor a sesuté zdivo',rubble_origin(shape),
+             tag=f'hvd_service_rubble{index}')
     for (x,y),(px,py) in sorted(ENDPOINTS.items()):
         facing=degrees(atan2(py-y,px-x))-90
         prop('hvd_teststop','Destička pro kontrolní odraz',(x,y),bearing=facing)
-    for point in (RED_TO_MIX[1],BLUE_TO_MIX[1]):
-        prop('hvd_fixedoptic','Pevný hranol na obchvatu',point)
-    for index,optic in enumerate(OPTICS,1):
-        active={'mode'+str(mark):choice.mode for mark,choice in enumerate(optic.aims)}
-        labels={'aim'+str(mark):choice.title for mark,choice in enumerate(optic.aims)}
-        angles={'angle'+str(mark):heading(choice) for mark,choice in enumerate(optic.aims)}
-        area.point(f'hvd_rep_m{index}',*optic.center,90,initial=optic.initial,**active,**labels,**angles)
-        # Face the use nodes along the free side of the pedestal.
-        x,y=optic.center
-        dx,dy=optic.approach[0]-x,optic.approach[1]-y
-        bearing=degrees(atan2(dy,dx))
-        prop('hvd_sunstand',optic.label,optic.center,tag=f'hvd_rep_ctl{index}',
-             action='repair_turn',mirror=index,bearing=bearing)
+    for point in (*OLD_WHITE_PATH[1:-1], *OLD_BLUE_PATH[1:-1]):
+        prop('hvd_fixedoptic','Pevný hranol původního vedení',point)
+    for variant,layout in enumerate(REPAIR_LAYOUTS,1):
+        for index,point in enumerate(layout.relays,1):
+            area.point(f'hvd_rr{variant}{index}',*point)
+        for index,optic in enumerate(layout.optics,1):
+            active={f'mode{mark}':choice.mode for mark,choice in enumerate(optic.aims)}
+            labels={f'aim{mark}':choice.title for mark,choice in enumerate(optic.aims)}
+            angles={f'angle{mark}':heading(choice) for mark,choice in enumerate(optic.aims)}
+            x,y=optic.center
+            dx,dy=optic.approach[0]-x,optic.approach[1]-y
+            bearing=degrees(atan2(dy,dx))
+            area.point(f'hvd_rep_m{variant}{index}',x,y,90,
+                       label=optic.label,initial=optic.initial,use_facing=bearing,
+                       use_x=optic.approach[0],use_y=optic.approach[1],**active,**labels,**angles)

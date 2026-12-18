@@ -68,7 +68,7 @@ Minulý týden jsem učni u rozvaděče ukázal tři tlačítka. Levé odstaví 
 
 Po sesuvu zůstal světelný servis za kamennými dveřmi na východním konci. Klíč šel vzhůru s Ithrenem. Sběrné sklo stále chytá denní světlo, soudě podle záblesku, který jsem zahlédl v průzoru. Tam, kde dřív bývalo vedení, je teď nahrnutý kámen.
 
-Jednou se nám v Sále skládání podařilo dostat purpurový odraz až na čelo clony. Učeň běžel ohlásit, že lucerna svítí. Na tabulce u světlovodu přitom ještě pořád zel prázdný čtverec. Zavolal jsem ho zpátky. Dívali jsme se, jak zelený paprsek zkouší čidla. Jakmile se pod ním objevilo stejné znamení jako nahoře na tabulce, ozvalo se cvaknutí a světlo prošlo ven. Kdo bude po nás počítat odrazy, ať si nechá oko i pro ten poslední zelený pohyb.
+Jednou se nám v Sále skládání podařilo dostat purpurový odraz až na čelo clony. Učeň běžel ohlásit, že lucerna svítí. Na tabulce u světlovodu přitom ještě pořád zel prázdný čtverec. Zavolal jsem ho zpátky. Dívali jsme se, jak zelený paprsek zkouší čidla. Jakmile dopadl na správné čidlo, ozvalo se cvaknutí, clona se otevřela a purpurové světlo prošlo ven. Na tabulce se rozsvítila zelená kontrolka a vedle ní purpurový otisk. Kdo bude po nás počítat odrazy, ať si nechá oko i pro ten poslední zelený pohyb.
 
 
 
@@ -174,7 +174,7 @@ Na mapě vedle stolu mi pořád chybí jeden čistý oblouk. Když budu zítra d
 
 
 09  PLÁN POSLEDNÍ HLÍDKY
-Poslední stupeň · Ithrenův přípis ke strážnímu řádu
+Ithrenův chrám · Ithrenův přípis ke strážnímu řádu
 
 Tento práh mi byl svěřen, dokud bude trvat cesta k Horním sférám. Zřel jsem, jak se pod ním vystřídaly celé generace směn, a poznával jsem strážce podle kroků, dřív než vstoupili. Jedni se ohlásili už ze schodů. Jiní došli až k poslednímu sloupu a teprve tam popadli dech. Ta lidská rozmanitost mě neustále udivovala i bavila.
 
@@ -220,7 +220,7 @@ Deník vypráví, že dvě clony v souhře odkryly průchod za refraktorem. K m�
 
 Světelný servis
 
-Předpis připravuje hráče na dva nezávislé signály na tabulce u světlovodu. Její horní znak určuje čidlo zelené pojistky. Popisky zrcadel a tabulka nesou informaci o složení světla, jednotlivé odrazy ukazují cestu kolem suti. Zelený čtverec potvrzuje otevření clony. Purpurový otisk potvrzuje až doručení světla. Ithrenův přípis zachovává důvod vrátit se po opravě se zprávou.
+Předpis připravuje hráče na tabulku u světlovodu. Zelený paprsek vede k čidlu clony. Popisky zrcadel a tabulka nesou informaci o složení světla, jednotlivé odrazy ukazují cestu kolem suti. Zelená kontrolka a purpurový otisk společně potvrzují doručení světla. Ithrenův přípis zachovává důvod vrátit se po opravě se zprávou.
 
 Sejf
 

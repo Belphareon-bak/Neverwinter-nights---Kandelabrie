@@ -1,4 +1,4 @@
-"""Aurora conversation, voice and journal resources for the guardian of the Last Step."""
+"""Aurora conversation, voice and journal resources for Ithren."""
 
 from pathlib import Path
 
@@ -41,33 +41,29 @@ def conversation(*, group=False):
         'Vrať se k hoře stejnou cestou. Pokoj s tebou.',
         'Vraťte se k hoře stejnou cestou. Pokoj s vámi.'))
     duel = entry('duel', 'Dobrá. ' + address(
-        'Postavím se ti sám a lucernu nechám zhasnutou. Donuť mě sklonit meč a uznám, že jsi obstál.',
-        'Postavím se vám sám a lucernu nechám zhasnutou. Donuťte mě sklonit meč a uznám, že jste obstáli.'))
+        'Budu tvůj soupeř a otestuji tvé schopnosti. Pokud mě donutíš sklonit meč, pak jsi obstál.',
+        'Budu váš soupeř a otestuji vaše schopnosti. Pokud mě donutíte sklonit meč, pak jste obstáli.'))
     challenge = entry('challenge',
         address('Jestli tasíš, budu práh bránit všemi prostředky. ',
                 'Jestli tasíte, budu práh bránit všemi prostředky. ')
         + 'Přivolám Valkýry. Dokud do lucerny proudí světlo, bude sesílat sluneční paprsky. '
         + address('Ještě můžeš odejít.', 'Ještě můžete odejít.'))
     offer = entry('offer',
-        address('Obstál jsi. Teď potřebuji tvou pomoc. ', 'Obstáli jste. Teď potřebuji vaši pomoc. ')
-        + 'Sesuv přerušil světlovod. Proto se na stezce dál rodí větrní elementálové. '
-        + address('Vezmi můj klíč. ', 'Vezměte můj klíč. ')
-        + 'Otevře kamenné dveře ve východní části Chodeb clon. '
+        address('Obstál jsi. Teď potřebuji tvoji pomoc. ', 'Obstáli jste. Teď potřebuji vaši pomoc. ')
+        + 'Já jsem pod přísahou a musím zůstat zde u brány. Sesuv u Chodeb clon přerušil světlovod. '
+        + 'Proto lampa neochrání stezku a objevují se tam větrní elementálové. '
         + address(
-            'Ve Filtrovně veď světlo kolem závalu a projdi průrvou. V Sále skládání slož purpurový paprsek pro lucernu. '
-            'Jakmile se na tabulce rozsvítí purpurový znak, vrať se ke mně.',
-            'Ve Filtrovně veďte světlo kolem závalu a projděte průrvou. V Sále skládání složte purpurový paprsek pro lucernu. '
-            'Jakmile se na tabulce rozsvítí purpurový znak, vraťte se ke mně.'))
+            'Dávám ti svůj klíč od Filtrovny, kde se seřizuje světlo pro lucernu. '
+            'Jakmile se ti povede složit správné světlo a ověřovací tabulka se rozsvítí, vrať se ke mně.',
+            'Dávám vám svůj klíč od Filtrovny, kde se seřizuje světlo pro lucernu. '
+            'Jakmile se vám povede složit správné světlo a ověřovací tabulka se rozsvítí, vraťte se ke mně.'))
     repair = entry('repair',
         address(
             'Mým klíčem odemkneš dveře ve východní chodbě. Ve Filtrovně sleduj paprsek až do Sálu skládání.',
             'Mým klíčem odemknete dveře ve východní chodbě. Ve Filtrovně sledujte paprsek až do Sálu skládání.')
-        + ' Horní znak na tabulce značí zapojené čidlo. Zelený čtverec potvrdí otevřenou clonu. '
-        'Purpurový znak znamená, že světlo dorazilo k lucerně.')
-    done = entry('done',
-        'Purpurové světlo opět chrání stezku. ' + address(
-            'Děkuji ti. Vyber si zbraň nebo knihu s epickým kouzlem. K tomu ti náleží iounský kámen podle tvé volby.',
-            'Děkuji vám. Každý si může vybrat zbraň nebo knihu s epickým kouzlem. K tomu vám náleží iounský kámen podle vaší volby.'))
+        + ' Zelená kontrolka se rozsvítí, jakmile purpurový paprsek dosáhne lucerny.')
+    done = entry('done', address('Děkuji ti.', 'Děkuji vám.')
+        + ' Lucerna má nyní opět své purpurové světlo, které chrání stezku.')
     paid = entry('paid', address(
         'Za tvou službu ti náleží odměna. Až budeš připraven, vyber si ji.',
         'Za vaši službu vám náleží odměna. Až budete připraveni, každý si může vybrat.'))
@@ -79,8 +75,7 @@ def conversation(*, group=False):
     reply(duel, address('Sestoupím zpátky k hoře.', 'Sestoupíme zpátky k hoře.'), to=mercy)
     reply(challenge, address('I tak tasím.', 'I tak tasíme.'), action='hvd_challenge')
     reply(challenge, address('Zbraň zůstane v pochvě. Odejdu.', 'Zbraně zůstanou v pochvách. Odejdeme.'), to=mercy)
-    reply(offer, address('Přijímám úkol a beru klíč.', 'Přijímáme úkol a bereme klíč.'), action='hvd_quest_take')
-    reply(offer, address('Nechám si čas na rozmyšlenou.', 'Necháme si čas na rozmyšlenou.'))
+    reply(offer, address('Přijímám úkol.', 'Přijímáme úkol.'), action='hvd_quest_take')
     reply(done, address('Hlásím dokončení opravy.', 'Hlásíme dokončení opravy.'), action='hvd_quest_claim')
     reply(paid, 'Vyberu si odměnu.', action='hvd_prize_open')
     reply(paid, address('Sestoupím k hoře.', 'Sestoupíme k hoře.'))
@@ -106,7 +101,7 @@ def journal():
         (10, False, 'Ithrenův klíč otevře kamenné dveře ve východní části Chodeb clon. Denní světlo ve Filtrovně '
                     'povedu kolem suti, projdu průrvou a v Sále skládání napojím světlovod ochranné lucerny.'),
         (20, False, 'Purpurové světlo dosáhlo Poslední lucerny a rozehnalo přítomné větrné hlídky. Vrátím se k Ithrenovi '
-                    'na Poslední stupeň.'),
+                    'do Ithrenova chrámu.'),
         (30, True, 'Ithren přijal zprávu o opravě. U něj si mohu vybrat zbraň nebo knihu epického kouzla a iounský kámen.'),
     )
     entries = [Record(0, ID=dword(stage), End=word(done), Text=loc(text))

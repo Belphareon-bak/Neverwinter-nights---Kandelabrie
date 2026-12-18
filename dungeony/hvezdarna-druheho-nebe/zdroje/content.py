@@ -65,7 +65,7 @@ BOOKS = {
     "hvd_book_return": ("Návratový zápis správkyně", 10,
         "Sestoupila jsem servisní lávkou a vrátila se do dolní dílny. V ohlašovně mě při výměně "
         "směn minuli. Doufám, že Ithren zahlédne můj zápis dřív, než začne hledat příčinu opakovaných záblesků. "
-        "Lucernu jsem při odchodu nechala na posledním stupni.\n\n"
+        "Lucernu jsem při odchodu nechala v Ithrenově chrámu.\n\n"
         "Klíč jsem uložila do schránky vedle zápisového pultu na straně k brusírně. Otevírá "
         "moje zamčené pouzdro v sousedním rohu brusírny. Směně v Chodbách clon jsem přepsala postup "
         "odstávky do sešitu na pultu ohlašovny. Značky odpovídají jednotlivým větvím na mosazném schématu."),
@@ -106,7 +106,7 @@ def items(*, test_guide=False, cloak_model=15):
                                       "Pracovní list se sestavou pro aktuální výpravu.", model=6, plot=1)
     descriptors = [
         ("hvd_mirror", 24, "Přenosné zkušební zrcadlo",
-         "Na Posledním stupni ho usaď do mosazné patice vpravo pod schody, dřív než se postavíš Ithrenovi. "
+         "V Ithrenově chrámu ho usaď do mosazné patice vpravo pod schody, dřív než se postavíš Ithrenovi. "
          "Odkloní světlo do kamenného záchytu a odstaví Poslední lucernu.", 1, MIRROR_MODEL, ()),
         ("hvd_workkey", 65, "Klíč správkyně clon",
          "Otevírá zamčené pouzdro pod stříškou v dolní dílně, u západního okraje podesty. "
@@ -136,9 +136,14 @@ def items(*, test_guide=False, cloak_model=15):
         result[key] = item(key, base, name, description, plot=plot, model=model, properties=properties)
     result["hvd_spear"].fields.update(ModelPart2=bite(11), ModelPart3=bite(11))
     result["hvd_solarblade"] = item(
-        "hvd_solarblade", 1, "Meč posledního stupně", "", plot=1,
-        model=0, ModelPart2=0, ModelPart3=0,
+        "hvd_solarblade", 1, "Meč chrámové stráže", "", plot=1,
+        model=11, ModelPart2=11, ModelPart3=11,
         properties=(prop(6, 0, 2, 5), prop(16, 8, 4, 7)),
+    )
+    result["hvd_holy_avenger"] = item(
+        "hvd_holy_avenger", 1, "Ithrenův Svatý mstitel", "", plot=1,
+        model=11, ModelPart2=11, ModelPart3=11,
+        properties=(prop(36, 0, 255, 0), prop(16, 8, 4, 7), prop(83, 5, 255, 0)),
     )
     result["hvd_cloak"] = item(
         "hvd_cloak", 80, "Plášť dvojí oblohy",
@@ -195,7 +200,7 @@ CREATURES = (
     ("hvd_kopi", "Kopiník z předbraní", "Odraz hlídky drží dlouhé astrální kopí.", 5, 6, 40, 42, 2850, 32, 24, 18),
     ("hvd_svetlonos", "Světlonoš z předbraní", "Kouzelník nebeské hlídky soustřeďuje epická kouzla do lucerny.",
      6, 6, 40, 43, 1760, 39, 21, 22),
-    ("hvd_ithren", "Ithren, strážce posledního stupně", "Solar čeká na poslední návrat.",
+    ("hvd_ithren", "Ithren, strážce chrámu", "Solar přísahal, že zůstane u posvátného prahu.",
      7, 6, 40, 46, 6450, 42, 30, 22),
     ("hvd_valkyra", "Valkýra nebeské jízdy", "Okřídlená elitní strážkyně odpovídá na rozkaz solara.",
      8, 6, 39, 41, 450, 37, 32, 26),
@@ -234,7 +239,7 @@ SAVE_BONUS = {
     "hvd_vir": (31, 12, 13),
     "hvd_kopi": (29, 4, 14),
     "hvd_svetlonos": (33, 6, 25),
-    "hvd_ithren": (45, 18, 32),
+    "hvd_ithren": (35, 8, 22),  # Divine Grace contributes the remaining +10.
     "hvd_valkyra": (31, 22, 28),
 }
 
@@ -243,6 +248,7 @@ CREATURE_FOLDER_ID = 180
 
 WIZARD_SPELLS = {
     6: (14, 72, 448),  # Chain Lightning, Greater Spell Breach, Isaac's Greater Missile Storm
+    7: (135,),  # Prismatic Spray
     8: (427,),  # Sunburst
     9: (122,),  # Mordenkainen's Disjunction
 }
@@ -270,11 +276,13 @@ def creatures():
         }
         if humanoid:
             armor_item = {5: "hvd_kopiarmor", 7: "hvd_solararmor", 8: "hvd_valkarmor"}.get(role, "hvd_guardarmor")
-            weapon = "hvd_solarblade" if role >= 6 else "hvd_spear"
+            weapon = {7: "hvd_holy_avenger", 8: "hvd_solarblade"}.get(role, "hvd_spear")
             equip = {2: armor_item} if caster else {2: armor_item, 16: weapon}
         feats = (2, 3, 4, 32, 45) if humanoid else (46,) if role == 2 else ()
         if role == 5:
             feats += (9, 16, 17, 23, 46, 175, 592)
+        if role == 7:
+            feats += (28, 217, 294, 413, 414)  # Power Attack, Divine Grace, Turn Undead, Might, Shield.
         attack, damage = COMBAT_BONUS[key]
         traits = {"role": role, "elite": int(key.startswith("hvd_elit_")), "combat_ab": attack,
                   "combat_damage": damage}
@@ -283,7 +291,8 @@ def creatures():
         if role == 3:
             traits["nature_caster_level"] = 40
         # Epic abilities stay in the ability list. Standard spells use wizard slots.
-        spells = (640, 636, 695) if caster else (114, 169) if role == 3 else ()
+        abilities = {3: (114, 169), 6: (640, 636, 695), 7: (42,)}  # Ithren's Divine Power is innate.
+        spells = abilities.get(role, ())
         prepared = {
             f"MemorizedList{circle}": lst([
                 Record(3, Spell=word(spell), SpellMetaMagic=bite(0), SpellFlags=bite(1))
@@ -304,7 +313,7 @@ def creatures():
             Appearance_Head=bite(16 if role == 7 else 5), Color_Skin=bite(3), Color_Hair=bite(17),
             Color_Tattoo1=bite(0), Color_Tattoo2=bite(0),
             Str=bite(strength), Dex=bite(dexterity), Con=bite(16), Int=bite(42 if caster else 13),
-            Wis=bite(14), Cha=bite(14),
+            Wis=bite(14), Cha=bite(30 if role == 7 else 14),
             WalkRate=integer(0), NaturalAC=bite(armor),
             # Aurora applies Constitution to the stored current HP when spawning a creature.
             HitPoints=(SHORT, hp - level * 3), CurrentHitPoints=(SHORT, hp - level * 3), MaxHitPoints=(SHORT, hp),
@@ -314,11 +323,11 @@ def creatures():
             SkillList=lst([Record(0, Rank=bite(43 if (role == 5 and index == 3) or (caster and index == 1) else 0))
                            for index in range(28)]),
             FeatList=lst([Record(1, Feat=word(feat)) for feat in feats]),
-            ClassList=lst([Record(2, Class=integer(10 if caster else 4 if humanoid else 16),
+            ClassList=lst([Record(2, Class=integer(10 if caster else 6 if role == 7 else 4 if humanoid else 16),
                                         ClassLevel=(SHORT, level), **prepared)]),
             Equip_ItemList=lst([Record(slot, EquippedRes=ref(name)) for slot, name in equip.items()]),
             ItemList=lst([]), TemplateList=lst([]),
-            SpecAbilityList=lst([Record(4, Spell=word(spell), SpellFlags=bite(1), SpellCasterLevel=bite(40 if caster else 15))
+            SpecAbilityList=lst([Record(4, Spell=word(spell), SpellFlags=bite(1), SpellCasterLevel=bite(level if role in (6, 7) else 15))
                                  for spell in spells]),
             ScriptSpawn=ref("hvd_cre_spawn"), ScriptHeartbeat=ref("hvd_cre_tick"),
             ScriptOnNotice=ref("hvd_cre_tick"), ScriptAttacked=ref("hvd_cre_tick"),

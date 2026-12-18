@@ -169,7 +169,7 @@ def halls(art):
         a.point("hvd_repair_tile", 10*x+5, 10*y+5, 0, tile_open=opened, tile_closed=closed)
     a.lighting.update(SunFogColor=color(0,0,0), MoonFogColor=color(0,0,0))
     feature(a,'hvd_sunglyph','Značení zapečetěné Filtrovny',*ACCESS_SIGN,action='repair_door',
-            text='Servis světla pro Poslední stupeň. Klíč od kamenných dveří nosí Ithren, strážce průchodu.')
+            text='Servis světla pro Ithrenův chrám. Klíč od kamenných dveří nosí Ithren, strážce průchodu.')
     wind_pack(a,"clony","Průvan za první clonou",((22,12.5,26,17.5),(44,12.5,47,17.5)),
               ((31,14.4),(34.2,15.5),(36.9,13.9),(39.0,10.9)),leash=13,bearing=180)
     wind_pack(a,"filtry","Proudy za filtrovnou",((47,36.05,52.7,37.15),(46.8,42.2,49,47.8)),
@@ -229,7 +229,7 @@ def workshops(art, tiles):
     a.prop(447,"Pevné zrcadlo zkušebny",*LAB_MIRROR,bearing=130,tag="hvd_lab_mirror")
     feature(a,"hvd_lab_screen","Měřicí stupnice zkušebny",*LAB_SCREEN)
     a.stash(8, "Pouzdro s přenosným zrcadlem", 14.23, 16.90, "hvd_mirror_case", bearing=90,
-            text="Vedle zápisového pultu leží zrcadlo do patice na Posledním stupni. Sešit optika popisuje jeho použití.")
+            text="Vedle zápisového pultu leží zrcadlo do patice v Ithrenově chrámu. Sešit optika popisuje jeho použití.")
     feature(a,"hvd_lab_source","Spoušť zkušební optiky",*LAB_SOURCE,action="testbeam",tag="hvd_lab_switch",
             text="Vyšle vzorek světla přes pevné zrcadlo na měřicí stupnici. Rozsvítí správné rysky pro dvě clony v kopuli.")
     a.stash(7, "Pouzdro správkyně", 12.58, 12.70, "hvd_work_cache", key="hvd_workkey",
@@ -403,7 +403,7 @@ def gate(art, terrain, *, test_guide):
 
 
 def summit(art, terrain):
-    a = scene(art, "hvd_top", "Poslední stupeň", "tcm02",
+    a = scene(art, "hvd_top", "Ithrenův chrám", "tcm02",
               "Široké schodiště stoupá k dórskému chrámu. Za jeho otevřeným nádvořím hlídá Ithren Poslední lucernu.",
               ambient=(93, 105, 147), diffuse=(223, 214, 247), fog=1, sky=4, music=98, battle=47, wind=30,
               flight=terrain.flight)

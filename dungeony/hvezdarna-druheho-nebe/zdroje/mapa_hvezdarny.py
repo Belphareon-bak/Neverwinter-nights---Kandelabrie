@@ -58,7 +58,7 @@ LINKS = (
     ("7", "steps_walks", "walks_steps", "Schody ↔ Visuté ochozy", DOOR),
     ("8", "steps_gate", "gate_steps", "Schody ↔ Předbraní · západní vstup", DOOR),
     ("9", "walks_gate", "gate_walks", "Ochozy ↔ Předbraní · východní vstup", DOOR),
-    ("10", "gate_top", "top_gate", "Předbraní ↔ Poslední stupeň · brána", LOCK),
+    ("10", "gate_top", "top_gate", "Předbraní ↔ Ithrenův chrám · brána", LOCK),
     ("S1", "rim_study", "study_rim", "Římsa ↔ Pracovna · skrytá spára", SECRET),
     ("S2", "study_walks", "walks_study", "Pracovna ↔ Ochozy · volné dveře", SECRET),
     ("R1", "repair_halls", "repair_service", "Chodby ↔ Světelný servis · klíč", LOCK),
@@ -72,7 +72,7 @@ BOOK_SITES = (
     "Schody · volná hrana stolku u paty",
     "Předbraní · stůl písaře",
     "Pracovna · přihrádka psacího stolu",
-    "Poslední stupeň · stůl stráže",
+    "Ithrenův chrám · stůl stráže",
 )
 
 

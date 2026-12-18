@@ -102,6 +102,17 @@ void HVD_LanternStatus(object player)
         SendMessageToPC(player, "Sklo lucerny je tmavé. Sluneční výboje ustaly.");
 }
 
+void HVD_GuardBlessings(object boss, object target, int opening)
+{
+    float windup = opening ? 10.0 : 6.0;
+    HVD_Cooldown(boss, windup, windup);
+    AssignCommand(boss, ClearAllActions());
+    if (opening) AssignCommand(boss, ActionCastSpellAtObject(SPELL_DIVINE_POWER, boss));
+    AssignCommand(boss, ActionUseFeat(FEAT_DIVINE_SHIELD, boss));
+    AssignCommand(boss, ActionUseFeat(FEAT_DIVINE_MIGHT, boss));
+    AssignCommand(boss, ActionAttack(target));
+}
+
 void HVD_StartGuardFight(object player, int combat)
 {
     object boss = HVD_Guardian();
@@ -120,12 +131,9 @@ void HVD_StartGuardFight(object player, int combat)
         blessing = EffectLinkEffects(blessing, EffectDamageIncrease(DAMAGE_BONUS_2d6, DAMAGE_TYPE_DIVINE));
         ApplyEffectToObject(DURATION_TYPE_PERMANENT, ExtraordinaryEffect(blessing), boss);
         HVD_StartLantern();
-        if (HVD_LanternCharged())
-            HVD_AreaMessage(GetArea(boss), "Paprsek naplnil sklo Poslední lucerny. Ta bude sesílat sluneční výboje, dokud neodkloníte světlo.");
     }
     else HVD_UpdateLastLight();
-    AssignCommand(boss, ClearAllActions());
-    AssignCommand(boss, ActionAttack(player));
+    HVD_GuardBlessings(boss, player, TRUE);
     MusicBattlePlay(GetArea(boss));
 }
 
@@ -188,7 +196,6 @@ void HVD_CallValkyries(object boss)
         int lastStand = GetMaxHitPoints(boss) / 4;
         if (GetCurrentHitPoints(boss) < lastStand) SetCurrentHitPoints(boss, lastStand);
         SetImmortal(boss, FALSE);
-        HVD_AreaMessage(area, "Poslední dvojice padla. Ithren zůstal u lucerny sám.");
         return;
     }
     if (!GetLocalInt(boss, "hvd_called"))
@@ -262,7 +269,6 @@ void HVD_BossLane(object boss, int lane, int state)
     if (state == HVD_GUARD_COMBAT && GetLocalInt(HVD_Module(), "hvd_valks_complete"))
     {
         ApplyEffectToObject(DURATION_TYPE_TEMPORARY, ExtraordinaryEffect(EffectACDecrease(4)), boss, 6.0);
-        HVD_AreaMessage(area, "Ithren dokončil výseč. Jeho obrana na chvíli povolila.");
     }
 }
 
@@ -283,9 +289,16 @@ void HVD_BossThink(object boss)
 
     object target = HVD_PursuePlayer(boss);
     if (!GetIsObjectValid(target)) return;
+    if (GetCurrentAction(boss) == ACTION_CASTSPELL) return;
     if (GetLocalInt(boss, "hvd_cast"))
     {
         if (!GetLocalInt(boss, "hvd_aim")) HVD_NormalAttack(boss, target);
+        return;
+    }
+    if (2 * hp <= full && !GetLocalInt(boss, "hvd_guard_rebuff"))
+    {
+        SetLocalInt(boss, "hvd_guard_rebuff", TRUE);
+        HVD_GuardBlessings(boss, target, FALSE);
         return;
     }
     if (GetPosition(target).y < 30.0)
@@ -293,12 +306,11 @@ void HVD_BossThink(object boss)
         HVD_NormalAttack(boss, target);
         return;
     }
-    AssignCommand(boss, ClearAllActions());
     int lane = HVD_Lane(GetPosition(target));
     int hard = state == HVD_GUARD_COMBAT;
-    HVD_Cooldown(boss, hard ? 9.5 : 13.0, 3.1);
+    HVD_Cooldown(boss, hard ? 9.5 : 13.0, 0.1);
+    HVD_NormalAttack(boss, target);
     HVD_MarkLane(GetArea(boss), lane);
-    HVD_AreaMessage(GetArea(boss), "Ithrenova čepel rozsvítila výseč " + IntToString(lane) + ". Ustup za sloup nebo mimo značku.");
     DelayCommand(3.0, HVD_BossLane(boss, lane, state));
 }
 

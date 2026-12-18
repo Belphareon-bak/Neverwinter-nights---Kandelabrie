@@ -48,8 +48,8 @@ string HVD_LootOwner(object player)
 void HVD_StudyShare(object chest, object player)
 {
     string database = "hvezdarna_nebe";
-    int run = HVD_Run();
-    if (GetCampaignInt(database, "study_share_run", player) == run) return;
+    int epoch = HVD_LootEpoch();
+    if (GetCampaignInt(database, "study_share_run", player) == epoch) return;
     object item = HVD_StockItem(chest, HVD_StudyPrize(player));
     if (!GetIsObjectValid(item))
     {
@@ -57,13 +57,14 @@ void HVD_StudyShare(object chest, object player)
         return;
     }
 
-    SetCampaignInt(database, "study_share_run", run, player);
-    if (GetCampaignInt(database, "study_share_run", player) != run)
+    SetCampaignInt(database, "study_share_run", epoch, player);
+    if (GetCampaignInt(database, "study_share_run", player) != epoch)
     {
         DestroyObject(item);
         return;
     }
     SetLocalString(item, "hvd_safe_owner", HVD_LootOwner(player));
+    SetLocalInt(item, "hvd_run", epoch);
     SetLocalString(item, "hvd_safe_name", GetName(item));
     SetName(item, GetName(item) + " · " + GetName(player));
     CreateItemOnObject(HVD_RandomScroll(), player);
@@ -77,8 +78,8 @@ void HVD_StudyShare(object chest, object player)
 void HVD_OpenTreasure(object chest, object opener)
 {
     object area = GetArea(chest);
-    int run = HVD_Run();
-    if (!run || GetLocked(chest) || !HVD_PlayerIn(opener, area)) return;
+    int epoch = HVD_LootEpoch();
+    if (!epoch || GetLocked(chest) || !HVD_PlayerIn(opener, area)) return;
     if (GetTag(chest) == "hvd_study_cache")
     {
         object player = GetFirstPC();
@@ -90,9 +91,9 @@ void HVD_OpenTreasure(object chest, object opener)
         }
         return;
     }
-    if (GetLocalInt(chest, "hvd_loot_run") == run) return;
+    if (GetLocalInt(chest, "hvd_loot_run") == epoch) return;
     HVD_ClearStock(GetTag(chest));
-    SetLocalInt(chest, "hvd_loot_run", run);
+    SetLocalInt(chest, "hvd_loot_run", epoch);
     int kind = GetLocalInt(chest, "hvd_loot_kind");
     if (kind == 1 && Random(4) != 0) HVD_StockItem(chest, HVD_RandomScroll());
     if (kind == 2) HVD_StockItem(chest, HVD_RandomGem());

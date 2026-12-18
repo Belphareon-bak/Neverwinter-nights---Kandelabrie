@@ -24,6 +24,13 @@ int HVD_Run()
     return GetLocalInt(HVD_Module(), "hvd_run");
 }
 
+int HVD_LootEpoch()
+{
+    int epoch = GetLocalInt(HVD_Module(), "hvd_loot_epoch");
+    // An older saved game already has loot keyed by the active expedition.
+    return epoch ? epoch : HVD_Run();
+}
+
 int HVD_HardMode()
 {
     return GetLocalInt(HVD_Module(), "hvd_hard_mode");
@@ -225,6 +232,7 @@ void HVD_PlacePart(string part, string resource, string anchor, float heading)
     if (facing < 0.0) facing += 360.0;
     if (facing >= 360.0) facing -= 360.0;
     if (GetIsObjectValid(previous) && GetResRef(previous) == resource &&
+        GetArea(previous) == GetArea(mount) && GetDistanceBetween(previous, mount) < 0.05 &&
         fabs(GetFacing(previous) - facing) < 0.1) return;
     location position = Location(GetArea(mount), GetPosition(mount), facing);
     object replacement = CreateObject(OBJECT_TYPE_PLACEABLE, resource, position);
@@ -797,33 +805,27 @@ void HVD_Recap(object player)
     if (!missing) SendMessageToPC(player, "Mechanismus vrací dříve získané pečetě, které výpravě chybějí.");
 }
 
-int HVD_RepeatableWind(string group)
-{
-    return group != "" && !GetLocalInt(GetWaypointByTag("hvs_" + group + "_1"), "seal");
-}
-
-int HVD_ResettableMob(object mob, string group, int windOnly)
+int HVD_ResettableMob(object mob, string group)
 {
     string mobGroup = GetLocalString(mob, "hvd_group");
-    return GetLocalInt(mob, "hvd_managed") && (group == "" || mobGroup == group) &&
-        (!windOnly || HVD_RepeatableWind(mobGroup));
+    return GetLocalInt(mob, "hvd_managed") && (group == "" || mobGroup == group);
 }
 
-void HVD_DestroyMobs(object area, string group = "", int windOnly = FALSE)
+void HVD_DestroyMobs(object area, string group = "")
 {
     object storm = GetFirstObjectInArea(area, OBJECT_TYPE_AREA_OF_EFFECT);
     while (GetIsObjectValid(storm))
     {
         object nextStorm = GetNextObjectInArea(area, OBJECT_TYPE_AREA_OF_EFFECT);
         object caster = GetAreaOfEffectCreator(storm);
-        if (HVD_ResettableMob(caster, group, windOnly)) DestroyObject(storm);
+        if (HVD_ResettableMob(caster, group)) DestroyObject(storm);
         storm = nextStorm;
     }
     object thing = GetFirstObjectInArea(area);
     while (GetIsObjectValid(thing))
     {
         object next = GetNextObjectInArea(area);
-        if (HVD_ResettableMob(thing, group, windOnly)) DestroyObject(thing);
+        if (HVD_ResettableMob(thing, group)) DestroyObject(thing);
         thing = next;
     }
 }
@@ -945,8 +947,7 @@ void HVD_ActivateEncounter(object area, string group, object player)
     object spot = GetWaypointByTag(prefix + IntToString(slot));
     if (!size || !GetIsObjectValid(spot)) return;
     int firstSeal = GetLocalInt(spot, "seal");
-    if (firstSeal && (GetLocalInt(module, "hvd_ready" + IntToString(firstSeal)) ||
-         GetLocalInt(module, "hvd_repair_done"))) return;
+    int giveSeal = firstSeal && !GetLocalInt(module, "hvd_ready" + IntToString(firstSeal));
     int style = 0;
     if (!firstSeal) style = HVD_ChooseEncounterStyle(area, group);
     int upper = HVD_WindyArea(area);
@@ -956,7 +957,8 @@ void HVD_ActivateEncounter(object area, string group, object player)
     {
         string spawn = GetLocalString(spot, "spawn");
         if (!firstSeal) spawn = HVD_EncounterCreature(upper, style, slot);
-        object mob = HVD_MobAt(spawn, spot, GetLocalInt(spot, "seal"), GetLocalInt(spot, "elite"),
+        int seal = giveSeal ? GetLocalInt(spot, "seal") : 0;
+        object mob = HVD_MobAt(spawn, spot, seal, GetLocalInt(spot, "elite"),
                                group, GetLocalInt(spot, "leash"));
         if (!GetIsObjectValid(mob))
         {
@@ -971,40 +973,46 @@ void HVD_ActivateEncounter(object area, string group, object player)
     if (group == "bourna") HVD_RefreshStormMusic(area);
 }
 
-void HVD_ResetEncounters(object area, int windOnly = FALSE)
+void HVD_ResetEncounters(object area)
 {
-    if (!windOnly)
-    {
-        HVD_DestroyMobs(area);
-        if (GetTag(area) == "hvd_steps") HVD_SetBattleTrack(area, HVD_MUSIC_WIND);
-        DeleteLocalInt(area, "hvd_push");
-    }
-    int destroyWind;
+    HVD_DestroyMobs(area);
+    if (GetTag(area) == "hvd_steps") HVD_SetBattleTrack(area, HVD_MUSIC_WIND);
+    DeleteLocalInt(area, "hvd_push");
     object trigger = GetFirstObjectInArea(area, OBJECT_TYPE_TRIGGER);
     while (GetIsObjectValid(trigger))
     {
         string group = GetLocalString(trigger, "encounter");
-        if (group != "" && HVD_EncounterActive(area, group) &&
-            (!windOnly || HVD_RepeatableWind(group)))
-        {
-            destroyWind = windOnly;
-            DeleteLocalInt(area, "hvd_active_" + group);
-        }
+        if (group != "") DeleteLocalInt(area, "hvd_active_" + group);
         trigger = GetNextObjectInArea(area, OBJECT_TYPE_TRIGGER);
     }
-    if (destroyWind) HVD_DestroyMobs(area, "", TRUE);
     DeleteLocalInt(area, "hvd_wind_calm");
 }
 
-void HVD_RearmWindWhenEmpty(object area, object exiting = OBJECT_INVALID)
+int HVD_PatrolArea(object area)
 {
+    string tag = GetTag(area);
+    return tag == "hvd_halls" || tag == "hvd_works" || tag == "hvd_rim" || HVD_WindyArea(area);
+}
+
+void HVD_RearmAfterRetreat(object returning)
+{
+    object module = HVD_Module();
+    if (!GetLocalInt(module, "hvd_camp_rearm")) return;
     object player = GetFirstPC();
     while (GetIsObjectValid(player))
     {
-        if (player != exiting && !GetIsDM(player) && GetArea(player) == area) return;
+        string areaTag = GetTag(GetArea(player));
+        if (player != returning && !GetIsDM(player) && areaTag != "hvd_camp" &&
+            GetStringLeft(areaTag, 4) == "hvd_") return;
         player = GetNextPC();
     }
-    HVD_ResetEncounters(area, TRUE);
+    DeleteLocalInt(module, "hvd_camp_rearm");
+    object area = GetFirstArea();
+    while (GetIsObjectValid(area))
+    {
+        if (HVD_PatrolArea(area)) HVD_ResetEncounters(area);
+        area = GetNextArea();
+    }
 }
 
 void HVD_QuietExpedition()
@@ -1014,10 +1022,10 @@ void HVD_QuietExpedition()
     while (GetIsObjectValid(area))
     {
         string tag = GetTag(area);
-        if (tag == "hvd_halls" || tag == "hvd_works" || tag == "hvd_rim" || HVD_WindyArea(area))
+        if (HVD_PatrolArea(area))
         {
             HVD_ResetEncounters(area);
-            if (HVD_AreaCount(area)) SetLocalInt(area, "hvd_wind_calm", TRUE);
+            SetLocalInt(area, "hvd_wind_calm", TRUE);
             HVD_UpdateAreaWind(area);
         }
         else if (tag == "hvd_top")
@@ -1057,10 +1065,13 @@ void HVD_NewRun()
     int optics = KXH_RollOptics();
     while (optics == previousOptics) optics = KXH_RollOptics();
     int run = GetCampaignInt("hvezdarna_nebe", "last_run") + 1;
+    int oldLoot = HVD_LootEpoch();
     SetCampaignInt("hvezdarna_nebe", "last_order", order);
     SetCampaignInt("hvezdarna_nebe", "last_optics_pair", optics);
     SetCampaignInt("hvezdarna_nebe", "last_run", run);
     SetLocalInt(module, "hvd_run", run);
+    SetLocalInt(module, "hvd_loot_epoch", oldLoot ? oldLoot : run);
+    DeleteLocalInt(module, "hvd_camp_rearm");
     KXH_DrawSafePassword();
     DeleteLocalInt(module, "hvd_hard_mode");
     DeleteLocalInt(module, "hvd_difficulty_lock");
@@ -1113,7 +1124,7 @@ void HVD_NewRun()
     HVD_RefreshSecretCovers();
     HVD_RefreshThresholds();
     HVD_ResetBoss();
-    HVD_ResetStores();
+    HVD_ResetStores(!oldLoot);
     HVD_PlaceBooks();
     object area = GetFirstArea();
     while (GetIsObjectValid(area))

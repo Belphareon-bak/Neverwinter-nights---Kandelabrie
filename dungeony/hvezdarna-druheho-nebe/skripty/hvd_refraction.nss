@@ -1,4 +1,6 @@
 const int HVD_REPAIR_OPTICS = 9;
+const int HVD_REPAIR_LAYOUTS = 5;
+const int HVD_REPAIR_RELAYS = 4;
 
 void HVD_RepairJournal(object player)
 {
@@ -28,9 +30,56 @@ int HVD_RepairMark(int index)
     return GetLocalInt(HVD_Module(), "hvd_rep_mark" + IntToString(index));
 }
 
+int HVD_RepairVariant()
+{
+    int variant = GetLocalInt(HVD_Module(), "hvd_repair_variant");
+    return variant >= 1 && variant <= HVD_REPAIR_LAYOUTS ? variant : 1;
+}
+
+string HVD_RepairMountTag(int index)
+{
+    return "hvd_rep_m" + IntToString(HVD_RepairVariant()) + IntToString(index);
+}
+
+void HVD_FitRepairMirrors()
+{
+    object module = HVD_Module();
+    int variant = HVD_RepairVariant();
+    if (GetLocalInt(module, "hvd_repair_fitted") == variant) return;
+
+    int index;
+    for (index = 1; index <= HVD_REPAIR_OPTICS; ++index)
+    {
+        string slot = IntToString(index);
+        string tag = "hvd_rep_ctl" + slot;
+        string anchor = HVD_RepairMountTag(index);
+        object mount = GetWaypointByTag(anchor);
+        HVD_PlacePart("hvd_repair_stand" + slot, "hvd_sunstand", anchor, GetLocalFloat(mount, "use_facing"));
+        vector approach = Vector(GetLocalFloat(mount, "use_x"), GetLocalFloat(mount, "use_y"), GetPosition(mount).z);
+        location spot = Location(GetArea(mount), approach, GetLocalFloat(mount, "use_facing"));
+        object previous = GetObjectByTag(tag);
+        object control = CreateObject(OBJECT_TYPE_PLACEABLE, "hvd_rep_use", spot);
+        if (!GetIsObjectValid(control)) return;
+        if (GetIsObjectValid(previous)) DestroyObject(previous);
+        SetTag(control, tag);
+        SetName(control, GetLocalString(mount, "label"));
+        SetLocalString(control, "action", "repair_turn");
+        SetLocalInt(control, "mirror", index);
+    }
+
+    for (index = 1; index <= HVD_REPAIR_RELAYS; ++index)
+    {
+        string part = "hvd_repair_relay" + IntToString(index);
+        string anchor = "hvd_rr" + IntToString(variant) + IntToString(index);
+        if (GetIsObjectValid(GetWaypointByTag(anchor))) HVD_PlacePart(part, "hvd_fixedoptic", anchor, 0.0);
+        else HVD_Extinguish(part);
+    }
+    SetLocalInt(module, "hvd_repair_fitted", variant);
+}
+
 int HVD_RepairMode(int index)
 {
-    object mount = GetWaypointByTag("hvd_rep_m" + IntToString(index));
+    object mount = GetWaypointByTag(HVD_RepairMountTag(index));
     return GetLocalInt(mount, "mode" + IntToString(HVD_RepairMark(index)));
 }
 
@@ -83,14 +132,9 @@ void HVD_RepairDoorHint(object player)
     if (!GetLocked(GetObjectByTag("hvd_repairdoor")))
         SendMessageToPC(player, "Zámek servisních dveří je odemčený.");
     else if (HVD_GuardState() == HVD_GUARD_REPAIR)
-        SendMessageToPC(player, "Servis otevře držitel Ithrenova klíče. Pro náhradu požádej Ithrena na Posledním stupni.");
+        SendMessageToPC(player, "Servis otevře držitel Ithrenova klíče. Pro náhradu požádej Ithrena v Ithrenově chrámu.");
     else
         SendMessageToPC(player, "Kamenné dveře jsou zamčené. Klíč svěřuje Ithren po čestné zkoušce.");
-}
-
-int HVD_RepairLine()
-{
-    return HVD_Run() % 2 ? 1 : 2;
 }
 
 void HVD_RepairOutletHint(object player)
@@ -99,19 +143,24 @@ void HVD_RepairOutletHint(object player)
     if (GetLocalInt(module, "hvd_repair_done"))
         SendMessageToPC(player, "Světlovod vede purpurovou až k Poslední lucerně. Ohlas opravu Ithrenovi.");
     else if (GetResRef(GetLocalObject(module, "hvd_output_iris")) == "hvd_iris_open")
-        SendMessageToPC(player, "Zelený čtverec svítí. Clona je otevřená a světlovod čeká na purpurový paprsek.");
+        SendMessageToPC(player, "Clona je otevřená. Světlovod čeká na purpurový paprsek.");
     else
-        SendMessageToPC(player, "Clona je zavřená. Horní znak " + (HVD_RepairLine() == 1 ? "Slunce" : "Hvězdy") +
-            " označuje čidlo, které má Zelená pojistka výstupu osvítit.");
+        SendMessageToPC(player, "Clona je zavřená. Zelené světlo veď na čidlo clony.");
 }
 
-void HVD_RepairBoard(int opened, int received)
+void HVD_RepairBoard(int received)
 {
-    HVD_PlacePart("hvd_board_line", HVD_RepairLine() == 1 ? "hvd_board_sun" : "hvd_board_star", "hvd_outlet_panel", 0.0);
-    if (opened) HVD_PlacePart("hvd_board_ready", "hvd_board_green", "hvd_outlet_panel", 0.0);
-    else HVD_Extinguish("hvd_board_ready");
-    if (received) HVD_PlacePart("hvd_board_received", "hvd_board_purp", "hvd_outlet_panel", 0.0);
-    else HVD_Extinguish("hvd_board_received");
+    HVD_Extinguish("hvd_board_line"); // Remove the obsolete indicator in loaded saves.
+    if (received)
+    {
+        HVD_PlacePart("hvd_board_ready", "hvd_board_green", "hvd_outlet_panel", 0.0);
+        HVD_PlacePart("hvd_board_received", "hvd_board_purp", "hvd_outlet_panel", 0.0);
+    }
+    else
+    {
+        HVD_Extinguish("hvd_board_ready");
+        HVD_Extinguish("hvd_board_received");
+    }
 }
 
 void HVD_RepairSignals()
@@ -136,10 +185,10 @@ void HVD_RepairRay(int index, int live, int color = 0, int sealed = FALSE)
         HVD_Extinguish(part);
         return;
     }
-    string resource = "hvd_rp" + slot + IntToString(HVD_RepairMark(index));
+    string resource = "hvd_rp" + IntToString(HVD_RepairVariant()) + slot + IntToString(HVD_RepairMark(index));
     if (sealed) resource = "hvd_rq" + IntToString(color);
     else if (color) resource += IntToString(color);
-    HVD_PlacePart(part, resource, "hvd_rep_m" + slot, 0.0);
+    HVD_PlacePart(part, resource, HVD_RepairMountTag(index), 0.0);
 }
 
 void HVD_StopRepairBells(int run)
@@ -157,21 +206,25 @@ void HVD_RingRepairBells(int run)
     DelayCommand(2.6, HVD_StopRepairBells(run));
 }
 
-void HVD_TraceRepair(object player = OBJECT_INVALID)
+int HVD_TraceRepair(object player = OBJECT_INVALID, int collapsed = TRUE)
 {
+    HVD_FitRepairMirrors();
     int live = HVD_GuardState() == HVD_GUARD_REPAIR;
     int index;
     for (index = 1; index <= HVD_REPAIR_OPTICS; ++index)
     {
         string slot = IntToString(index);
-        string tag = "hvd_rep_m" + slot;
+        string tag = HVD_RepairMountTag(index);
         float angle = GetLocalFloat(GetWaypointByTag(tag), "angle" + IntToString(HVD_RepairMark(index)));
         HVD_PlacePart("hvd_repair_head" + slot, "hvd_rm" + slot, tag, angle);
     }
-    HVD_RepairRay(1, live);
+    int original = !collapsed && HVD_RepairVariant() == 1;
+    int direct = live && original && HVD_RepairMode(1) == 2;
+    if (direct) HVD_PlacePart("hvd_repair_ray1", "hvd_old_feed", HVD_RepairMountTag(1), 0.0);
+    else HVD_RepairRay(1, live);
     int detour = live && HVD_RepairMode(1) == 1;
     HVD_RepairRay(2, detour);
-    int fed = detour && HVD_RepairMode(2) == 1;
+    int fed = direct || (detour && HVD_RepairMode(2) == 1);
     HVD_RepairRay(3, fed);
     HVD_OpticHum("hvd_sfx_prism", fed);
 
@@ -179,25 +232,28 @@ void HVD_TraceRepair(object player = OBJECT_INVALID)
     int spectrum = prism == 1;
     HVD_RepairRay(4, spectrum);
     HVD_RepairRay(5, spectrum);
-    HVD_RepairRay(6, spectrum || prism == 4);
+    int blue = (spectrum || prism == 4) ? HVD_RepairMode(6) : 0;
+    int oldBlue = blue == 2 && original;
+    if (oldBlue) HVD_PlacePart("hvd_repair_ray6", "hvd_old_blue", HVD_RepairMountTag(6), 0.0);
+    else HVD_RepairRay(6, spectrum || prism == 4);
     int green = spectrum ? HVD_RepairMode(5) : 0;
     int color = 0;
     if (spectrum && HVD_RepairMode(4) == 1) color += 1;
     if (green == 2) color += 2;
-    if (prism && HVD_RepairMode(6) == 1) color += 4;
+    if (blue == 1 || oldBlue) color += 4;
     HVD_RepairRay(7, color > 0, color);
     HVD_RepairRay(8, green == 1);
 
-    int opened = green == 1 && HVD_RepairMode(8) == HVD_RepairLine();
+    int opened = green == 1 && HVD_RepairMode(8) == 1;
     int output = color > 0 && HVD_RepairMode(7) == 1;
     int toLantern = output && HVD_RepairMode(9) == 1;
     int received = toLantern && opened && color == 5;
     HVD_PlacePart("hvd_output_iris", opened ? "hvd_iris_open" : "hvd_iris_closed", "hvd_sun_iris", 0.0);
     HVD_RepairRay(9, output, color, toLantern && !opened);
-    HVD_RepairBoard(opened, received);
+    HVD_RepairBoard(received);
 
     object module = HVD_Module();
-    if (received && !GetLocalInt(module, "hvd_repair_done"))
+    if (received && collapsed && !GetLocalInt(module, "hvd_repair_done"))
     {
         SetLocalInt(module, "hvd_repair_done", TRUE);
         HVD_QuietExpedition();
@@ -213,18 +269,26 @@ void HVD_TraceRepair(object player = OBJECT_INVALID)
     }
     else if (toLantern && GetIsObjectValid(player) && !GetLocalInt(module, "hvd_repair_done"))
         HVD_RepairOutletHint(player);
+    return received;
 }
 
 void HVD_ResetRepair()
 {
     object module = HVD_Module();
+    if (!GetLocalInt(module, "hvd_repair_variant"))
+    {
+        int previous = GetCampaignInt("hvezdarna_nebe", "last_repair_variant");
+        int variant = 1 + previous % HVD_REPAIR_LAYOUTS;
+        SetLocalInt(module, "hvd_repair_variant", variant);
+        SetCampaignInt("hvezdarna_nebe", "last_repair_variant", variant);
+    }
     DeleteLocalInt(module, "hvd_repair_done");
     HVD_StopRepairBells(HVD_Run());
     int index;
     for (index = 1; index <= HVD_REPAIR_OPTICS; ++index)
     {
         string slot = IntToString(index);
-        object mount = GetWaypointByTag("hvd_rep_m" + slot);
+        object mount = GetWaypointByTag(HVD_RepairMountTag(index));
         SetLocalInt(module, "hvd_rep_mark" + slot, GetLocalInt(mount, "initial"));
     }
     HVD_ResetRepairDoor();
@@ -238,7 +302,7 @@ void HVD_TurnRepair(object player, int index)
     if (index < 1 || index > HVD_REPAIR_OPTICS) return;
     if (HVD_GuardState() != HVD_GUARD_REPAIR)
     {
-        SendMessageToPC(player, "Služební okruh povoluje Ithren. Nejdřív se vydej na Poslední stupeň.");
+        SendMessageToPC(player, "Služební okruh povoluje Ithren. Nejdřív se vydej do Ithrenova chrámu.");
         return;
     }
     object module = HVD_Module();
@@ -250,7 +314,7 @@ void HVD_TurnRepair(object player, int index)
     string slot = IntToString(index);
     int mark = (HVD_RepairMark(index) + 1) % 3;
     SetLocalInt(module, "hvd_rep_mark" + slot, mark);
-    object mount = GetWaypointByTag("hvd_rep_m" + slot);
+    object mount = GetWaypointByTag(HVD_RepairMountTag(index));
     PlaySound("as_sw_lever1");
     SendMessageToPC(player, HVD_RomanMark(mark + 1) + " · " + GetLocalString(mount, "aim" + IntToString(mark)) + ".");
     HVD_TraceRepair(player);

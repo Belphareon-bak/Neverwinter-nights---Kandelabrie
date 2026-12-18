@@ -62,9 +62,6 @@ int KXH_Travel(object player, object threshold)
     SetLocalObject(player, "kxh_cross_gate", threshold);
     DelayCommand(.8, DeleteLocalObject(player, "kxh_cross_gate"));
     string tag = GetTag(threshold);
-    if (tag == "kv_a_c") SetLocalInt(player, "kxh_camp_leg", 1);
-    else if (tag == "kv_c_a") SetLocalInt(player, "kxh_camp_leg", -1);
-    else DeleteLocalInt(player, "kxh_camp_leg");
     KXH_StartPursuit(player, threshold, arrival);
     AssignCommand(player, ClearAllActions());
     AssignCommand(player, JumpToLocation(GetLocation(arrival)));

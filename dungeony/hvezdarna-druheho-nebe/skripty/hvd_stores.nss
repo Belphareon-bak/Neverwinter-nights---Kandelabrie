@@ -32,20 +32,23 @@ void HVD_ClearStock(string tag, int locked = FALSE)
     SetLocked(chest, locked);
 }
 
-void HVD_FillStores(int run)
+void HVD_FillStores(int run, int restock)
 {
     if (run != HVD_Run()) return;
     object desk = GetObjectByTag("kxh_study_desk");
     if (!GetIsObjectValid(GetItemPossessedBy(desk, "hvd_workkey"))) HVD_Stock(desk, "hvd_workkey");
     HVD_Stock(GetObjectByTag("hvd_mirror_case"), "hvd_mirror");
 
-    object workshop = GetObjectByTag("hvd_work_cache");
-    HVD_Stock(workshop, "hvd_brooch");
-    HVD_Stock(workshop, "hvd_heal", 2);
+    if (restock)
+    {
+        object workshop = GetObjectByTag("hvd_work_cache");
+        HVD_Stock(workshop, "hvd_brooch");
+        HVD_Stock(workshop, "hvd_heal", 2);
 
-    object guard = GetObjectByTag("hvd_guard_cache");
-    HVD_Stock(guard, "hvd_glass");
-    HVD_Stock(guard, "hvd_heal", 3);
+        object guard = GetObjectByTag("hvd_guard_cache");
+        HVD_Stock(guard, "hvd_glass");
+        HVD_Stock(guard, "hvd_heal", 3);
+    }
 
     if (GetLocalInt(HVD_Module(),"hvd_test_guide"))
     {
@@ -56,12 +59,16 @@ void HVD_FillStores(int run)
     }
 }
 
-void HVD_ResetStores()
+void HVD_ResetStores(int restock)
 {
     HVD_ClearStock("hvd_mirror_case");
-    HVD_ClearStock("hvd_work_cache");
-    HVD_ClearStock("hvd_guard_cache");
-    HVD_ClearStock("hvd_study_cache", TRUE);
+    if (restock)
+    {
+        HVD_ClearStock("hvd_work_cache");
+        HVD_ClearStock("hvd_guard_cache");
+        HVD_ClearStock("hvd_study_cache", TRUE);
+    }
+    else SetLocked(GetObjectByTag("hvd_study_cache"), TRUE);
     HVD_ClearStock("hvd_test_case");
-    DelayCommand(0.15, HVD_FillStores(HVD_Run()));
+    DelayCommand(0.15, HVD_FillStores(HVD_Run(), restock));
 }

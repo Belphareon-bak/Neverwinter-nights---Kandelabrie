@@ -1,3 +1,18 @@
+void HVD_EnsureAstralWeapon(object item)
+{
+    if (!GetIsObjectValid(item)) return;
+    string resource = GetResRef(item);
+    if (resource != "hvw_" + IntToString(GetBaseItemType(item)) && resource != "hvw_monk") return;
+    itemproperty visual = GetFirstItemProperty(item);
+    while (GetIsItemPropertyValid(visual))
+    {
+        if (GetItemPropertyType(visual) == ITEM_PROPERTY_VISUALEFFECT && GetItemPropertySubType(visual) == ITEM_VISUAL_HOLY)
+            return;
+        visual = GetNextItemProperty(item);
+    }
+    AddItemProperty(DURATION_TYPE_PERMANENT, ItemPropertyVisualEffect(ITEM_VISUAL_HOLY), item);
+}
+
 int HVD_OldWeaponLook(object item)
 {
     if (!GetIsObjectValid(item) || GetLocalInt(item, "hvd_look_replaced")) return FALSE;
@@ -18,6 +33,7 @@ void HVD_EquipRepairedWeapon(object player, object item, int slot)
 
 void HVD_RepairWeaponLook(object player, object original, int slot = -1)
 {
+    HVD_EnsureAstralWeapon(original);
     if (!HVD_OldWeaponLook(original)) return;
     object replacement = original;
     int part;
