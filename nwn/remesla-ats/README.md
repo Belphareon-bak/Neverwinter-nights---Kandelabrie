@@ -9,7 +9,8 @@ Návrh sjednocuje vlastnosti výrobků v existujícím ATS. Hráč si vybírá *
 | [Návrh jednotlivých řemesel](remesla.md) | Výrobky, návaznost surovin, pravidla kvality, atributové kameny, kouzlící povolání a vzácné kovy |
 | [Dovednosti a jejich výrobky](dovednosti.md) | 28 dovedností K1, krejčovská stupnice +3 / +6 / +9 / +12 / +15 a limit +45 z celé výbavy |
 | [Postup v ATS a návrh úprav alchymie](postup-ats-a-alchymie.md) | Trénink všech 11 řemesel, prahy kovových látek, spotřeba na bod a přehled všech 90 alchymistických výstupů |
-| [Doporučený výcvik od vyučení ke stropu](vycvik-ats.md) | 98 konkrétních úseků všech 11 oborů, hod o jeden ATS, výnos a spotřeba podle šance a dostupnosti surovin |
+| [Doporučený výcvik od vyučení ke stropu](vycvik-ats.md) | Pásma všech 11 oborů, hod o jeden ATS, výnos a spotřeba podle šance a dostupnosti surovin |
+| [Tavení K1 a pokračování po syenitu](taveni-ats.md) | Současné prahy do 330 ATS, náklad na bod, tři vzácné rudy do 420 ATS a rozpočet podle ložisek |
 | [Průchod všemi 11 řemesly](pruchod-remesly.md) | Současný K1 a propočty výcviku při stejném dosaženém ATS. Pokusy, úspěchy, vyrobené kusy, počet variant a spotřeba po jednotlivých krocích |
 | [Suroviny a zásobování](suroviny-a-zasobovani.md) | Spotřeba na pokus, kus a ATS, skutečné zdroje, žluté látky a kratší stropy pomocných řemesel |
 | [Návrh alchymie](alchymie-navrh.md) | Léčení 5/10/15/20, přehled všech CL, dvojice přípravků TO 36 a nové byliny |

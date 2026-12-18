@@ -73,7 +73,7 @@ Výrobní větev dnes zvyšuje dovednost přímým zápisem v `Direct_RaiseCraft
 
 ## Pokrytí 11 řemesel
 
-Dosažitelná hranice závisí na tom, zda recepty navazují a zda mají dostupnou surovinu. Při Síle 17 souvislá těžba v instalovaném K1 končí na **320 ATS**. Rubicit a ohnivý opál otevřou první bod při 327 ATS. Tavení má při 330 ATS konec běžného učení z úspěchu a ke stropu 500 se může dostat přes vzácný bod z neúspěchu. Přesná cesta pro každý obor a jednotlivé alternativy jsou v [průchodu řemesly](pruchod-remesly.md).
+Dosažitelná hranice závisí na tom, zda recepty navazují a zda mají dostupnou surovinu. Při Síle 17 souvislá těžba v instalovaném K1 končí na **320 ATS**. Rubicit a ohnivý opál otevřou první bod při 327 ATS. Běžné učení z dostupných rud končí u syenitu při 330 ATS. Navázáním mithrilu, adamantinu a myrkanditu se cesta prodlouží do 420 ATS. Technický strop tavení podle K1 je 500. [Současná cesta taviče a tři navazující kovy](taveni-ats.md) · [Průchod všemi řemesly](pruchod-remesly.md)
 
 ### Návrh navazujících pásem
 

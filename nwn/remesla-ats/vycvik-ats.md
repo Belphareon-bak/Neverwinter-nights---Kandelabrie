@@ -1,20 +1,22 @@
 # Výcvik ATS od vyučení ke stropu
 
-Návrh pokrývá všech **11 řemesel**. Každý platný pokus může přidat **jeden ATS** podle hodu o zručnost. Tabulky uvádějí průměry pro nové hranice a recepty. Rozpis slouží k posouzení před herním pilotem. [Současný K1 a dřívější srovnávací model](pruchod-remesly.md)
+Návrh pokrývá všech **11 řemesel**. V dílnách může jeden platný pokus přidat jeden ATS podle hodu o zručnost. U těžby a tavení vycházím ze stávajících prahů a skutečné dostupnosti. Po syenitu navazují tři vzácné rudy s postupně nižší šancí na bod v tavení. Tabulky uvádějí průměry pro posouzení před herní zkouškou. [Současný K1 a srovnání řemesel](pruchod-remesly.md)
 
 ## Pravidla postupu
 
-1. **Vyber recept nebo žílu.** Minimum ATS dovoluje vstoupit do následujícího pásma o 10 bodů dřív, u koželužství a broušení o 15. Rozpočty používají přechod na konci uvedeného úseku. Konec úseku je současně hranicí učení na daném receptu. Další recept má vlastní minimum, výstup a spotřebu.
-2. **Samostatný hod o jeden ATS.** Hody o úspěch a o zručnost vycházejí z oboru K1, vlastností postavy a vzdálenosti od triviální hodnoty. Na úspěšný pokus se v pilotní variantě použije stávající šance na bod s minimem **25 %**. Po neúspěchu uvnitř pásma zůstává šance na bod **10 %**. Při 359 ATS má tavba myrkanditu na velkém plameni úspěšnost 94,05 % a celkovou šanci 24,11 % na poslední bod (94,05 % × 0,25 + 5,95 % × 0,10). Dosažením 360 pásmo končí.
-3. **Započti spotřebu.** Těžba bere jednu výdrž a tavba jednu rudu při každém platném pokusu. Návrhový rozpočet dílny počítá při úspěchu s plnou sadou přísad a při neúspěchu se ztrátou jednoho kusu první položky. Stávající recepty K1 mají vlastní ztráty uvedené v [rozpisu současného craftu](postup-ats-a-alchymie.md#současný-craft-pro-všech-11-řemesel). Uvedená pravidla spotřeby a počty kusů jsou parametry výcvikových receptů.
+Pravidla v tomto oddílu popisují pilot koželužství, broušení a sedmi hlavních řemesel. U těžby a tavení platí rozpisy podle skutečných herních skriptů níže.
+
+1. **Vyber recept.** Minimum ATS dovoluje vstoupit do následujícího pásma o 10 bodů dřív, u koželužství a broušení o 15. Rozpočty používají přechod na konci uvedeného úseku. Konec úseku je současně hranicí učení na daném receptu. Další recept má vlastní minimum, výstup a spotřebu.
+2. **Samostatný hod o jeden ATS.** Hody o úspěch a o zručnost vycházejí z oboru K1, vlastností postavy a vzdálenosti od triviální hodnoty. Na úspěšný pokus se v pilotní variantě použije stávající šance na bod s minimem **25 %**. Po neúspěchu uvnitř pásma zůstává šance na bod **10 %**. Dosažením triviální hodnoty daného receptu jeho učební pásmo končí.
+3. **Započti spotřebu.** Návrhový rozpočet dílny počítá při úspěchu s plnou sadou přísad a při neúspěchu se ztrátou jednoho kusu první položky. Stávající recepty K1 mají vlastní ztráty uvedené v [rozpisu současného craftu](postup-ats-a-alchymie.md#současný-craft-pro-všech-11-řemesel). Uvedená pravidla spotřeby a počty kusů jsou parametry výcvikových receptů.
 4. **Plánuj podle průměru a zdroje.** Šanci na bod v jednom pokusu tvoří `P(úspěch) × P(bod po úspěchu) + P(neúspěch) × 0,10`. Spotřebu i výstupy sčítáme za každý ATS zvlášť. Na jeden bod je potřeba v průměru `1 / P(bodu)` pokusů. Rozmezí v tabulce ukazuje nejnižší a nejvyšší šanci na bod uvnitř daného úseku.
 
-Model používá Sílu 17 u horníka, Sílu 18 u kovářů, Obratnost 18 u krejčího, lukaře a výrobce střeliva, Moudrost 18 a Odolnost 15 u alchymisty a Inteligenci 18 u zlatníka, jinak 10. U taviče se počítá s velkým plamenem. Sloupec **Hod K1 na nové trase** odpovídá stejným receptům, hranicím a plameni s původním výpočtem bodu po úspěchu. Pilotních 25 % dává testovací hodnotu pro zkrácení pomalých závěrů pásem.
+Model používá Sílu 17 u horníka, Sílu 18 u kovářů, Obratnost 18 u krejčího, lukaře a výrobce střeliva, Moudrost 18 a Odolnost 15 u alchymisty a Inteligenci 18 u zlatníka, jinak 10. Tavičský rozpočet používá velký plamen, těžba od 320 ATS účinnou Sílu 30. Sloupec **Hod K1 na nové trase** odpovídá stejným receptům, hranicím a zdrojům s původním výpočtem bodu. U nových rud znamená pilot relativní zpomalení o 5 % za stupeň. U dílenských oborů slouží 25 % po úspěchu jako samostatná testovací hodnota.
 
-| Řemeslo | Start → strop ATS | Úseků | K1 dosažitelný ATS · Ø pokusů | Hod K1 na nové trase · Ø pokusů | Pilot · Ø pokusů | Pilot · Ø kusů |
+| Řemeslo | Start → konec trasy ATS | Úseků | K1 dosažitelný ATS · Ø pokusů | Hod K1 na nové trase · Ø pokusů | Pilot · Ø pokusů | Pilot · Ø kusů |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [Těžba](#těžba) | 0 → 360 | 12 | 320 · 1 794 | 2 650 | **1 683** | 1 218 |
-| [Tavení](#tavení) | 5 → 360 | 12 | 500 · 30 290 | 2 521 | **1 566** | 2 521 |
+| [Těžba](#těžba) | 0 → 510 | 17 | 320 · 1 794 při Síle 17 | 2 989 | **2 989** | 1 761 |
+| [Tavení](#tavení) | 5 → 420 | 12 | 330 · 1 718 | 2 354 | **2 424** | 3 272 |
 | [Koželužství](#koželužství) | 5 → 210 | 7 | 175 · 772 | 1 443 | **795** | 534 |
 | [Broušení](#broušení) | 5 → 330 | 11 | 215 · 962 | 2 335 | **1 356** | 869 |
 | [Výroba zbrojí](#výroba-zbrojí) | 5 → 800 | 8 | 515 · 2 368 | 6 558 | **3 201** | 1 825 |
@@ -25,59 +27,33 @@ Model používá Sílu 17 u horníka, Sílu 18 u kovářů, Obratnost 18 u krej�
 | [Krejčovství](#krejčovství) | 5 → 800 | 8 | 735 · 2 757 | 6 558 | **3 201** | 2 030 |
 | [Alchymie](#alchymie) | 5 → 800 | 8 | 571 · 2 375 | 6 558 | **3 201** | 2 983 |
 
-Dnešní cesta taviče do 500 využívá i řídké body z neúspěchu po trivialitě. Obě varianty nové trasy ukončí učení z receptu na jeho triviální hranici. Počty výstupů u střeliva jsou kusy v dávkách a u zásobních receptů zahrnují polotovary.
+Běžná tavičská cesta z dostupných rud končí syenitem na 330 ATS. Rozšíření ji dovede do 420 ATS. U těžby platí pro dohrání celé trasy účinná Síla 30 od 320 ATS a přístup do připravených dolů. Počty výstupů u střeliva jsou kusy v dávkách a u zásobních receptů zahrnují polotovary.
 
 ## Pomocná řemesla
 
 ### Těžba
 
-Jeden úder stojí jednu výdrž krumpáče. Devět kovů vede do 270 ATS. Na další tři stupně navazují mithril v Bílé Žíle, adamantin v Černém kráteru a myrkandit v Krvavé puklině. Výcvik na celé trase při Síle 17 spotřebuje v průměru 1 683 bodů výdrže a přinese 1 218 rud. Na jeden kov vychází přibližně 101 rud. Do výnosu jsou zahrnuty neúspěšné údery.
+S účinnou Silou 17 vede [průchod dnešním K1](pruchod-remesly.md#těžba) od 0 do 320 ATS přes rudy a drahokamy. Při 320 ATS je třeba účinná Síla 30 pro přechod na rubicit s dnešními prahy. Rubicit a syenit jsou osazené v K1. Od 400 ATS navazují žíly v připravovaných dolech. Jeden úder stojí jednu výdrž krumpáče. [Těžební vzorec a kapacity dolů](taveni-ats.md#dostupnost-rud-a-návaznost-těžby)
 
-| Průchod ATS | Recept nebo žíla | Minimum ATS | Na jeden pokus | Šance na +1 ATS | Ø pokusů za úsek | Ø spotřeby na ATS | Ø spotřeby za úsek | Ø kusů za úsek |
-| --- | --- | ---: | --- | ---: | ---: | --- | --- | ---: |
-| 0–30 | Měď | 0 | 1× bod výdrže krumpáče | 19,1–24,9 % | 140,2 | 4,67× bod výdrže krumpáče | 140× bod výdrže krumpáče | 101,5 |
-| 30–60 | Bronz | 20 | 1× bod výdrže krumpáče | 19,1–24,9 % | 140,2 | 4,67× bod výdrže krumpáče | 140× bod výdrže krumpáče | 101,5 |
-| 60–90 | Železo | 50 | 1× bod výdrže krumpáče | 19,1–24,9 % | 140,2 | 4,67× bod výdrže krumpáče | 140× bod výdrže krumpáče | 101,5 |
-| 90–120 | Stříbro | 80 | 1× bod výdrže krumpáče | 19,1–24,9 % | 140,2 | 4,67× bod výdrže krumpáče | 140× bod výdrže krumpáče | 101,5 |
-| 120–150 | Zlato | 110 | 1× bod výdrže krumpáče | 19,1–24,9 % | 140,2 | 4,67× bod výdrže krumpáče | 140× bod výdrže krumpáče | 101,5 |
-| 150–180 | Magnetit | 140 | 1× bod výdrže krumpáče | 19,1–24,9 % | 140,2 | 4,67× bod výdrže krumpáče | 140× bod výdrže krumpáče | 101,5 |
-| 180–210 | Verdicit | 170 | 1× bod výdrže krumpáče | 19,1–24,9 % | 140,2 | 4,67× bod výdrže krumpáče | 140× bod výdrže krumpáče | 101,5 |
-| 210–240 | Rubicit | 200 | 1× bod výdrže krumpáče | 19,1–24,9 % | 140,2 | 4,67× bod výdrže krumpáče | 140× bod výdrže krumpáče | 101,5 |
-| 240–270 | Syenit | 230 | 1× bod výdrže krumpáče | 19,1–24,9 % | 140,2 | 4,67× bod výdrže krumpáče | 140× bod výdrže krumpáče | 101,5 |
-| 270–300 | Mithril | 260 | 1× bod výdrže krumpáče | 19,1–24,9 % | 140,2 | 4,67× bod výdrže krumpáče | 140× bod výdrže krumpáče | 101,5 |
-| 300–330 | Adamantin | 290 | 1× bod výdrže krumpáče | 19,1–24,9 % | 140,2 | 4,67× bod výdrže krumpáče | 140× bod výdrže krumpáče | 101,5 |
-| 330–360 | Myrkandit | 320 | 1× bod výdrže krumpáče | 19,1–24,9 % | 140,2 | 4,67× bod výdrže krumpáče | 140× bod výdrže krumpáče | 101,5 |
+| Průchod ATS | Žíla | Minimum ATS při Síle 30 | Triviální od ATS | Ø úderů | Ø vytěžených rud |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 320–358 | Rubicit | 320 | 380 | 206,7 | 64,1 |
+| 358–400 | Syenit | 340 | 400 | 263,4 | 212,5 |
+| 400–450 | Mithril | 390 | 450 | 304,6 | 223,1 |
+| 450–480 | Adamantin | 420 | 480 | 210,2 | 188,2 |
+| 480–510 | Myrkandit | 450 | 510 | 210,2 | 188,2 |
 
 ### Tavení
 
-Každý pokus spotřebuje jednu rudu a při úspěchu vytvoří ingoty stejného kovu. Pro získávání ATS je v tabulce **velký plamen**. V K1 zvyšuje hod o úspěch o deset bodů a na úspěch dává 1k3 ingotů. Celá pilotní trasa má spotřebu v průměru 1 566 rud a výnos 2 521 ingotů.
+[Stávající řada devíti rud v K1](taveni-ats.md#běžná-cesta-v-k1-do-330-ats) vede od 5 do 330 ATS přes syenit a stojí Ø **1 718 rud**. Pokračování používá už existující hranice a postupně snižuje šanci na bod o 5 % relativně vůči předchozí rudě. Níže je rozpočet pro Inteligenci 10 a velký plamen. Každý platný pokus stojí jednu rudu.
 
-| Průchod ATS | Recept nebo žíla | Minimum ATS | Na jeden pokus | Šance na +1 ATS | Ø pokusů za úsek | Ø spotřeby na ATS | Ø spotřeby za úsek | Ø kusů za úsek |
-| --- | --- | ---: | --- | ---: | ---: | --- | --- | ---: |
-| 5–30 | Tavení měděné rudy | 5 | 1× měděná ruda | 20,7–24,1 % | 109,6 | 4,39× měděná ruda | 110× měděná ruda | 185,0 |
-| 30–60 | Tavení bronzové rudy | 20 | 1× bronzová ruda | 20,7–24,1 % | 132,4 | 4,41× bronzová ruda | 132× bronzová ruda | 212,4 |
-| 60–90 | Tavení železné rudy | 50 | 1× železná ruda | 20,7–24,1 % | 132,4 | 4,41× železná ruda | 132× železná ruda | 212,4 |
-| 90–120 | Tavení stříbrné rudy | 80 | 1× stříbrná ruda | 20,7–24,1 % | 132,4 | 4,41× stříbrná ruda | 132× stříbrná ruda | 212,4 |
-| 120–150 | Tavení zlaté rudy | 110 | 1× zlatá ruda | 20,7–24,1 % | 132,4 | 4,41× zlatá ruda | 132× zlatá ruda | 212,4 |
-| 150–180 | Tavení magnetitové rudy | 140 | 1× magnetitová ruda | 20,7–24,1 % | 132,4 | 4,41× magnetitová ruda | 132× magnetitová ruda | 212,4 |
-| 180–210 | Tavení verdicitové rudy | 170 | 1× verdicitová ruda | 20,7–24,1 % | 132,4 | 4,41× verdicitová ruda | 132× verdicitová ruda | 212,4 |
-| 210–240 | Tavení rubicitové rudy | 200 | 1× rubicitová ruda | 20,7–24,1 % | 132,4 | 4,41× rubicitová ruda | 132× rubicitová ruda | 212,4 |
-| 240–270 | Tavení syenitové rudy | 230 | 1× syenitová ruda | 20,7–24,1 % | 132,4 | 4,41× syenitová ruda | 132× syenitová ruda | 212,4 |
-| 270–300 | Tavení mithrilové rudy | 260 | 1× mithrilová ruda | 20,7–24,1 % | 132,4 | 4,41× mithrilová ruda | 132× mithrilová ruda | 212,4 |
-| 300–330 | Tavení adamantinové rudy | 290 | 1× adamantinová ruda | 20,7–24,1 % | 132,4 | 4,41× adamantinová ruda | 132× adamantinová ruda | 212,4 |
-| 330–360 | Tavení myrkanditové rudy | 320 | 1× myrkanditová ruda | 20,7–24,1 % | 132,4 | 4,41× myrkanditová ruda | 132× myrkanditová ruda | 212,4 |
+| Průchod ATS | Recept | Tavit od ATS | Triviální od ATS | Ø rud na ATS | Ø rud | Ø ingotů |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 330–360 | Tavení mithrilové rudy | 310 | 360 | 7,44 | 223,1 | 378,7 |
+| 360–390 | Tavení adamantinové rudy | 340 | 390 | 7,83 | 234,9 | 398,6 |
+| 390–420 | Tavení myrkanditové rudy | 370 | 420 | 8,24 | 247,2 | 419,6 |
 
-#### Myrkandit 330–360 ATS
-
-V instalovaném K1 je obtížnost myrkanditu **420** a rozdíl proti zručnosti smí být nejvýš 50. Tavení je tak dnes dostupné od 370 ATS. Následující srovnání dosazuje **navrženou hranici 360** do herních hodů při Inteligenci 10. K dokončení pásma je potřeba získat 30 jednotlivých bodů. Výsledky zahrnují neúspěchy.
-
-| Plamen | Hod K1 · Ø rud a pokusů | Pilot s minimem po úspěchu 25 % · Ø rud a pokusů | Pilot · Ø myrkanditových ingotů |
-| --- | ---: | ---: | ---: |
-| Malý | 227,1 | 150,6 | 380,1 |
-| Střední | 219,3 | 140,2 | 304,3 |
-| Velký | 212,0 | 132,4 | 212,4 |
-
-Na velkém plameni vychází v pilotu Ø **4,41 pokusu na bod**. Podle výpočtu dokončí 90 % průchodů tento úsek do **160 tavicích pokusů**. Přechod už při 320 ATS znamená 40 bodů a v průměru 177,6 myrkanditových rud. Při nižším testovacím minimu 15 % po úspěchu vychází velký plamen v pásmu 330–360 na Ø 173,0 rud. Malý plamen má vyšší výnos ingotů na rudu a hodí se pro doplnění zásoby po výcviku.
+Celkem vychází po dokončení syenitu až k myrkanditu Ø **705 rud**. Pro srovnání pokusů, účinků plamene a dostupnosti je [úplný propočet](taveni-ats.md).
 
 ### Koželužství
 
@@ -224,8 +200,8 @@ Množství v tabulkách jsou očekávaná hrubá spotřeba. Výstupy lze použí
 
 | Řemeslo | Největší položky hrubé spotřeby za celou trasu |
 | --- | --- |
-| Těžba | 1 683× bod výdrže krumpáče |
-| Tavení | Ø 109,6 ks měděné rudy a 132,4 ks rudy od každého z dalších 11 kovů |
+| Těžba | Ø 2 989 bodů výdrže krumpáče po celé trase do 510 ATS |
+| Tavení | Ø 1 718 rud do syenitu, potom 223,1 ks mithrilové, 234,9 ks adamantinové a 247,2 ks myrkanditové rudy |
 | Koželužství | 454× sůl · 322× kyselina · 241× včelí vosk · 241× olej na kůže · 115× zpracovaná malá kožešina |
 | Broušení | 249× surový opál · 124× surový ametyst · 124× surový lapis lazuli · 124× surový tyrkys · 124× surový jadeit |
 | Výroba zbrojí | 2 467× železný ingot · 401× bronzový ingot · 401× stříbrný ingot · 395× měděný ingot · 232× malá ztvrzená kůže |
@@ -240,7 +216,7 @@ Množství v tabulkách jsou očekávaná hrubá spotřeba. Výstupy lze použí
 
 | Surovina | Ø potřeby a vlastní výstup v pilotu | Zásobování |
 | --- | --- | --- |
-| Mithril, adamantin, myrkandit | Ø 132,4 ks rudy každého kovu pro tavení. Výcvik těžby dodá Ø 101,5 kusů každého. | Zbývá doplnit zhruba 31 kusů každé rudy. Plná obnova připravených dolů při vysoké zručnosti má kapacitu Ø 61, 46 a 37 rud. |
+| Mithril, adamantin, myrkandit | K vlastnímu výcviku těžby vychází potřeba doplnit zhruba 47 adamantinových a 59 myrkanditových rud. | Odhad je pro velký plamen a účinnou Sílu 30 při těžbě. [Rozpočet po ložiscích](taveni-ats.md#dostupnost-rud-a-návaznost-těžby) |
 | Vosk a olej | 241 vosků a 241 olejů v koželužské trase. | Osm úlů dává Ø 56 pláství za hodinu při úplném sběru. Vosk tak odpovídá 4,3 h obnovy. Olej lze vyrábět z třezalky nebo brát od alchymisty. |
 | Surové kameny | 1 356 celkem. Přesný závěrečný výbrus spotřebuje Ø 124 opálů. | Běžný opál má kapacitu Ø 262 kusů při úplné obnově a vysoké zručnosti. Černý safír v předcházejícím pásmu má potřebu Ø 124 a kapacitu Ø 84. |
 | Dlouhé větve | 401 akátových a 802 javorových větví. | Kapacita všech stromů činí až 135 akátových a 180 javorových větví za hodinu. Potřeba odpovídá 3,0 h a 4,5 h obnovy. |
@@ -253,16 +229,16 @@ Konopný provaz, pírka a základní proutí jsou v zásobách lukaře v Kandah�
 
 ### Meziprodukty při kombinaci řemesel
 
-- **Kovy.** Zbrojíř, výrobce zbraní a výrobce střeliva dohromady spotřebují přibližně 7 802 železných ingotů. Tavič při výcviku získá Ø 212 železných ingotů. Rozdíl odpovídá asi 2 018 dalším železným rudám při výnosu 3,762 ingotu za rudu na malém plameni po trivialitě.
+- **Kovy.** Tavič z přirozeného železného úseku 70–103 získá na velkém plameni Ø 153 železných ingotů. Další výstroj lze zásobit výrobou na malém plameni po trivialitě s výnosem Ø 3,762 ingotu za rudu. Pro zbrojíře, zbrojního kováře a výrobu střeliva dohromady vychází hrubý rozpočet Ø 7 802 železných ingotů, tedy asi 2 033 dalších rud na malém plameni.
 - **Dřevo.** Lukař při výcviku vyrobí Ø 205 malých dubových násad. Výrobce zbraní jich potřebuje Ø 668. Přibližně 463 dalších vznikne běžným receptem z krátkých větví.
 - **Kůže a látka.** Po započtení vlastních výstupů potřebuje krejčí v průměru ještě 401 malých a 169 středních látek. Vlastní výroba těchto látek zvýší hrubou potřebu na přibližně 632 malých a 802 středních ztvrzených kůží a rozdíl v barvě na 992 dodatečných kusů. Výpočet počítá u běžné látky s úspěchem 95 %, se spotřebou barvy při nezdařené výrobě a se ztrátou kůže při úspěchu. Koželuh při výcviku vyrobí Ø 80 ztvrzených kůží od každé velikosti.
 
 ## Přidělení bodů v K1
 
-1. Výcvikový recept určuje obor, materiál, vstup, minimum, triviální hranici a dávku. Na platném pokusu provést hod o výstup a potom jeden podmíněný hod o jeden ATS. Úprava šance po úspěchu patří do zkoušeného pásma. Při 360 ATS u taviče nebo na hranici konkrétní rudy končí přidělování bodů z její tavby.
+1. Výcvikový recept určuje obor, materiál, vstup, minimum, triviální hranici a dávku. Na platném pokusu provést hod o výstup a potom jeden podmíněný hod o jeden ATS. Úprava šance po úspěchu patří do zkoušeného pásma. Tavičské větve používají postup popsaný v [pravidle pro nové rudy](taveni-ats.md#pravidlo-pro-herní-zkoušku).
 2. Body se přidělují v již používané větvi `BeginCrafting`, `ats_mrock_atk` a `ATS_CalculateSmeltingSuccess`. Při dávkové obsluze číst aktuální ATS před dalším pokusem. Při testování změřit jednotlivé pokusy, úspěchy, body a spotřebu a zkontrolovat chybějící vstup, opakovaný klik, dávku při přechodu a uložený ATS nad novým stropem.
 3. Polotovary se zařadí jako alternativní vstup. Jeden polotovar nahradí množství materiálu uvedené při výrobě. Dávka z výcvikového receptu je podklad pro výpočet. Běžné střelivo má vlastní dávku 33 a léčitelské výbavy vlastní dávku deset.
-4. Tavení pro kontrolu kvality zbraní a zbrojí použít v poměru k novému stropu, aby tavič 360 dosáhl kvalitativní hodnoty dnešního maxima 500. Ověřit i informaci o stropu a hodnosti v řemeslném deníku.
+4. U taviče ověřit, že aktuální zručnost mezi 330 a 420 vstupuje do hodu o výjimečnou zbroj či zbraň přes stávající násobek podle oboru.
 
 ### Předlohy a zkouška přechodů
 
@@ -272,30 +248,6 @@ Podklad je instalovaný `Kandelabrie201126.mod` s SHA-256 `c9eea0f0f8d5bbb5205c7
 
 | Řemeslo | Doporučený úsek ATS | Recept | Základ předlohy | Výstup na úspěch |
 | --- | ---: | --- | --- | --- |
-| Těžba | 0–30 | Měď | `ats_r_ore1_n_cop` | 1× měděná ruda |
-| Těžba | 30–60 | Bronz | `ats_r_ore1_n_bro` | 1× bronzová ruda |
-| Těžba | 60–90 | Železo | `ats_r_ore1_n_iro` | 1× železná ruda |
-| Těžba | 90–120 | Stříbro | `ats_r_ore1_n_sil` | 1× stříbrná ruda |
-| Těžba | 120–150 | Zlato | `ats_r_ore1_n_gol` | 1× zlatá ruda |
-| Těžba | 150–180 | Magnetit | `ats_r_ore1_n_bla` | 1× magnetitová ruda |
-| Těžba | 180–210 | Verdicit | `ats_r_ore1_n_ver` | 1× verdicitová ruda |
-| Těžba | 210–240 | Rubicit | `ats_r_ore1_n_rub` | 1× rubicitová ruda |
-| Těžba | 240–270 | Syenit | `ats_r_ore1_n_sye` | 1× syenitová ruda |
-| Těžba | 270–300 | Mithril | `ats_r_ore1_n_mit` | 1× mithrilová ruda |
-| Těžba | 300–330 | Adamantin | `ats_r_ore1_n_ada` | 1× adamantinová ruda |
-| Těžba | 330–360 | Myrkandit | `ats_r_ore1_n_myr` | 1× myrkanditová ruda |
-| Tavení | 5–30 | Tavení měděné rudy | `ats_c_b001_n_cop` | 1k3 · měděný ingot |
-| Tavení | 30–60 | Tavení bronzové rudy | `ats_c_b001_n_bro` | 1k3 · bronzový ingot |
-| Tavení | 60–90 | Tavení železné rudy | `ats_c_b001_n_iro` | 1k3 · železný ingot |
-| Tavení | 90–120 | Tavení stříbrné rudy | `ats_c_b001_n_sil` | 1k3 · stříbrný ingot |
-| Tavení | 120–150 | Tavení zlaté rudy | `ats_c_b001_n_gol` | 1k3 · zlatý ingot |
-| Tavení | 150–180 | Tavení magnetitové rudy | `ats_c_b001_n_bla` | 1k3 · magnetitový ingot |
-| Tavení | 180–210 | Tavení verdicitové rudy | `ats_c_b001_n_ver` | 1k3 · verdicitový ingot |
-| Tavení | 210–240 | Tavení rubicitové rudy | `ats_c_b001_n_rub` | 1k3 · rubicitový ingot |
-| Tavení | 240–270 | Tavení syenitové rudy | `ats_c_b001_n_sye` | 1k3 · syenitový ingot |
-| Tavení | 270–300 | Tavení mithrilové rudy | `ats_c_b001_n_mit` | 1k3 · mithrilový ingot |
-| Tavení | 300–330 | Tavení adamantinové rudy | `ats_c_b001_n_ada` | 1k3 · adamantinový ingot |
-| Tavení | 330–360 | Tavení myrkanditové rudy | `ats_c_b001_n_myr` | 1k3 · myrkanditový ingot |
 | Koželužství | 5–30 | Zpracování malé kožešiny | `ats_c_l001_n_slh` | 1× zpracovaná malá kožešina |
 | Koželužství | 30–60 | Vydělání malé kůže | `ats_c_l101_n_slh` | 1× malá vydělaná kůže |
 | Koželužství | 60–90 | Tvrzení malé kůže | `ats_c_l201_n_slh` | 1× malá ztvrzená kůže |
