@@ -185,6 +185,8 @@ def mountain(s):
         s.put("hvd_talus",x,y,base=z,direction=heading)
     for x,y,a in ((62.0,12.8,28),(70.55,28.5,27),(79.0,25.84,124),(86.46,28.45,30)):
         s.put("hvd_rubble",x,y,direction=a)
+    for dx in (-4.10,4.10):
+        s.lamp(RIM_ENTRY_X + dx,33.52,2.60,'amber')
 
 
 def service_vestibule(s):

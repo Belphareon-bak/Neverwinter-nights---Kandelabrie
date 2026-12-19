@@ -2,9 +2,10 @@
 
 from math import cos, hypot, pi, sin, tau
 
-from architecture import (BASALT, ICE, LIMESTONE, MASONRY, SLATE, SNOW, WOOD, cliff_course,
-                          entry_walls, hall_bulkhead, rosette, service_slab)
-from art import BRASS, CROWN, DARK, GILT, TRIM, Material, Mesh
+from architecture import (BASALT, ICE, INDIGO, LIMESTONE, MASONRY, OLDWOOD, ROOF_SLATE, SLATE, SNOW,
+                          WOOD, banner, cliff_course, entry_walls, hall_bulkhead, lantern_cage, rosette,
+                          service_slab)
+from art import AMBER, BRASS, CROWN, DARK, GILT, TRIM, Material, Mesh
 from plan import GATE_JOIN, OPTICS_JOIN, PASSAGE_WIDTH, THRESHOLD_INSET, TILE, WALKS, ZONES
 
 
@@ -326,17 +327,104 @@ def watch_lintel():
     return m
 
 
-def wing_walls():
+BRONZE = Material((.69, .50, .26), "hvd_brass")
+
+
+def slate_roof(mesh, x, half_width, front, rear, eave, ridge, *, hip=0.0):
+    """A closed slate roof with timber eaves and snow lying on the upper courses."""
+    for side in (-1, 1):
+        def slope(y, inward, lift=0.0):
+            tapered_y = y + hip * inward * (1 - 2 * (y - front) / (rear - front))
+            return (x + side * half_width * (1 - inward), tapered_y, eave + (ridge - eave) * inward + lift)
+
+        edge_front, apex_front = slope(front, 0), slope(front, 1)
+        edge_rear, apex_rear = slope(rear, 0), slope(rear, 1)
+        face = (edge_front, apex_front, apex_rear, edge_rear)
+        face = face if side == -1 else face[::-1]
+        mesh.polygon(ROOF_SLATE, face, [(py * .42, px * .39) for px, py, _ in face])
+        mesh.polygon(OLDWOOD, [(px, py, z - .17) for px, py, z in face[::-1]])
+        mesh.box(OLDWOOD, edge_front[0], (front + rear) / 2, eave - .30, .24, rear - front, .29)
+        for bottom, top in ((edge_front, apex_front), (edge_rear, apex_rear)):
+            mesh.tube(OLDWOOD, bottom, top, .13, sides=6)
+            mesh.tube(BRONZE, (bottom[0], bottom[1], bottom[2] + .10),
+                      (top[0], top[1], top[2] + .10), .034, sides=6)
+
+        sections = max(3, round((rear - front) / .95))
+        for index in range(sections):
+            near = front + (rear - front) * index / sections
+            far = front + (rear - front) * (index + 1) / sections
+            snow_near = .32 + .15 * cos(near * 1.24 + side) + .05 * sin(near * 2.36)
+            snow_far = .32 + .15 * cos(far * 1.24 + side) + .05 * sin(far * 2.36)
+            snow = (slope(near, snow_near, .024), slope(near, 1, .063),
+                    slope(far, 1, .063), slope(far, snow_far, .024))
+            mesh.polygon(SNOW, snow if side == -1 else snow[::-1])
+
+    for y, side in ((front, 1), (rear, -1)):
+        if hip:
+            end = ((x - side * half_width, y, eave), (x + side * half_width, y, eave),
+                   (x, y + side * hip, ridge))
+            mesh.polygon(ROOF_SLATE, end, [(px * .42, py * .40) for px, py, _ in end])
+            snow_feet = tuple(((px + x) / 2, py + side * hip / 2, (pz + ridge) / 2 + .029)
+                              for px, py, pz in end[:2])
+            mesh.polygon(SNOW, (*snow_feet, (x, y + side * hip, ridge + .063)))
+        else:
+            face_y = y + side * .15
+            mesh.polygon(MASONRY, ((x - side * half_width, face_y, eave - .21),
+                                   (x + side * half_width, face_y, eave - .21),
+                                   (x, face_y, ridge - .16)))
+    mesh.tube(ROOF_SLATE, (x, front + hip, ridge + .02), (x, rear - hip, ridge + .02), .14, sides=8)
+
+
+def rim_portico():
     m = Mesh()
-    for side in (-1,1):
-        x = side*5.12
-        m.box(BASALT,x,.29,-.24,3.13,3.60,.65)
-        m.box(MASONRY,x,.44,.27,3.01,3.35,2.91)
-        m.box(LIMESTONE,x,.40,3.12,3.18,3.42,.30)
-        m.box(TRIM,x,-1.26,.31,3.12,.23,.29)
-        m.box(BRASS,x,-1.30,1.11,.83,.27,1.32)
-        m.box(ICE,x,-1.46,1.25,.62,.063,1.00)
-        m.box(TRIM,x,-1.42,1.68,.75,.09,.12)
+    for side in (-1, 1):
+        x = side * 5.12
+        # Keep the original footprint clear of the arch, stairs and area transition.
+        m.box(BASALT, x, .29, -.24, 3.13, 3.60, .65)
+        m.box(MASONRY, x, .44, .27, 3.01, 3.35, 3.91, tile_uv=.38)
+        m.box(LIMESTONE, x, .40, 4.00, 3.20, 3.52, .26, tile_uv=.38)
+        m.box(TRIM, x, -1.26, .31, 3.12, .23, .29)
+        for dx in (-1.34, 1.34):
+            m.box(LIMESTONE, x + dx, -1.21, .53, .25, .28, 3.46, tile_uv=.43)
+        pier = side * 3.17
+        m.box(LIMESTONE, pier, 2.89, 2.78, .60, .76, 3.43, tile_uv=.39)
+        m.box(TRIM, pier, 2.89, 5.96, .85, .91, .29)
+        m.box(OLDWOOD, pier, 3.30, 6.14, .23, 8.22, .23, tile_uv=.55)
+        m.tube(WOOD, (pier,2.50,5.40), (pier,-.62,6.21), .13, sides=6)
+        slate_roof(m, x, 1.76, -1.64, 2.47, 4.28, 5.57)
+
+        lantern_x = side * 4.10
+        m.box(BASALT, lantern_x, -1.28, 2.63, .28, .15, .41)
+        m.tube(BRONZE, (lantern_x,-1.36,2.98), (lantern_x,-1.82,3.26), .044, sides=8)
+        for ornament, offset in ((banner(False, long=True), (x,-1.46,1.40)),
+                                  (lantern_cage(), (lantern_x,-1.82,2.55))):
+            for material, polygons in ornament.faces.items():
+                for points, uv in polygons:
+                    m.polygon(material, [tuple(a + b for a, b in zip(point, offset)) for point in points], uv)
+
+    # Fill the spandrels behind the older arch above the passable opening.
+    for i in range(12):
+        a = pi * (1 - i / 12)
+        b = pi * (1 - (i + 1) / 12)
+        left, right = 2.86 * cos(a), 2.86 * cos(b)
+        low_left, low_right = 3.32 + 2.86 * sin(a), 3.32 + 2.86 * sin(b)
+        opening = ((left,2.63,low_left), (right,2.63,low_right), (right,2.63,6.42), (left,2.63,6.42))
+        m.polygon(MASONRY, opening, [(px * .40, pz * .38) for px, _, pz in opening])
+        m.polygon(MASONRY, [(px, py + .49, pz) for px, py, pz in reversed(opening)])
+    for x in (-3.49,3.49):
+        m.box(MASONRY, x, 2.87, 3.40, 1.33, .50, 3.02, tile_uv=.39)
+
+    m.box(OLDWOOD, 0, 1.15, 6.10, 8.18, 3.92, .27, tile_uv=.45)
+    slate_roof(m, 0, 4.24, -.82, 7.48, 6.37, 8.78)
+    # Close the borrowed exterior view over the hall beyond the area boundary.
+    for x in (-9.88, 8.64):
+        m.box(MASONRY, x, 15.96, -.14, .42, 17.42, 6.66, tile_uv=.40)
+    slate_roof(m, -.62, 9.60, 6.51, 24.91, 6.55, 9.84, hip=3.62)
+    m.disc(BASALT, (0,-.65,7.49), (0,-.75,7.49), .65, sides=20)
+    m.disc(BRONZE, (0,-.75,7.49), (0,-.79,7.49), .55, sides=20)
+    m.disc(INDIGO, (0,-.79,7.49), (0,-.813,7.49), .46, sides=20)
+    m.disc(AMBER, (0,-.814,7.49), (0,-.825,7.49), .31, sides=16)
+    rosette(m, 0, -.851, 7.49, .49, GILT)
     return m
 
 
@@ -364,7 +452,7 @@ SCENERY = {
     'hvd_letout': ('Odkláněcí zrcadlo lucerny', return_deflector),
     'hvd_lightdump': ('Světlotěsný záchyt', return_sink),
     'hvd_watchroof': ('Překlad sloupové síně', watch_lintel),
-    'hvd_flankwalls': ('Boční opěry horské pozorovatelny', wing_walls),
+    'hvd_flankwalls': ('Zastřešené průčelí hvězdárny', rim_portico),
     'hvd_bridgeedge': ('Zábradlí visutého ochozu', bridge_rail),
     'hvd_entrywalls': ('Nosné zdivo vstupní síně', entry_walls),
     'hvd_talus': ('Zasněžené vrstvy skalního hřbetu', lambda: cliff_course(6.3,5.45,271)),

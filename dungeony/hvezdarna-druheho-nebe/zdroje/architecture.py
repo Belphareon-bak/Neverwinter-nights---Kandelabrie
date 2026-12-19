@@ -11,6 +11,7 @@ MASONRY = Material((.91, .88, .82), "hvd_ashlar")
 LIMESTONE = Material((.98, .95, .88), "hvd_ashlar")
 BASALT = Material((.51, .61, .72), "hvd_rough")
 SLATE = Material((.48, .56, .70), "hvd_paving")
+ROOF_SLATE = Material((.82, .88, .98), "hvd_roofslate")
 INDIGO = Material((.45, .56, .78), "hvd_mosaic")
 WARM = Material((.79, .65, .52), "hvd_paving")
 WOOD = Material((.80, .68, .50), "hvd_oak")
@@ -895,6 +896,7 @@ def architecture_textures():
                 ("hvd_paving",61,(151,149,154),"paving"), ("hvd_mosaic",67,(112,121,149),"mosaic"),
                 ("hvd_oak",73,(122,89,69),"wood"), ("hvd_paper",79,(196,169,110),"paper"),
                 ("hvd_weave",83,(126,129,147),"weave"), ("hvd_frost",97,(191,202,219),"rough"),
+                ("hvd_roofslate",109,(83,89,108),"ashlar"),
                 ("tcm02_cobble01",101,(122,121,132),"paving"), ("tcm02_wall03",107,(120,114,117),"ashlar"),
                 ("tcm02_wall03b",109,(129,121,126),"ashlar"),
             )}
