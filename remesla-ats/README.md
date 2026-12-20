@@ -1,6 +1,6 @@
 # Řemesla ATS v Kandelábrii I
 
-**[Finální sešit Řemesla ATS](<Kandelábrie I – Řemesla ATS.xlsx>)** obsahuje 2 600 doložených výrobků K1, srovnání vlastností a plán všech 11 řemesel. Na listu **Rozhodnutí** jsou schválené hodnoty, odkazy na výpočty a zbývající volby. Nové recepty, předlohy a setové efekty jsou specifikace pro úpravu modulu a herní zkoušku.
+První list **Výrobky po úpravách** uvádí 3 982 výrobků a receptových variant všech 11 řemesel. Pro každý řádek vypisuje konkrétní účinky, materiál, kvalitu, vstupy, doložené prahy ATS a stav předlohy. [Finální sešit Řemesla ATS](<Kandelábrie I – Řemesla ATS.xlsx>)
 
 ## Co se upravuje
 
@@ -15,8 +15,10 @@
 
 ## Jak číst sešit
 
+- Na listu **Výrobky po úpravách** lze filtrovat podle řemesla, kovu, kvality a stavu dohody. **Schválené pravidlo** označuje dohodnutý účinek nebo stupnici. U těchto řádků může zbývat vytvoření předlohy, určení prahu ATS nebo ověření minimální úrovně postavy. **Převzato z K1** uvádí konkrétní dnešní vlastnosti. **Návrh k ověření** a **Výcvikový pilot** označují pracovní varianty. Sloupec **Podklad v sešitu** vede na přesný zdrojový řádek.
+- Jeden řádek prstenu uvádí všech pět dávek esence. Safír má samostatný řádek pro každé povolání. Účinek celého setu je na listu **Sety podle kovu**. Platí po sestavení kompletu.
 - **Katalog K1** uvádí účinky, vstupy, ztráty, prahy ATS a identifikátory všech doložených výrobků. **Průchod v K1** má 255 úseků dostupného výcviku a **Hod a spotřeba v K1** obsahuje 7 037 vzorků šance a spotřeby všech oborů. [Souhrnné srovnání](pruchod-remesly.md)
-- **Výcvik ATS**, **Tavení ATS**, **Kovové látky** a **Alchymie ATS** popisují změny po receptech. Listy šperků, dovedností a setů obsahují konkrétní účinky, příklady a výpočty.
+- Na listu **Rozhodnutí** jsou schválené hodnoty a zbývající volby. **Výcvik ATS**, **Tavení ATS**, **Kovové látky** a **Alchymie ATS** popisují změny po receptech. Listy šperků, dovedností a setů uvádějí podrobné příklady a výpočty.
 
 ### Kovářské výrobky v sešitu
 
