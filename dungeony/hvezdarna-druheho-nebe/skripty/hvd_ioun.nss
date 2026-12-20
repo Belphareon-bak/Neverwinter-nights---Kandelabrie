@@ -15,9 +15,8 @@ effect HVD_IounBonus(int kind, int value)
         if (value == 4) damage = DAMAGE_TYPE_SONIC;
         return EffectDamageResistance(damage, 10);
     }
-    effect physical = EffectLinkEffects(EffectDamageResistance(DAMAGE_TYPE_BLUDGEONING, 10),
-        EffectDamageResistance(DAMAGE_TYPE_PIERCING, 10));
-    return EffectLinkEffects(physical, EffectDamageResistance(DAMAGE_TYPE_SLASHING, 10));
+    // The engine adds a physical bonus to the weapon's own damage type.
+    return EffectDamageIncrease(DAMAGE_BONUS_10, DAMAGE_TYPE_SLASHING);
 }
 
 int HVD_UseIoun(object player, object stone)

@@ -12,6 +12,7 @@ void KXH_ClearStudyGas(object door)
 void KXH_StopStudyGas(object door)
 {
     KXH_ClearStudyGas(door);
+    if (!GetIsTrapped(door)) return;
     SetTrapDetectable(door, FALSE);
     SetTrapActive(door, FALSE);
     object pc = GetFirstPC();
@@ -122,6 +123,7 @@ void KXH_ArmStudyDoor(object door)
     DeleteLocalInt(door, "kxh_study_rearm");
     SetLocked(door, TRUE);
     SetLockUnlockDC(door, 75);
+    if (GetLocalInt(door, "kxh_inside") < 0) return;
     // A successful Disable Trap check removes the native trap from the door.
     if (!GetIsTrapped(door))
     {

@@ -4,6 +4,7 @@ import shlex
 
 from aurora import TYPE, bite, loc, lst, ref, string
 from content import ARMOR, item, prop
+from iounart import stone_assets
 from module_io import edit, put, table, table_data
 from world import variables
 
@@ -27,7 +28,7 @@ STONES = (
     ("Inteligence +2", 1, 3), ("Moudrost +2", 1, 4), ("Charisma +2", 1, 5),
     ("Obranné číslo +2", 2, 0), ("Všechny záchranné hody +5", 3, 0),
     ("Oheň 10", 4, 0), ("Chlad 10", 4, 1), ("Elektřina 10", 4, 2),
-    ("Kyselina 10", 4, 3), ("Zvuk 10", 4, 4), ("Fyzické zranění 10", 5, 0),
+    ("Kyselina 10", 4, 3), ("Zvuk 10", 4, 4), ("Fyzické zranění +10", 5, 0),
 )
 SCROLLS = (
     (30, "Řetězový blesk"), (129, "Velké prolomení kouzel"), (139, "Uzdravení"),
@@ -90,10 +91,13 @@ def reward_assets(game, prototypes):
         catalogue.append(("prize", key, f"Kniha · {name}"))
     for index, (name, kind, value) in enumerate(STONES):
         key = f"hvi_{index}"
-        prototypes[key] = item(key, 24, f"Iounský kámen · {name}",
-                               "Od 15. úrovně. Každá postava může aktivovat jeden kámen mezi úspěšnými odpočinky. "
-                               "Účinek trvá do dokončení odpočinku.", model=40,
+        model = 220 + index
+        description = "Od 15. úrovně. Každá postava může aktivovat jeden kámen mezi úspěšnými odpočinky. " +                      "Účinek trvá do dokončení odpočinku."
+        if kind == 5:
+            description = "Přidává +10 fyzického zranění k zásahům zbraní. " + description
+        prototypes[key] = item(key, 24, f"Iounský kámen · {name}", description, model=model,
                                properties=(prop(15, 335, 3, 8),))
+        assets.update(stone_assets(game, model, index, kind))
         prototypes[key].fields["VarTable"] = variables(hvd_ioun_kind=kind, hvd_ioun_value=value)
         catalogue.append(("stone", key, name))
     for spell, name in SCROLLS:

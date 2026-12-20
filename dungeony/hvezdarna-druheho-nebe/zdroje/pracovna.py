@@ -3,7 +3,7 @@
 from dataclasses import replace
 
 from module_io import append, edit, put, reset_list, table, table_data
-from aurora import bite, dword, flt, integer, loc, ref, string
+from aurora import SHORT, bite, dword, flt, integer, loc, ref, string
 from world import Area, variables
 
 
@@ -26,7 +26,6 @@ ROOMS = (
 ENTRY_DOOR = (14.7, 33.1)
 GAS_LEVER = (16.57, 34.32)
 REAR_DOOR = (21., 48.7)
-REAR_LEVER = (22.75, 47.34)
 EXIT_DOOR = (15., 155.15)
 DESK = (21.95, 40.95)
 CEILING_ORIGIN = (14.4, 40.0)
@@ -164,7 +163,6 @@ def refurnish(scene, looks, ids):
     for x, y, angle, z in ((8.05, 21.8, 90, .35), (11.44, 21.8, 270, .35),
                            (12.40, 27.94, 0, .25), (12.40, 24.45, 180, .25),
                            (13.68, 33.1, 90, .60), (15.72, 33.1, 270, .60),
-                           (20.1, 48.7, 90, .60), (21.9, 48.7, 270, .60),
                            (20.15, 81.4, 90, .35), (25.85, 81.4, 270, .35),
                            (20.15, 61.8, 90, .25), (25.85, 61.8, 270, .25)):
         scene.prop(ids["kxh_vent"], "Zapuštěná štěrbina", x, y, bearing=angle, z=z)
@@ -188,11 +186,9 @@ def refurnish(scene, looks, ids):
     sconce(5.31, 43.01, 90)
     sconce(23.5, 42.5, 270)
     sconce(10.8, 34.33, 180)
-    for lever, bearing, door in ((GAS_LEVER, 180, "kxh_study_door"),
-                                 (REAR_LEVER, 0, "kxh_rear_door")):
-        scene.prop(ids["kxh_gas_lever"], "", *lever, bearing=bearing, z=1.20,
-                   tag="kxh_study_lever", action="study_gas", door=door)
-        scene.places[-1].fields["OnUsed"] = ref("kxh_study_lever")
+    scene.prop(ids["kxh_gas_lever"], "", *GAS_LEVER, bearing=180, z=1.20,
+               tag="kxh_study_lever", action="study_gas", door="kxh_study_door")
+    scene.places[-1].fields["OnUsed"] = ref("kxh_study_lever")
     prop("hvd_drawers", "Archiv vyřazených map", 11.77, 52.79, 270)
     prop("hvd_planrail", "Výkresy nad přihrádkami", 12.24, 52.79, 270, z=.34)
     scene.stash(7, "Pouzdro soukromých map", 6.58, 54.84, "hvd_study_cache", bearing=0,
@@ -235,14 +231,25 @@ def update(combined, looks, ids):
                 ("kxh_rear_door", "Dveře pracovny ze štoly", REAR_DOOR, -1),
             ):
                 scene.door(tag, title, *position, key="")
-                scene.doors[-1].fields.update(
-                    KeyRequired=bite(0), OpenLockDC=bite(75), TrapFlag=bite(1),
-                    TrapType=bite(27), TrapOneShot=bite(0), TrapDetectable=bite(1),
-                    TrapDetectDC=bite(23), TrapDisarmable=bite(1), DisarmDC=bite(70),
+                door = scene.doors[-1].fields
+                door.update(
+                    KeyRequired=bite(0), OpenLockDC=bite(75),
                     OnFailToOpen=ref("kxh_study_door"), OnOpen=ref("kxh_study_open"),
                     OnUnlock=ref("kxh_study_unlk"), OnClosed=ref("kxh_study_close"),
-                    OnDisarm=ref("kxh_gas_disarm"), OnTrapTriggered=ref("kxh_gas_trigger"),
                     VarTable=variables(kxh_inside=side),
+                )
+                if side < 0:
+                    door.update(
+                        Plot=bite(0), HP=(SHORT, 500), CurrentHP=(SHORT, 500), Hardness=bite(30),
+                        OnDeath=ref("kxh_study_open"),
+                        Description=loc("Těžké dveře na konci štoly. Opakované silné rány mohou zárubeň vyrazit."),
+                    )
+                    continue
+                door.update(
+                    TrapFlag=bite(1),
+                    TrapType=bite(27), TrapOneShot=bite(0), TrapDetectable=bite(1),
+                    TrapDetectDC=bite(23), TrapDisarmable=bite(1), DisarmDC=bite(70),
+                    OnDisarm=ref("kxh_gas_disarm"), OnTrapTriggered=ref("kxh_gas_trigger"),
                     Description=loc("Mosazné štěrbiny vedle zárubně nesou nazelenalou usazeninu."),
                 )
             scene.door("kxh_walks_door", "Dveře k ochozům", *EXIT_DOOR, key="", generic=1)
@@ -292,6 +299,7 @@ def update(combined, looks, ids):
     description = localized[0].decode("cp1250")
     book.fields["Description"] = loc(description.partition("Severní závoru")[0] +
                                      "Dveře přímo u ochozů pouštějí do štoly. V obou přístupových chodbách "
-                                     "hlídají cestu k pracovně elektrická dlaždice, mrazivé trysky a přívod plynu. "
-                                     "Páky k uzavření plynu jsou schované zevnitř pracovny.")
+                                     "hlídají cestu k pracovně elektrické dlaždice a mrazivé trysky. "
+                                     "Plyn je přivedený jen k zárubni od římsy a uzavírá se pákou uvnitř pracovny. "
+                                     "Zárubeň na konci štoly lze vyrazit silnými údery.")
     put(combined, "hvd_book_study", "uti", book)

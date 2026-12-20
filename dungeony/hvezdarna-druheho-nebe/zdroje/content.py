@@ -171,7 +171,8 @@ def items(*, test_guide=False, cloak_model=15):
     )
     result["hvd_solararmor"] = item(
         "hvd_solararmor", 16, "Zbroj posledního strážce", "", plot=1,
-        Metal1Color=15, Metal2Color=14, Leather1Color=9, Cloth1Color=49, Cloth2Color=10, **ARMOR,
+        Metal1Color=15, Metal2Color=14, Leather1Color=9, Cloth1Color=49, Cloth2Color=10,
+        **(ARMOR | {"ArmorPart_LFArm": 4, "ArmorPart_RFArm": 4}),
     )
     result["hvd_valkarmor"] = item(
         "hvd_valkarmor", 16, "Zbroj Jízdy Valkýr", "", plot=1,
