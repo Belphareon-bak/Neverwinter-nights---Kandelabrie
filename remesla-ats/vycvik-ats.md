@@ -125,7 +125,7 @@ Používá se obyčejný brus. Obruby zásobují výrobu prstenů a amuletů. Po
 
 | Průchod ATS | Recept nebo žíla | Minimum ATS | Na jeden pokus | Šance na +1 ATS | Ø pokusů za úsek | Ø spotřeby na ATS | Ø spotřeby za úsek | Ø kusů za úsek |
 | --- | --- | ---: | --- | ---: | ---: | --- | --- | ---: |
-| 5–100 | Měděný prsten s malachitem | 5 | 2× měděný ingot · 1× broušený malachit · 1× forma na prsteny | 14,8–28,0 % | 404,8 | 6,45× měděný ingot · 2,19× broušený malachit · 2,19× forma na prsteny | 612× měděný ingot · 208× broušený malachit · 208× forma na prsteny | 207,7 |
+| 5–100 | Měděný prsten s malachitem | 5 | 2× měděný ingot · 1× broušený malachit · 1× forma na prsteny · 1× Esence odolnosti | 14,8–28,0 % | 404,8 | 6,45× měděný ingot · 2,19× broušený malachit · 2,19× forma na prsteny · 2,19× Esence odolnosti | 612× měděný ingot · 208× broušený malachit · 208× forma na prsteny · 208× Esence odolnosti | 207,7 |
 | 100–200 | Měděný amulet s lapisem | 90 | 3× měděný ingot · 1× broušený lapis lazuli · 1× forma na amulety | 19,4–28,0 % | 409,9 | 8,79× měděný ingot · 2,35× broušený lapis lazuli · 2,35× forma na amulety | 879× měděný ingot · 235× broušený lapis lazuli · 235× forma na amulety | 234,8 |
 | 200–300 | Stříbrné očko pro osazení | 190 | 1× stříbrný ingot | 19,4–28,0 % | 409,9 | 4,10× stříbrný ingot | 410× stříbrný ingot | 234,8 |
 | 300–400 | Jemná stříbrná obruba | 290 | 1× stříbrný ingot | 19,4–28,0 % | 409,9 | 4,10× stříbrný ingot | 410× stříbrný ingot | 234,8 |

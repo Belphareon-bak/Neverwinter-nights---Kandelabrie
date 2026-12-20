@@ -44,7 +44,7 @@ Kovář může pro první zkoušku z jednoho ingotu vyrobit tři úlomky. Krejč
 
 Výběr krejčího prochází `C01–C18`. Pro tři nové barvy je potřeba seznam rozšířit a přidat tři recepty na kovovou barvu a devět předloh látek. Interní čísla 53–55 už patří javoru, akátu a buku. Podkladem jsou `ats_recipes_tail.nss:148–171`, `ats_const_mat.nss:52–67,299–302` a `ats_inc_menu_cr.nss:161–172`.
 
-List **Kovové látky** rozepisuje všech 30 barevných receptů se žlutým vzorem v každém ze tří kovů. Patří sem i batohy, bojové rukavice, třídní róby a kožená výstroj. Obsahuje rovněž 13 pojmenovaných velkých střihů, tři užitné specializace a všech pět vstupů do výroby pro každý kov. Výchozí spotřebu látek určuje stejný střih K1. U myrkanditového obranného střihu je bonus AC +5, u mithrilového a adamantinového +4. Základní AC je doložené podle dílu trupu z původní předlohy a tabulky `parts_chest.2da` z `kand_patch_1_71.hak`.
+List **Kovové látky** rozepisuje 30 barevných receptů na kov, 13 pojmenovaných velkých střihů, tři specializace a pět vstupů do výroby. Spotřebu určuje původní střih. U kožené zbroje drží střih základní AC 3 podle `ArmorPart_Torso` a `parts_chest.2da` z `kand_patch_1_71.hak`. Žlutá, mithrilová, adamantinová a myrkanditová látka dává bonus +2/+3/+4/+5. [Účinky lehkých, středních a velkých střihů](remesla.md#krejčovství-a-běžné-dovednostní-řady)
 
 Pro mithril používá výpočet minimum žlutého vzoru a jeho triviální hranici +50. U obou kovů stupně V posun o +44 k minimu a +15 k triviální hranici proti mithrilu kopíruje přechod velkého pláště 706–785 na 750–800. Odvozené recepty jsou rozpočtem pro stejnou výrobní zkoušku.
 

@@ -2,26 +2,26 @@
 
 ## Materiálové profily
 
-Kov určuje typ imunity prstenu. Sílu určuje množství jediné suroviny **Esence odolnosti**. Na všech kovech dává **1 / 2 / 3 / 4 / 5 esencí postupně 2 / 4 / 6 / 8 / 10 % imunity** ve všech kombinacích brusu a kvality. Amulet dává kovovou záchranu nebo specializované AC. Pořadí čtyř hodnot u amuletu je běžná práce, výjimečná práce, ideální kámen s běžnou prací a ideální kámen s výjimečnou prací.
+Kov určuje druh imunity prstenu. Jedna esence přidává 1 procentní bod běžnému prstenu a 2 body výjimečnému. Pět esencí dává 5/10 % v obou brusech. Amulet má vlastní účinek kovu. Pořadí hodnot je běžná a výjimečná práce. Ideální brus mění účinek kamene.
 
 | Kov | Stupeň | Atribut obyčejný / ideální kámen | Typ imunity prstenu | Amulet | Úloha výstroje |
 | --- | --- | --- | --- | --- | --- |
-| Měď | Vstupní | 0 / +1 u atributového kamene | Drtivé zranění, světlo 10 / 15 m podle práce | Učňovská dovednost +2 / +3 / +2 / +3 | Základní výroba a nízká hmotnost |
-| Bronz | Vstupní | 0 / +1 u atributového kamene | Bodné zranění | Záchrany proti nemoci +1 / +2 / +1 / +2 | Ochrana při výpravách do přírody |
-| Železo | I | +1/+2 | Sečné zranění | Výdrž +1 / +2 / +3 / +4 | Robustní základní výstroj |
-| Stříbro | I | +1/+2 | Negativní energie | AC proti nemrtvým +2 / +3 / +4 / +5 | Ochrana před negativní energií a pozitivní zranění zbraně proti nemrtvým |
-| Magnetit | I | +1/+2 | Pozitivní energie | Záchrany proti pozitivní energii +1 / +2 / +3 / +4 | Temná ochrana, u zbraně kandidát na negativní zranění proti dobrému přesvědčení |
-| Zlato | II | +2/+3 | Elektřina | Záchrany proti elektřině +2 / +3 / +4 / +5 | Elektřina |
-| Rubicit | III | +3/+4 | Oheň | Záchrany proti ohni +2 / +3 / +4 / +5 | Oheň |
-| Verdicit | III | +3/+4 | Kyselina | Záchrany proti jedu +2 / +3 / +4 / +5 | Jed u amuletu a kyselina u výstroje |
-| Syenit | III | +3/+4 | Chlad | Záchrany proti chladu +2 / +3 / +4 / +5 | Chlad |
-| Mithril | IV | +4/+5 | Každý fyzický typ | Reflexy +1 / +2 / +3 / +4 | Lehké provedení a ochrana proti fyzickým zásahům |
-| Adamantin | V | +5/+6 | Zvuk | Záchrany proti zvuku +2 / +3 / +4 / +5 | Ochrana vůči zvuku |
-| Myrkandit | V | +5/+6 | Magické zranění | Vůle +1 / +2 / +3 / +4 | Magické zranění a průnik kouzla |
+| Měď | Vstupní | 0 / +1 u atributového kamene | Drtivé zranění, světlo 10/15 m | AC proti drtivým útokům +1/+4 | Základní výroba a nízká hmotnost |
+| Bronz | Vstupní | 0 / +1 u atributového kamene | Bodné zranění | Záchrany proti nemoci +1/+4 | Ochrana při výpravách do přírody |
+| Železo | I | +1/+2 | Sečné zranění | Výdrž +1/+4 | Robustní základní výstroj |
+| Stříbro | I | +1/+2 | Negativní energie | AC proti nemrtvým +2/+5 | Ochrana před negativní energií a pozitivní zranění zbraně proti nemrtvým |
+| Magnetit | I | +1/+2 | Pozitivní energie | Záchrany proti pozitivní energii +1/+4 | Temná ochrana |
+| Zlato | II | +2/+3 | Elektřina | Záchrany proti elektřině +2/+5 | Elektřina |
+| Rubicit | III | +3/+4 | Oheň | Záchrany proti ohni +2/+5 | Oheň |
+| Verdicit | III | +3/+4 | Kyselina | Záchrany proti jedu +2/+5 | Jed u amuletu a kyselina u výstroje |
+| Syenit | III | +3/+4 | Chlad | Záchrany proti chladu +2/+5 | Chlad |
+| Mithril | IV | +4/+5 | Každý fyzický typ | Reflexy +1/+4 | Lehké provedení a ochrana proti fyzickým zásahům |
+| Adamantin | V | +5/+6 | Zvuk | Záchrany proti zvuku +2/+5 | Ochrana vůči zvuku |
+| Myrkandit | V | +5/+6 | Magické zranění | SR 25/28 | Magická ochrana a Čarozpyt +3 u výjimečného prstenu |
 
-Imunity obou prstenů se sčítají pro každý typ zranění samostatně. Dva prsteny se stejnou imunitou a pěti esencemi na každý dávají **20 %**. Například dva myrkanditové prsteny po pěti esencích dají 20 % proti magickému zranění. Při implementaci doplnit do `iprp_immuncost.2da` hodnoty 2, 4, 6 a 8 % pro prsteny a 12 % pro výjimečné stříbro. Řádek pro 10 % je už v účinné tabulce K1. [Skládání imunity v NWN:EE](https://nwn.wiki/spaces/NWN1/pages/53670100/Stacking%2BEffects) · [Tabulky 2DA](https://nwn.wiki/spaces/NWN1/pages/38174875/2da%2BFiles)
+Imunita se sčítá samostatně pro každý typ zranění. Dva prsteny se stejným typem a pěti esencemi na každý dají 10 % v běžné, 15 % ve smíšené a 20 % ve výjimečné dvojici. V `iprp_immuncost.2da` už jsou hodnoty 5 a 10 %. Doplnění vyžadují 1, 2, 3, 4, 6 a 8 % pro prsteny a 12 % pro výjimečné stříbro. [Skládání imunity v NWN:EE](https://nwn.wiki/spaces/NWN1/pages/53670100/Stacking%2BEffects) · [Tabulky 2DA](https://nwn.wiki/spaces/NWN1/pages/38174875/2da%2BFiles)
 
-Výjimečný prsten v návrhu přidává +1 ke kovové záchraně nebo specializovanému AC uvedenému u amuletu. Například zlatý prsten přidá +1 k záchranám proti elektřině a myrkanditový +1 k Vůli. U mědi výjimečná práce prodlouží dosah světla o 5 m. Záchrana proti jedu na verdicitovém amuletu navazuje na K1. Hodnota +6 za ideální atributový kámen se měří se stropem +12 z magických zdrojů.
+Výjimečný prsten přidává +3 k určené kovové vlastnosti. Výjimečná měď prodlouží světlo o 5 m. Myrkanditový prsten přidá Čarozpyt +3. Amulet SR 25/28 poskytuje ochranu samostatně, při vybavení vyšším SR se uplatní vyšší hodnota. SR 28 je v `iprp_srcost.2da`, SR 25 potřebuje vlastní řádek. Hodnota +6 z ideálního atributového kamene se započítává do stropu +12 z magických zdrojů.
 
 [Vylepšení zbraní podle kovu a kvality](README.md#vylepšení-zbraní-podle-kovu)
 
@@ -65,10 +65,10 @@ Myrkanditová zbroj a róba mají SR 30/32, helma 28/30, malý a velký štít 1
 
 Při jednom nebo dvou započtených dílech platí vlastní ochrana předmětů. V úplném kompletu se běžná a výjimečná kvalita můžou míchat. Běžné kovy, mithril, adamantin a myrkandit přidají 5 procentních bodů za komplet. Stříbro přidá 6 bodů a další 1 za každý výjimečný započtený díl. Výjimečná stříbrná róba se tedy do úplného setu počítá za dva výjimečné díly.
 
-| Skupina | Součet tří dílů B/V | Komplet B/V | Komplet se dvěma prsteny po 10 % B/V |
+| Skupina | Součet tří dílů B/V | Komplet B/V | Komplet a dva prsteny stejné kvality po pěti esencích B/V |
 | --- | ---: | ---: | ---: |
-| Standardní stupnice včetně mithrilu, adamantinu a myrkanditu | 15/30 % | **20/35 %** | **40/55 %** |
-| Stříbro · negativní energie | 24/36 % | **30/45 %** | **50/65 %** |
+| Standardní stupnice včetně mithrilu, adamantinu a myrkanditu | 15/30 % | **20/35 %** | **30/55 %** |
+| Stříbro · negativní energie | 24/36 % | **30/45 %** | **40/65 %** |
 
 Stříbro při 0, 1, 2 a 3 výjimečných započtených dílech dává **30 / 35 / 40 / 45 %**. Myrkandit má při 0–2 výjimečných dílech SR 35, při třech SR 40. U mithrilu platí procentní hodnoty pro každý fyzický typ samostatně. K tabulkovému součtu se započítají pouze prsteny s imunitou proti danému typu zranění.
 
@@ -80,8 +80,8 @@ Rytířský pilot používá zbroj `ats_c_a008_{n,e}_sye`, gladiátorskou helmu 
 | --- | ---: | ---: |
 | Dnešní K1 · rytířská zbroj, helma a pavéza | 85 | 70 |
 | Návrh · úplný komplet, včetně róby s korunkou | 80 | 65 |
-| Návrh · komplet a dva prsteny po 10 % | 60 | 45 |
-| Návrh · komplet, dva prsteny a diamant při pracovním limitu 5 | 55 | 40 |
+| Návrh · komplet a dva prsteny stejné kvality po pěti esencích | 70 | 45 |
+| Návrh · komplet, dva prsteny stejné kvality a diamant při pracovním limitu 5 | 65 | 40 |
 
 Rubín a diamant dávají bodovou odolnost proti ohni či chladu. Když je aktivní odpovídající kompletní rubicitový či syenitový set, návrh omezuje nejsilnější takovou odolnost ze šperků ATS na **5 bodů**. Samostatný šperk má plnou hodnotu podle kovu a brusu. Na listu **Sety podle kovu** lze započítat obě imunity prstenů a bodovou odolnost. Výpočty popisují úbytek životů pro jeden typ zranění před zaokrouhlením hry. [Sešit řemesel ATS](<Kandelábrie I – Kompletní výroba ATS.xlsx>)
 

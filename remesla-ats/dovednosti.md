@@ -60,6 +60,8 @@ Zdánlivě stejné bonusy k různým dovednostem mohou znamenat různé zlepšen
 
 Platí pro pojmenované pláště, boty, rukavice a opasky. Tmavě modrý opasek Hledání v K1 dává +5 / +10 / +15 ve třech střizích. V návrhu dosáhne +15 ve stupni V. U třídních střihů a opravářského oděvu se bonus váže na účel a zkouší se spolu s třídním vybavením nebo dosažením hranice opravy bez úbytku výdrže. [Výroba kovových látek a prahy ATS](postup-ats-a-alchymie.md#krejčovský-pilot-s-kovovou-barvou)
 
+Pojmenovaný šperk přidává ve výjimečné kvalitě +3 k téže dovednosti do nejvýše +15. U vysoké řady s běžným bonusem +14 se stupnice upraví na +12/+15. Například zlatý znalecký prsten dává +5/+8, mithrilový +11/+14 a adamantinový +12/+15. [Výsledky na konkrétních výrobcích](<Kandelábrie I – Kompletní výroba ATS.xlsx>)
+
 Strop **+15 na jeden výrobek** se promítá také do velkých plášťů z dnešní K1. Kaštanový má v cílových vlastnostech Zastrašování +15, olivový Léčení +15 a tyrkysový Přesvědčování +15. Původní čísla jsou na listu **Katalog K1** a ve sloupci **Vlastnosti v K1**.
 
 U kovových helem určuje hlavní dovednost tvar. Například korunka dává Čarozpyt, gladiátorská helma Disciplínu a helma strážce Všímavost. Mithril, adamantin a myrkandit dávají **+15 v obou kvalitách**. Kvalita zlepšuje bonus AC a kovovou ochranu. Hlavní dovednost se počítá do společného limitu výbavy +45. [Kovová výstroj a její ochrana](kovy-a-sety.md#ochrana-vzácných-kovů)
