@@ -1,6 +1,6 @@
 # Průchod všemi 11 řemesly
 
-V [sešitu](<Kandelábrie I – Řemesla ATS.xlsx>) uvádí list **Průchod v K1** všech 255 úseků současného K1 s recepty, úspěchy, výnosy a spotřebou. List **Výcvik ATS** uvádí 103 úseků navržené cesty až k cíli každého řemesla. [Pravidla a rozpočet výcviku](vycvik-ats.md)
+V [sešitu](<Kandelábrie I – Kompletní výroba ATS.xlsx>) uvádí list **Průchod v K1** všech 255 úseků současného K1 s recepty, úspěchy, výnosy a spotřebou. List **Výcvik ATS** uvádí 103 úseků navržené cesty až k cíli každého řemesla. [Pravidla a rozpočet výcviku](vycvik-ats.md)
 
 ## Srovnání všech 11 řemesel
 

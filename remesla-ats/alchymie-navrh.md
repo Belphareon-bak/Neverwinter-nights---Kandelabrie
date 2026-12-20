@@ -23,7 +23,7 @@ Z 90 současných výstupů je **51 lektvarů s konkrétním kouzlem**. V instal
 
 Uzdrav zranění je počítáno podle běžného hodu na obtížnosti Core a vyšší. Rozptýlení s vyšším CL má stále svůj strop ověření, například **+15 u Silnějšího rozptýlení**. U vlastních aktivací Živé vody, Mrtvé vody, jedů, výbav a bomb se upravuje daný účinek. Jejich technický řádek aktivace není škálou třídy lektvaru. Ověřit také požadovanou úroveň postavy k použití, protože vyšší parametr předmětového kouzla může ovlivnit cenu a požadavek při výbavě s ILR.
 
-V sešitu na listu **Alchymie ATS** jsou všechny řádky CL včetně předloh a navržených řádků `iprp_spells.2da`. Pro čtyři funkčně odlišné stupně **Silnější obnovy 5/10/15/20** bude potřeba určit rozsah očisty nebo léčení v každém stupni. Současný skript při všech těchto CL provede stejnou obnovu. [Sešit řemesel ATS](<Kandelábrie I – Řemesla ATS.xlsx>)
+V sešitu na listu **Alchymie ATS** jsou všechny změny CL a čtyři recepty Silnější obnovy. Každá dávka má stejnou očistu jako `nw_s0_grrestore` v K1. Při CL **5/10/15** nižší dávky nově léčí nejvýš **75/150/225 ŽB**. Při CL **20** zůstává úplné doléčení živého cíle. Každý pokus spotřebuje flakon a **1/2/3/5 meskalit**. Prahy rostou po 18 ATS od **180–214** po původních **234–268**. Nižší recepty a jejich limity léčení jsou dopočtené pro zkoušku. [Sešit řemesel ATS](<Kandelábrie I – Kompletní výroba ATS.xlsx>)
 
 Zdroje hlavních účinků jsou `nw_s0_curlgtw`, `nw_s0_curmodw`, `nw_s0_curserw`, `nw_s0_curcrwn`, `nw_s0_grrestore`, `nw_s0_heal`, `nw_s0_previl`, `nw_s0_minglobe`, `x2_s0_dtharm` a `nw_s0_fireshld`. [Úplný inventář v K1](postup-ats-a-alchymie.md#příloha-všech-90-alchymistických-výstupů) · [Čtení CL při aktivaci předmětu](https://www.nwnlexicon.com/GetCasterLevel)
 

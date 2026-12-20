@@ -2,7 +2,7 @@
 
 Základ je stávající řetězec ATS. Hráč postupuje od suroviny k výrobku a může si cíleně zvolit jeho využití. Nové hodnoty níže jsou určeny pro zkoušku na současných předlohách a jejich doplněních.
 
-Pracovní čísla k potvrzení jsou v sešitu s porovnáním současné K1. Zlatnické listy uvádějí všech 14 kamenů a všechna pojmenovaná dovednostní provedení mají konkrétní vzory z dostupných receptů. [Sešit řemesel ATS](<Kandelábrie I – Řemesla ATS.xlsx>)
+Pracovní čísla k potvrzení jsou v sešitu s porovnáním současné K1. Zlatnické listy uvádějí všech 14 kamenů a všechna pojmenovaná dovednostní provedení mají konkrétní vzory z dostupných receptů. [Sešit řemesel ATS](<Kandelábrie I – Kompletní výroba ATS.xlsx>)
 
 ## Výroba od surovin k výstroji
 
@@ -75,7 +75,7 @@ Z běžné nabídky hráč vybere prsten nebo amulet, kov a brus. Před spotřeb
 | IV | I, II, III, IV |
 | V | I, II, III, IV, V. Paladin a hraničář dostanou I, II, III a dva sloty IV. kruhu. |
 
-Paladin a hraničář mají v `cls_spgn_pal.2da` a `cls_spgn_rang.2da` nejvýše IV. kruh. Druhý slot IV. kruhu u stupně V je schválený. Herní zkouška ověří oba sloty IV. kruhu z jednoho šperku, kombinaci prstenů a amuletu, odpočinek, sejmutí i vícetřídní postavu. Stříbrný safír má i zvláštní řadu s obranným účelem a schopností `Extra Turning`.
+Paladin a hraničář mají v `cls_spgn_pal.2da` a `cls_spgn_rang.2da` nejvýše IV. kruh. Druhý slot IV. kruhu u stupně V je schválený. Herní zkouška ověří oba sloty IV. kruhu z jednoho šperku, kombinaci prstenů a amuletu, odpočinek, sejmutí i vícetřídní postavu. Zvláštní obranná řada stříbrného safíru zachovává `Extra Turning`. Amulet má AC proti nemrtvým +2/+3/+4/+5, ideální brus přidá Soustředění +1. Prsten používá pět dávek imunity proti negativní energii a výjimečná práce přidává AC +1 proti nemrtvým.
 
 Dnešní výběr předlohy čte deset znaků identifikátoru receptu, příponu kvality a kód kamene nebo materiálu. Volba povolání proto potřebuje vlastní určení výsledku. Sedm samostatných receptů pro každý z deseti odstupňovaných kovů a dva brusy by dalo 140 receptů pro prsteny a 140 pro amulety. Každá dnešní kategorie používá čísla 00–99. Imunitu prstenu přidá ATS na vyrobený kus podle kovu a skutečně použitých esencí. U safírového prstenu se před výrobou stanoví počet esencí i povolání. Podklady jsou `ats_inc_menu_cr.nss:71–112` a `ats_inc_recipe_f.nss:47–81`.
 
@@ -116,7 +116,7 @@ Každý nový dovednostní vzor vychází z [mapy dovedností](dovednosti.md). U
 
 ### Srovnání zbraní podle kovu
 
-Přehled porovnává vlastnosti každé kvality v K1 s návrhem. Běžná a výjimečná kvalita mají v základní živelné řadě rubicitu, verdicitu a syenitu vylepšení +2/+3. Mithril navazuje +3/+4 a adamantin i myrkandit mají +4/+5. Kvalita zvyšuje kostku zranění a přídavek ke kritickému zásahu. Kov určuje typ zranění a případnou další vlastnost. [Úplný soupis v sešitu](<Kandelábrie I – Řemesla ATS.xlsx>)
+Přehled porovnává vlastnosti každé kvality v K1 s návrhem. Běžná a výjimečná kvalita mají v základní živelné řadě rubicitu, verdicitu a syenitu vylepšení +2/+3. Mithril navazuje +3/+4 a adamantin i myrkandit mají +4/+5. Kvalita zvyšuje kostku zranění a přídavek ke kritickému zásahu. Kov určuje typ zranění a případnou další vlastnost. [Úplný soupis v sešitu](<Kandelábrie I – Kompletní výroba ATS.xlsx>)
 
 | Ruční sekera | Vylepšení | Zranění navíc | Navíc na kritický zásah | Další účinek |
 | --- | ---: | --- | --- | --- |

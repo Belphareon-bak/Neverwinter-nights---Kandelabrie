@@ -2,7 +2,7 @@
 
 Přímou dovednost určuje pojmenovaný účel výrobku. Atribut ze šperku může dovednosti pomoct prostřednictvím pravidel hodu. Spot používá WIS, Persuade používá CHA. V místním K1 má zlatý prsten s ametystem samostatný efekt Spot přímo v předloze. Pro standardní nabídku patří Spot výstroji průzkumníka.
 
-List **Mapa dovedností** uvádí pro každou dovednost slot, pojmenovaný výrobek, návrhovou stupnici a dva srovnávací zdroje z K1. Pod seznamem je přepočet výbavy, dočasných bonusů a bardovy písně. Navazující listy rozepisují konkrétní krejčovské střihy a zlatnické recepty. [Sešit řemesel ATS](<Kandelábrie I – Řemesla ATS.xlsx>)
+List **Mapa dovedností** uvádí pro každou dovednost slot, pojmenovaný výrobek, návrhovou stupnici a dva srovnávací zdroje z K1. Pod seznamem je přepočet výbavy, dočasných bonusů a bardovy písně. Navazující listy rozepisují konkrétní krejčovské střihy a zlatnické recepty. [Sešit řemesel ATS](<Kandelábrie I – Kompletní výroba ATS.xlsx>)
 
 V katalogu je 24 různých dovedností s přímým bonusem. Krejčovství pokrývá všech 24 ve 102 řádcích, zlatnictví 15 ve 101 řádcích. Jako hlavní zdroj jsou níže uvedeny výrobky, na které se lze při nové výrobě spolehnout. Stávající vedlejší účinky helem, zbraní a dalších předmětů jsou důležité pro srovnání kompletních sestav. [Vztah dovednosti a atributu v NWN:EE](https://nwn.wiki/spaces/NWN1/pages/38175840/skills.2da)
 
@@ -59,6 +59,8 @@ Zdánlivě stejné bonusy k různým dovednostem mohou znamenat různé zlepšen
 | V | Velký střih z adamantinové nebo myrkanditové látky | +15 |
 
 Platí pro pojmenované pláště, boty, rukavice a opasky. Tmavě modrý opasek Hledání v K1 dává +5 / +10 / +15 ve třech střizích. V návrhu dosáhne +15 ve stupni V. U třídních střihů a opravářského oděvu se bonus váže na účel a zkouší se spolu s třídním vybavením nebo dosažením hranice opravy bez úbytku výdrže. [Výroba kovových látek a prahy ATS](postup-ats-a-alchymie.md#krejčovský-pilot-s-kovovou-barvou)
+
+Strop **+15 na jeden výrobek** se promítá také do velkých plášťů z dnešní K1. Kaštanový má v cílových vlastnostech Zastrašování +15, olivový Léčení +15 a tyrkysový Přesvědčování +15. Původní čísla jsou na listu **Katalog K1** a ve sloupci **Vlastnosti v K1**.
 
 U kovových helem určuje hlavní dovednost tvar. Například korunka dává Čarozpyt, gladiátorská helma Disciplínu a helma strážce Všímavost. Mithril, adamantin a myrkandit dávají **+15 v obou kvalitách**. Kvalita zlepšuje bonus AC a kovovou ochranu. Hlavní dovednost se počítá do společného limitu výbavy +45. [Kovová výstroj a její ochrana](kovy-a-sety.md#ochrana-vzácných-kovů)
 
