@@ -490,20 +490,6 @@ void HVD_ThrowerAttack(object mob, object target, float distance)
 
 const int HVD_EPIC_WARDING = 695;
 
-int HVD_WizardCircle(int spell)
-{
-    switch (spell)
-    {
-        case SPELL_CHAIN_LIGHTNING:
-        case SPELL_GREATER_SPELL_BREACH:
-        case SPELL_ISAACS_GREATER_MISSILE_STORM: return 6;
-        case SPELL_PRISMATIC_SPRAY: return 7;
-        case SPELL_SUNBURST: return 8;
-        case SPELL_MORDENKAINENS_DISJUNCTION: return 9;
-    }
-    return 0;
-}
-
 void HVD_LightMantle(object source)
 {
     effect mantle = EffectLinkEffects(EffectSpellLevelAbsorption(9, 10), EffectVisualEffect(VFX_DUR_SPELLTURNING));
@@ -511,44 +497,41 @@ void HVD_LightMantle(object source)
                         source, RoundsToSeconds(4));
 }
 
-int HVD_PrepareLightSpell(object source, int spell, int circle)
+int HVD_PrepareLightSpell(object source, int spell)
 {
+    int circle;
     int index;
-    if (circle)
+    for (circle = 0; circle <= 9; ++circle)
     {
         for (index = 0; index < GetMemorizedSpellCountByLevel(source, CLASS_TYPE_WIZARD, circle); ++index)
         {
             if (GetMemorizedSpellId(source, CLASS_TYPE_WIZARD, circle, index) == spell)
             {
                 SetMemorizedSpellReady(source, CLASS_TYPE_WIZARD, circle, index, TRUE);
-                return TRUE;
+                return GetMemorizedSpellMetaMagic(source, CLASS_TYPE_WIZARD, circle, index);
             }
         }
     }
-    else
+    for (index = 0; index < GetSpellAbilityCount(source); ++index)
     {
-        for (index = 0; index < GetSpellAbilityCount(source); ++index)
-            if (GetSpellAbilitySpell(source, index) == spell)
-            {
-                SetSpellAbilityReady(source, index);
-                return TRUE;
-            }
+        if (GetSpellAbilitySpell(source, index) != spell) continue;
+        SetSpellAbilityReady(source, index);
+        return METAMAGIC_ANY;
     }
-    return FALSE;
+    return -1;
 }
 
-void HVD_LightCast(object source, object target, int spell, int circle)
+void HVD_LightCast(object source, object target, int spell, int metamagic, int instant = FALSE)
 {
-    int casterClass = circle ? CLASS_TYPE_WIZARD : -1;
-    int metamagic = circle ? METAMAGIC_NONE : METAMAGIC_ANY;
+    int casterClass = metamagic == METAMAGIC_ANY ? -1 : CLASS_TYPE_WIZARD;
     if (spell == SPELL_EPIC_HELLBALL || spell == SPELL_SUNBURST ||
-        spell == SPELL_ISAACS_GREATER_MISSILE_STORM || spell == SPELL_PRISMATIC_SPRAY)
+        spell == SPELL_ISAACS_GREATER_MISSILE_STORM || spell == SPELL_PRISMATIC_SPRAY || spell == SPELL_FIREBRAND)
         AssignCommand(source, ActionCastSpellAtLocation(spell, GetLocation(target), metamagic, FALSE,
-            PROJECTILE_PATH_TYPE_DEFAULT, FALSE, casterClass));
+            PROJECTILE_PATH_TYPE_DEFAULT, instant, casterClass));
     else
         AssignCommand(source, ActionCastSpellAtObject(spell, spell == HVD_EPIC_WARDING ? source : target,
             metamagic, FALSE, 0,
-            PROJECTILE_PATH_TYPE_DEFAULT, FALSE, casterClass));
+            PROJECTILE_PATH_TYPE_DEFAULT, instant, casterClass));
 }
 
 int HVD_LightNeedsBreach(object target)
@@ -568,7 +551,7 @@ int HVD_LightNeedsBreach(object target)
     return FALSE;
 }
 
-int HVD_LightSpell(int casts, object target)
+int HVD_LightSpell(int casts, object source, object target)
 {
     switch (casts)
     {
@@ -582,23 +565,31 @@ int HVD_LightSpell(int casts, object target)
         case 0: return SPELL_SUNBURST;
         case 1: return SPELL_ISAACS_GREATER_MISSILE_STORM;
         case 2: return SPELL_CHAIN_LIGHTNING;
-        case 3: return HVD_LightNeedsBreach(target) ? SPELL_GREATER_SPELL_BREACH : SPELL_PRISMATIC_SPRAY;
+        case 3:
+            if (HVD_LightNeedsBreach(target)) return SPELL_GREATER_SPELL_BREACH;
+            if (GetDistanceBetween(source, target) <= 8.0) return SPELL_PRISMATIC_SPRAY;
+            return SPELL_CHAIN_LIGHTNING;
     }
-    return SPELL_ISAACS_GREATER_MISSILE_STORM;
+    return SPELL_FIREBRAND;
 }
 
 void HVD_LightThink(object source, object target)
 {
     if (GetLocalInt(source, "hvd_cast") || GetCurrentAction(source) == ACTION_CASTSPELL) return;
     int casts = GetLocalInt(source, "hvd_light_casts");
-    int spell = HVD_LightSpell(casts, target);
-    int circle = HVD_WizardCircle(spell);
-    if (!HVD_PrepareLightSpell(source, spell, circle))
+    int spell = HVD_LightSpell(casts, source, target);
+    int metamagic = HVD_PrepareLightSpell(source, spell);
+    if (metamagic < 0)
     {
-        // Skip a missing slot on creatures from a saved, older blueprint.
-        SetLocalInt(source, "hvd_light_casts", casts + 1);
-        HVD_NormalAttack(source, target);
-        return;
+        // Earlier blueprints had a second unmodified Missile Storm in the rotation.
+        spell = SPELL_ISAACS_GREATER_MISSILE_STORM;
+        metamagic = HVD_PrepareLightSpell(source, spell);
+        if (metamagic < 0)
+        {
+            SetLocalInt(source, "hvd_light_casts", casts + 1);
+            HVD_NormalAttack(source, target);
+            return;
+        }
     }
     if (!casts) HVD_LightMantle(source);
     else if (GetLocalInt(source, "hvd_hard") && !GetLocalInt(source, "hvd_light_last_mantle") &&
@@ -609,10 +600,11 @@ void HVD_LightThink(object source, object target)
     }
     SetLocalInt(source, "hvd_light_casts", casts + 1);
     AssignCommand(source, ClearAllActions());
-    HVD_Cooldown(source, 7.0, 2.0);
+    // Pursuit must leave the casting queue alone through the longest cast animation.
+    HVD_Cooldown(source, 7.0, 6.0);
     if (spell == SPELL_EPIC_HELLBALL || spell == SPELL_SUNBURST)
         HVD_MarkRing(GetArea(source), GetPosition(target), RADIUS_SIZE_HUGE, VFX_IMP_PULSE_COLD);
-    HVD_LightCast(source, target, spell, circle);
+    HVD_LightCast(source, target, spell, metamagic);
 }
 
 void HVD_SpearPrayer(object mob)

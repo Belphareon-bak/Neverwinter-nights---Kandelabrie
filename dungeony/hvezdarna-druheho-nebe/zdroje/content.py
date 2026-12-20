@@ -160,6 +160,7 @@ def items(*, test_guide=False, cloak_model=15):
     result["hvd_guardarmor"] = item(
         "hvd_guardarmor", 16, "Zbroj odrazu hlídky", "", plot=1,
         Metal1Color=26, Metal2Color=21, Leather1Color=18, Cloth1Color=4, Cloth2Color=8,
+        properties=(prop(84, 0, 27, 2),),  # Offset this armor's 40% arcane spell failure.
         **(ARMOR | {"ArmorPart_LFArm": 4, "ArmorPart_RFArm": 4}),
     )
     result["hvd_kopiarmor"] = item(
@@ -246,11 +247,17 @@ SAVE_BONUS = {
 CREATURE_FOLDER_ID = 180
 
 
+METAMAGIC_NONE = 0
+METAMAGIC_EMPOWER = 1
+
 WIZARD_SPELLS = {
-    6: (14, 72, 448),  # Chain Lightning, Greater Spell Breach, Isaac's Greater Missile Storm
-    7: (135,),  # Prismatic Spray
-    8: (427,),  # Sunburst
-    9: (122,),  # Mordenkainen's Disjunction
+    3: ((78, METAMAGIC_NONE),),  # Haste.
+    4: ((47, METAMAGIC_NONE),),  # Elemental Shield.
+    6: ((72, METAMAGIC_NONE),),  # Greater Spell Breach.
+    7: ((135, METAMAGIC_NONE), (440, METAMAGIC_EMPOWER)),  # Prismatic Spray, Firebrand.
+    8: ((427, METAMAGIC_NONE), (14, METAMAGIC_EMPOWER), (448, METAMAGIC_EMPOWER)),
+    # Sunburst, Chain Lightning, Isaac's Greater Missile Storm.
+    9: ((122, METAMAGIC_NONE),),  # Mordenkainen's Disjunction.
 }
 
 
@@ -281,6 +288,8 @@ def creatures():
         feats = (2, 3, 4, 32, 45) if humanoid else (46,) if role == 2 else ()
         if role == 5:
             feats += (9, 16, 17, 23, 46, 175, 592)
+        if caster:
+            feats += (11, 173, 589)  # Empower Spell, Skill Focus and Epic Skill Focus (Concentration).
         if role == 7:
             feats += (28, 217, 294, 413, 414)  # Power Attack, Divine Grace, Turn Undead, Might, Shield.
         attack, damage = COMBAT_BONUS[key]
@@ -295,8 +304,8 @@ def creatures():
         spells = abilities.get(role, ())
         prepared = {
             f"MemorizedList{circle}": lst([
-                Record(3, Spell=word(spell), SpellMetaMagic=bite(0), SpellFlags=bite(1))
-                for spell in spells_at_level
+                Record(3, Spell=word(spell), SpellMetaMagic=bite(metamagic), SpellFlags=bite(1))
+                for spell, metamagic in spells_at_level
             ])
             for circle, spells_at_level in WIZARD_SPELLS.items()
         } if caster else {}
@@ -312,7 +321,7 @@ def creatures():
             Plot=bite(role == 7), Interruptable=bite(1), NoPermDeath=bite(0), BodyBag=bite(0),
             Appearance_Head=bite(16 if role == 7 else 5), Color_Skin=bite(3), Color_Hair=bite(17),
             Color_Tattoo1=bite(0), Color_Tattoo2=bite(0),
-            Str=bite(strength), Dex=bite(dexterity), Con=bite(16), Int=bite(42 if caster else 13),
+            Str=bite(strength), Dex=bite(dexterity), Con=bite(16), Int=bite(72 if caster else 13),
             Wis=bite(14), Cha=bite(30 if role == 7 else 14),
             WalkRate=integer(0), NaturalAC=bite(armor),
             # Aurora applies Constitution to the stored current HP when spawning a creature.

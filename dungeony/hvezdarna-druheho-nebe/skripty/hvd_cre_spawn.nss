@@ -106,5 +106,11 @@ void main()
         ApplyEffectToObject(DURATION_TYPE_PERMANENT, ExtraordinaryEffect(EffectVisualEffect(VFX_DUR_AURA_COLD)), OBJECT_SELF);
     if (role == 3 || role == 6)
         ApplyEffectToObject(DURATION_TYPE_PERMANENT, ExtraordinaryEffect(EffectVisualEffect(VFX_DUR_AURA_CYAN)), OBJECT_SELF);
+    if (role == 6)
+    {
+        HVD_Cooldown(OBJECT_SELF, 1.5, 1.5);
+        HVD_LightCast(OBJECT_SELF, OBJECT_SELF, SPELL_HASTE, METAMAGIC_NONE, TRUE);
+        HVD_LightCast(OBJECT_SELF, OBJECT_SELF, SPELL_ELEMENTAL_SHIELD, METAMAGIC_NONE, TRUE);
+    }
     if (role == 2 || role == 3) DelayCommand(1.0, HVD_PulseAura(OBJECT_SELF));
 }
