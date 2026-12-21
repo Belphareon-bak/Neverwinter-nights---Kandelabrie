@@ -36,9 +36,9 @@ U alchymie jsou výchozím měřítkem léčitelské sady **+1 / +3 / +6 / +10**
 | Lapis lazuli | DEX | Tyrkys | CON |
 | Jadeit | INT | Opál | WIS |
 
-Na atributovém šperku dává běžný kámen bonus podle stupně kovu. Ideální kámen přidá **+1 k témuž atributu**. Kov určuje typ imunity prstenu a ochranu amuletu. Výjimečná práce přidává +3 k určené kovové vlastnosti. Měděný prsten prodlouží dosah světla, myrkanditový dostane Čarozpyt +3. Amulet používá záchranu, specializované AC nebo SR. [Vlastnosti všech dvanácti kovů](kovy-a-sety.md#materiálové-profily)
+Na atributovém šperku dává běžný kámen bonus podle stupně kovu. Ideální kámen přidá **+1 k témuž atributu**. Kov určuje typ imunity prstenu a ochranu amuletu. Výjimečnost zdvojnásobí přírůstek imunity z esence a posílí případnou další ochranu určenou kovem. Měděný prsten prodlouží dosah světla a myrkanditový posílí magickou imunitu. Amulet používá záchranu, specializované AC nebo SR. Čarozpyt patří pojmenované specializaci amuletu, která používá jadeit. [Vlastnosti všech dvanácti kovů](kovy-a-sety.md#materiálové-profily)
 
-Zlatník nabízí jeden druh **Esence odolnosti**. K ingotům, kameni a formě přidá hráč **jednu až pět esencí** v jediném výrobním pokusu. Zvolený počet určí spotřebu podle pravidel ATS a ochranu na hotovém kusu. Při výrobě série se stejný počet použije na každý pokus. Vyšší imunita stojí více esencí. Do ceny výrobku se promítá také samotný kov a ostatní vstupy.
+Zlatník nabízí jeden druh **Esence odolnosti**. K ingotům, kameni a formě přidá hráč **jednu až pět esencí** v jediném výrobním pokusu. Zvolený počet určí spotřebu podle pravidel ATS a ochranu na hotovém kusu. Při výrobě série se stejný počet použije na každý pokus. Vyšší imunita stojí více esencí. Sešit zobrazuje jeden řádek na kov, kámen, brus a kvalitu s celým rozsahem imunity.
 
 | Esencí na prsten | Běžný prsten | Výjimečný prsten |
 | ---: | ---: | ---: |
@@ -61,9 +61,9 @@ Ideální zlato a obyčejný rubicit se potkají u CHA +3. K odlišení slouží
 
 | Kámen | Pracovní doporučení pro hlavní řadu | Posun ideálního brusu |
 | --- | --- | --- |
-| **Onyx** | Obrana podle slotu. Prsten používá AC z odklonění a amulet přirozené AC. Základ před zkouškou je +1 ve stupni I, +2 ve II a +3 od III. | +1 ke stejnému typu AC. Porovnat skutečný účinek s Kůrou a dalším prstenem. |
+| **Onyx** | Prsten používá AC z odklonění a amulet přirozené AC. Základ je +1 ve stupni I, +2 ve II a +3 od III. Výjimečná práce přidá +1 AC oproti stejnému brusu. | +1 AC. Ve stupních III–V vychází běžný, výjimečný, ideální běžný a ideální výjimečný na +3/+4/+4/+5. |
 | **Perla** | I–III postupují od lehkého po kritické léčení. Mithril sesílá Heal (11), adamantin Mass Heal (15) a myrkandit Greater Restoration (13). Perlový amulet přidává Léčení +3/+6/+9/+12/+15. | Jedno použití navíc při stejném CL. Výjimečná práce také přidá jedno použití. V pořadí B/V/IB/IV má prsten 1/2/2/3 a amulet 2/3/3/4 použití. |
-| **Safír** | Magie zvoleného povolání. Základní řada přidává slot v každém kruhu po stupeň kovu. | Ideální brus přidává Soustředění +1. U ideálního výjimečného myrkanditového prstenu tuto vlastnost nahrazují vyšší kruhy. |
+| **Safír** | Magie zvoleného povolání. Základní řada přidává slot v každém kruhu po stupeň kovu. | Ideální brus přidává Soustředění +1. Ideální výjimečný myrkanditový šperk dává bardovi a plným sesilatelům vyšší kruhy. |
 
 Z běžné nabídky hráč vybere prsten nebo amulet, kov a brus. Před spotřebou vstupů zvolí **barda, klerika, druida, paladina, hraničáře, zaklínače nebo čaroděje**.
 
@@ -73,10 +73,10 @@ Z běžné nabídky hráč vybere prsten nebo amulet, kov a brus. Před spotřeb
 | II | I, II |
 | III | I, II, III |
 | IV | I, II, III, IV |
-| V | I, II, III, IV, V. Paladin a hraničář dostanou I, II, III a dva sloty IV. kruhu. |
-| Myrkandit, ideální výjimečný prsten | Klerik, druid, zaklínač a čaroděj mají jeden slot I–IX. Bard má I–VI. Paladin a hraničář mají po jednom slotu I–III a dva sloty IV. kruhu. |
+| V, adamantin | I–V. Paladin a hraničář mají po jednom slotu I–III a dva sloty IV. |
+| V, myrkandit | Paladin a hraničář mají ve všech variantách 2× I, 2× II, 2× III a 2× IV. Ostatní mají I–V. Ideální výjimečný šperk rozšíří barda na I–VI a klerika, druida, zaklínače a čaroděje na I–VIII. |
 
-Ideální výjimečný myrkanditový prsten vyžaduje **310/365 ATS a úroveň 28**. Při pěti esencích má **10 % magické imunity a Čarozpyt +3** vedle slotů. Kruhy odpovídají účinným tabulkám `cls_spgn_*.2da`. Zvláštní stříbrná obranná varianta dává `Extra Turning`. Stříbrný amulet má AC proti nemrtvým +2/+5 a ideální brus přidá Soustředění +1. Prsten používá pět dávek imunity proti negativní energii a výjimečná práce dává AC +3 proti nemrtvým.
+Ideální výjimečný myrkanditový prsten vyžaduje **310/365 ATS a úroveň 28**. Při pěti esencích má **10 % magické imunity** vedle slotů. Bonusový slot IX. kruhu patří vybavení z Hvězdárny. Kruhy vycházejí z `cls_spgn_*.2da` K1. Zvláštní stříbrná obranná varianta dává `Extra Turning`. Stříbrný amulet má AC proti nemrtvým +2/+5 a ideální brus přidá Soustředění +1. Stříbrný prsten chrání podle počtu esencí proti negativní energii a ve výjimečné kvalitě má AC +3 proti nemrtvým.
 
 Dnešní výběr předlohy čte deset znaků identifikátoru receptu, příponu kvality a kód kamene nebo materiálu. Volba povolání proto potřebuje vlastní určení výsledku. Sedm samostatných receptů pro každý z deseti odstupňovaných kovů a dva brusy by dalo 140 receptů pro prsteny a 140 pro amulety. Každá dnešní kategorie používá čísla 00–99. Imunitu prstenu přidá ATS na vyrobený kus podle kovu a skutečně použitých esencí. U safírového prstenu se před výrobou stanoví počet esencí i povolání. Podklady jsou `ats_inc_menu_cr.nss:71–112` a `ats_inc_recipe_f.nss:47–81`.
 
@@ -88,11 +88,19 @@ Tyto kameny tvoří konkrétní alternativy k hlavním atributovým řadám. Sil
 
 | Kámen | Účel |
 | --- | --- |
-| **Smaragd** | Stejné DEX jako u lapisu ze stejného kovu. Vlastní účinek kamene je záchrana proti strachu +1/+2 podle brusu. U ideálního výjimečného mithrilového amuletu je tedy DEX +5, záchrany proti strachu +2 a AC +4 proti třem fyzickým typům útoku. |
-| **Rubín** | Bodová odolnost proti ohni. Pracovní limit s kompletním rubicitovým setem je 5 bodů. Výši bez kompletu určuje stupeň kovu a brus. |
+| **Smaragd** | Mestilův kyselinový plášť CL 9. K1 vrací 1k6 + 18 kyselinového zranění při zásahu na blízko po dobu devíti kol. |
+| **Rubín** | Návrh k potvrzení je Ohnivá koule CL 10 pro plošné poškození 10k6. |
 | **Ohnivý opál** | Elemental Shield má maximální dostupné předmětové CL 12 a 1/2/3/4/5 použití za odpočinek podle stupně. Ideální brus přidá jedno použití. |
-| **Diamant** | Bodová odolnost proti chladu. Pracovní limit s kompletním syenitovým setem je 5 bodů. Výši bez kompletu určuje stupeň kovu a brus. |
+| **Diamant** | Návrh k potvrzení je Silnější rozptýlení CL 15 pro odstranění aktivních kouzel. |
 | **Černý safír** | Death Armor má maximální dostupné předmětové CL 3 a 1/2/3/4/5 použití podle stupně. Ideální brus přidá jedno použití. Mithril mohou použít všechna přesvědčení, ostatní provedení používají zlé postavy. |
+
+Smaragd, rubín a diamant mají ve stupních I–V **1/1/2/2/3 použití** za odpočinek. Ideální brus přidá jedno. Výjimečnost mění kovovou ochranu. Aktivní účinky mají stejnou úroveň sesilatele u všech kovů. Podkladem jsou řádky 462, 109 a 124 účinné `iprp_spells.2da` a `x2_s0_acidshth.nss` pro kyselinový plášť.
+
+| Varianta rubínu | Herní použití | Předmětový řádek K1 |
+| --- | --- | --- |
+| **Ohnivá koule CL 10** | Plošný útok 10k6 při aktivaci. V sešitu je pracovní volbou. | 109 |
+| **Plamenná zbraň CL 17** | Dočasné posílení zbraně pro více útoků během souboje. | 515 |
+| **Vznícení CL 3** | Efekt na jediný cíl vhodný pro střídmější variantu. | 456 |
 
 V `iprp_spells.2da` jsou nejvyšší řádky **93** pro Elemental Shield, **457** pro Death Armor, **139** pro Heal, **183** pro Mass Heal a **127** pro Greater Restoration. `iprp_chargecost.2da` nabízí jedno až pět použití. Šesté použití u ideálního šperku V potřebuje počítadlo na konkrétním kusu. Mass Heal léčí skupinu, Greater Restoration má silnější očistu jednoho živého cíle. Vyšší stupeň perly rozšiřuje účel léčby. [Předmětová kouzla v NWN:EE](https://nwn.wiki/spaces/NWN1/pages/38175869/iprp_spells.2da)
 
@@ -117,15 +125,28 @@ Boty používají AC uhýbání, plášť odklonění a róba bonus zbroje. Stup
 
 ### Sloty třídních rouch podle látky
 
-| Látka | Klerik, druid, čaroděj, zaklínač | Hraničář a paladin | Minimální úroveň |
+| Látka | Klerik, druid, čaroděj, zaklínač | Hraničář | Minimální úroveň |
 | --- | --- | --- | --- |
 | Základní barevná | I–II | I–II | podle výchozího střihu K1 |
 | Žlutá | I–III | I–III | podle výchozího střihu K1 |
 | Mithril | I–IV | I–IV | nejméně 20 |
 | Adamantin | I–V | I–III a 2× IV | 24 |
-| Myrkandit | I–IX, celkem 9 | 2× I až IV, celkem 8 | 28 |
+| Myrkandit | I–VIII, celkem 8 | 2× I až IV, celkem 8 | 28 |
 
-Vrcholný střih potřebuje **390/425 ATS** u všech těchto tříd. Paladinova róba používá nový recept `ats_c_t310` se stejnou spotřebou a náročností jako hraničářský střih. Každý kus s aktivními sloty ověřit na správném povolání po nasazení, sejmutí a odpočinku. Na listu **Výbava podle tříd** jsou hodnoty pro každý uvedený střih.
+Vrcholný střih potřebuje **390/425 ATS**. Paladin dostává plátové brnění v řadě zbrojíře. Na listu **Výbava podle tříd** jsou hodnoty všech třídních střihů a paladinských zbrojí.
+
+### Paladinské plátové brnění
+
+Samostatný navržený recept `ats_c_a010` vychází z běžného plátového brnění K1. Používá 26 ingotů a jednu podšívku. Zachovává základní AC 6 a ochranu příslušného kovu, přidává omezení na paladina a bonusové sloty. Každý kov má běžnou i výjimečnou kvalitu.
+
+| Kov | Minimum / triviální ATS | Min. úroveň B/V | Bonusové sloty |
+| --- | ---: | ---: | --- |
+| Železo | 170 / 205 | 8 / 15 | I |
+| Zlato | 285 / 315 | 10 / 20 | I–II |
+| Syenit | 353 / 475 | 14 / 20 | I–III |
+| Mithril | 360 / 528 | 20 / 22 | I–IV |
+| Adamantin | 368 / 555 | 24 / 26 | I–III a 2× IV |
+| Myrkandit | 375 / 580 | 28 / 28 | 2× I, 2× II, 2× III, 2× IV |
 
 Bojové rukavice upravují neozbrojený zásah mnicha. Velikost má stejný kritický bonus jako běžná zbraň. Klasické látky mají podle velikosti 1k4/1k6/1k8 drtivého zranění. Mithril přidává 1k10 drtivého, adamantin 1k8 zvukového a myrkandit 1k8 magického. Velká mithrilová rukavice stupně IV dává útok +4, 1k10 drtivého a 2k8 při kritice. K1 v `itemprops.2da` nemá Massive Criticals povolené pro rukavice. Ověřit zásah mnicha i při výměně nasazené zbraně. [Vlastnosti předmětů a podporované sloty](https://nwn.wiki/pages/viewpage.action?pageId=38175936)
 
@@ -204,6 +225,6 @@ Do rozšíření patří **31 typů zbraní, 8 zbrojí, 8 helem, 3 štíty, 9 n�
 ## Zkouška návrhu před zavedením
 
 1. Připravit zlatý a rubicitový atributový prsten se všemi čtyřmi kombinacemi. Ověřit 1, 4 a 5 esencí v obou kovech, správný počet odebraných esencí při výrobě a součet dvou prstenů stejného typu.
-2. Srovnat průzkumníka a plížící se postavu v celé výbavě. Vzít původní výrobky, nové vzory, helmu, luk a kouzla. Totéž udělat pro mága a dva výstupy s Čarozpytem. Porovnat výslednou dovednost, minimální úroveň hotového kusu a skutečný hod.
+2. Srovnat průzkumníka a plížící se postavu v celé výbavě. Vzít původní výrobky, nové vzory, helmu, luk a kouzla. U mága porovnat konkrétní kusy s Čarozpytem. Třídní sloty ověřit po nasazení, sejmutí a odpočinku, včetně paladinského brnění a maxima VIII u plných sesilatelů.
 3. Vybavit syenitovou zbroj, helmu a štít a ověřit 0 až 3 díly, smíšené kvality i dva prsteny. Porovnat róbu s korunkou stejného kovu před a po nasazení štítu. U stříbra změřit negativní energii, u mithrilu fyzické zásahy různě vylepšenou zbraní a u myrkanditu průnik kouzla i zranění po průniku. Spárovat měření se zkouškou výroby.
 4. Pro další řady vycházet z matice, kde jsou vidět chybějící běžné protějšky a přesné kandidátní ResRefy. U vybavení uloženého u postav navrhnout cílenou obnovu u mistra. Zkouška převodu zahrnuje zachování jména, osazených kamenů, podporovaných individuálních úprav a opotřebení.

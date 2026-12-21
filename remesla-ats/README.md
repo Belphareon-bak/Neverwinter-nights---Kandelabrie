@@ -1,6 +1,6 @@
 # Řemesla ATS v Kandelábrii I
 
-List **Finální návrh** otevírá přehledy všech 11 řemesel s **7 058 výrobními variantami**. U každého receptu je minimum ATS, hranice, po které už nepřidává body, požadovaná úroveň výrobku, dávka a konkrétní účinky. Na listu **Výbava podle tříd** jsou třídní róby, safírové prsteny a příklady bojové výstroje pro 12 herních tříd. [Finální návrh ATS](<Kandelábrie I – Finální návrh ATS.xlsx>)
+List **Finální návrh** otevírá přehledy všech 11 řemesel s **3 621 záznamy**. U každého receptu je minimum ATS, triviální hranice, požadovaná úroveň výrobku, výrobní dávka a konkrétní účinky. List **Výbava podle tříd** ukazuje safírové prsteny, třídní róby, paladinské zbroje a příklady výstroje pro 12 tříd. [Finální návrh ATS](<Kandelábrie I – Finální návrh ATS.xlsx>)
 
 ## Co se upravuje
 
@@ -8,7 +8,8 @@ List **Finální návrh** otevírá přehledy všech 11 řemesel s **7 058 výr
 | --- | --- |
 | Těžba a tavení | Těžba používá prahy K1. Běžné tavení do syenitu při 330 ATS zůstává podle K1. Po něm pokračují mithril, adamantin a myrkandit do 420 ATS. Každý sníží šanci na bod o 5 % relativně vůči předchozí rudě. [Rozbor tavení](taveni-ats.md) |
 | Výcvik a zásoby | Sedm hlavních oborů míří k 800 ATS. Pomocné koželužství má sedm stupňů do 210 ATS a broušení jedenáct do 330 ATS. Rozpočet pokrývá 103 navazujících úseků, z nichž 31 potřebuje předlohu či úpravu receptu. [Výcvik](vycvik-ats.md) · [Dostupnost surovin](suroviny-a-zasobovani.md) |
-| Zlatnictví | Jedna až pět esencí dává 1–5 % běžnému prstenu a 2–10 % výjimečnému. Výjimečný přírůstek kovové ochrany je +3. Mithril má AC proti fyzickým útokům. Lapis a smaragd stejného kovu dávají stejné DEX, záchrana proti strachu patří smaragdu. Nejvyšší myrkanditový safírový prsten používá kruhy vybrané třídy. [Šperky a příklady](remesla.md#zlatnictví) |
+| Zlatnictví | Jeden řádek na kov, kámen, brus a kvalitu. Volba 1–5 esencí dává 1–5 % běžnému prstenu a 2–10 % výjimečnému. Zlato chrání před elektřinou. Onyx končí na AC +5, lapis dává DEX a smaragd kyselinový plášť. Rubín a diamant mají pracovní návrhy aktivních kouzel. [Šperky a příklady](remesla.md#zlatnictví) |
+| Třídní sloty | Vrcholné řemeslné vybavení plných sesilatelů končí na VIII. kruhu. IX. dávají předměty z Hvězdárny. Myrkandit dává paladinovi a hraničáři dvakrát každý kruh I–IV. Paladin má plátové brnění v šesti kovech. [Sloty a paladinské brnění](remesla.md#sloty-třídních-rouch-podle-látky) |
 | Krejčovství a dovednosti | Střih drží základní AC, látka zvyšuje bonus. Velké boty a pláště mají za mithril, adamantin a myrkandit AC +3/+4/+5. Vrcholné třídní róby mají úroveň 28. Jedna dovednost má strop +15 na kus a +45 z výbavy. [Výrobky a účinky](remesla.md#krejčovství-a-běžné-dovednostní-řady) · [Výroba látky a prahy ATS](postup-ats-a-alchymie.md#krejčovský-pilot-s-kovovou-barvou) |
 | Výzbroj | Bonus AC v běžné/výjimečné kvalitě je +3/+4 pro mithril, +4/+5 pro adamantin a +5/+6 pro myrkandit. Úplný set dává 20/35 % imunity, stříbrný 30/45 % a myrkanditový také SR 35/40. Róba s korunkou stejného kovu při volném slotu štítu pokrývá celý set. [Kovy a sety](kovy-a-sety.md) |
 | Alchymie | Uzdrav zranění a Silnější obnova mají čtyři recepty CL 5/10/15/20. Ostatní lektvary s kouzlem míří na CL 20. Jedy mají rostoucí TO a dva přípravky TO 36 pro různé typy cíle. [Alchymie](alchymie-navrh.md) |
@@ -17,13 +18,13 @@ List **Finální návrh** otevírá přehledy všech 11 řemesel s **7 058 výr
 
 - Šipky v záhlaví tabulek umožňují kombinovat filtry a řadit celé řádky. Minimum ATS, triviální ATS a úroveň se řadí číselně. Odkaz **Podrobnosti** najde výrobek i po seřazení úplného soupisu.
 - Na každém řemesle vede odkaz **Výcvik ATS** na navazující pásma dovednosti, počet pokusů a spotřebu. **Podrobnosti** otevírají konkrétní výrobek v úplném soupisu včetně vlastností K1. Stav předlohy ukazuje, které výstupy je potřeba připravit do modulu.
-- **Zlatník** řadí vedle sebe běžný, ideální běžný, výjimečný a ideální výjimečný šperk. Každý počet esencí má u prstenu vlastní řádek. Pojmenované dovednostní šperky mají běžnou a výjimečnou práci s jedním brusem. Účinek kompletu přepočítá list **Sety podle kovu**.
+- **Zlatník** má 1 068 řádků. Vstupy u prstenů uvádějí 1–5 esencí a vlastnosti zobrazují rozsah imunity podle kvality. Povolání je volba v safírovém receptu. Všech 560 přesných třídních výsledků má list **Safír**. Účinek kompletu přepočítá list **Sety podle kovu**.
 - **Katalog K1** uvádí účinky, vstupy, ztráty, prahy ATS a identifikátory všech doložených výrobků. **Průchod v K1** má 255 úseků dostupného výcviku a **Hod a spotřeba v K1** obsahuje 7 037 vzorků šance a spotřeby všech oborů. [Souhrnné srovnání](pruchod-remesly.md)
 - Na listu **Rozhodnutí** jsou schválené hodnoty a zbývající volby. **Výcvik ATS**, **Tavení ATS**, **Kovové látky** a **Alchymie ATS** popisují změny po receptech. Listy šperků, dovedností a setů uvádějí podrobné příklady a výpočty.
 
 ### Kovářské výrobky v sešitu
 
-Přehled obsahuje **1 325 položek**. U každé uvádí vlastnosti K1 a cílový stav, vstupy, prahy a předlohy. Z toho je 722 zbraní, 480 zbrojí, helem, štítů a variant rób, 75 nástrojů a polotovarů a 48 položek tavení a střeliva. Cílová úroveň postavy je návrh pro zkoušku. [Kovářské recepty](remesla.md#kovářství-a-navazující-střelivo)
+Přehled obsahuje **1 337 položek**. U každé uvádí vlastnosti K1 a cílový stav, vstupy, prahy a předlohy. Z toho je 722 zbraní, 492 zbrojí, helem, štítů a variant rób, 75 nástrojů a polotovarů a 48 položek tavení a střeliva. Cílová úroveň postavy je návrh pro zkoušku. [Kovářské recepty](remesla.md#kovářství-a-navazující-střelivo)
 
 #### Vylepšení zbraní podle kovu
 
@@ -38,7 +39,7 @@ Mithril přidává 1k10/1k12 fyzického zranění, má 60 % hmotnosti a výjime�
 
 ## Co zbývá před nasazením
 
-Matice původních kovových receptů pokrývá 678 položek. **551 potřebuje předlohu**. Jde o 290 šperků, 184 zbraní, 41 zbrojí, 27 nástrojů a 9 druhů střeliva. Osm mithrilových luků a kuší a pět provedení paladinovy róby je zahrnuto v přehledech Lukař a Krejčí. [Matice předloh](pokryti-vzacnych-kovu.csv)
+Matice původních kovových receptů pokrývá 678 položek. **551 potřebuje předlohu**. Jde o 290 šperků, 184 zbraní, 41 zbrojí, 27 nástrojů a 9 druhů střeliva. Přehledy **Lukař** a **Zbrojíř** doplňují osm mithrilových luků a kuší a dvanáct variant paladinského brnění. [Matice předloh](pokryti-vzacnych-kovu.csv)
 
 Připravit chybějící předlohy a ověřit herní hody, dostupnost vstupů a součty účinků. Odvozené prahy kovových střihů a konkrétní nižší dávky Silnější obnovy jsou návrhové hodnoty pro zkoušku. K zavedení zbývá určit cenu esence a převod vybavení starších postav. [Rozpis zkoušek](vycvik-ats.md#předlohy-a-zkouška-přechodů) · [Zkouška výstroje](remesla.md#zkouška-návrhu-před-zavedením)
 

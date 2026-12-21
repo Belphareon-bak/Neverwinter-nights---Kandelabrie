@@ -17,11 +17,11 @@ Kov určuje druh imunity prstenu. Jedna esence přidává 1 procentní bod běž
 | Syenit | III | +3/+4 | Chlad | Záchrany proti chladu +2/+5 | Chlad |
 | Mithril | IV | +4/+5 | Každý fyzický typ | AC +1/+4 proti bodným, sečným a drtivým útokům | Lehké provedení a ochrana proti fyzickým zásahům |
 | Adamantin | V | +5/+6 | Zvuk | Záchrany proti zvuku +2/+5 | Ochrana vůči zvuku |
-| Myrkandit | V | +5/+6 | Magické zranění | SR 25/28 | Magická ochrana a Čarozpyt +3 u výjimečného prstenu |
+| Myrkandit | V | +5/+6 | Magické zranění | SR 25/28 | Magická ochrana |
 
 Imunita se sčítá samostatně pro každý typ zranění. Dva prsteny se stejným typem a pěti esencemi na každý dají 10 % v běžné, 15 % ve smíšené a 20 % ve výjimečné dvojici. V `iprp_immuncost.2da` už jsou hodnoty 5 a 10 %. Doplnění vyžadují 1, 2, 3, 4, 6 a 8 % pro prsteny a 12 % pro výjimečné stříbro. [Skládání imunity v NWN:EE](https://nwn.wiki/spaces/NWN1/pages/53670100/Stacking%2BEffects) · [Tabulky 2DA](https://nwn.wiki/spaces/NWN1/pages/38174875/2da%2BFiles)
 
-Výjimečný prsten přidává +3 k určené kovové vlastnosti. Výjimečná měď prodlouží světlo o 5 m a myrkandit přidá Čarozpyt +3. Výjimečný mithrilový prsten má AC +3 proti třem fyzickým typům útoku. Tento druh AC vychází ze základního typu útoku. Amulet SR 25/28 poskytuje ochranu samostatně, při vybavení vyšším SR se uplatní vyšší hodnota. SR 25 potřebuje řádek v `iprp_srcost.2da`. [AC proti typu zranění](https://nwn.wiki/spaces/NWN1/pages/38175507/itemprops.2da%2Bitempropdef.2da%2Biprp_costtable.2da%2Band%2Biprp_paramtable.2da)
+Výjimečná měď prodlouží světlo o 5 m. Výjimečný mithrilový prsten má AC +3 proti třem fyzickým typům útoku. Tento druh AC vychází ze základního typu útoku. Výjimečný myrkanditový prsten zdvojnásobí přírůstek magické imunity z esence. Amulet poskytuje SR 25/28, při vybavení vyšším SR se uplatní vyšší hodnota. SR 25 potřebuje řádek v `iprp_srcost.2da`. [AC proti typu zranění](https://nwn.wiki/spaces/NWN1/pages/38175507/itemprops.2da%2Bitempropdef.2da%2Biprp_costtable.2da%2Band%2Biprp_paramtable.2da)
 
 [Vylepšení zbraní podle kovu a kvality](README.md#vylepšení-zbraní-podle-kovu)
 
@@ -81,9 +81,8 @@ Rytířský pilot používá zbroj `ats_c_a008_{n,e}_sye`, gladiátorskou helmu 
 | Dnešní K1 · rytířská zbroj, helma a pavéza | 85 | 70 |
 | Návrh · úplný komplet, včetně róby s korunkou | 80 | 65 |
 | Návrh · komplet a dva prsteny stejné kvality po pěti esencích | 70 | 45 |
-| Návrh · komplet, dva prsteny stejné kvality a diamant při pracovním limitu 5 | 65 | 40 |
 
-Rubín a diamant dávají bodovou odolnost proti ohni či chladu. Když je aktivní odpovídající kompletní rubicitový či syenitový set, návrh omezuje nejsilnější takovou odolnost ze šperků ATS na **5 bodů**. Samostatný šperk má plnou hodnotu podle kovu a brusu. Na listu **Sety podle kovu** lze započítat obě imunity prstenů a bodovou odolnost. Výpočty popisují úbytek životů pro jeden typ zranění před zaokrouhlením hry. [Sešit řemesel ATS](<Kandelábrie I – Finální návrh ATS.xlsx>)
+Pasivní ochranu šperku před živlem určuje imunita kovu. Model na listu **Sety podle kovu** zohledňuje obě imunity prstenů a případnou bodovou odolnost ze zadaného zdroje, například z jiného vybavení. Výpočty popisují úbytek životů pro jeden typ zranění před zaokrouhlením hry. [Sešit řemesel ATS](<Kandelábrie I – Finální návrh ATS.xlsx>)
 
 ## Výpočet a ověření
 
