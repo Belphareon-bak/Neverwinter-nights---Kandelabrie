@@ -53,6 +53,7 @@ def metadata(zones, test_guide):
         "Mod_OnPlrDeath": "hvd_death",
         "Mod_OnSpawnBtnDn": "hvd_respawn",
         "Mod_OnAcquirItem": "hvd_pickup",
+        "Mod_OnPlrEqItm": "hvd_gear_equip",
         "Mod_OnPlrRest": "hvd_ioun_rest",
         "Mod_OnActvtItem": "hvd_ioun_use",
     }

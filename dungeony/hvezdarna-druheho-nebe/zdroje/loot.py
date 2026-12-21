@@ -1,12 +1,13 @@
 """Reward blueprints and loot on the Observatory's existing furnishings."""
 
+import re
 import shlex
 
 from aurora import TYPE, bite, loc, lst, ref, string
-from content import item, prop
+from content import item, prop, reward_item
 from iounart import stone_assets
 from module_io import edit, put, table, table_data
-from sejf import CRITICAL_COST, RAINBOW_COST, allow_reward_properties, rewards
+from sejf import BOWS, CRITICAL_COST, ENHANCEMENT, RAINBOW_COST, allow_reward_properties, rewards
 from world import variables
 
 
@@ -45,6 +46,9 @@ DICE = ((31, "4d4", 4, 4, 18), (32, "4d6", 4, 6, 24),
 # The stock multipart weapon models start at 011 for design 1, steel finish.
 WEAPON_STYLE = {"model": 11, "ModelPart2": 11, "ModelPart3": 11}
 ASTRAL_VISUAL = prop(83, 5, 255, 0)  # The same silver-gold effect as the astral spear.
+LANTERN_BOW_MIDDLE = 91
+# The attack and enhancement item properties use the larger bonus to hit.
+ITHREN_ATTACK = prop(56, 0, 2, 6)
 
 LOOT_PLACES = {
     "hvd_camp": ((2, "Stůl výpravy pod zadní stěnou"),),
@@ -65,25 +69,48 @@ LOOT_PLACES = {
 }
 
 
-def reward_assets(game, prototypes):
+def lantern_bow_assets(game):
     assets = {}
+    for bow in ("wbwln", "wbwsh"):
+        source = f"{bow}_m_011"
+        model = f"{bow}_m_{LANTERN_BOW_MIDDLE:03d}"
+        if (model, TYPE["mdl"]) in game.index or ("i" + model, TYPE["tga"]) in game.index:
+            raise ValueError(f"Lantern bow model slot {model} is already in use")
+        # Ranged weapons ship without a holy overlay. Light the middle part itself
+        # and preserve the stock grip, bowstring animation and inventory silhouette.
+        original = game.read(source, "mdl").decode("ascii")
+        lines = []
+        for line in re.sub(source, model, original, flags=re.IGNORECASE).splitlines():
+            lines.append(line)
+            if line.startswith(f"node trimesh g_{model}"):
+                lines.append("  selfillumcolor 0.64 0.50 0.28")
+            elif line == "node skin BowString":
+                lines.append("  selfillumcolor 0.5 0.25 0.8")
+        assets[f"{model}.mdl"] = ("\n".join(lines) + "\n").encode("ascii")
+        assets[f"i{model}.tga"] = game.read("i" + source, "tga")
+    return assets
+
+
+def reward_assets(game, prototypes):
+    assets = lantern_bow_assets(game)
     catalogue = []
     columns, rows = table(game.read("baseitems", "2da"))
     size_column = columns.index("WeaponSize")
-    tiers = {1: (8, 11), 2: (8, 11), 3: (9, 13), 4: (10, 32)}
+    tiers = {1: (10, 11), 2: (10, 11), 3: (10, 13), 4: (11, 32)}
     for base, name in WEAPONS:
         divine, critical = tiers[int(shlex.split(rows[base])[size_column])]
         key = f"hvw_{base}"
         label = f"{name} nebeské hlídky +5"
-        prototypes[key] = item(key, base, label, "", plot=1,
-                               properties=(prop(6, 0, 2, 5), prop(16, 8, 4, divine),
-                                           prop(74, 0, 4, critical), ASTRAL_VISUAL),
-                               **WEAPON_STYLE)
+        prototypes[key] = reward_item(key, base, label, "Celkový předmětový bonus k útoku +6.", plot=1,
+                                     properties=(ENHANCEMENT, ITHREN_ATTACK, prop(16, 8, 4, divine),
+                                                 prop(74, 0, 4, critical), ASTRAL_VISUAL),
+                                     **WEAPON_STYLE)
         catalogue.append(("prize", key, f"Zbraň · {name} +5"))
     key = "hvw_monk"
-    prototypes[key] = item(key, 36, "Rukavice nebeské hlídky +5", "",
-                           plot=1, properties=(prop(56, 0, 2, 5), prop(16, 8, 4, 12),
-                                               prop(74, 0, 4, 31), ASTRAL_VISUAL))
+    prototypes[key] = reward_item(key, 36, "Rukavice nebeské hlídky +5",
+                                 "Celkový předmětový bonus k neozbrojenému útoku +6.",
+                                 plot=1, properties=(ENHANCEMENT, ITHREN_ATTACK, prop(16, 8, 4, 10),
+                                                     prop(74, 0, 4, 11), ASTRAL_VISUAL))
     catalogue.append(("prize", key, "Zbraň · Rukavice mnicha +5"))
     for spell, name in EPIC_BOOKS:
         key = f"hvb_{spell}"
@@ -107,6 +134,15 @@ def reward_assets(game, prototypes):
         prototypes[key] = item(key, 75, f"Svitek · {name}", f"Jednorázový svitek kouzla {name}.",
                                properties=(prop(15, spell, 3, 1),))
         catalogue.append(("scroll", key, name))
+    for base, name in BOWS:
+        key = f"hvw_{base}"
+        label = f"{name} Poslední lucerny +5"
+        critical = 13 if base == 8 else 11
+        prototypes[key] = reward_item(key, base, label, "Při zásahu přidává 1k8 božského zranění.", plot=1,
+                                     properties=(ENHANCEMENT, prop(16, 8, 4, 8),
+                                                 prop(74, 0, 4, critical), ASTRAL_VISUAL),
+                                     **(WEAPON_STYLE | {"ModelPart2": LANTERN_BOW_MIDDLE}))
+        catalogue.append(("prize", key, f"Zbraň · {label}"))
     assets.update(rewards(prototypes, WEAPONS, WEAPON_STYLE))
 
     choices = "\n".join(f'{index} {kind} {key} "{name}"'

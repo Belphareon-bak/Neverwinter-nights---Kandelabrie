@@ -34,7 +34,7 @@ Průvodce popisuje funkci zařízení a průběh střetů. [Přehled dungeonu](R
 
 ### Výbava ze sejfu správkyně
 
-Pro základní výbavu platí první splněná podmínka v tabulce. Prsten dává jeden bonusový slot každé úrovně kouzel vybraného povolání. Bard má sloty 1.–6. úrovně, ostatní uvedení sesilatelé 1.–9. úrovně.
+Pro základní výbavu platí první splněná podmínka v tabulce. Výbavu ze sejfu lze nosit a používat od 30. úrovně postavy. Prsten dává jeden bonusový slot každé úrovně kouzel vybraného povolání. Bard má sloty 1.–6. úrovně, ostatní uvedení sesilatelé 1.–9. úrovně.
 
 | Podmínka | Možné předměty |
 | --- | --- |
@@ -44,20 +44,24 @@ Pro základní výbavu platí první splněná podmínka v tabulce. Prsten dáv�
 | Základní Obratnost převyšuje základní Sílu. | Róba, kápě, opasek a rukavice noční hlídky. |
 | Ostatní postavy | Zbroj, pavéza, přilbice a opasek hvězdné stráže. |
 
-Do stejného losu přibývají předměty pro vybraná povolání. Paladin a šampion Torma mají šanci na zbraň svatého mstitele podle Zaměření na zbraň. Vrah a hraničář mohou získat duhovou zbraň podle Specializace na zbraň. Mystický lučištník a hraničář se specializací na luk mohou dostat luk hvězdných lučištníků. Trpasličí obránce má v losu duhovou pavézu, harfeník harfu Bigbyho rukou a Bledý mistr hůl Bigbyho rukou. [Vlastnosti předmětů](zdroje/sejf.py) · [Výběr kořisti](skripty/hvd_treasure.nss)
+Postavě s úrovněmi čaroděje, zaklínače nebo barda se do hranice poloviny započítá také postup kouzel Bledého mistra, jeden bod za každou lichou úroveň tohoto povolání.
+
+Do stejného losu přibývají předměty pro vybraná povolání. Paladin a šampion Torma mají šanci na zbraň svatého mstitele podle Zaměření na zbraň. Vrah a hraničář mohou získat duhovou zbraň podle Zaměření na zbraň. Hraničář se Zaměřením na krátký nebo dlouhý luk má v losu odpovídající luk hvězdných lučištníků. Luk hvězdných lučištníků je v losu i pro mystického lučištníka. Trpasličí obránce má v losu duhovou pavézu a harfeník harfu Bigbyho rukou. [Vlastnosti předmětů](zdroje/sejf.py) · [Výběr kořisti](skripty/hvd_treasure.nss)
 
 ### Ithrenovy odměny
 
-Po ohlášení opravy si postava vybere **jednu zbraň nebo knihu** a k tomu **jeden iounský kámen**. Po potvrzení výběru předá Ithren oba předměty rovnou do inventáře. Odměnu může postava získat jednou za restart modulu. Zbraně mají astrální záři. Zbraně a knihy jsou vázané na postavu. Kniha vyžaduje 20 bodů Čarozpytu a zvolené epické kouzlo sesílá jednou mezi odpočinky. [Výběr a předání odměny](skripty/hvd_prizes.nss)
+Po ohlášení opravy si postava vybere **jednu zbraň nebo knihu** a k tomu **jeden iounský kámen**. Po potvrzení výběru předá Ithren oba předměty rovnou do inventáře. Odměnu může postava získat jednou za restart modulu. Zbraně mají astrální záři a lze je používat od 30. úrovně postavy. Zbraně a knihy jsou vázané na postavu. Kniha vyžaduje 20 bodů Čarozpytu a zvolené epické kouzlo sesílá jednou mezi odpočinky. [Výběr a předání odměny](skripty/hvd_prizes.nss)
 
-| Zbraň +5 | Božské zranění | Ničivý kritický zásah |
-| --- | ---: | ---: |
-| Malá | 1k8 | 2k8 |
-| Střední | 1k10 | 2k10 |
-| Velká | 2k6 | 4k6 |
-| Rukavice mnicha s útočným bonusem +5 | 2k4 | 4k4 |
+| Zbraň s vylepšením +5 | Celkový předmětový útok | Božské zranění | Ničivý kritický zásah |
+| --- | ---: | ---: | ---: |
+| Malá | +6 | 2k6 | 2k8 |
+| Střední | +6 | 2k6 | 2k10 |
+| Velká | +6 | 2k8 | 4k6 |
+| Rukavice mnicha | +6 | 2k6 | 2k8 |
+| Krátký luk Poslední lucerny | +5 | 1k8 | 2k8 |
+| Dlouhý luk Poslední lucerny | +5 | 1k8 | 2k10 |
 
-Ithren nabízí dýku, krátký meč, kukri, kamu, ruční sekeru, lehké kladivo, lehký palcát, srp, dlouhý meč, rapír, šavli, katanu, jedenapůlruční meč, bitevní sekeru, trpasličí válečnou sekeru, válečné kladivo, lehký cep, řemdih, kyj, kopí, halapartnu, obouruční meč, velkou sekeru, těžký cep, kosu, bojovou hůl a rukavice mnicha. Luk hvězdných lučištníků je odměna ze sejfu. [Ithrenův katalog zbraní](zdroje/loot.py#L13-L22)
+Ithren nabízí dýku, krátký meč, kukri, kamu, ruční sekeru, lehké kladivo, lehký palcát, srp, dlouhý meč, rapír, šavli, katanu, jedenapůlruční meč, bitevní sekeru, trpasličí válečnou sekeru, válečné kladivo, lehký cep, řemdih, kyj, kopí, halapartnu, obouruční meč, velkou sekeru, těžký cep, kosu, bojovou hůl, rukavice mnicha a oba luky Poslední lucerny. Oba luky mají základní kritiku 20/×3. [Ithrenův katalog zbraní](zdroje/loot.py)
 
 Iounský kámen je přenosný a lze jej použít od 15. úrovně. Každá postava může mít jeden aktivní kámen a účinek skončí po dokončení odpočinku. Na výběr je +2 k vybrané vlastnosti, +2 k obrannému číslu jako úhybný bonus, +5 ke všem záchranným hodům, odolnost 10 proti vybranému elementu nebo +10 fyzického zranění při zásahu zbraní. [Účinky kamenů](skripty/hvd_ioun.nss)
 

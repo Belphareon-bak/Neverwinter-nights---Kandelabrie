@@ -6,6 +6,8 @@ from gateart import SEAL_MODELS
 from world import variables
 from workart import MIRROR_MODEL
 
+REWARD_LEVEL = 30
+
 
 def prop(kind, sub=0, table=0, value=0):
     return Record(0, PropertyName=word(kind), Subtype=word(sub), CostTable=bite(table),
@@ -24,6 +26,14 @@ def item(key, base, name, description, *, properties=(), plot=0, model=1, stack=
     )
     fields.update({name: bite(value) for name, value in style.items()})
     return Record(**fields)
+
+
+def reward_item(key, base, name, description="", **options):
+    requirement = f"Vyžaduje {REWARD_LEVEL}. úroveň postavy."
+    description = f"{description}\n\n{requirement}" if description else requirement
+    result = item(key, base, name, description, **options)
+    result.fields["VarTable"] = variables(hvd_required_level=REWARD_LEVEL)
+    return result
 
 
 ARMOR = {
@@ -133,7 +143,8 @@ def items(*, test_guide=False, cloak_model=15):
         ("hvd_resist", 52, "Prsten odolání větru", "Zásoba pro dlouhý výstup.", 0, 3, (prop(1, 0, 2, 3),)),
     ]
     for key, base, name, description, plot, model, properties in descriptors:
-        result[key] = item(key, base, name, description, plot=plot, model=model, properties=properties)
+        blueprint = reward_item if key in ("hvd_sword", "hvd_shield") else item
+        result[key] = blueprint(key, base, name, description, plot=plot, model=model, properties=properties)
     result["hvd_spear"].fields.update(ModelPart2=bite(11), ModelPart3=bite(11))
     result["hvd_solarblade"] = item(
         "hvd_solarblade", 1, "Meč chrámové stráže", "", plot=1,
@@ -152,7 +163,7 @@ def items(*, test_guide=False, cloak_model=15):
         Leather1Color=171, Leather2Color=132,
         properties=(prop(1, 0, 2, 3), prop(23, 13, 7, 2)),
     )
-    result["hvd_armor"] = item(
+    result["hvd_armor"] = reward_item(
         "hvd_armor", 16, "Zbroj horské výpravy +5", "Výstroj pro dlouhý výstup.",
         properties=(prop(1, 0, 2, 5),), Metal1Color=29, Metal2Color=22,
         Leather1Color=21, Cloth1Color=29, Cloth2Color=35, **ARMOR,

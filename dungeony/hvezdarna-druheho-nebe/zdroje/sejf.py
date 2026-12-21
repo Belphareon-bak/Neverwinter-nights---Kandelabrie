@@ -2,7 +2,7 @@
 
 from shlex import split
 
-from content import ARMOR, item, prop
+from content import ARMOR, prop, reward_item
 from module_io import table, table_data
 
 
@@ -37,8 +37,8 @@ def ability(score, value=6):
 
 def rewards(prototypes, weapons, weapon_style):
     def prize(key, base, title, *properties, description="", **style):
-        prototypes[key] = item(key, base, title, description or "Osobní poklad ze sejfu správkyně.",
-                               properties=properties, **style)
+        prototypes[key] = reward_item(key, base, title, description or "Osobní poklad ze sejfu správkyně.",
+                                      properties=properties, **style)
 
     prize("hvl_gloves", 36, "Bojové duhové rukavice mnicha",
           prop(56, 0, 2, 5), *RAINBOW, model=4, description=RAINBOW_DAMAGE)
@@ -119,7 +119,7 @@ def rewards(prototypes, weapons, weapon_style):
 
 def allow_reward_properties(data):
     columns, rows = table(data)
-    for column, properties in (("21_Glove", (74, 83)), ("1_Ranged", (6, 43))):
+    for column, properties in (("21_Glove", (6, 74, 83)), ("1_Ranged", (6, 16, 43))):
         for property_id in properties:
             row = split(rows[property_id])
             row[columns.index(column)] = "1"
