@@ -121,7 +121,20 @@ Pojmenované dovednostní střihy mají stupnici **+3 / +6 / +9 / +12 / +15**. S
 | Adamantin | III | IV | V | Základ 3, bonus +4 a AC 7. |
 | Myrkandit | III | IV | V | Základ 3, bonus +5 a AC 8. |
 
-Boty používají AC uhýbání, plášť odklonění a róba bonus zbroje. Stupně I–V dávají +0/+1/+2/+3/+4. Myrkandit přidává +1 u zbroje, róby, bot a pláště. Velký střih bot i pláště má ze tří vzácných kovů +3/+4/+5 AC. Kovové boty rozvíjejí Tichý pohyb, rukavice Kryt, opasek Hledání a plášť Skrývání. Bardova róba Umění dává Umění a AC podle látky.
+Boty mají AC z uhýbání, pláště z odklonění a róby bonus AC zbroje. Stupně rostou s velikostí střihu a druhem látky.
+
+| Látka | AC pláště L/S/V | AC bot L/S/V | Min. úroveň doplňku L/S/V |
+| --- | ---: | ---: | ---: |
+| Rostlinná | +1/+2/+3 | +0/+1/+2 | 4/8/16 u běžné dovednostní výstroje |
+| Mithril | +2/+3/+4 | +1/+2/+3 | 12/16/20 |
+| Adamantin | +3/+4/+5 | +2/+3/+4 | 16/20/24 |
+| Myrkandit | +3/+4/+5 | +3/+4/+5 | 20/24/28 |
+
+Běžné rostlinné doplňky s aktivními kouzly, bonusovými sloty nebo silnějšími vedlejšími účinky mají úroveň 6/12/18 podle velikosti. Barevné třídní boty přidají podle velikosti sloty I, I–II nebo I–III. Kovové zbroje a třídní róby mají úrovně 20/24/28 podle látky. [AC odklonění a pravidla skládání v NWN](https://www.nwnlexicon.com/Ac)
+
+**Velký tyrkysový diplomatický plášť** vyžaduje 670/699 ATS a úroveň 16. Dává Přesvědčování +9 a AC odklonění +3. Vyšší kovové střihy dávají Přesvědčování +12/+15/+15. Kryt patří šermířským rukavicím, Otevírání zámků zámečnickým, Odstraňování pastí a Pokládání pastí vlastním střihům. Jemné rukavice rozvíjejí Okrádání a rudé Použití kouzelných předmětů. Opasky mají oddělené Hledání a Výcvik. Boty mají oddělený Tichý pohyb a Akrobacii.
+
+Kovový plášť, boty, dovednostní rukavice a opasek mají po 2 % imunity podle materiálu. Mithril chrání proti bodnému, sečnému a drtivému zranění, adamantin proti zvuku a myrkandit proti magii. Čtyři doplňky stejného kovu mohou k ochraně proti témuž typu přidat 8 procentních bodů. Výrobky se stejným herním účinkem byly v návrhu sloučeny. Původní barevné předlohy jsou v katalogu K1. Bardova róba Umění má vlastní dovednost Umění.
 
 ### Sloty třídních rouch podle látky
 
@@ -148,9 +161,9 @@ Samostatný navržený recept `ats_c_a010` vychází z běžného plátového br
 | Adamantin | 368 / 555 | 24 / 26 | I–III a 2× IV |
 | Myrkandit | 375 / 580 | 28 / 28 | 2× I, 2× II, 2× III, 2× IV |
 
-Bojové rukavice upravují neozbrojený zásah mnicha. Velikost má stejný kritický bonus jako běžná zbraň. Klasické látky mají podle velikosti 1k4/1k6/1k8 drtivého zranění. Mithril přidává 1k10 drtivého, adamantin 1k8 zvukového a myrkandit 1k8 magického. Velká mithrilová rukavice stupně IV dává útok +4, 1k10 drtivého a 2k8 při kritice. K1 v `itemprops.2da` nemá Massive Criticals povolené pro rukavice. Ověřit zásah mnicha i při výměně nasazené zbraně. [Vlastnosti předmětů a podporované sloty](https://nwn.wiki/pages/viewpage.action?pageId=38175936)
+Bojové rukavice upravují neozbrojený zásah mnicha. Světlemodrý základ dává podle velikosti 1k4/1k6/1k8 drtivého zranění. Žlutý střih má vyšší útok a velké provedení dává 2k6 drtivého. Mithril dává 2k8 drtivého, adamantin 2k6 zvukového a myrkandit 2k6 magického. Velikost určuje zvláštní bonus při kritice 2k4/2k6/2k8. K1 v `itemprops.2da` nepovoluje `Massive Criticals` pro rukavice. Tento návrhový kritický bonus potřebuje herní zkoušku a podporu v implementaci. [Typy předmětových vlastností v NWN](https://nwn.wiki/pages/viewpage.action?pageId=38175936)
 
-Vzácné bojové rukavice a vzácné střelivo přebírají úroveň běžné zbraně stejného kovu. Jedna výrobní kvalita u nich znamená cílové úrovně 16/20/24 podle materiálu.
+Vzácné bojové rukavice používají stejnou úrovňovou stupnici podle velikosti a kovu jako ostatní doplňky. Vzácné střelivo přebírá úrovně 16/20/24 podle materiálu.
 
 | Pilotní výrobek | Účel | Východisko z K1 |
 | --- | --- | --- |

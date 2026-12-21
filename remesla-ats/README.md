@@ -1,6 +1,6 @@
 # Řemesla ATS v Kandelábrii I
 
-List **Finální návrh** otevírá přehledy všech 11 řemesel s **3 621 záznamy**. U každého receptu je minimum ATS, triviální hranice, požadovaná úroveň výrobku, výrobní dávka a konkrétní účinky. List **Výbava podle tříd** ukazuje safírové prsteny, třídní róby, paladinské zbroje a příklady výstroje pro 12 tříd. [Finální návrh ATS](<Kandelábrie I – Finální návrh ATS.xlsx>)
+List **Finální návrh** otevírá přehledy všech 11 řemesel s **3 522 záznamy**. U každého receptu je minimum ATS, triviální hranice, požadovaná úroveň výrobku, výrobní dávka a konkrétní účinky. List **Výbava podle tříd** ukazuje safírové prsteny, třídní róby, paladinské zbroje a příklady výstroje pro 12 tříd. [Finální návrh ATS](<Kandelábrie I – Finální návrh ATS.xlsx>)
 
 ## Co se upravuje
 
@@ -10,7 +10,7 @@ List **Finální návrh** otevírá přehledy všech 11 řemesel s **3 621 záz
 | Výcvik a zásoby | Sedm hlavních oborů míří k 800 ATS. Pomocné koželužství má sedm stupňů do 210 ATS a broušení jedenáct do 330 ATS. Rozpočet pokrývá 103 navazujících úseků, z nichž 31 potřebuje předlohu či úpravu receptu. [Výcvik](vycvik-ats.md) · [Dostupnost surovin](suroviny-a-zasobovani.md) |
 | Zlatnictví | Jeden řádek na kov, kámen, brus a kvalitu. Volba 1–5 esencí dává 1–5 % běžnému prstenu a 2–10 % výjimečnému. Zlato chrání před elektřinou. Onyx končí na AC +5, lapis dává DEX a smaragd kyselinový plášť. Rubín a diamant mají pracovní návrhy aktivních kouzel. [Šperky a příklady](remesla.md#zlatnictví) |
 | Třídní sloty | Vrcholné řemeslné vybavení plných sesilatelů končí na VIII. kruhu. IX. dávají předměty z Hvězdárny. Myrkandit dává paladinovi a hraničáři dvakrát každý kruh I–IV. Paladin má plátové brnění v šesti kovech. [Sloty a paladinské brnění](remesla.md#sloty-třídních-rouch-podle-látky) |
-| Krejčovství a dovednosti | Střih drží základní AC, látka zvyšuje bonus. Velké boty a pláště mají za mithril, adamantin a myrkandit AC +3/+4/+5. Vrcholné třídní róby mají úroveň 28. Jedna dovednost má strop +15 na kus a +45 z výbavy. [Výrobky a účinky](remesla.md#krejčovství-a-běžné-dovednostní-řady) · [Výroba látky a prahy ATS](postup-ats-a-alchymie.md#krejčovský-pilot-s-kovovou-barvou) |
+| Krejčovství a dovednosti | 660 záznamů. Střih určuje hlavní dovednost, látka sílu a ochranu. Velký kovový střih vyžaduje úroveň 20/24/28. Pláště mají odklonění a velké střihy z mithrilu, adamantinu a myrkanditu mají +4/+5/+5. Strop dovednosti je +15 na kus a +45 z výbavy. [Výrobky a účinky](remesla.md#krejčovství-a-běžné-dovednostní-řady) · [Výroba látky a prahy ATS](postup-ats-a-alchymie.md#krejčovský-pilot-s-kovovou-barvou) |
 | Výzbroj | Bonus AC v běžné/výjimečné kvalitě je +3/+4 pro mithril, +4/+5 pro adamantin a +5/+6 pro myrkandit. Úplný set dává 20/35 % imunity, stříbrný 30/45 % a myrkanditový také SR 35/40. Róba s korunkou stejného kovu při volném slotu štítu pokrývá celý set. [Kovy a sety](kovy-a-sety.md) |
 | Alchymie | Uzdrav zranění a Silnější obnova mají čtyři recepty CL 5/10/15/20. Ostatní lektvary s kouzlem míří na CL 20. Jedy mají rostoucí TO a dva přípravky TO 36 pro různé typy cíle. [Alchymie](alchymie-navrh.md) |
 

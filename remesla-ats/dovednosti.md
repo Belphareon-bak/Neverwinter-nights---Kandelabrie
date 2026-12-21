@@ -25,7 +25,7 @@ V katalogu je 24 různých dovedností s přímým bonusem. Krejčovství pokrý
 | **Heal** · Léčení | Léčitelské sady K1 čtou hod dovednosti i při výpočtu množství vyléčených životů. | Zlatník · perlový léčivý amulet |
 | **Lore** · Znalosti | Identifikace a ověření v rozhovorech K1. | Zlatník · znalecký prsten |
 | **Appraise** · Odhad ceny | Obchodní ceny tam, kde se používá příslušný hod. | Zlatník · obchodní prsten po ověření cen u obchodníka K1 |
-| **Persuade** · Přesvědčování | Získání souhlasu v rozhovoru. K1 má přímo navázané kontroly. | Zlatník · šperk Výřečnosti |
+| **Persuade** · Přesvědčování | Získání souhlasu v rozhovoru. K1 má přímo navázané kontroly. | Krejčí · diplomatický plášť. Zlatník · šperk Výřečnosti. |
 | **Bluff** · Podvádění | Oklamání postavy v dialogu s takovou možností. | Zlatník · společenský šperk zaměřený na klamání |
 | **Intimidate** · Zastrašování | Získání ústupku hrozbou v dialogu K1. | Zlatník · znak autority |
 | **Perform** · Umění | Podporuje sílu bardovy písně. | Krejčí · bardova róba. Hudební nástroj je případná samostatná řada po vzoru K2. |
@@ -62,7 +62,7 @@ Platí pro pojmenované pláště, boty, rukavice a opasky. Tmavě modrý opasek
 
 Pojmenovaný šperk přidává ve výjimečné kvalitě +3 k téže dovednosti do nejvýše +15. U vysoké řady s běžným bonusem +14 se stupnice upraví na +12/+15. Například zlatý znalecký prsten dává +5/+8, mithrilový +11/+14 a adamantinový +12/+15. [Výsledky na konkrétních výrobcích](<Kandelábrie I – Finální návrh ATS.xlsx>)
 
-Strop **+15 na jeden výrobek** se promítá také do velkých plášťů z dnešní K1. Kaštanový má v cílových vlastnostech Zastrašování +15, olivový Léčení +15 a tyrkysový Přesvědčování +15. Původní čísla jsou na listu **Katalog K1** a ve sloupci **Vlastnosti v K1**.
+Kaštanový plášť má Zastrašování, olivový Léčení, tyrkysový Přesvědčování a fialový Tichý pohyb. Rostlinné střihy těchto plášťů dávají +3/+6/+9 podle velikosti. Diplomatický plášť z mithrilu má +12, z adamantinu a myrkanditu +15. Původní čísla jsou na listu **Katalog K1** a ve sloupci **Vlastnosti v K1**.
 
 U kovových helem určuje hlavní dovednost tvar. Například korunka dává Čarozpyt, gladiátorská helma Disciplínu a helma strážce Všímavost. Mithril, adamantin a myrkandit dávají **+15 v obou kvalitách**. Kvalita zlepšuje bonus AC a kovovou ochranu. Hlavní dovednost se počítá do společného limitu výbavy +45. [Kovová výstroj a její ochrana](kovy-a-sety.md#ochrana-vzácných-kovů)
 
