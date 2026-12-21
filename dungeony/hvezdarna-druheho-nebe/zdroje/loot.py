@@ -3,9 +3,10 @@
 import shlex
 
 from aurora import TYPE, bite, loc, lst, ref, string
-from content import ARMOR, item, prop
+from content import item, prop
 from iounart import stone_assets
 from module_io import edit, put, table, table_data
+from sejf import CRITICAL_COST, RAINBOW_COST, allow_reward_properties, rewards
 from world import variables
 
 
@@ -37,8 +38,9 @@ SCROLLS = (
     (130, "Velký plášť kouzel"), (274, "Zastavení času"),
 )
 
-# Native iprp_damagecost rows used by Massive Criticals.
-DICE = ((31, "4d4", 4, 18), (32, "4d6", 6, 24))
+# Additional iprp_damagecost rows used by Observatory equipment.
+DICE = ((31, "4d4", 4, 4, 18), (32, "4d6", 4, 6, 24),
+        (RAINBOW_COST, "1d3", 1, 3, 2), (CRITICAL_COST, "3d10", 3, 10, 25))
 
 # The stock multipart weapon models start at 011 for design 1, steel finish.
 WEAPON_STYLE = {"model": 11, "ModelPart2": 11, "ModelPart3": 11}
@@ -105,48 +107,19 @@ def reward_assets(game, prototypes):
         prototypes[key] = item(key, 75, f"Svitek · {name}", f"Jednorázový svitek kouzla {name}.",
                                properties=(prop(15, spell, 3, 1),))
         catalogue.append(("scroll", key, name))
-    treasure_items(prototypes)
+    assets.update(rewards(prototypes, WEAPONS, WEAPON_STYLE))
 
     choices = "\n".join(f'{index} {kind} {key} "{name}"'
                         for index, (kind, key, name) in enumerate(catalogue))
     assets["hvd_odmeny.2da"] = f"2DA V2.0\n\n    Kind Resource Title\n{choices}\n".encode("cp1250")
     columns, rows = table(game.read("iprp_damagecost", "2da"))
-    for index, label, sides, rank in DICE:
+    for index, label, dice, sides, rank in DICE:
         if index in rows:
             raise ValueError(f"Damage cost row {index} is already in use")
-        rows[index] = f"**** {label} 1.75 4 {sides} {rank} **** 1"
+        rows[index] = f"**** {label} 1.75 {dice} {sides} {rank} **** 1"
     assets["iprp_damagecost.2da"] = table_data(columns, rows)
-    assets["itemprops.2da"] = allow_glove_properties(game.read("itemprops", "2da"))
+    assets["itemprops.2da"] = allow_reward_properties(game.read("itemprops", "2da"))
     return assets
-
-
-def allow_glove_properties(data):
-    columns, rows = table(data)
-    for property_id in (74, 83):  # Massive Criticals and a visual effect.
-        row = rows[property_id].split()
-        row[columns.index("21_Glove")] = "1"
-        rows[property_id] = " ".join(row)
-    return table_data(columns, rows)
-
-
-def treasure_items(prototypes):
-    armor = prop(1, 0, 2, 5)
-    enhancement = prop(6, 0, 2, 5)
-    for key, base, name, properties, style in (
-        ("hvl_plate", 16, "Zbroj hvězdné stráže +5", (armor,), ARMOR),
-        ("hvl_shield", 56, "Pavéza správkyně +5", (armor,), {}),
-        ("hvl_blade", 1, "Meč hvězdného prachu +5", (enhancement,), WEAPON_STYLE),
-        ("hvl_robe", 16, "Róba hvězdopravce +5", (armor, prop(0, 3, 1, 2)), {"ArmorPart_Torso": 1}),
-        ("hvl_ring", 52, "Prsten správkyně +5", (armor, prop(0, 5, 1, 2)), {}),
-        ("hvl_staff", 50, "Hůl hvězdných měření +5", (enhancement, prop(0, 3, 1, 2)), WEAPON_STYLE),
-        ("hvl_boots", 26, "Boty noční hlídky +5", (armor, prop(0, 1, 1, 2)), {}),
-        ("hvl_rapier", 51, "Rapír měsíčního světla +5", (enhancement,), WEAPON_STYLE),
-        ("hvl_amulet", 19, "Amulet nebeské stezky +5", (armor, prop(0, 4, 1, 2)), {}),
-        ("hvl_gloves", 36, "Rukavice tichého kroku +5", (prop(56, 0, 2, 5),), {}),
-        ("hvl_mace", 9, "Palcát posvátných rytin +5", (enhancement,), WEAPON_STYLE),
-    ):
-        prototypes[key] = item(key, base, name, "Osobní poklad ze sejfu správkyně.",
-                               properties=properties, **style)
 
 
 def _label(entry):

@@ -29,8 +29,22 @@ Průvodce popisuje funkci zařízení a průběh střetů. [Přehled dungeonu](R
 ### Odbočky a odměny
 
 - **Světelný servis.** Ithrenův klíč otevírá dveře v Chodbách clon. Otevření dveří odhalí dosud černou servisní chodbu. Zrcadla natáčej mosaznými pákami u jejich podstavců a veď světlo kolem závalu. Červená s modrou dávají purpurovou pro lucernu. Zelený paprsek otevře výstupní clonu. Až purpurová dorazí k lucerně, tabulka rozsvítí purpurový otisk a zelenou potvrzovací kontrolku. Úspěch utiší protivítr do konce výpravy a rozežene přítomné hlídky. Původní přívod i modrá větev končí v suti. Při restartu se střídá pět sestav zrcadel a pevných odrazů. Hlídky se vrátí po ústupu celé družiny do tábora. [Oprava světla](skripty/hvd_refraction.nss)
-- **Pracovna a sejf.** Spáru na Výstupové římse otevře klíč správkyně nebo aktivní Hledání s DC 55. Pracovnu odhalí otevření dveří nebo jejich rozbití. Klíč funguje z obou stran a vypne pasti v přilehlé chodbě. Použití klíče ve skalní spáře vypne ochranu na straně římsy ještě před vstupem. Obě chodby chrání řetězový blesk 60d6 a mráz 75d6. Podlahové pasti mají DC 25 na odhalení a 60 na zneškodnění. Žíravý plyn za 50d4 kyselinou každé kolo po dobu 20 kol je u dveří od římsy. Má DC 23 na odhalení a 70 na zneškodnění. Pákou zevnitř lze přívod zavřít. Dveře na konci štoly od Visutých ochozů nemají vlastní past a dají se rozbít. Mají 500 HP a tvrdost 30. Zámky lze z chodby vypáčit s DC 75. Každá výprava má vlastní heslo sejfu. V devíti zápisech najdi trojice pod podpisem S. V. První číslo označuje slovo v Deníku hvězdárny z Kopule, druhé písmeno v tomto slově a třetí jeho pozici v hesle. Výsledných devět písmen lze zadat bez mezer a diakritiky. Každá živá postava do osmi metrů od otevřeného sejfu dostane jednou za restart 6 000–8 000 zl., drahokam a svitek. Svůj předmět +5 si vyzvedne ze sejfu podle jména na předmětu. Los zohledňuje převládající povolání a poměr Obratnosti k Síle. [Detail pracovny](podklady/README.md#pracovna-správkyně) · [Výpočet kořisti](skripty/hvd_treasure.nss)
+- **Pracovna a sejf.** Spáru na Výstupové římse otevře klíč správkyně nebo aktivní Hledání s DC 55. Pracovnu odhalí otevření dveří nebo jejich rozbití. Klíč funguje z obou stran a vypne pasti v přilehlé chodbě. Použití klíče ve skalní spáře vypne ochranu na straně římsy ještě před vstupem. Obě chodby chrání řetězový blesk 60d6 a mráz 75d6. Podlahové pasti mají DC 25 na odhalení a 60 na zneškodnění. Žíravý plyn za 50d4 kyselinou každé kolo po dobu 20 kol je u dveří od římsy. Má DC 23 na odhalení a 70 na zneškodnění. Pákou zevnitř lze přívod zavřít. Dveře na konci štoly od Visutých ochozů nemají vlastní past a dají se rozbít. Mají 500 HP a tvrdost 30. Zámky lze z chodby vypáčit s DC 75. Každá výprava má vlastní heslo sejfu. V devíti zápisech najdi trojice pod podpisem S. V. První číslo označuje slovo v Deníku hvězdárny z Kopule, druhé písmeno v tomto slově a třetí jeho pozici v hesle. Výsledných devět písmen lze zadat bez mezer a diakritiky. Každá živá postava do osmi metrů od otevřeného sejfu dostane jednou za restart 6 000–8 000 zl., drahokam a svitek. Jeden vylosovaný kus výbavy si vyzvedne ze sejfu podle jména na předmětu. [Detail pracovny](podklady/README.md#pracovna-správkyně)
 - **Kořist v zařízení.** Otevři vybrané police, stoly, koše a bedny. V některých policích je svitek kouzla 6.–9. stupně, v zásuvkách a stolech drahokam a v koších nebo bednách 150–450 zl. Obsah se znovu losuje po restartu modulu. [Soupis prohledávatelných míst](zdroje/loot.py)
+
+### Výbava ze sejfu správkyně
+
+Pro základní výbavu platí první splněná podmínka v tabulce. Prsten dává jeden bonusový slot každé úrovně kouzel vybraného povolání. Bard má sloty 1.–6. úrovně, ostatní uvedení sesilatelé 1.–9. úrovně.
+
+| Podmínka | Možné předměty |
+| --- | --- |
+| Mnich má alespoň pětinu všech úrovní. | Bojové duhové rukavice, opasek, amulet a kápě hvězdného mnicha. |
+| Čaroděj, zaklínač a bard mají dohromady alespoň polovinu úrovní. | Róba hvězdopravce, Prsten správkyně, Hůl Bigbyho rukou a čelenka nebeského vidění. Rozhoduje povolání s nejvíce úrovněmi. Při shodě má přednost čaroděj, pak zaklínač a bard. |
+| Klerik nebo druid sám dosahuje alespoň poloviny úrovní. | Amulet nebeské stezky, Prsten správkyně a čelenka nebeského vidění. Při shodě rozhodne klerik. |
+| Základní Obratnost převyšuje základní Sílu. | Róba, kápě, opasek a rukavice noční hlídky. |
+| Ostatní postavy | Zbroj, pavéza, přilbice a opasek hvězdné stráže. |
+
+Do stejného losu přibývají předměty pro vybraná povolání. Paladin a šampion Torma mají šanci na zbraň svatého mstitele podle Zaměření na zbraň. Vrah a hraničář mohou získat duhovou zbraň podle Specializace na zbraň. Mystický lučištník a hraničář se specializací na luk mohou dostat luk hvězdných lučištníků. Trpasličí obránce má v losu duhovou pavézu, harfeník harfu Bigbyho rukou a Bledý mistr hůl Bigbyho rukou. [Vlastnosti předmětů](zdroje/sejf.py) · [Výběr kořisti](skripty/hvd_treasure.nss)
 
 ### Ithrenovy odměny
 
@@ -42,6 +56,8 @@ Po ohlášení opravy si postava vybere **jednu zbraň nebo knihu** a k tomu **j
 | Střední | 1k10 | 2k10 |
 | Velká | 2k6 | 4k6 |
 | Rukavice mnicha s útočným bonusem +5 | 2k4 | 4k4 |
+
+Ithren nabízí dýku, krátký meč, kukri, kamu, ruční sekeru, lehké kladivo, lehký palcát, srp, dlouhý meč, rapír, šavli, katanu, jedenapůlruční meč, bitevní sekeru, trpasličí válečnou sekeru, válečné kladivo, lehký cep, řemdih, kyj, kopí, halapartnu, obouruční meč, velkou sekeru, těžký cep, kosu, bojovou hůl a rukavice mnicha. Luk hvězdných lučištníků je odměna ze sejfu. [Ithrenův katalog zbraní](zdroje/loot.py#L13-L22)
 
 Iounský kámen je přenosný a lze jej použít od 15. úrovně. Každá postava může mít jeden aktivní kámen a účinek skončí po dokončení odpočinku. Na výběr je +2 k vybrané vlastnosti, +2 k obrannému číslu jako úhybný bonus, +5 ke všem záchranným hodům, odolnost 10 proti vybranému elementu nebo +10 fyzického zranění při zásahu zbraní. [Účinky kamenů](skripty/hvd_ioun.nss)
 

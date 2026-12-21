@@ -22,22 +22,124 @@ string HVD_RandomGem()
     return "nw_it_gem014";
 }
 
-string HVD_StudyPrize(object player)
+string HVD_StudyGroup(object player)
 {
     int level = GetHitDice(player);
-    int arcane = GetLevelByClass(CLASS_TYPE_WIZARD, player) + GetLevelByClass(CLASS_TYPE_SORCERER, player)
-        + GetLevelByClass(CLASS_TYPE_BARD, player);
-    int divine = GetLevelByClass(CLASS_TYPE_CLERIC, player) + GetLevelByClass(CLASS_TYPE_DRUID, player);
-    int roll = Random(3);
-    if (3 * GetLevelByClass(CLASS_TYPE_MONK, player) >= level)
-        return roll == 0 ? "hvl_gloves" : roll == 1 ? "hvl_boots" : "hvl_amulet";
-    if (2 * arcane >= level)
-        return roll == 0 ? "hvl_robe" : roll == 1 ? "hvl_ring" : "hvl_staff";
-    if (2 * divine >= level)
-        return roll == 0 ? "hvl_mace" : roll == 1 ? "hvl_amulet" : "hvl_shield";
+    if (5 * GetLevelByClass(CLASS_TYPE_MONK, player) >= level) return "monk";
+
+    int wizard = GetLevelByClass(CLASS_TYPE_WIZARD, player);
+    int sorcerer = GetLevelByClass(CLASS_TYPE_SORCERER, player);
+    int bard = GetLevelByClass(CLASS_TYPE_BARD, player);
+    if (2 * (wizard + sorcerer + bard) >= level)
+    {
+        int profession = CLASS_TYPE_WIZARD;
+        if (sorcerer > wizard && sorcerer >= bard) profession = CLASS_TYPE_SORCERER;
+        if (bard > wizard && bard > sorcerer) profession = CLASS_TYPE_BARD;
+        return "arcane" + IntToString(profession);
+    }
+
+    int cleric = GetLevelByClass(CLASS_TYPE_CLERIC, player);
+    int druid = GetLevelByClass(CLASS_TYPE_DRUID, player);
+    if (2 * cleric >= level && cleric >= druid) return "divine" + IntToString(CLASS_TYPE_CLERIC);
+    if (2 * druid >= level) return "divine" + IntToString(CLASS_TYPE_DRUID);
     if (GetAbilityScore(player, ABILITY_DEXTERITY, TRUE) > GetAbilityScore(player, ABILITY_STRENGTH, TRUE))
-        return roll == 0 ? "hvl_rapier" : roll == 1 ? "hvl_ring" : "hvl_boots";
-    return roll == 0 ? "hvl_plate" : roll == 1 ? "hvl_shield" : "hvl_blade";
+        return "dex";
+    return "martial";
+}
+
+int HVD_StudyWeaponFeat(object player, int base, string name)
+{
+    int feat = StringToInt(Get2DAString("baseitems", name, base));
+    return feat > 0 && GetHasFeat(feat, player);
+}
+
+int HVD_StudyWeapon(object player, int specialization, int allowRanged)
+{
+    string table = "hvd_studyarms";
+    int equipped = GetBaseItemType(GetItemInSlot(INVENTORY_SLOT_RIGHTHAND, player));
+    string normal = specialization ? "WeaponSpecializationFeat" : "WeaponFocusFeat";
+    string epic = specialization ? "EpicWeaponSpecializationFeat" : "EpicWeaponFocusFeat";
+    int choice = -1;
+    int best = 0;
+    int row;
+    for (row = 0; row < Get2DARowCount(table); ++row)
+    {
+        if (!allowRanged && Get2DAString(table, "Type", row) != "Melee") continue;
+        int base = StringToInt(Get2DAString(table, "BaseItem", row));
+        int rank = 0;
+        if (HVD_StudyWeaponFeat(player, base, epic)) rank = 2;
+        else if (HVD_StudyWeaponFeat(player, base, normal)) rank = 1;
+        if (rank && base == equipped) rank += 2;
+        if (rank > best)
+        {
+            choice = base;
+            best = rank;
+        }
+    }
+    return choice;
+}
+
+string HVD_StudyBow(object player)
+{
+    int held = GetBaseItemType(GetItemInSlot(INVENTORY_SLOT_RIGHTHAND, player));
+    if (held == BASE_ITEM_SHORTBOW || held == BASE_ITEM_LONGBOW) return "hvl_aa_" + IntToString(held);
+    if (HVD_StudyWeaponFeat(player, BASE_ITEM_SHORTBOW, "WeaponFocusFeat") &&
+        !HVD_StudyWeaponFeat(player, BASE_ITEM_LONGBOW, "WeaponFocusFeat"))
+        return "hvl_aa_" + IntToString(BASE_ITEM_SHORTBOW);
+    return "hvl_aa_" + IntToString(BASE_ITEM_LONGBOW);
+}
+
+json HVD_AddStudyPrize(json pool, string resource)
+{
+    int i;
+    for (i = 0; i < JsonGetLength(pool); ++i)
+        if (JsonGetString(JsonArrayGet(pool, i)) == resource) return pool;
+    return JsonArrayInsert(pool, JsonString(resource));
+}
+
+json HVD_StudyChoices(object player)
+{
+    string table = "hvd_studyloot";
+    string group = HVD_StudyGroup(player);
+    json pool = JsonArray();
+    int row;
+    for (row = 0; row < Get2DARowCount(table); ++row)
+        if (Get2DAString(table, "Group", row) == group)
+            pool = JsonArrayInsert(pool, JsonString(Get2DAString(table, "Resource", row)));
+
+    if (GetLevelByClass(CLASS_TYPE_PALADIN, player) || GetLevelByClass(CLASS_TYPE_DIVINE_CHAMPION, player))
+    {
+        int weapon = HVD_StudyWeapon(player, FALSE, FALSE);
+        if (weapon >= 0) pool = HVD_AddStudyPrize(pool, "hvl_holy_" + IntToString(weapon));
+    }
+    if (GetLevelByClass(CLASS_TYPE_ARCANE_ARCHER, player))
+        pool = HVD_AddStudyPrize(pool, HVD_StudyBow(player));
+    if (GetLevelByClass(CLASS_TYPE_ASSASSIN, player))
+    {
+        int weapon = HVD_StudyWeapon(player, TRUE, TRUE);
+        if (weapon >= 0) pool = HVD_AddStudyPrize(pool, "hvl_as_" + IntToString(weapon));
+    }
+    if (GetLevelByClass(CLASS_TYPE_RANGER, player))
+    {
+        int weapon = HVD_StudyWeapon(player, TRUE, TRUE);
+        if (weapon >= 0)
+        {
+            string prefix = weapon == BASE_ITEM_LONGBOW || weapon == BASE_ITEM_SHORTBOW ? "hvl_aa_" : "hvl_rg_";
+            pool = HVD_AddStudyPrize(pool, prefix + IntToString(weapon));
+        }
+    }
+    if (GetLevelByClass(CLASS_TYPE_DWARVEN_DEFENDER, player)) pool = HVD_AddStudyPrize(pool, "hvl_dd_shield");
+    if (GetLevelByClass(CLASS_TYPE_HARPER, player)) pool = HVD_AddStudyPrize(pool, "hvl_harp");
+    if (GetLevelByClass(CLASS_TYPE_PALE_MASTER, player)) pool = HVD_AddStudyPrize(pool, "hvl_staff");
+    return pool;
+}
+
+string HVD_StudyPrize(object player)
+{
+    json pool = HVD_StudyChoices(player);
+    int count = JsonGetLength(pool);
+    if (!count) return "";
+    return JsonGetString(JsonArrayGet(pool, Random(count)));
 }
 
 string HVD_LootOwner(object player)
