@@ -22,6 +22,8 @@ CRITICAL_DAMAGE = "Při potvrzeném kritickém zásahu přidává 3k10 bodů zra
 REGEN = prop(51, 0, 2, 1)
 TRUE_SEEING = prop(71, 0, 255, 0)
 ENHANCEMENT = prop(6, 0, 2, 5)
+MIGHTY = prop(45, 0, 2, 7)
+KEEN = prop(43, 0, 255, 0)
 MASSIVE_CRITICAL = prop(74, 0, 4, CRITICAL_COST)
 BIGBY = tuple(prop(15, spell, 3, uses)
               for spell, uses in ((390, 13), (391, 12), (392, 10), (393, 10), (394, 10)))
@@ -75,7 +77,7 @@ def rewards(prototypes, weapons, weapon_style):
 
     for base, name in BOWS:
         prize(f"hvl_aa_{base}", base, f"{name} hvězdných lučištníků",
-              prop(56, 0, 2, 6), ENHANCEMENT, MASSIVE_CRITICAL, prop(43, 0, 255, 0),
+              prop(56, 0, 2, 6), ENHANCEMENT, MIGHTY, MASSIVE_CRITICAL, KEEN,
               description=CRITICAL_DAMAGE, **weapon_style)
 
     # Keep the feat lookup aligned with the generated weapon blueprints.
@@ -88,7 +90,7 @@ def rewards(prototypes, weapons, weapon_style):
                       ENHANCEMENT, prop(16, 5, 4, 7), prop(16, 8, 4, 7), prop(74, 0, 4, 13),
                       prop(82, 13, 26, 9), ability(5), **weapon_style)
             prize(f"hvl_as_{base}", base, f"{name} duhového stínu",
-                  ENHANCEMENT, *RAINBOW, MASSIVE_CRITICAL, ability(3),
+                  ENHANCEMENT, *((MIGHTY,) if kind == "Bow" else ()), *RAINBOW, MASSIVE_CRITICAL, ability(3),
                   description=f"{RAINBOW_DAMAGE} {CRITICAL_DAMAGE}", **weapon_style)
             if kind != "Bow":
                 prize(f"hvl_rg_{base}", base, f"{name} duhových stop",

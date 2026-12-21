@@ -13,6 +13,50 @@ void HVD_EnsureAstralWeapon(object item)
     AddItemProperty(DURATION_TYPE_PERMANENT, ItemPropertyVisualEffect(ITEM_VISUAL_HOLY), item);
 }
 
+void HVD_AddBowProperty(object bow, itemproperty wanted)
+{
+    int kind = GetItemPropertyType(wanted);
+    int value = GetItemPropertyCostTableValue(wanted);
+    itemproperty existing = GetFirstItemProperty(bow);
+    while (GetIsItemPropertyValid(existing))
+    {
+        if (GetItemPropertyType(existing) == kind &&
+            (kind == ITEM_PROPERTY_UNLIMITED_AMMUNITION || GetItemPropertyCostTableValue(existing) >= value))
+            return;
+        existing = GetNextItemProperty(bow);
+    }
+    AddItemProperty(DURATION_TYPE_PERMANENT, wanted, bow);
+}
+
+void HVD_UpdateRewardBow(object item)
+{
+    string resource = GetResRef(item);
+    if (resource == "hvw_8" || resource == "hvw_11")
+    {
+        // The old bow contributed divine damage itself. Its arrows now provide that damage.
+        itemproperty property = GetFirstItemProperty(item);
+        while (GetIsItemPropertyValid(property))
+        {
+            if (GetItemPropertyType(property) == ITEM_PROPERTY_DAMAGE_BONUS &&
+                GetItemPropertySubType(property) == IP_CONST_DAMAGETYPE_DIVINE &&
+                GetItemPropertyCostTableValue(property) == IP_CONST_DAMAGEBONUS_1d8)
+            {
+                RemoveItemProperty(item, property);
+                SetDescription(item, "Luk si vytváří neomezené šípy za 2k6 božského zranění.\n\n" +
+                    "Vyžaduje 30. úroveň postavy.");
+                break;
+            }
+            property = GetNextItemProperty(item);
+        }
+        HVD_AddBowProperty(item, ItemPropertyAttackBonus(6));
+        HVD_AddBowProperty(item, ItemPropertyKeen());
+        HVD_AddBowProperty(item, ItemPropertyUnlimitedAmmo(16));
+    }
+    else if (resource != "hvl_aa_8" && resource != "hvl_aa_11" &&
+        resource != "hvl_as_8" && resource != "hvl_as_11") return;
+    HVD_AddBowProperty(item, ItemPropertyMaxRangeStrengthMod(7));
+}
+
 int HVD_OldWeaponLook(object item)
 {
     if (!GetIsObjectValid(item) || GetLocalInt(item, "hvd_look_replaced")) return FALSE;
@@ -33,6 +77,7 @@ void HVD_EquipRepairedWeapon(object player, object item, int slot)
 
 void HVD_RepairWeaponLook(object player, object original, int slot = -1)
 {
+    HVD_UpdateRewardBow(original);
     HVD_EnsureAstralWeapon(original);
     if (!HVD_OldWeaponLook(original)) return;
     object replacement = original;

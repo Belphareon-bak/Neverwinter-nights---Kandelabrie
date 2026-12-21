@@ -1,5 +1,5 @@
 #include "hvd_core"
-#include "hvd_reward_level"
+#include "hvd_shape_seal"
 
 void main()
 {
@@ -9,6 +9,9 @@ void main()
     HVD_ClearTokens(player);
     HVD_RepairJournal(player);
     HVD_CheckGearSlots(player);
+    HVD_SyncSealCharges(player);
+    int activation = GetLocalInt(player, "hvd_seal_pending");
+    if (activation) HVD_WatchSeal(player, activation);
     HVD_UpdateUpperWind(player, GetArea(player));
     SendMessageToPC(player, "Hvězdárna druhého nebe. Než vyrazíš z tábora, můžeš u pultu zvolit obtížnost výpravy.");
     if (GetHitDice(player) < 35)

@@ -43,7 +43,9 @@ string HVD_GrantPrize(object player, int choice, int stoneChoice)
     if (HVD_PrizeClaimed(player)) return HVD_PRIZE_WAIT;
     string resource = HVD_PrizeResource(choice, "prize");
     string stoneResource = HVD_PrizeResource(stoneChoice, "stone");
-    if (resource == "" || stoneResource == "") return "Vyber zbraň nebo knihu a jeden iounský kámen.";
+    if (resource == "" || stoneResource == "") return "Vyber hlavní odměnu a jeden iounský kámen.";
+    if (resource == HVD_SHAPE_SEAL && !GetLevelByClass(CLASS_TYPE_SHIFTER, player))
+        return "Božskou pečeť si může vybrat měňavec.";
 
     object item = CreateItemOnObject(resource, player);
     object stone = CreateItemOnObject(stoneResource, player);
@@ -65,17 +67,22 @@ string HVD_GrantPrize(object player, int choice, int stoneChoice)
         return "Odměnu se nepodařilo uložit. Zkus to znovu.";
     }
     GiveXPToCreature(player, 500);
+    if (resource == HVD_SHAPE_SEAL) HVD_SyncSealCharges(player);
     SendMessageToPC(player, "Ithren ti předal " + GetName(item) + " a " + GetName(stone) + ".");
     return "";
 }
 
-json HVD_PrizeChoices(string kind)
+json HVD_PrizeChoices(object player, string kind)
 {
     json values = JsonArrayInsert(JsonArray(), NuiComboEntry("Vyber", Get2DARowCount(HVD_PRIZE_TABLE)));
     int i;
     for (i = 0; i < Get2DARowCount(HVD_PRIZE_TABLE); ++i)
-        if (Get2DAString(HVD_PRIZE_TABLE, "Kind", i) == kind)
-            values = JsonArrayInsert(values, NuiComboEntry(Get2DAString(HVD_PRIZE_TABLE, "Title", i), i));
+    {
+        string resource = HVD_PrizeResource(i, kind);
+        if (resource == "" || (resource == HVD_SHAPE_SEAL && !GetLevelByClass(CLASS_TYPE_SHIFTER, player)))
+            continue;
+        values = JsonArrayInsert(values, NuiComboEntry(Get2DAString(HVD_PRIZE_TABLE, "Title", i), i));
+    }
     return values;
 }
 
@@ -95,12 +102,12 @@ void HVD_PrizeMenu(object player)
     }
     json rows = JsonArray();
     float width = 448.0;
-    rows = JsonArrayInsert(rows, NuiWidth(NuiHeight(NuiLabel(JsonString("Zbraň nebo kniha kouzel"),
+    rows = JsonArrayInsert(rows, NuiWidth(NuiHeight(NuiLabel(JsonString("Hlavní odměna"),
         JsonInt(NUI_HALIGN_LEFT), JsonInt(NUI_VALIGN_MIDDLE)), 24.0), width));
-    rows = JsonArrayInsert(rows, NuiWidth(NuiHeight(NuiCombo(HVD_PrizeChoices("prize"), NuiBind("prize")), 32.0), width));
+    rows = JsonArrayInsert(rows, NuiWidth(NuiHeight(NuiCombo(HVD_PrizeChoices(player, "prize"), NuiBind("prize")), 32.0), width));
     rows = JsonArrayInsert(rows, NuiWidth(NuiHeight(NuiLabel(JsonString("Iounský kámen"),
         JsonInt(NUI_HALIGN_LEFT), JsonInt(NUI_VALIGN_MIDDLE)), 24.0), width));
-    rows = JsonArrayInsert(rows, NuiWidth(NuiHeight(NuiCombo(HVD_PrizeChoices("stone"), NuiBind("stone")), 32.0), width));
+    rows = JsonArrayInsert(rows, NuiWidth(NuiHeight(NuiCombo(HVD_PrizeChoices(player, "stone"), NuiBind("stone")), 32.0), width));
     rows = JsonArrayInsert(rows, NuiWidth(NuiHeight(NuiLabel(NuiBind("notice"),
         JsonInt(NUI_HALIGN_LEFT), JsonInt(NUI_VALIGN_MIDDLE)), 28.0), width));
     rows = JsonArrayInsert(rows, NuiHeight(NuiId(NuiButton(JsonString("Převzít odměnu")), "claim"), 32.0));

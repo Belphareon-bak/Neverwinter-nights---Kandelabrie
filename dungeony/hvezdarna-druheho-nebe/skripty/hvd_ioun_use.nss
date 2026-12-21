@@ -1,8 +1,14 @@
 #include "hvd_ioun"
+#include "hvd_shape_seal"
 
 void main()
 {
     object stone = GetItemActivated();
+    if (GetResRef(stone) == HVD_SHAPE_SEAL)
+    {
+        HVD_UseShapeSeal(GetItemActivator(), stone);
+        return;
+    }
     if (!GetLocalInt(stone, "hvd_ioun_kind") || HVD_UseIoun(GetItemActivator(), stone)) return;
     itemproperty use = GetFirstItemProperty(stone);
     while (GetIsItemPropertyValid(use))

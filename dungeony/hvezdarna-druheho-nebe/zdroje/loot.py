@@ -7,7 +7,8 @@ from aurora import TYPE, bite, loc, lst, ref, string
 from content import item, prop, reward_item
 from iounart import stone_assets
 from module_io import edit, put, table, table_data
-from sejf import BOWS, CRITICAL_COST, ENHANCEMENT, RAINBOW_COST, allow_reward_properties, rewards
+from seal_reward import add_shape_damage_dice, shape_seal
+from sejf import BOWS, CRITICAL_COST, ENHANCEMENT, KEEN, MIGHTY, RAINBOW_COST, allow_reward_properties, rewards
 from world import variables
 
 
@@ -47,6 +48,7 @@ DICE = ((31, "4d4", 4, 4, 18), (32, "4d6", 4, 6, 24),
 WEAPON_STYLE = {"model": 11, "ModelPart2": 11, "ModelPart3": 11}
 ASTRAL_VISUAL = prop(83, 5, 255, 0)  # The same silver-gold effect as the astral spear.
 LANTERN_BOW_MIDDLE = 91
+LANTERN_AMMO_COST = 16
 # The attack and enhancement item properties use the larger bonus to hit.
 ITHREN_ATTACK = prop(56, 0, 2, 6)
 
@@ -91,8 +93,21 @@ def lantern_bow_assets(game):
     return assets
 
 
+def lantern_ammo_assets(game, prototypes):
+    key = "hvd_lucerna_sip"
+    prototypes[key] = item(key, 20, "Šíp Poslední lucerny", "Při zásahu přidává 2k6 božského zranění.",
+                           properties=(prop(16, 8, 4, 10),), model=13, plot=1)
+    prototypes[key].fields.update(Cursed=bite(1), Dropable=bite(0), Pickpocketable=bite(0))
+    columns, rows = table(game.read("iprp_ammocost", "2da"))
+    if LANTERN_AMMO_COST in rows:
+        raise ValueError(f"Unlimited ammo row {LANTERN_AMMO_COST} is already in use")
+    rows[LANTERN_AMMO_COST] = f"1044 Lantern_Arrows 9 {key} **** ****"
+    return {"iprp_ammocost.2da": table_data(columns, rows)}
+
+
 def reward_assets(game, prototypes):
     assets = lantern_bow_assets(game)
+    assets.update(lantern_ammo_assets(game, prototypes))
     catalogue = []
     columns, rows = table(game.read("baseitems", "2da"))
     size_column = columns.index("WeaponSize")
@@ -138,11 +153,13 @@ def reward_assets(game, prototypes):
         key = f"hvw_{base}"
         label = f"{name} Poslední lucerny +5"
         critical = 13 if base == 8 else 11
-        prototypes[key] = reward_item(key, base, label, "Při zásahu přidává 1k8 božského zranění.", plot=1,
-                                     properties=(ENHANCEMENT, prop(16, 8, 4, 8),
-                                                 prop(74, 0, 4, critical), ASTRAL_VISUAL),
-                                     **(WEAPON_STYLE | {"ModelPart2": LANTERN_BOW_MIDDLE}))
+        prototypes[key] = reward_item(
+            key, base, label, "Luk si vytváří neomezené šípy za 2k6 božského zranění.", plot=1,
+            properties=(ENHANCEMENT, ITHREN_ATTACK, MIGHTY, KEEN,
+                        prop(61, 0, 14, LANTERN_AMMO_COST), prop(74, 0, 4, critical), ASTRAL_VISUAL),
+            **(WEAPON_STYLE | {"ModelPart2": LANTERN_BOW_MIDDLE}))
         catalogue.append(("prize", key, f"Zbraň · {label}"))
+    catalogue.append(shape_seal(prototypes))
     assets.update(rewards(prototypes, WEAPONS, WEAPON_STYLE))
 
     choices = "\n".join(f'{index} {kind} {key} "{name}"'
@@ -153,6 +170,7 @@ def reward_assets(game, prototypes):
         if index in rows:
             raise ValueError(f"Damage cost row {index} is already in use")
         rows[index] = f"**** {label} 1.75 {dice} {sides} {rank} **** 1"
+    add_shape_damage_dice(game, columns, rows)
     assets["iprp_damagecost.2da"] = table_data(columns, rows)
     assets["itemprops.2da"] = allow_reward_properties(game.read("itemprops", "2da"))
     return assets

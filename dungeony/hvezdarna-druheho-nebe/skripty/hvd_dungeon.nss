@@ -1,5 +1,6 @@
 #include "hvd_combat"
 #include "hvd_ioun"
+#include "hvd_shape_seal"
 
 int HVD_InBox(object trigger, object player)
 {
@@ -172,6 +173,7 @@ void HVD_Rest(object player)
     }
     ForceRest(player);
     HVD_IounRest(player);
+    HVD_ResetShapeSeal(player);
     SendMessageToPC(player, "Družina má chvíli na odpočinek.");
 }
 
