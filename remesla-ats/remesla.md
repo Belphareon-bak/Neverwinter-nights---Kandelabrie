@@ -2,7 +2,7 @@
 
 Základ je stávající řetězec ATS. Hráč postupuje od suroviny k výrobku a může si cíleně zvolit jeho využití. Nové hodnoty níže jsou určeny pro zkoušku na současných předlohách a jejich doplněních.
 
-Pracovní čísla k potvrzení jsou v sešitu s porovnáním současné K1. Zlatnické listy uvádějí všech 14 kamenů a všechna pojmenovaná dovednostní provedení mají konkrétní vzory z dostupných receptů. [Sešit řemesel ATS](<Kandelábrie I – Kompletní výroba ATS.xlsx>)
+Pracovní čísla k potvrzení jsou v sešitu s porovnáním současné K1. Zlatnické listy uvádějí všech 14 kamenů a všechna pojmenovaná dovednostní provedení mají konkrétní vzory z dostupných receptů. [Sešit řemesel ATS](<Kandelábrie I – Finální návrh ATS.xlsx>)
 
 ## Výroba od surovin k výstroji
 
@@ -63,9 +63,9 @@ Ideální zlato a obyčejný rubicit se potkají u CHA +3. K odlišení slouží
 | --- | --- | --- |
 | **Onyx** | Obrana podle slotu. Prsten používá AC z odklonění a amulet přirozené AC. Základ před zkouškou je +1 ve stupni I, +2 ve II a +3 od III. | +1 ke stejnému typu AC. Porovnat skutečný účinek s Kůrou a dalším prstenem. |
 | **Perla** | I–III postupují od lehkého po kritické léčení. Mithril sesílá Heal (11), adamantin Mass Heal (15) a myrkandit Greater Restoration (13). Perlový amulet přidává Léčení +3/+6/+9/+12/+15. | Jedno použití navíc při stejném CL. Výjimečná práce také přidá jedno použití. V pořadí B/V/IB/IV má prsten 1/2/2/3 a amulet 2/3/3/4 použití. |
-| **Safír** | Magie zvoleného povolání. Jeden slot v každém kruhu od prvního do stupně kovu. | Soustředění +1. Kovový účinek závisí na slotu a kvalitě šperku. |
+| **Safír** | Magie zvoleného povolání. Základní řada přidává slot v každém kruhu po stupeň kovu. | Ideální brus přidává Soustředění +1. U ideálního výjimečného myrkanditového prstenu tuto vlastnost nahrazují vyšší kruhy. |
 
-Z běžné nabídky hráč vybere prsten nebo amulet, kov a brus. Před spotřebou vstupů zvolí **barda, klerika, druida, paladina, hraničáře, zaklínače nebo čaroděje**. Počet slotů roste od jednoho po pět.
+Z běžné nabídky hráč vybere prsten nebo amulet, kov a brus. Před spotřebou vstupů zvolí **barda, klerika, druida, paladina, hraničáře, zaklínače nebo čaroděje**.
 
 | Stupeň kovu | Kruhy bonusových slotů |
 | --- | --- |
@@ -74,8 +74,9 @@ Z běžné nabídky hráč vybere prsten nebo amulet, kov a brus. Před spotřeb
 | III | I, II, III |
 | IV | I, II, III, IV |
 | V | I, II, III, IV, V. Paladin a hraničář dostanou I, II, III a dva sloty IV. kruhu. |
+| Myrkandit, ideální výjimečný prsten | Klerik, druid, zaklínač a čaroděj mají jeden slot I–IX. Bard má I–VI. Paladin a hraničář mají po jednom slotu I–III a dva sloty IV. kruhu. |
 
-Paladin a hraničář mají v `cls_spgn_pal.2da` a `cls_spgn_rang.2da` nejvýše IV. kruh. Druhý slot IV. kruhu u stupně V je schválený. Zvláštní obranná řada stříbrného safíru zachovává `Extra Turning`. Amulet má AC proti nemrtvým +2/+5 a ideální brus přidá Soustředění +1. Prsten používá pět dávek imunity proti negativní energii a výjimečná práce přidává AC +3 proti nemrtvým.
+Ideální výjimečný myrkanditový prsten vyžaduje **310/365 ATS a úroveň 28**. Při pěti esencích má **10 % magické imunity a Čarozpyt +3** vedle slotů. Kruhy odpovídají účinným tabulkám `cls_spgn_*.2da`. Zvláštní stříbrná obranná varianta dává `Extra Turning`. Stříbrný amulet má AC proti nemrtvým +2/+5 a ideální brus přidá Soustředění +1. Prsten používá pět dávek imunity proti negativní energii a výjimečná práce dává AC +3 proti nemrtvým.
 
 Dnešní výběr předlohy čte deset znaků identifikátoru receptu, příponu kvality a kód kamene nebo materiálu. Volba povolání proto potřebuje vlastní určení výsledku. Sedm samostatných receptů pro každý z deseti odstupňovaných kovů a dva brusy by dalo 140 receptů pro prsteny a 140 pro amulety. Každá dnešní kategorie používá čísla 00–99. Imunitu prstenu přidá ATS na vyrobený kus podle kovu a skutečně použitých esencí. U safírového prstenu se před výrobou stanoví počet esencí i povolání. Podklady jsou `ats_inc_menu_cr.nss:71–112` a `ats_inc_recipe_f.nss:47–81`.
 
@@ -87,13 +88,15 @@ Tyto kameny tvoří konkrétní alternativy k hlavním atributovým řadám. Sil
 
 | Kámen | Účel |
 | --- | --- |
-| **Smaragd** | Atributový šperk s DEX pro vybranou průzkumnou řadu. Zvažuje se malý doplněk k Reflexům ve specializovaném amuletu. Lapis je běžná atributová řada. |
+| **Smaragd** | Stejné DEX jako u lapisu ze stejného kovu. Vlastní účinek kamene je záchrana proti strachu +1/+2 podle brusu. U ideálního výjimečného mithrilového amuletu je tedy DEX +5, záchrany proti strachu +2 a AC +4 proti třem fyzickým typům útoku. |
 | **Rubín** | Bodová odolnost proti ohni. Pracovní limit s kompletním rubicitovým setem je 5 bodů. Výši bez kompletu určuje stupeň kovu a brus. |
 | **Ohnivý opál** | Elemental Shield má maximální dostupné předmětové CL 12 a 1/2/3/4/5 použití za odpočinek podle stupně. Ideální brus přidá jedno použití. |
 | **Diamant** | Bodová odolnost proti chladu. Pracovní limit s kompletním syenitovým setem je 5 bodů. Výši bez kompletu určuje stupeň kovu a brus. |
 | **Černý safír** | Death Armor má maximální dostupné předmětové CL 3 a 1/2/3/4/5 použití podle stupně. Ideální brus přidá jedno použití. Mithril mohou použít všechna přesvědčení, ostatní provedení používají zlé postavy. |
 
 V `iprp_spells.2da` jsou nejvyšší řádky **93** pro Elemental Shield, **457** pro Death Armor, **139** pro Heal, **183** pro Mass Heal a **127** pro Greater Restoration. `iprp_chargecost.2da` nabízí jedno až pět použití. Šesté použití u ideálního šperku V potřebuje počítadlo na konkrétním kusu. Mass Heal léčí skupinu, Greater Restoration má silnější očistu jednoho živého cíle. Vyšší stupeň perly rozšiřuje účel léčby. [Předmětová kouzla v NWN:EE](https://nwn.wiki/spaces/NWN1/pages/38175869/iprp_spells.2da)
+
+Death Armor má pro předmět jediný dostupný řádek CL 3. Skript `x2_s0_dtharm.nss` dává jedno kolo trvání za úroveň a při odvetě 1k4 magického zranění plus jeden bod za každé dvě úrovně, nejvýš +5 od CL 10. Vyšší předmětové CL vyžaduje vlastní řádek. [Kouzlo Death Armor](https://nwnlexicon.com/SPELL)
 
 Měděné prsteny jsou přístupná světelná nebo dovednostní výroba. Bronz přidává jednodušší dovednostní šperky a ve vybrané atributové řadě první bod atributu z ideálního kamene. U světelného prstenu lze výjimečnost vyjádřit například o 5 m delším dosahem.
 
@@ -110,7 +113,19 @@ Pojmenované dovednostní střihy mají stupnici **+3 / +6 / +9 / +12 / +15**. S
 | Adamantin | III | IV | V | Základ 3, bonus +4 a AC 7. |
 | Myrkandit | III | IV | V | Základ 3, bonus +5 a AC 8. |
 
-Boty používají AC uhýbání, plášť odklonění a róba bonus zbroje. Stupně I–V dávají +0/+1/+2/+3/+4. Myrkandit přidá +1 u zbroje a róby. Nová řada běžných kovových bot rozvíjí Tichý pohyb, rukavice Kryt, opasek Hledání a plášť Skrývání. Pojmenované střihy přebírají vlastní dovednost. U stávajících bot a plášťů zůstává specializace barvy. Bardova róba Umění dává Umění a AC podle látky.
+Boty používají AC uhýbání, plášť odklonění a róba bonus zbroje. Stupně I–V dávají +0/+1/+2/+3/+4. Myrkandit přidává +1 u zbroje, róby, bot a pláště. Velký střih bot i pláště má ze tří vzácných kovů +3/+4/+5 AC. Kovové boty rozvíjejí Tichý pohyb, rukavice Kryt, opasek Hledání a plášť Skrývání. Bardova róba Umění dává Umění a AC podle látky.
+
+### Sloty třídních rouch podle látky
+
+| Látka | Klerik, druid, čaroděj, zaklínač | Hraničář a paladin | Minimální úroveň |
+| --- | --- | --- | --- |
+| Základní barevná | I–II | I–II | podle výchozího střihu K1 |
+| Žlutá | I–III | I–III | podle výchozího střihu K1 |
+| Mithril | I–IV | I–IV | nejméně 20 |
+| Adamantin | I–V | I–III a 2× IV | 24 |
+| Myrkandit | I–IX, celkem 9 | 2× I až IV, celkem 8 | 28 |
+
+Vrcholný střih potřebuje **390/425 ATS** u všech těchto tříd. Paladinova róba používá nový recept `ats_c_t310` se stejnou spotřebou a náročností jako hraničářský střih. Každý kus s aktivními sloty ověřit na správném povolání po nasazení, sejmutí a odpočinku. Na listu **Výbava podle tříd** jsou hodnoty pro každý uvedený střih.
 
 Bojové rukavice upravují neozbrojený zásah mnicha. Velikost má stejný kritický bonus jako běžná zbraň. Klasické látky mají podle velikosti 1k4/1k6/1k8 drtivého zranění. Mithril přidává 1k10 drtivého, adamantin 1k8 zvukového a myrkandit 1k8 magického. Velká mithrilová rukavice stupně IV dává útok +4, 1k10 drtivého a 2k8 při kritice. K1 v `itemprops.2da` nemá Massive Criticals povolené pro rukavice. Ověřit zásah mnicha i při výměně nasazené zbraně. [Vlastnosti předmětů a podporované sloty](https://nwn.wiki/pages/viewpage.action?pageId=38175936)
 
@@ -129,7 +144,7 @@ Každý nový dovednostní vzor vychází z [mapy dovedností](dovednosti.md). U
 
 ### Srovnání zbraní podle kovu
 
-Kritické zranění navíc vychází z `WeaponSize` tvaru zbraně v `baseitems.2da` K1. Vlastní rozsah a násobitel kritiky zachovává typ zbraně. [Úplný soupis v sešitu](<Kandelábrie I – Kompletní výroba ATS.xlsx>)
+Kritické zranění navíc vychází z `WeaponSize` tvaru zbraně v `baseitems.2da` K1. Vlastní rozsah a násobitel kritiky zachovává typ zbraně. [Úplný soupis v sešitu](<Kandelábrie I – Finální návrh ATS.xlsx>)
 
 | Velikost | Příklad z K1 | Běžná | Výjimečná |
 | --- | --- | ---: | ---: |
@@ -151,16 +166,16 @@ Pro dva luky a dvě kuše je v sešitu osm mithrilových variant. Bukové konopn
 
 Výdrž nástroje řídí ATS. Přípona `_DUR` má přednost před materiálovým základem. Zlatý krumpáč má 135 bodů, zlaté kladívko 100 a zlatý nůž na šípy 50. Mithril, adamantin a myrkandit mají v `ats_const_mat.nss` 200/250/300 bodů. Zlatnická hůl může mít vedle výdrže vlastní nabití.
 
-Bojové opotřebení v `ibs_inc.nss` používá základ z `IBS_DAMAGE` podle typu zbraně a ukládá jej v `IBS_MAX_DAMAGE` na kusu. Návrh pro nové zbraně přičítá k výdrži stejného typu v K1 15 % za mithril, 25 % za adamantin a 35 % za myrkandit, zaokrouhleno dolů. Přesné počty vyžadují hodnoty z provozní tabulky. Při převodu staré výbavy se zachovají už vzniklé body poškození.
+Bojové opotřebení v K1 používá základ podle typu zbraně z `IBS_DAMAGE`. `ibs_inc.nss` ukládá maximum v `IBS_MAX_DAMAGE` na kusu. Zjištěné body výdrže řemeslných nástrojů patří k mechanismu ATS popsanému výše.
 
 ### Příklady kovářských receptů
 
 | Příklad | Suroviny na pokus | Minimum / triviální ATS | Návrh |
 | --- | --- | ---: | --- |
 | Výjimečný mithrilový dlouhý meč | 6 ingotů, malá dubová násada, ztvrzená malá černá kůže | 350 / 513 | Úroveň 20, vylepšení +4, 1k12 sečného, 2k8 při kritice, Ostrost a 60 % hmotnosti |
-| Výjimečná myrkanditová rytířská zbroj | 40 ingotů, 2 ztvrzené velké kůže | 415 / 620 | Základní AC 8, bonus AC +5, SR 32 a imunita 10 % vůči magickému zranění |
-| Výjimečná myrkanditová róba | 2 velké žluté látky, 2 ingoty | 365 / 550 | Základní AC 0, bonus AC +5, SR 32 a imunita 10 % vůči magickému zranění |
-| Myrkanditové šipky do kuše | 1 ingot, násada střeliva, letky | 345 / 545 | 2k10 magického zranění. Dávku 33 kusů pro první zkoušku určuje stávající výrobní skript. |
+| Výjimečná myrkanditová rytířská zbroj | 40 ingotů, 2 ztvrzené velké kůže | 415 / 620 | Základní AC 8, bonus AC +6, SR 32 a imunita 10 % vůči magickému zranění |
+| Výjimečná myrkanditová kovaná róba | 2 velké žluté látky, 2 ingoty | 365 / 550 | Základní AC 0, bonus AC +6, SR 32 a imunita 10 % vůči magickému zranění |
+| Myrkanditové šipky do kuše | 1 ingot, násada střeliva, letky | 345 / 545 | 2k8 magického zranění. Dávku 33 kusů určuje výrobní skript. |
 | Myrkanditový krumpáč | 5 ingotů | 352 / 550 | Výdrž 300 bodů ATS |
 
 Róba s kovovým lemem má jeden navržený recept `ats_c_a009` na kovadlině, dostupný ve všech 12 kovech. Dvě velké žluté látky dodá krejčí. Dva ingoty určí kov výsledku a jeho příplatek ATS k základu 40/50 podle žlutých rouch. Róba má základní AC 0 a obsazuje trup. S korunkou stejného kovu a při volném slotu štítu dosáhne stejné imunity a setového SR jako úplný třídílný komplet. [Základní AC a materiálové ochrany](kovy-a-sety.md#základní-ac-a-bonus-kovu)
@@ -174,9 +189,8 @@ Kovářské prahy a spotřeba pocházejí z registrovaných receptů. U střeliv
 | Minimum těžby | 398 ATS | 428 ATS | 458 ATS |
 | Minimum tavení | 310 ATS | 340 ATS | 370 ATS |
 | Zbraň běžná / výjimečná | Úroveň 16/20, vylepšení +3/+4, 1k10/1k12 fyzického zranění, 60 % hmotnosti, výjimečně Ostrost | Úroveň 20/24, vylepšení +4/+5, 1k8/1k10 zvuku | Úroveň 24/28, vylepšení +4/+5, 1k8/1k10 magie |
-| Střelivo · šíp / šipka / prak | 2k10 bodného / 2k8 bodného / 2k6 drtivého | 2k8 / 2k8 / 2k6 zvuku | 2k8 / 2k10 / 2k8 magie |
+| Střelivo · šíp / šipka / prak | 2k10 bodného / 2k10 bodného / 2k6 drtivého | 2k8 / 2k8 / 2k6 zvuku | 2k8 / 2k8 / 2k8 magie |
 | Výdrž nástroje při výrobě | 200 bodů | 250 bodů | 300 bodů |
-| Navržený přírůstek výdrže zbraně proti K1 | +15 % | +25 % | +35 % |
 | Atribut šperku obyčejný / ideální kámen | +4/+5 | +5/+6 | +5/+6 a kovová ochrana proti magickému zranění |
 
 Jako zdroj materiálů návrh počítá s Bílou Žílou pro mithril, Černým kráterem pro adamantin a Krvavou puklinou pro myrkandit. Tabulka minima vychází z konfigurace ATS. Skutečná dostupnost se proměří v sestavě s těmito nalezišti, včetně času na zpracování a ztrát při výrobě.

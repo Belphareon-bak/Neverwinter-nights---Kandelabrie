@@ -2,7 +2,7 @@
 
 Přímou dovednost určuje pojmenovaný účel výrobku. Atribut ze šperku může dovednosti pomoct prostřednictvím pravidel hodu. Spot používá WIS, Persuade používá CHA. V místním K1 má zlatý prsten s ametystem samostatný efekt Spot přímo v předloze. Pro standardní nabídku patří Spot výstroji průzkumníka.
 
-List **Mapa dovedností** uvádí pro každou dovednost slot, pojmenovaný výrobek, návrhovou stupnici a dva srovnávací zdroje z K1. Pod seznamem je přepočet výbavy, dočasných bonusů a bardovy písně. Navazující listy rozepisují konkrétní krejčovské střihy a zlatnické recepty. [Sešit řemesel ATS](<Kandelábrie I – Kompletní výroba ATS.xlsx>)
+List **Mapa dovedností** uvádí pro každou dovednost slot, pojmenovaný výrobek, návrhovou stupnici a dva srovnávací zdroje z K1. Pod seznamem je přepočet výbavy, dočasných bonusů a bardovy písně. Navazující listy rozepisují konkrétní krejčovské střihy a zlatnické recepty. [Sešit řemesel ATS](<Kandelábrie I – Finální návrh ATS.xlsx>)
 
 V katalogu je 24 různých dovedností s přímým bonusem. Krejčovství pokrývá všech 24 ve 102 řádcích, zlatnictví 15 ve 101 řádcích. Jako hlavní zdroj jsou níže uvedeny výrobky, na které se lze při nové výrobě spolehnout. Stávající vedlejší účinky helem, zbraní a dalších předmětů jsou důležité pro srovnání kompletních sestav. [Vztah dovednosti a atributu v NWN:EE](https://nwn.wiki/spaces/NWN1/pages/38175840/skills.2da)
 
@@ -60,7 +60,7 @@ Zdánlivě stejné bonusy k různým dovednostem mohou znamenat různé zlepšen
 
 Platí pro pojmenované pláště, boty, rukavice a opasky. Tmavě modrý opasek Hledání v K1 dává +5 / +10 / +15 ve třech střizích. V návrhu dosáhne +15 ve stupni V. U třídních střihů a opravářského oděvu se bonus váže na účel a zkouší se spolu s třídním vybavením nebo dosažením hranice opravy bez úbytku výdrže. [Výroba kovových látek a prahy ATS](postup-ats-a-alchymie.md#krejčovský-pilot-s-kovovou-barvou)
 
-Pojmenovaný šperk přidává ve výjimečné kvalitě +3 k téže dovednosti do nejvýše +15. U vysoké řady s běžným bonusem +14 se stupnice upraví na +12/+15. Například zlatý znalecký prsten dává +5/+8, mithrilový +11/+14 a adamantinový +12/+15. [Výsledky na konkrétních výrobcích](<Kandelábrie I – Kompletní výroba ATS.xlsx>)
+Pojmenovaný šperk přidává ve výjimečné kvalitě +3 k téže dovednosti do nejvýše +15. U vysoké řady s běžným bonusem +14 se stupnice upraví na +12/+15. Například zlatý znalecký prsten dává +5/+8, mithrilový +11/+14 a adamantinový +12/+15. [Výsledky na konkrétních výrobcích](<Kandelábrie I – Finální návrh ATS.xlsx>)
 
 Strop **+15 na jeden výrobek** se promítá také do velkých plášťů z dnešní K1. Kaštanový má v cílových vlastnostech Zastrašování +15, olivový Léčení +15 a tyrkysový Přesvědčování +15. Původní čísla jsou na listu **Katalog K1** a ve sloupci **Vlastnosti v K1**.
 

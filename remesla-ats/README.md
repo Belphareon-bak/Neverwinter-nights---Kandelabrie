@@ -1,6 +1,6 @@
 # Řemesla ATS v Kandelábrii I
 
-První list **Výrobky po úpravách** uvádí **7 053 výrobních variant** všech 11 řemesel. Přímo z něj se otevřou listy **Mithril** s 685 variantami a **Adamantin** a **Myrkandit** s 677 variantami každý. Mithril zahrnuje krátký a dlouhý luk a lehkou a těžkou kuši v obou kvalitách. [Kompletní sešit ATS](<Kandelábrie I – Kompletní výroba ATS.xlsx>)
+List **Finální návrh** otevírá přehledy všech 11 řemesel s **7 058 výrobními variantami**. U každého receptu je minimum ATS, hranice, po které už nepřidává body, požadovaná úroveň výrobku, dávka a konkrétní účinky. Na listu **Výbava podle tříd** jsou třídní róby, safírové prsteny a příklady bojové výstroje pro 12 herních tříd. [Finální návrh ATS](<Kandelábrie I – Finální návrh ATS.xlsx>)
 
 ## Co se upravuje
 
@@ -8,15 +8,15 @@ První list **Výrobky po úpravách** uvádí **7 053 výrobních variant** v�
 | --- | --- |
 | Těžba a tavení | Těžba používá prahy K1. Běžné tavení do syenitu při 330 ATS zůstává podle K1. Po něm pokračují mithril, adamantin a myrkandit do 420 ATS. Každý sníží šanci na bod o 5 % relativně vůči předchozí rudě. [Rozbor tavení](taveni-ats.md) |
 | Výcvik a zásoby | Sedm hlavních oborů míří k 800 ATS. Pomocné koželužství má sedm stupňů do 210 ATS a broušení jedenáct do 330 ATS. Rozpočet pokrývá 103 navazujících úseků, z nichž 31 potřebuje předlohu či úpravu receptu. [Výcvik](vycvik-ats.md) · [Dostupnost surovin](suroviny-a-zasobovani.md) |
-| Zlatnictví | Jedna až pět esencí dává 1–5 % běžnému prstenu a 2–10 % výjimečnému. Výjimečný přírůstek kovové ochrany je +3. Amulet má záchranu, specializované AC nebo SR podle kovu. Safír dává kumulativní sloty I–V a paladin a hraničář dostanou druhý slot IV. kruhu. Kouzla používají nejvyšší dostupné předmětové CL daného kouzla. [Šperky a příklady](remesla.md#zlatnictví) |
-| Krejčovství a dovednosti | Střih a látka určují stupeň. Základní AC drží střih, látka zvyšuje bonus. Boty, opasky a rukavice mají stálé určení a bojové rukavice stupnici neozbrojeného útoku. Jedna dovednost má strop +15 na kus a +45 z výbavy. [Výrobky a účinky](remesla.md#krejčovství-a-běžné-dovednostní-řady) · [Výroba látky a prahy ATS](postup-ats-a-alchymie.md#krejčovský-pilot-s-kovovou-barvou) |
-| Výzbroj | Druh zbroje určuje základní AC. Kov a kvalita určují bonusy. Úplný set dává 20/35 % imunity, stříbrný 30/45 % a myrkanditový také SR 35/40. Róba s korunkou stejného kovu má při volném slotu štítu nárok na stejnou ochranu jako tři díly. [Kovy a sety](kovy-a-sety.md) |
+| Zlatnictví | Jedna až pět esencí dává 1–5 % běžnému prstenu a 2–10 % výjimečnému. Výjimečný přírůstek kovové ochrany je +3. Mithril má AC proti fyzickým útokům. Lapis a smaragd stejného kovu dávají stejné DEX, záchrana proti strachu patří smaragdu. Nejvyšší myrkanditový safírový prsten používá kruhy vybrané třídy. [Šperky a příklady](remesla.md#zlatnictví) |
+| Krejčovství a dovednosti | Střih drží základní AC, látka zvyšuje bonus. Velké boty a pláště mají za mithril, adamantin a myrkandit AC +3/+4/+5. Vrcholné třídní róby mají úroveň 28. Jedna dovednost má strop +15 na kus a +45 z výbavy. [Výrobky a účinky](remesla.md#krejčovství-a-běžné-dovednostní-řady) · [Výroba látky a prahy ATS](postup-ats-a-alchymie.md#krejčovský-pilot-s-kovovou-barvou) |
+| Výzbroj | Bonus AC v běžné/výjimečné kvalitě je +3/+4 pro mithril, +4/+5 pro adamantin a +5/+6 pro myrkandit. Úplný set dává 20/35 % imunity, stříbrný 30/45 % a myrkanditový také SR 35/40. Róba s korunkou stejného kovu při volném slotu štítu pokrývá celý set. [Kovy a sety](kovy-a-sety.md) |
 | Alchymie | Uzdrav zranění a Silnější obnova mají čtyři recepty CL 5/10/15/20. Ostatní lektvary s kouzlem míří na CL 20. Jedy mají rostoucí TO a dva přípravky TO 36 pro různé typy cíle. [Alchymie](alchymie-navrh.md) |
 
 ## Jak číst sešit
 
-- Na listu **Výrobky po úpravách** lze filtrovat podle řemesla, kovu, kvality a stavu dohody. **Schválené pravidlo** označuje dohodnutý účinek nebo stupnici. U těchto řádků se při herní zkoušce ověří předloha, prahy ATS a případný požadavek na úroveň postavy. **Převzato z K1** uvádí konkrétní dnešní vlastnosti. **Návrh k ověření** a **Výcvikový pilot** označují pracovní varianty. Sloupec **Podklad v sešitu** vede na přesný zdrojový řádek.
-- Jedna až pět esencí má u prstenu pět samostatných výrobních řádků. Safír má každé povolání, brus a kvalitu zvlášť. Účinek celého setu je na listu **Sety podle kovu** a platí po sestavení kompletu.
+- Na každém řemesle vede odkaz **Výcvik ATS** na navazující pásma dovednosti, počet pokusů a spotřebu. **Podrobnosti** otevírají konkrétní výrobek v úplném soupisu včetně vlastností K1. Stav předlohy ukazuje, které výstupy je potřeba připravit do modulu.
+- **Zlatník** řadí vedle sebe běžný, ideální běžný, výjimečný a ideální výjimečný šperk. Každý počet esencí má u prstenu vlastní řádek. Pojmenované dovednostní šperky mají běžnou a výjimečnou práci s jedním brusem. Účinek kompletu přepočítá list **Sety podle kovu**.
 - **Katalog K1** uvádí účinky, vstupy, ztráty, prahy ATS a identifikátory všech doložených výrobků. **Průchod v K1** má 255 úseků dostupného výcviku a **Hod a spotřeba v K1** obsahuje 7 037 vzorků šance a spotřeby všech oborů. [Souhrnné srovnání](pruchod-remesly.md)
 - Na listu **Rozhodnutí** jsou schválené hodnoty a zbývající volby. **Výcvik ATS**, **Tavení ATS**, **Kovové látky** a **Alchymie ATS** popisují změny po receptech. Listy šperků, dovedností a setů uvádějí podrobné příklady a výpočty.
 
@@ -37,7 +37,7 @@ Mithril přidává 1k10/1k12 fyzického zranění, má 60 % hmotnosti a výjime�
 
 ## Co zbývá před nasazením
 
-Matice původních kovových receptů pokrývá 678 položek. **551 potřebuje předlohu**. Jde o 290 šperků, 184 zbraní, 41 zbrojí, 27 nástrojů a 9 druhů střeliva. Osm nových mithrilových variant luků a kuší je přímo ve výrobkovém listu. [Matice předloh](pokryti-vzacnych-kovu.csv)
+Matice původních kovových receptů pokrývá 678 položek. **551 potřebuje předlohu**. Jde o 290 šperků, 184 zbraní, 41 zbrojí, 27 nástrojů a 9 druhů střeliva. Osm mithrilových luků a kuší a pět provedení paladinovy róby je zahrnuto v přehledech Lukař a Krejčí. [Matice předloh](pokryti-vzacnych-kovu.csv)
 
 Připravit chybějící předlohy a ověřit herní hody, dostupnost vstupů a součty účinků. Odvozené prahy kovových střihů a konkrétní nižší dávky Silnější obnovy jsou návrhové hodnoty pro zkoušku. K zavedení zbývá určit cenu esence a převod vybavení starších postav. [Rozpis zkoušek](vycvik-ats.md#předlohy-a-zkouška-přechodů) · [Zkouška výstroje](remesla.md#zkouška-návrhu-před-zavedením)
 

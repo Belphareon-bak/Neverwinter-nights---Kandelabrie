@@ -15,19 +15,19 @@ Kov určuje druh imunity prstenu. Jedna esence přidává 1 procentní bod běž
 | Rubicit | III | +3/+4 | Oheň | Záchrany proti ohni +2/+5 | Oheň |
 | Verdicit | III | +3/+4 | Kyselina | Záchrany proti jedu +2/+5 | Jed u amuletu a kyselina u výstroje |
 | Syenit | III | +3/+4 | Chlad | Záchrany proti chladu +2/+5 | Chlad |
-| Mithril | IV | +4/+5 | Každý fyzický typ | Reflexy +1/+4 | Lehké provedení a ochrana proti fyzickým zásahům |
+| Mithril | IV | +4/+5 | Každý fyzický typ | AC +1/+4 proti bodným, sečným a drtivým útokům | Lehké provedení a ochrana proti fyzickým zásahům |
 | Adamantin | V | +5/+6 | Zvuk | Záchrany proti zvuku +2/+5 | Ochrana vůči zvuku |
 | Myrkandit | V | +5/+6 | Magické zranění | SR 25/28 | Magická ochrana a Čarozpyt +3 u výjimečného prstenu |
 
 Imunita se sčítá samostatně pro každý typ zranění. Dva prsteny se stejným typem a pěti esencemi na každý dají 10 % v běžné, 15 % ve smíšené a 20 % ve výjimečné dvojici. V `iprp_immuncost.2da` už jsou hodnoty 5 a 10 %. Doplnění vyžadují 1, 2, 3, 4, 6 a 8 % pro prsteny a 12 % pro výjimečné stříbro. [Skládání imunity v NWN:EE](https://nwn.wiki/spaces/NWN1/pages/53670100/Stacking%2BEffects) · [Tabulky 2DA](https://nwn.wiki/spaces/NWN1/pages/38174875/2da%2BFiles)
 
-Výjimečný prsten přidává +3 k určené kovové vlastnosti. Výjimečná měď prodlouží světlo o 5 m. Myrkanditový prsten přidá Čarozpyt +3. Amulet SR 25/28 poskytuje ochranu samostatně, při vybavení vyšším SR se uplatní vyšší hodnota. SR 28 je v `iprp_srcost.2da`, SR 25 potřebuje vlastní řádek. Hodnota +6 z ideálního atributového kamene se započítává do stropu +12 z magických zdrojů.
+Výjimečný prsten přidává +3 k určené kovové vlastnosti. Výjimečná měď prodlouží světlo o 5 m a myrkandit přidá Čarozpyt +3. Výjimečný mithrilový prsten má AC +3 proti třem fyzickým typům útoku. Tento druh AC vychází ze základního typu útoku. Amulet SR 25/28 poskytuje ochranu samostatně, při vybavení vyšším SR se uplatní vyšší hodnota. SR 25 potřebuje řádek v `iprp_srcost.2da`. [AC proti typu zranění](https://nwn.wiki/spaces/NWN1/pages/38175507/itemprops.2da%2Bitempropdef.2da%2Biprp_costtable.2da%2Band%2Biprp_paramtable.2da)
 
 [Vylepšení zbraní podle kovu a kvality](README.md#vylepšení-zbraní-podle-kovu)
 
 ### Základní AC a bonus kovu
 
-Typ určuje základní AC a pravidla nošení. Róba a helma mají základní AC **0**, malý štít **1**, velký štít **2** a pavéza **3**. Kroužková košile i šupinové brnění mají základ **4**, kroužkové brnění a hrudní plát **5**, plátové brnění a pancíř **6**, poloviční rytířská zbroj **7** a rytířská zbroj **8**. Kov a kvalita ovlivňují bonus AC příslušného slotu. Mithril a adamantin používají **+3/+4**, myrkandit **+4/+5**. Stejná stupnice platí pro zbroj, róbu, helmu i štít. [Základní typy a AC v NWN:EE](https://nwn.wiki/spaces/NWN1/pages/38174935/baseitems.2da)
+Typ určuje základní AC a pravidla nošení. Róba a helma mají základní AC **0**, malý štít **1**, velký štít **2** a pavéza **3**. Kroužková košile i šupinové brnění mají základ **4**, kroužkové brnění a hrudní plát **5**, plátové brnění a pancíř **6**, poloviční rytířská zbroj **7** a rytířská zbroj **8**. V běžné/výjimečné kvalitě má mithril bonus **+3/+4**, adamantin **+4/+5** a myrkandit **+5/+6**. Stejná stupnice platí pro zbroj, kovanou róbu, helmu i štít. [Základní typy a AC v NWN:EE](https://nwn.wiki/spaces/NWN1/pages/38174935/baseitems.2da)
 
 ### Ochrana podle kovu
 
@@ -50,7 +50,7 @@ Každá zbroj, róba, helma a štít používají stejnou imunitu při shodě ko
 
 Světlo vychází z dnešních předloh K1. Bonusy k atributům se u obranných dílů vyřazují. Záchrany zůstávají tam, kde je mají měděné, bronzové, železné a stříbrné provedení. Na helmách přebírá úlohu bodové odolnosti imunita. Druh helmy dál určuje dovednost. Gladiátorská má Disciplínu, korunka Čarozpyt a helma strážce Všímavost. Přímý bonus se započítá do stropu +45 z výbavy. [Dovednosti na řemeslných výrobcích](dovednosti.md)
 
-**Výjimečná železná korunka** má základní AC 0, bonus AC +2, Čarozpyt +4, redukci zranění 5/+1 a 10 % imunity vůči sečnému zranění. **Běžná zlatá kroužková košile** má základní AC 4, bonus AC +2, žluté světlo 10 m a imunitu 5 % vůči elektřině. Obě varianty jsou v sešitu vedle vlastností K1. [Sešit řemesel ATS](<Kandelábrie I – Kompletní výroba ATS.xlsx>)
+**Výjimečná železná korunka** má základní AC 0, bonus AC +2, Čarozpyt +4, redukci zranění 5/+1 a 10 % imunity vůči sečnému zranění. **Běžná zlatá kroužková košile** má základní AC 4, bonus AC +2, žluté světlo 10 m a imunitu 5 % vůči elektřině. Obě varianty jsou v sešitu vedle vlastností K1. [Sešit řemesel ATS](<Kandelábrie I – Finální návrh ATS.xlsx>)
 
 ### Ochrana vzácných kovů
 
@@ -83,7 +83,7 @@ Rytířský pilot používá zbroj `ats_c_a008_{n,e}_sye`, gladiátorskou helmu 
 | Návrh · komplet a dva prsteny stejné kvality po pěti esencích | 70 | 45 |
 | Návrh · komplet, dva prsteny stejné kvality a diamant při pracovním limitu 5 | 65 | 40 |
 
-Rubín a diamant dávají bodovou odolnost proti ohni či chladu. Když je aktivní odpovídající kompletní rubicitový či syenitový set, návrh omezuje nejsilnější takovou odolnost ze šperků ATS na **5 bodů**. Samostatný šperk má plnou hodnotu podle kovu a brusu. Na listu **Sety podle kovu** lze započítat obě imunity prstenů a bodovou odolnost. Výpočty popisují úbytek životů pro jeden typ zranění před zaokrouhlením hry. [Sešit řemesel ATS](<Kandelábrie I – Kompletní výroba ATS.xlsx>)
+Rubín a diamant dávají bodovou odolnost proti ohni či chladu. Když je aktivní odpovídající kompletní rubicitový či syenitový set, návrh omezuje nejsilnější takovou odolnost ze šperků ATS na **5 bodů**. Samostatný šperk má plnou hodnotu podle kovu a brusu. Na listu **Sety podle kovu** lze započítat obě imunity prstenů a bodovou odolnost. Výpočty popisují úbytek životů pro jeden typ zranění před zaokrouhlením hry. [Sešit řemesel ATS](<Kandelábrie I – Finální návrh ATS.xlsx>)
 
 ## Výpočet a ověření
 
