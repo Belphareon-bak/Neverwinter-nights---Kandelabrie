@@ -15,6 +15,7 @@ List **Finální návrh** otevírá přehledy všech 11 řemesel s **7 058 výr
 
 ## Jak číst sešit
 
+- Šipky v záhlaví tabulek umožňují kombinovat filtry a řadit celé řádky. Minimum ATS, triviální ATS a úroveň se řadí číselně. Odkaz **Podrobnosti** najde výrobek i po seřazení úplného soupisu.
 - Na každém řemesle vede odkaz **Výcvik ATS** na navazující pásma dovednosti, počet pokusů a spotřebu. **Podrobnosti** otevírají konkrétní výrobek v úplném soupisu včetně vlastností K1. Stav předlohy ukazuje, které výstupy je potřeba připravit do modulu.
 - **Zlatník** řadí vedle sebe běžný, ideální běžný, výjimečný a ideální výjimečný šperk. Každý počet esencí má u prstenu vlastní řádek. Pojmenované dovednostní šperky mají běžnou a výjimečnou práci s jedním brusem. Účinek kompletu přepočítá list **Sety podle kovu**.
 - **Katalog K1** uvádí účinky, vstupy, ztráty, prahy ATS a identifikátory všech doložených výrobků. **Průchod v K1** má 255 úseků dostupného výcviku a **Hod a spotřeba v K1** obsahuje 7 037 vzorků šance a spotřeby všech oborů. [Souhrnné srovnání](pruchod-remesly.md)
