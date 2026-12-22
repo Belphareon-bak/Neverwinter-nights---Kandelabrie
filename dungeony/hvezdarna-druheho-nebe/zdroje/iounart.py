@@ -1,10 +1,9 @@
-"""Faceted crystals and matching one-slot inventory icons for Ithren's stones."""
+"""The native runic pendant with an individually colored inlay."""
 
 from io import BytesIO
 
 from PIL import Image, ImageDraw
 
-from art import Material, Mesh
 from aurora import TYPE
 
 
@@ -15,49 +14,53 @@ COLORS = (
     (96, 188, 192), (248, 147, 63),
 )
 
-CUTS = {
-    1: ((31, 8), (47, 19), (47, 41), (32, 55), (17, 44), (17, 20)),
-    2: ((13, 18), (32, 10), (51, 18), (47, 38), (32, 54), (17, 38)),
-    3: ((32, 8), (49, 23), (49, 39), (32, 55), (15, 39), (15, 23)),
-    4: ((21, 12), (43, 12), (52, 27), (48, 44), (34, 53), (16, 45), (12, 27)),
-    5: ((32, 6), (47, 18), (44, 37), (32, 56), (20, 37), (17, 18)),
-}
+PENDANT = "iit_midmisc_036"
+SIZE = 256
+# Points follow the engraved strokes of the original 64-pixel icon.
+RUNE_STROKES = (
+    ((26.2, 19.2), (29.3, 24.2), (35.8, 33.7)),
+    ((29.9, 25.0), (25.1, 28.7), (21.5, 33.7)),
+    ((27.0, 20.7), (24.3, 23.8), (24.1, 26.4)),
+    ((31.3, 17.4), (34.0, 21.3), (38.2, 25.4)),
+    ((31.1, 27.1), (31.7, 31.7), (33.0, 35.1)),
+)
 
-FACET_LIGHT = (1.0, .73, .45, .55, .82, 1.17, 1.23)
+
+def rune_mask(width, opacity):
+    mask = Image.new("L", (SIZE * 2, SIZE * 2))
+    draw = ImageDraw.Draw(mask)
+    for stroke in RUNE_STROKES:
+        points = [(round(x * SIZE / 32), round(y * SIZE / 32)) for x, y in stroke]
+        draw.line(points, fill=opacity, width=width, joint="curve")
+    return mask.resize((SIZE, SIZE), Image.Resampling.LANCZOS)
 
 
-def stone_assets(game, model, index, kind):
-    name = f"it_smlmisc_{model:03d}"
-    if (name, TYPE["mdl"]) in game.index or (f"i{name}", TYPE["tga"]) in game.index:
-        raise ValueError(f"Ioun stone appearance {model} is already in use")
-
+def stone_icon(game, index):
+    with Image.open(BytesIO(game.read(PENDANT, "tga"))) as texture:
+        base = texture.convert("RGBA").resize((SIZE, SIZE), Image.Resampling.LANCZOS)
     color = COLORS[index]
-    outline = CUTS[kind]
-    center = (28, 27)
-    icon = Image.new("RGBA", (64, 64))
-    draw = ImageDraw.Draw(icon)
-    draw.arc((6, 23, 58, 52), 186, 356, fill=(197, 194, 172, 132), width=2)
-    draw.polygon(outline, fill=(*color, 255), outline=(19, 20, 30, 255), width=3)
+    border = tuple(round(channel * .58) for channel in color)
+    inlay = tuple(round(channel * .77 + 255 * .23) for channel in color)
+    surface = Image.composite(Image.new("RGB", base.size, border), base.convert("RGB"), rune_mask(18, 211))
+    surface = Image.composite(Image.new("RGB", base.size, inlay), surface, rune_mask(10, 247))
+    surface.putalpha(base.getchannel("A"))
+    return surface
 
-    mesh = Mesh()
-    for light, point, following in zip(FACET_LIGHT, outline, outline[1:] + outline[:1]):
-        shade = tuple(min(255, round(channel * light)) for channel in color)
-        draw.polygon((center, point, following), fill=(*shade, 255))
-        edge = ((point[0] - 32) * .007, (32 - point[1]) * .007, .10)
-        next_edge = ((following[0] - 32) * .007, (32 - following[1]) * .007, .10)
-        material = Material(tuple(channel / 255 for channel in shade), "hvd_brass")
-        mesh.polygon(material, ((-.027, .035, .21), next_edge, edge))
-        mesh.polygon(material, ((0, 0, .012), edge, next_edge))
 
-    gleam = tuple(min(255, channel + 65) for channel in color)
-    draw.line((outline[-1], outline[0], outline[1]), fill=(*gleam, 255), width=2)
-    draw.line(((center[0] - 5, center[1] + 4), center, outline[0]), fill=(*gleam, 220), width=2)
-    draw.arc((6, 23, 58, 52), 12, 153, fill=(237, 215, 164, 196), width=2)
-    draw.polygon(((22, 16), (23, 21), (28, 22), (23, 23), (22, 28), (21, 23), (16, 22), (21, 21)),
-                 fill=(253, 246, 222, 248))
+def tga(icon):
     data = BytesIO()
     icon.save(data, format="TGA")
+    return data.getvalue()
+
+
+def stone_assets(game, model, index):
+    medium = f"iit_midmisc_{model:03d}"
+    legacy = f"iit_smlmisc_{model:03d}"
+    for name in (medium, legacy):
+        if (name, TYPE["tga"]) in game.index or (name, TYPE["dds"]) in game.index:
+            raise ValueError(f"Ioun stone appearance {name} is already in use")
+    icon = stone_icon(game, index)
     return {
-        f"{name}.mdl": mesh.mdl(name).replace(b"classification Other", b"classification Item"),
-        f"i{name}.tga": data.getvalue(),
+        f"{medium}.tga": tga(icon),
+        f"{legacy}.tga": tga(icon.resize((64, 64), Image.Resampling.LANCZOS)),
     }

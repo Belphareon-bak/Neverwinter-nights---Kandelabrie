@@ -56,7 +56,16 @@ string HVD_GrantPrize(object player, int choice, int stoneChoice)
         return "Uvolni v inventáři místo pro obě odměny a zkus to znovu.";
     }
 
-    SetItemCursedFlag(item, TRUE);
+    if (HVD_IsIthrenWeapon(item))
+    {
+        if (!HVD_BindIthrenWeapon(player, item))
+        {
+            DestroyObject(item);
+            DestroyObject(stone);
+            return "Vazbu zbraně se nepodařilo uložit. Zkus to znovu.";
+        }
+    }
+    else SetItemCursedFlag(item, TRUE);
     SetPickpocketableFlag(item, FALSE);
     string claim = IntToString(now) + ":" + IntToString(HVD_LootEpoch());
     SetCampaignString(HVD_PRIZE_DB, "ithren_claim", claim, player);

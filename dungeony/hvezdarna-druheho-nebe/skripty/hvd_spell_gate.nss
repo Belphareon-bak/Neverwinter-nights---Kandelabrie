@@ -37,17 +37,11 @@ void main()
     }
     if (GetIsPC(OBJECT_SELF) && GetBaseItemType(book) == BASE_ITEM_BOOK &&
         GetStringLeft(GetResRef(book), 4) == "hvb_" &&
-        GetSkillRank(SKILL_SPELLCRAFT, OBJECT_SELF, TRUE) < 20)
+        GetSkillRank(SKILL_SPELLCRAFT, OBJECT_SELF) < 30)
     {
         SetModuleOverrideSpellScriptFinished();
-        SendMessageToPC(OBJECT_SELF, "Ithrenova kniha vyžaduje 20 bodů Čarozpytu.");
-        itemproperty use = GetFirstItemProperty(book);
-        while (GetIsItemPropertyValid(use))
-        {
-            if (GetItemPropertyType(use) == ITEM_PROPERTY_CAST_SPELL)
-                DelayCommand(0.1, SetItemPropertyUsesPerDayRemaining(book, use, 1));
-            use = GetNextItemProperty(book);
-        }
+        SendMessageToPC(OBJECT_SELF, "Ithrenova kniha vyžaduje Čarozpyt 30 včetně bonusů.");
+        HVD_RefundItemSpell(book, GetSpellId());
         return;
     }
 

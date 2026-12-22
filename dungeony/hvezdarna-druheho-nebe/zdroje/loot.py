@@ -30,8 +30,8 @@ STONES = (
     ("Síla +2", 1, 0), ("Obratnost +2", 1, 1), ("Odolnost +2", 1, 2),
     ("Inteligence +2", 1, 3), ("Moudrost +2", 1, 4), ("Charisma +2", 1, 5),
     ("Obranné číslo +2", 2, 0), ("Všechny záchranné hody +5", 3, 0),
-    ("Oheň 10", 4, 0), ("Chlad 10", 4, 1), ("Elektřina 10", 4, 2),
-    ("Kyselina 10", 4, 3), ("Zvuk 10", 4, 4), ("Fyzické zranění +10", 5, 0),
+    ("Oheň 15", 4, 0), ("Chlad 15", 4, 1), ("Elektřina 15", 4, 2),
+    ("Kyselina 15", 4, 3), ("Zvuk 15", 4, 4), ("Fyzické zranění +10", 5, 0),
 )
 SCROLLS = (
     (30, "Řetězový blesk"), (129, "Velké prolomení kouzel"), (139, "Uzdravení"),
@@ -116,7 +116,7 @@ def reward_assets(game, prototypes):
         divine, critical = tiers[int(shlex.split(rows[base])[size_column])]
         key = f"hvw_{base}"
         label = f"{name} nebeské hlídky +5"
-        prototypes[key] = reward_item(key, base, label, "Celkový předmětový bonus k útoku +6.", plot=1,
+        prototypes[key] = reward_item(key, base, label, "Celkový předmětový bonus k útoku +6.",
                                      properties=(ENHANCEMENT, ITHREN_ATTACK, prop(16, 8, 4, divine),
                                                  prop(74, 0, 4, critical), ASTRAL_VISUAL),
                                      **WEAPON_STYLE)
@@ -124,24 +124,28 @@ def reward_assets(game, prototypes):
     key = "hvw_monk"
     prototypes[key] = reward_item(key, 36, "Rukavice nebeské hlídky +5",
                                  "Celkový předmětový bonus k neozbrojenému útoku +6.",
-                                 plot=1, properties=(ENHANCEMENT, ITHREN_ATTACK, prop(16, 8, 4, 10),
+                                 properties=(ENHANCEMENT, ITHREN_ATTACK, prop(16, 8, 4, 10),
                                                      prop(74, 0, 4, 11), ASTRAL_VISUAL))
     catalogue.append(("prize", key, "Zbraň · Rukavice mnicha +5"))
     for spell, name in EPIC_BOOKS:
         key = f"hvb_{spell}"
         prototypes[key] = item(key, 74, f"Ithrenova kniha · {name}",
-                               f"Kniha umožňuje seslat epické kouzlo {name} jednou mezi odpočinky. Vyžaduje Čarozpyt 20.",
+                               f"Kniha umožňuje seslat epické kouzlo {name} jednou mezi odpočinky. "
+                               "Vyžaduje Čarozpyt 30 včetně bonusů.",
                                model=6, plot=1, properties=(prop(15, spell, 3, 8),))
         catalogue.append(("prize", key, f"Kniha · {name}"))
     for index, (name, kind, value) in enumerate(STONES):
         key = f"hvi_{index}"
         model = 220 + index
-        description = "Od 15. úrovně. Každá postava může aktivovat jeden kámen mezi úspěšnými odpočinky. " +                      "Účinek trvá do dokončení odpočinku."
-        if kind == 5:
+        description = ("Od 10. úrovně. Každá postava může aktivovat jeden kámen mezi úspěšnými odpočinky. "
+                       "Účinek trvá do dokončení odpočinku.")
+        if kind == 2:
+            description = "Přidává +2 k úhybnému AC při vyhodnocení útoku i na stropu úhybných bonusů výstroje. " + description
+        elif kind == 5:
             description = "Přidává +10 fyzického zranění k zásahům zbraní. " + description
-        prototypes[key] = item(key, 24, f"Iounský kámen · {name}", description, model=model,
+        prototypes[key] = item(key, 29, f"Iounský kámen · {name}", description, model=model,
                                properties=(prop(15, 335, 3, 8),))
-        assets.update(stone_assets(game, model, index, kind))
+        assets.update(stone_assets(game, model, index))
         prototypes[key].fields["VarTable"] = variables(hvd_ioun_kind=kind, hvd_ioun_value=value)
         catalogue.append(("stone", key, name))
     for spell, name in SCROLLS:
@@ -151,10 +155,10 @@ def reward_assets(game, prototypes):
         catalogue.append(("scroll", key, name))
     for base, name in BOWS:
         key = f"hvw_{base}"
-        label = f"{name} Poslední lucerny +5"
+        label = f"{name} nebeské hlídky +5"
         critical = 13 if base == 8 else 11
         prototypes[key] = reward_item(
-            key, base, label, "Luk si vytváří neomezené šípy za 2k6 božského zranění.", plot=1,
+            key, base, label, "Luk si vytváří neomezené šípy za 2k6 božského zranění.",
             properties=(ENHANCEMENT, ITHREN_ATTACK, MIGHTY, KEEN,
                         prop(61, 0, 14, LANTERN_AMMO_COST), prop(74, 0, 4, critical), ASTRAL_VISUAL),
             **(WEAPON_STYLE | {"ModelPart2": LANTERN_BOW_MIDDLE}))

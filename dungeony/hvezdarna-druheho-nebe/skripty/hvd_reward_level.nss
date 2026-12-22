@@ -1,3 +1,5 @@
+#include "hvd_reward_owner"
+
 int HVD_RequiredGearLevel(object item)
 {
     int level = GetLocalInt(item, "hvd_required_level");
@@ -32,14 +34,18 @@ void HVD_CheckGearSlots(object player, int first = INVENTORY_SLOT_HEAD, int last
     for (slot = first; slot <= last; ++slot)
     {
         object item = GetItemInSlot(slot, player);
+        int bound = HVD_BlockedWeaponOwner(player, item);
         int level = HVD_BlockedGearLevel(player, item);
-        if (!level) continue;
+        if (!bound && !level) continue;
         if (!cleared)
         {
             ClearAllActions(TRUE, player);
             cleared = TRUE;
         }
         AssignCommand(player, ActionUnequipItem(item));
-        HVD_ShowGearLevel(player, item, level);
+        if (bound)
+            SendMessageToPC(player, GetName(item) + " může používat jen postava, které ji Ithren daroval.");
+        else
+            HVD_ShowGearLevel(player, item, level);
     }
 }
