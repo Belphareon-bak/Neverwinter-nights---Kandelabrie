@@ -32,25 +32,41 @@ Přibližná **kapacita jedné obnovy** znamená součet výstupů z celého sou
 | Verdicit | 4 | 5–10 min | 317 | 250 | 142,4 |
 | Rubicit | 2 | 5–10 min | 59 | 280 | 292,0 |
 | Syenit | 3 | 5–10 min | 89 | 330 | 308,9 |
-| Mithril | 21 | 8–12 min | 61 | 360 | 223,1 |
-| Adamantin | 18 | 12–18 min | 46 | 390 | 234,9 |
-| Myrkandit | 21 | 18–25 min | 37 | 420 | 247,2 |
 
-Prvních devět řádků je zásobování pro doložený průchod do syenitu. Poslední tři vycházejí z navazujícího výcviku, který snižuje šanci na jeden ATS o 5 % na další kov. Ve stejné míře klesá pravděpodobnost zisku bodu při stejné vzdálenosti od triviality. Při vlastní těžbě od 400 do 510 ATS zbývá doplnit v průměru asi 47 adamantinových a 59 myrkanditových rud. [Srovnání těžby a spotřeby po dolech](taveni-ats.md#dostupnost-rud-a-návaznost-těžby)
+Prvních devět řádků zachycuje zásobování pro doložený průchod K1. V pilotu mohou ložiska po obnově vybrat další suroviny. Složení ovlivní reálnou dostupnost a širší pásma určí cenu tavičského výcviku.
 
-| Drahokam | Body v K1 / v nových dolech | Ø kusů za celou obnovu K1 / nové doly při 99 % |
-| --- | ---: | ---: |
-| Opál | 12 / 9 | 262 / 4 |
-| Safír | 3 / 9 | 89 / 9 |
-| Černý safír | 6 / 8 | 84 / 5 |
-| Ohnivý opál | 2 / 20 | 40 / 12 |
-| Rubín | 0 / 8 | 0 / 8 |
-| Smaragd | 0 / 12 | 0 / 16 |
-| Diamant | 0 / 2 | 0 / 2 |
+| Ruda | Ø rud k výcviku tavby | Ø rud na plnou obnovu | Ekvivalent úplných obnov |
+| --- | ---: | ---: | ---: |
+| Mithril | 224,9 | 48,9 | 4,6 |
+| Adamantin | 231,2 | 52,6 | 4,4 |
+| Myrkandit | 720,6 | 30,7 | 23,4 |
 
-Počet bodů je počet značek `ATS_MSP_WP`, kde materiál skutečně připadá v úvahu. Jedna značka může vypsat více materiálů. Místní exporty jsou Bílá Žíla, Černý kráter a Krvavá puklina. Výpočet čte konkrétní konfigurace `MSP_MST…_XST…_CLU…` a odpovídá větvi `ats_inc_msp.nss:30–85,147–215` a obnově `ats_mrock_die.nss:38–58`. Po nasazení změřit skutečné výsledky jednoho okruhu, včetně času na úder, přesun a čištění oblasti.
+Počet úplných obnov je orientační model za všechny pilotní zdroje, bez přesunů a boje. Závisí na výdrži ložiska, velikosti shluku a vahách v níže uvedených patrech. Ze tří vyšších rud má myrkandit nejnižší výnos na úplnou obnovu a vyžaduje nejvíc pokusů. [Výpočet pravděpodobností](taveni-ats.md#pokračování-s-mithrilem-adamantinem-a-myrkanditem)
 
-Na běžných rudách se spotřebuje v průměru **1 718 rud** do 330 ATS a vznikne přibližně **2 075 ingotů** při velkém plameni. Pokračování spotřebuje Ø **705 vzácných rud** do 420 ATS. Pro výrobu zásob z triviální rudy dává malý plamen průměrně `0,9405 × 4 = 3,762` ingotu na rudu.
+### Osazení patrových dolů
+
+Každá značka při vzniku nebo obnově ložiska jednou volí druh podle procent. Jedna průzkumná obchůzka tedy může dát jiné složení než předchozí. Pro rubín, smaragd a diamant je v předchozím dole vždy alespoň jeden stupeň s **5 %**.
+
+| Lokalita | Počet ložisek | Váhy materiálu za jedno nové ložisko |
+| --- | ---: | --- |
+| Sněhová Hora · Syenitové doly | 3 | syenit 50 %, safír 45 %, rubín 5 % |
+| Bílá Žíla I · Zlaté patro | 6 | zlato 65 %, safír 20 %, jadeit 10 %, lapis lazuli 5 % |
+| Bílá Žíla II · Mithrilové patro | 15 | mithril 70 %, syenit 10 %, rubín 15 %, smaragd 5 % |
+| Černý kráter I | 5 | mithril 60 %, adamantin 20 %, rubín 10 %, smaragd 5 %, diamant 5 % |
+| Černý kráter II | 8 | adamantin 75 %, mithril 5 %, smaragd 15 %, diamant 5 % |
+| Černý kráter III | 5 | adamantin 70 %, smaragd 25 %, diamant 5 % |
+| Krvavá puklina I | 6 | adamantin 65 %, smaragd 20 %, diamant 15 % |
+| Krvavá puklina II | 6 | myrkandit 65 %, adamantin 15 %, diamant 20 % |
+| Krvavá puklina III | 6 | myrkandit 70 %, adamantin 8 %, diamant 22 % |
+| Krvavá puklina IV | 3 | myrkandit 75 %, diamant 25 % |
+
+Konfigurace uvádí oblasti a procenta pro všech 63 dotčených ložisek i souřadnice stanovišť nových bylin. [Konfigurace ložisek a bylin](zdroje-lokaci.json)
+
+### Sestavení zkušební kopie
+
+Sestavovač používá příslušný export K1, společné nástroje Aurora a kompilátor NWScript. První argument je existující modul a druhý nová cesta pro zkušební kopii. Tím lze ověřovat tavení, nové těžební váhy a pět opravdu sběratelných surovin na izolované kopii. Předlohy lektvarů a nové výrobní recepty jsou rozpracované v sešitu. [Sestavovač a parametry](suroviny/osad.py) · [Návrh alchymie](alchymie-navrh.md#3-pět-lektvarů-pro-rozšířené-lokace)
+
+V pěti izolovaných sestaveních prošla kompilace skriptů a kontrola uložených GFF dat. Herní přístup ke všem sběrným bodům, interakce s pecí a výtěžnost v souvislé obchůzce čekají na průchod v klientu.
 
 ## Žluté krejčovství
 

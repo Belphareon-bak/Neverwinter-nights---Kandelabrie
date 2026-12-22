@@ -16,7 +16,7 @@ Model používá Sílu 17 u horníka, Sílu 18 u kovářů, Obratnost 18 u krej�
 | Řemeslo | Start → konec trasy ATS | Úseků | K1 dosažitelný ATS · Ø pokusů | Hod K1 na nové trase · Ø pokusů | Pilot · Ø pokusů | Pilot · Ø kusů |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [Těžba](#těžba) | 0 → 510 | 17 | 320 · 1 794 při Síle 17 | 2 989 | **2 989** | 1 761 |
-| [Tavení](#tavení) | 5 → 420 | 12 | 330 · 1 718 | 2 354 | **2 424** | 3 272 |
+| [Tavení](#tavení) | 5 → 500 | 12 | 330 · 1 718 | 2 539 | **2 676** | 3 127 |
 | [Koželužství](#koželužství) | 5 → 210 | 7 | 175 · 772 | 1 443 | **795** | 534 |
 | [Broušení](#broušení) | 5 → 330 | 11 | 215 · 962 | 2 335 | **1 356** | 869 |
 | [Výroba zbrojí](#výroba-zbrojí) | 5 → 800 | 8 | 515 · 2 368 | 6 558 | **3 201** | 1 825 |
@@ -27,7 +27,25 @@ Model používá Sílu 17 u horníka, Sílu 18 u kovářů, Obratnost 18 u krej�
 | [Krejčovství](#krejčovství) | 5 → 800 | 8 | 735 · 2 757 | 6 558 | **3 201** | 2 030 |
 | [Alchymie](#alchymie) | 5 → 800 | 8 | 571 · 2 375 | 6 558 | **3 201** | 2 983 |
 
-Běžná tavičská cesta z dostupných rud končí syenitem na 330 ATS. Rozšíření ji dovede do 420 ATS. U těžby platí pro dohrání celé trasy účinná Síla 30 od 320 ATS a přístup do připravených dolů. Počty výstupů u střeliva jsou kusy v dávkách a u zásobních receptů zahrnují polotovary.
+Běžná tavičská cesta z dostupných rud končí syenitem na 330 ATS. Rozšíření ji dovede do 500 ATS. U těžby platí pro dohrání celé trasy účinná Síla 30 od 320 ATS a přístup do připravených dolů. Počty výstupů u střeliva jsou kusy v dávkách a u zásobních receptů zahrnují polotovary.
+
+## Možnosti na každém bodu
+
+Jednou cestou projdeš podle listu **Výcvik ATS**. Má **103 navazujících pásem**. U každého uvidíš recept, zručnost od a do, spotřebu na pokus a na bod, očekávaný výstup a nejmenší i největší počet dostupných možností pro bod uvnitř pásma. Běžný a výjimečný výstup jednoho receptu se započítají společně. U horníka je možností druh suroviny a tabulka od 320 ATS předpokládá účinnou Sílu 30. Počty zahrnují recepty, které potřebují doplnit. [Filtrovatelný list Výcvik ATS](<Kandelábrie I – Finální návrh ATS.xlsx>)
+
+| Řemeslo | Trasa ATS | Výstupních variant | Výrobních možností | Možností na bod · min.–max. |
+| --- | ---: | ---: | ---: | ---: |
+| Výroba zbraní | 5–800 | 804 | 444 | 1–119 |
+| Výroba zbrojí | 5–800 | 516 | 264 | 2–66 |
+| Výroba luků a kuší | 5–800 | 212 | 112 | 1–16 |
+| Výroba střeliva | 5–800 | 44 | 44 | 1–11 |
+| Zlatnictví | 5–800 | 1 068 | 538 | 1–99 |
+| Krejčovství | 5–800 | 660 | 660 | 5–56 |
+| Alchymie | 5–800 | 107 | 107 | 2–11 |
+| Těžba | 0–510 | 26 | 26 | 1–5 |
+| Tavení | 5–500 | 12 | 12 | 1–2 |
+| Broušení | 5–330 | 39 | 25 | 1–5 |
+| Koželužství | 5–210 | 46 | 46 | 1–19 |
 
 ## Pomocná řemesla
 
@@ -45,15 +63,16 @@ S účinnou Silou 17 vede [průchod dnešním K1](pruchod-remesly.md#těžba) od
 
 ### Tavení
 
-[Stávající řada devíti rud v K1](taveni-ats.md#běžná-cesta-v-k1-do-330-ats) vede od 5 do 330 ATS přes syenit a stojí Ø **1 718 rud**. Pokračování používá už existující hranice a postupně snižuje šanci na bod o 5 % relativně vůči předchozí rudě. Níže je rozpočet pro Inteligenci 10 a velký plamen. Každý platný pokus stojí jednu rudu.
+Dnešní cesta z dostupných rud končí syenitem na 330 ATS a stojí Ø 1 718 rud. V návrhu pokračuje do 500 ATS. Jeden platný pokus stojí jednu rudu a dává nejvýš jeden ATS. Při širším pásmu používáme normalizovanou vzdálenost, hod K1 a u vzácné rudy relativní zpomalení o 5 % vůči předchozí.
 
-| Průchod ATS | Recept | Tavit od ATS | Triviální od ATS | Ø rud na ATS | Ø rud | Ø ingotů |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| 330–360 | Tavení mithrilové rudy | 310 | 360 | 7,44 | 223,1 | 378,7 |
-| 360–390 | Tavení adamantinové rudy | 340 | 390 | 7,83 | 234,9 | 398,6 |
-| 390–420 | Tavení myrkanditové rudy | 370 | 420 | 8,24 | 247,2 | 419,6 |
+| Ruda | Min. / triv. ATS | Průchod ATS | Faktor učení | Ø rud s hodem K1 | Ø rud v návrhu | Ø ingotů |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Syenit | 260 / 330 | 263–312 | 100 % | 239,4 | 239,4 | 260,7 |
+| Mithril | 310 / 390 | 312–357 | 95 % | 213,6 | 224,9 | 202,6 |
+| Adamantin | 340 / 420 | 357–400 | 90,25 % | 208,7 | 231,2 | 293,8 |
+| Myrkandit | 400 / 500 | 400–500 | 85,7375 % | 617,8 | 720,6 | 998,4 |
 
-Celkem vychází po dokončení syenitu až k myrkanditu Ø **705 rud**. Pro srovnání pokusů, účinků plamene a dostupnosti je [úplný propočet](taveni-ats.md).
+Při INT 10 a velkém plameni potřebují tři vzácné úseky Ø **1 177 rud**. [Všechny prahy, výpočet a kapacita dolů](taveni-ats.md)
 
 ### Koželužství
 
@@ -201,7 +220,7 @@ Množství v tabulkách jsou očekávaná hrubá spotřeba. Výstupy lze použí
 | Řemeslo | Největší položky hrubé spotřeby za celou trasu |
 | --- | --- |
 | Těžba | Ø 2 989 bodů výdrže krumpáče po celé trase do 510 ATS |
-| Tavení | Ø 1 718 rud do syenitu, potom 223,1 ks mithrilové, 234,9 ks adamantinové a 247,2 ks myrkanditové rudy |
+| Tavení | Ø 1 499 běžných rud do 312 ATS, potom 224,9 mithrilových, 231,2 adamantinových a 720,6 myrkanditových rud |
 | Koželužství | 454× sůl · 322× kyselina · 241× včelí vosk · 241× olej na kůže · 115× zpracovaná malá kožešina |
 | Broušení | 249× surový opál · 124× surový ametyst · 124× surový lapis lazuli · 124× surový tyrkys · 124× surový jadeit |
 | Výroba zbrojí | 2 467× železný ingot · 401× bronzový ingot · 401× stříbrný ingot · 395× měděný ingot · 232× malá ztvrzená kůže |
@@ -216,7 +235,7 @@ Množství v tabulkách jsou očekávaná hrubá spotřeba. Výstupy lze použí
 
 | Surovina | Ø potřeby a vlastní výstup v pilotu | Zásobování |
 | --- | --- | --- |
-| Mithril, adamantin, myrkandit | K vlastnímu výcviku těžby vychází potřeba doplnit zhruba 47 adamantinových a 59 myrkanditových rud. | Odhad je pro velký plamen a účinnou Sílu 30 při těžbě. [Rozpočet po ložiscích](taveni-ats.md#dostupnost-rud-a-návaznost-těžby) |
+| Mithril, adamantin, myrkandit | Tavení spotřebuje Ø 225 mithrilových, 231 adamantinových a 721 myrkanditových rud. | Z toho závěrečný myrkanditový úsek odpovídá asi 23 úplným obnovám pilotních zdrojů. [Rozpočet po ložiscích](taveni-ats.md#dostupnost-rud-a-návaznost-těžby) |
 | Vosk a olej | 241 vosků a 241 olejů v koželužské trase. | Osm úlů dává Ø 56 pláství za hodinu při úplném sběru. Vosk tak odpovídá 4,3 h obnovy. Olej lze vyrábět z třezalky nebo brát od alchymisty. |
 | Surové kameny | 1 356 celkem. Přesný závěrečný výbrus spotřebuje Ø 124 opálů. | Běžný opál má kapacitu Ø 262 kusů při úplné obnově a vysoké zručnosti. Černý safír v předcházejícím pásmu má potřebu Ø 124 a kapacitu Ø 84. |
 | Dlouhé větve | 401 akátových a 802 javorových větví. | Kapacita všech stromů činí až 135 akátových a 180 javorových větví za hodinu. Potřeba odpovídá 3,0 h a 4,5 h obnovy. |

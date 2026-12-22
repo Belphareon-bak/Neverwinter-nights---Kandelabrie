@@ -9,7 +9,7 @@ Sloupce s trojicí hodnot uvádějí **Ø pokusů / Ø kusů / počet úseků**.
 | Řemeslo | K1 dosažené / uložený strop ATS | Dnešní K1 | Cíl návrhu ATS | Navržená cesta |
 | --- | ---: | ---: | ---: | ---: |
 | Těžba | 320 / 510 při Síle 17 | 1 794 / 885 / 12 | 510 | 2 989 / 1 761 / 17 |
-| Tavení | 330 / 500 | 1 718 / 2 075 / 9 | 420 | 2 424 / 3 272 / 12 |
+| Tavení | 330 / 500 | 1 718 / 2 075 / 9 | 500 | 2 676 / 3 127 / 12 |
 | Koželužství | 175 / 500 | 772 / 470 / 7 | 210 | 795 / 534 / 7 |
 | Broušení | 215 / 500 | 962 / 453 / 11 | 330 | 1 356 / 869 / 11 |
 | Výroba zbrojí | 515 / 800 | 2 368 / 1 356 / 31 | 800 | 3 201 / 1 825 / 8 |
@@ -50,7 +50,7 @@ K1 při Síle 17 vede do 320 ATS přes měď, malachit, ametyst, železo, opál,
 
 ### Tavení
 
-Devět rud vede do 330 ATS s Ø 1 718,3 rudy. Při Inteligenci 10 a velkém plameni přidají tři vzácné rudy do 420 ATS Ø 705,2 rudy. [Přechody po kovech a přesný výpočet](taveni-ats.md)
+Dnešní trasa devíti rud vede na 330 ATS s Ø 1 718,3 rudy. V návrhu otevírá syenit na 260 ATS, přechod na mithril vychází na 312 a tři vzácné rudy dovádějí taviče až na 500 ATS. Při Inteligenci 10 a velkém plameni vyžadují dohromady Ø 1 176,7 rudy. [Přechody po kovech a přesný výpočet](taveni-ats.md)
 
 ### Alchymie
 

@@ -1,6 +1,6 @@
 # Alchymie K1 · síla lektvarů, jedy a nové recepty
 
-Kouzelná dávka má jednu předem známou úroveň. Základ je **CL 20**, řada Uzdrav zranění má **5 / 10 / 15 / 20**. Sílu jedů určí stoupající TO a dva vrcholné přípravky s ověřením typu cíle. Nové byliny slouží hlavně k cílené výrobě a čtyři běžné várky k učení. [Průchod alchymií a náklady](pruchod-remesly.md#alchymie)
+Kouzelná dávka má jednu předem známou úroveň. Základ je **CL 20**, řady Uzdrav zranění a Silnější obnova mají **5 / 10 / 15 / 20**. Sílu jedů určí stoupající TO a dva vrcholné přípravky s ověřením typu cíle. Nové byliny slouží hlavně k cílené výrobě a čtyři běžné várky k učení. [Průchod alchymií a náklady](pruchod-remesly.md#alchymie)
 
 ## 1. Úroveň sesilatele
 
@@ -23,7 +23,7 @@ Z 90 současných výstupů je **51 lektvarů s konkrétním kouzlem**. V instal
 
 Uzdrav zranění je počítáno podle běžného hodu na obtížnosti Core a vyšší. Rozptýlení s vyšším CL má stále svůj strop ověření, například **+15 u Silnějšího rozptýlení**. U vlastních aktivací Živé vody, Mrtvé vody, jedů, výbav a bomb se upravuje daný účinek. Jejich technický řádek aktivace není škálou třídy lektvaru. Ověřit také požadovanou úroveň postavy k použití, protože vyšší parametr předmětového kouzla může ovlivnit cenu a požadavek při výbavě s ILR.
 
-V sešitu na listu **Alchymie ATS** jsou všechny změny CL a čtyři recepty Silnější obnovy. Každá dávka má stejnou očistu jako `nw_s0_grrestore` v K1. Při CL **5/10/15** nižší dávky nově léčí nejvýš **75/150/225 ŽB**. Při CL **20** zůstává úplné doléčení živého cíle. Každý pokus spotřebuje flakon a **1/2/3/5 meskalit**. Prahy rostou po 18 ATS od **180–214** po původních **234–268**. Nižší recepty a jejich limity léčení jsou dopočtené pro zkoušku. [Sešit řemesel ATS](<Kandelábrie I – Finální návrh ATS.xlsx>)
+V sešitu na listu **Alchymie ATS** jsou všechny změny CL a čtyři recepty Silnější obnovy. Každá dávka má stejnou očistu jako `nw_s0_grrestore` v K1. Při CL **5/10/15** nižší dávky nově léčí nejvýš **75/150/225 ŽB**. Při CL **20** zůstává úplné doléčení živého cíle. Každý pokus spotřebuje flakon a **1/2/3/5 meskalit**. Prahy a úrovně jsou postupně **285/390 ATS a úroveň 8**, **408/520 a 12**, **555/675 a 18**, **680/790 a 22**. Nižší recepty a jejich limity léčení jsou dopočtené pro zkoušku. [Sešit řemesel ATS](<Kandelábrie I – Finální návrh ATS.xlsx>)
 
 Zdroje hlavních účinků jsou `nw_s0_curlgtw`, `nw_s0_curmodw`, `nw_s0_curserw`, `nw_s0_curcrwn`, `nw_s0_grrestore`, `nw_s0_heal`, `nw_s0_previl`, `nw_s0_minglobe`, `x2_s0_dtharm` a `nw_s0_fireshld`. [Úplný inventář v K1](postup-ats-a-alchymie.md#příloha-všech-90-alchymistických-výstupů) · [Čtení CL při aktivaci předmětu](https://www.nwnlexicon.com/GetCasterLevel)
 
@@ -55,30 +55,38 @@ Slabý jed z meduňky dnes má **TO 26**, silný z vraního oka **TO 20**. Navr�
 
 | Přípravek | Správný cíl | Výsledek při neúspěšné Výdrži TO 36 | Recept a spotřeba na pokus |
 | --- | --- | --- | --- |
-| **Kuraře** · upravený `ats_c_x202_n_b15` | Živý tvor | Po zásahu nastaví aktuální ŽB na **1**. U nemrtvého je dopad **0**. | Dnešních 292–316 ATS. 5× konopí a 1× lihovina. |
-| **Nátěr proti nemrtvým** · nová předloha | Nemrtvý tvor | Po zásahu nastaví aktuální ŽB na **1**. U živého tvora je dopad **0**. | Návrh 292–316 ATS. 2× popelavý lišejník, 3× třezalka a 1× lihovina. |
+| **Kuraře** · upravený `ats_c_x202_n_b15` | Živý tvor | Po zásahu nastaví aktuální ŽB na **1**. U nemrtvého je dopad **0**. | 695/790 ATS, úroveň 22. 5× konopí a 1× lihovina. |
+| **Nátěr proti nemrtvým** · nová předloha | Nemrtvý tvor | Po zásahu nastaví aktuální ŽB na **1**. U živého tvora je dopad **0**. | 710/800 ATS, úroveň 22. 2× popelavý lišejník, 3× třezalka a 1× lihovina. |
 
 Obě dávky mají TO nanesení **24** a rozhoduje první platný zásah. Při správném typu a neúspěšné záchraně se účinek použije jednou. Cíl s jedním nebo méně ŽB se ponechá v jeho stavu. Na nesprávném typu proběhne současná spotřeba dávky a výsledek je nula. U živé větve se respektuje imunita k jedu. Větev pro nemrtvé potřebuje vlastní aplikaci a explicitní hod Výdrže v obsluze zásahu, protože běžný `EffectPoison` narazí na jejich imunitu.
 
 K1 `Harm` živému odečítá negativní zranění s běžným stropem 300 a nemrtvého léčí. Požadovaný přesný výsledek na jednom ŽB proto použije samostatnou funkci nad aktuálním stavem HP, například `SetCurrentHitPoints(cíl, 1)` po záchraně a ověření cíle. Jde o návrh pro NWN:EE. Při zkoušce zkontrolovat pořadí vyhodnocení zbraně a dávky, oba druhy cíle, úspěšný save, imunitu živého cíle, zasaženého tvora s 1 ŽB a cíl se stovkami ŽB. [Nastavení aktuálních životů v NWScriptu](https://nwnlexicon.com/SetCurrentHitPoints)
 
-Při **304 ATS** mají obě dávky stejný receptový hod **54,15 % na úspěch a 28,41 % na bod**. Po ztrátách vychází Kuraře na **17,60 konopí a 1,91 lihoviny na bod**. Nátěr při plné ztrátě bylin na nezdar potřebuje **7,04 popelavého lišejníku, 10,56 třezalky a 1,91 lihoviny na bod**. Lihovina se spotřebuje při úspěchu. Hlavní učební cesta počítá s běžnějšími látkami a bylinami. [Přepočet spotřeby](suroviny-a-zasobovani.md#alchymie-a-byliny)
-
-Borůvkový jed sahá v K1 do `nw_s0_2pitfiend` s `EffectDeath()`. Pro běžnou silnou variantu je v tabulce navržená druhá fáze s kyselinovým zraněním. TO a účinky řady vycházejí z `x2_s2_poisonwp.nss:37–41`, `poison_appl_weap.nss:38–85`, `poison_wpn_onhit.nss:7–19` a `poison.2da` z `kand_patch_1_71.hak`. Samostatné řádky jedů se mají přiřadit pouze předlohám ATS.
+Oba přípravky patří do koncové části alchymie a spotřebují vzácnější byliny. Výcvik od 600 do 800 ATS používá várky z meduňky, jitrocele a heřmánku. [Přepočet spotřeby](suroviny-a-zasobovani.md#alchymie-a-byliny)
 
 ## 3. Pět lektvarů pro rozšířené lokace
 
 Vybraná kouzla mají použitelnou předmětovou aktivaci v instalaci a chybí mezi 90 výstupy ATS. Nabídka je zaměřená na přípravu družiny a řešení stavu v boji. Názvy bylin a stanoviště níže jsou nové autorské návrhy pro oblasti ověřené v místních modulech. Předmětová kouzla a stávající logika sklizně dávají základ pro první pilot. Jednoúčelová aktivace určí cíl u ochrany a rozptýlení. [Pravidla výrobních várek](postup-ats-a-alchymie.md#várky-pro-postup-k-800-ats)
 
-| Nový lektvar | ATS min.–triv. | Účinek první zkoušky | Suroviny na 1 dávku a kandidát na stanoviště |
+| Nový lektvar | ATS min.–triv. · úroveň | Účinek první zkoušky | Suroviny na 1 dávku a lokalita |
 | --- | ---: | --- | --- |
-| **Odvar odvahy** | 515–635 | `Remove Fear` CL **20** (nový řádek odvozený z 232). Odstranění strachu a +4 k Vůli proti strachu podle dosahu kouzla. Skript dává 100 kol. | **2× útesová mateřídouška**, 2× jitrocel, flakon. Horní Mžil – Pramenné terasy (`wbad_horni`) |
-| **Lektvar Arkánního štítu** | 550–670 | `Shield` CL **20** (nový řádek odvozený z 348). Na 20 tahů +4 AC z odklonění a imunita vůči kouzlu `Magic Missile`. IGMS používá vlastní identifikátor kouzla. | **3× stříbrná rosnatka**, 2× meduňka, flakon. Horská Vesnice – Vykácené údolí (`wbmi_sedlo`) na přístupu k Bílé Žíle |
-| **Lektvar Magické odolnosti** | 610–735 | `Spell Resistance` CL **20** (nový řádek odvozený z 256). **SR 32** na 20 tahů. Zkouška s myrkanditovým setem má potvrdit výsledných **35/40** u nositele setu. | **3× popelavý lišejník**, 2× třezalka, flakon. Černý kráter – II. Dobývky černé brekcie (`wbad_dobyvky`) |
-| **Lektvar Silnějšího rozptýlení** | 685–780 | `Greater Dispelling` CL **20** (nový řádek odvozený z 124). Rozptýlení na pijícím s limitem ověření +15. Zkouška změří odstranění škodlivých i příznivých efektů. | **4× puklinový mech**, 2× šalvěj, flakon. Krvavá puklina – II. Přerušené galerie (`wbmy_pukl2`) |
-| **Lektvar Ochrany před kouzly** | 730–800 | `Protection from Spells` CL **20** (ř. 225). Cíl pilotu je **+8 k záchranám proti kouzlům** na 20 tahů na pijícím. Základní skript umí chránit další spojence, proto je pro tento cíl potřeba vlastní jednoúčelová aktivace. | **4× hvězdný tymián**, 2× tymián, flakon. Hvězdárna – Horský tábor (`hvd_camp`) nebo Dílny a servisní lávka (`hvd_works`) |
+| **Odvar odvahy** | 515–635 · 14 | `Remove Fear` CL **20** (nový řádek odvozený z 232). Odstranění strachu a +4 k Vůli proti strachu podle dosahu kouzla. Skript dává 100 kol. | **2× útesová mateřídouška**, 2× jitrocel, flakon. Horní Mžil – Pramenné terasy (`wbad_horni`) |
+| **Lektvar Arkánního štítu** | 550–670 · 16 | `Shield` CL **20** (nový řádek odvozený z 348). Na 20 tahů +4 AC z odklonění a imunita vůči kouzlu `Magic Missile`. IGMS používá vlastní identifikátor kouzla. | **3× stříbrná rosnatka**, 2× meduňka, flakon. Horská Vesnice – Vykácené údolí (`wbmi_sedlo`) na přístupu k Bílé Žíle |
+| **Lektvar Magické odolnosti** | 610–735 · 20 | `Spell Resistance` CL **20** (nový řádek odvozený z 256). **SR 32** na 20 tahů. Zkouška s myrkanditovým setem má potvrdit výsledných **35/40** u nositele setu. | **3× popelavý lišejník**, 2× třezalka, flakon. Černý kráter – II. Dobývky černé brekcie (`wbad_dobyvky`) |
+| **Lektvar Silnějšího rozptýlení** | 685–780 · 22 | `Greater Dispelling` CL **20** (nový řádek odvozený z 124). Rozptýlení na pijícím s limitem ověření +15. Zkouška změří odstranění škodlivých i příznivých efektů. | **4× puklinový mech**, 2× šalvěj, flakon. Krvavá puklina – II. Přerušené galerie (`wbmy_pukl2`) |
+| **Lektvar Ochrany před kouzly** | 730–800 · 24 | `Protection from Spells` CL **20** (ř. 225). Cíl pilotu je **+8 k záchranám proti kouzlům** na 20 tahů na pijícím. Základní skript umí chránit další spojence, proto je pro tento cíl potřeba vlastní jednoúčelová aktivace. | **4× hvězdný tymián**, 2× tymián, flakon. Hvězdárna – Horský tábor (`hvd_camp`) |
 
-U všech pěti návrh počítá s plnou ztrátou bylin a zachováním flakonu při nezdařeném pokusu. Útesová mateřídouška a rosnatka mohou v pilotu růst ve **čtyřech až šesti místech** s návratem po 20–25 minutách a výnosem 2–5. Každá ze tří vzácných bylin může začít ve **třech až čtyřech místech** s návratem po 35–45 minutách a výnosem 2–4. Sběr jde odzkoušet na jedné nové rostlině podle už používaných sběrných objektů. Pro výrobu stačí nový identifikátor byliny, recept s pevnými přísadami a přiřazená aktivace. Pro prahy nových receptů použít jednotlivé rozsahy ATS v tabulce.
+U všech pěti lektvarů návrh počítá s plnou ztrátou bylin a zachováním flakonu při nezdařeném pokusu. V pilotní verzi se po obnově vybírají **čtyři náhodná, různá stanoviště ze šesti** pro každý druh. Každá rostlina dá jednu dávku a zmizí. Po intervalu obnovy se čtveřice znovu rozmístí.
+
+| Rostlina | Obnova | Výnos jedné rostliny | Výnos celého cyklu |
+| --- | ---: | ---: | ---: |
+| Útesová mateřídouška | 25 min | 2–5 | 8–20 |
+| Stříbrná rosnatka | 25 min | 2–5 | 8–20 |
+| Popelavý lišejník | 35 min | 2–4 | 8–16 |
+| Puklinový mech | 40 min | 2–4 | 8–16 |
+| Hvězdný tymián | 45 min | 2–4 | 8–16 |
+
+V pilotu má každý druh vlastní předlohu sbírané suroviny a sběrnou rostlinu. Recepty lektvarů a nové aktivace jsou specifikace pro herní integraci. [Sestavení a kontrola osazení](suroviny-a-zasobovani.md#sestavení-zkušební-kopie) · [Stanoviště a intervaly](zdroje-lokaci.json)
 
 Porovnání podle `SpellIndex` a předloh ATS vychází z instalovaných `spells.2da` a `iprp_spells.2da`. Výši, druh a trvání účinků dokládají `nw_s0_rmvfear`, `x0_s0_shield`, `nw_s0_splresis`, `nw_s0_grdispel` a `nw_s0_prspells`. [Pole předmětového kouzla](https://nwn.fandom.com/wiki/Iprp_spells.2da)
 

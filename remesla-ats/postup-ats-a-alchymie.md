@@ -36,17 +36,17 @@ Kovář může pro první zkoušku z jednoho ingotu vyrobit tři úlomky. Krejč
 | --- | ---: | ---: |
 | Barva | 306–320 | 306–370 |
 | Látka všech velikostí | 306–330 | 306–380 |
-| Velký opasek | 606–635 | 606–685 |
-| Velké rukavice | 656–685 | 656–735 |
-| Velké boty | 686–710 | 686–760 |
-| Velký plášť | 706–735 | 706–785 |
-| Velký plášť ve stupni V | Dnešní koncová látka je žlutá | 750–800, šest velkých adamantinových či myrkanditových látek |
+| Velký opasek průzkumníka | 606–635 | 532–630 |
+| Velké šermířské rukavice | 656–685 | 551–646 |
+| Velké Tiché boty | 686–710 | 562–655 |
+| Velký Maskovací plášť | 706–735 | 569–661 |
+| Velký kovový Maskovací plášť V | Žlutá je koncová rostlinná látka | Adamantin 675–755, myrkandit 750–800 |
 
 Výběr krejčího prochází `C01–C18`. Pro tři nové barvy je potřeba seznam rozšířit a přidat tři recepty na kovovou barvu a devět předloh látek. Interní čísla 53–55 už patří javoru, akátu a buku. Podkladem jsou `ats_recipes_tail.nss:148–171`, `ats_const_mat.nss:52–67,299–302` a `ats_inc_menu_cr.nss:161–172`.
 
 List **Kovové látky** má 126 záznamů úlomků, barev, látek a výrobků. Pojmenované střihy jsou oddělené podle účelu. Shodné kopie výstroje mají společný výsledný výrobek. Osm kroků výcviku krejčího používá své dosavadní prahy ATS a náklady. U kožené zbroje drží střih základní AC 3 podle `ArmorPart_Torso` a `parts_chest.2da` z `kand_patch_1_71.hak`. Žlutá, mithrilová, adamantinová a myrkanditová látka dává bonus +2/+3/+4/+5. [Účinky lehkých, středních a velkých střihů](remesla.md#krejčovství-a-běžné-dovednostní-řady)
 
-Pro mithril používá výpočet minimum žlutého vzoru a jeho triviální hranici +50. U obou kovů stupně V posun o +44 k minimu a +15 k triviální hranici proti mithrilu kopíruje přechod velkého pláště 706–785 na 750–800. Odvozené recepty jsou rozpočtem pro stejnou výrobní zkoušku.
+Mithrilový velký střih odpovídá úrovni 20 a plní stupeň IV. Adamantin ve stupni V má úroveň 24 a myrkandit 28. Žlutá a mithrilová příprava látky začínají shodně na 306 ATS. Mithrilová výroba látky má širší učební pásmo a samotné šití končí dřív než nejvyšší adamantinové a myrkanditové střihy.
 
 ## Alchymie v K1
 

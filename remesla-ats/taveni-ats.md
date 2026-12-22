@@ -1,6 +1,6 @@
 # Tavení v Kandelábrii I a pokračování po syenitu
 
-**Běžná cesta v K1 vede od 5 do 330 ATS po devíti dostupných rudách.** Při Inteligenci 10 a velkém plameni vychází na průměrně **1 718 rud**. Skript už zná tři další rudy a jejich triviální hranice **360, 390 a 420 ATS**. Schválené pokračování využívá tyto hodnoty a u každé další rudy snižuje šanci na zisk jednoho bodu relativně o 5 % při stejné vzdálenosti od její triviální hranice.
+**Dnešní K1 vede od 5 do 330 ATS po devíti běžně dostupných rudách.** Při Inteligenci 10 a velkém plameni vychází na Ø 1 718 rud. Nová řada otevírá syenit na 260 ATS a pokračuje přes mithril, adamantin a myrkandit až ke stropu 500 ATS. Hod na bod má u každé ze tří vzácných rud o 5 % nižší pravděpodobnost než u předchozí při srovnatelné obtížnosti.
 
 ## Jak funguje dnešní K1
 
@@ -39,45 +39,37 @@ Velký plamen v celé tabulce usnadňuje srovnání. Přechod na malý plamen v 
 
 ## Pokračování s mithrilem, adamantinem a myrkanditem
 
-Při stejné vzdálenosti od triviální hranice, stejně silném plameni a stejné Inteligenci mají dnes všechny rudy **stejný výpočet šance**. Vyšší rudy mají posunuté hranice, což samo o sobě nezpomalí srovnatelných 30 bodů učení. Proto počítám snížení šance až u tří nových rud a navazuji na **posledních 30 bodů syenitu (300–330)**. Úplný úsek syenitu má o 20 bodů víc.
+U osmi prvních rud zůstává hod i minimum K1. U širších pásem se místo rozdílu `T − ATS` používá `ceil(50 × (T − ATS) / (T − M))`, kde M je minimum a T triviální hodnota. Pravděpodobnost zisku jednoho bodu se násobí 0,95 u mithrilu, 0,95² u adamantinu a 0,95³ u myrkanditu. Pravděpodobnost úspěchu a výnos ingotů závisí na plameni podle K1. Z každého pokusu může přibýt nejvýš jeden ATS. Syenit a vzácné rudy přestanou učit na triviální hranici. Plán u běžných rud také přechází do dalšího pásma do jejich triviální hodnoty.
 
-Navržených **−5 % je relativní změna šance na jeden ATS oproti předchozí rudě**. Násobky vůči syenitu jsou 0,95 pro mithril, 0,95² pro adamantin a 0,95³ pro myrkandit. U každé rudy se násobí pravděpodobnost získání bodu bez ohledu na úspěch výroby. Při rozdílu 30 ATS a velkém plameni vychází z původních 22,331 % zaokrouhleně 21,21 %, 20,15 % a 19,15 %. Šanci na úspěšnou tavbu stále určuje K1 podle plamene a ATS.
+| Ruda | Min. / triv. ATS | Průchod ATS | Faktor učení | Ø rud s hodem K1 | Ø rud v návrhu | Ø ingotů |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Syenit | 260 / 330 | 263–312 | 100 % | 239,4 | 239,4 | 260,7 |
+| Mithril | 310 / 390 | 312–357 | 95 % | 213,6 | 224,9 | 202,6 |
+| Adamantin | 340 / 420 | 357–400 | 90,25 % | 208,7 | 231,2 | 293,8 |
+| Myrkandit | 400 / 500 | 400–500 | 85,7375 % | 617,8 | 720,6 | 998,4 |
 
-| Ruda | Tavit od ATS | Triviální od ATS | Srovnatelných 30 ATS | Šance vůči syenitu | Ø rud bez úpravy | Ø rud po úpravě | Ø ingotů po úpravě |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Syenit, posledních 30 ATS | 280 | 330 | 300–330 | 100 % | 212,0 | 212,0 | 359,7 |
-| Mithril | 310 | 360 | 330–360 | 95 % | 212,0 | 223,1 | 378,7 |
-| Adamantin | 340 | 390 | 360–390 | 90,25 % | 212,0 | 234,9 | 398,6 |
-| Myrkandit | 370 | 420 | 390–420 | 85,7375 % | 212,0 | 247,2 | 419,6 |
-| **Celkem za tři nové rudy** | | | **330–420** | | **635,9** | **705,2** | **1 196,8** |
-
-Každých 5 % nižší šance znamená přibližně **o 5,26 % víc pokusů na stejných 30 bodů**. Celá doporučená cesta 5–420 ATS tak vychází na Ø **2 424 rud**, z toho Ø **705 vzácných rud** od 330 ATS. S pouhým zpřístupněním dolů a původním hodem by pokračování stálo Ø **636 vzácných rud**. Tabulka používá přechody 330, 360 a 390. Díky skutečným překryvům lze přejít i dřív, což přesouvá část spotřeby na vzácnější kov.
-
-Na velkém plameni s Inteligencí 10 vychází v devíti z deseti modelových průchodů nejvýše **278 mithrilových**, **293 adamantinových** a **309 myrkanditových rud**, vždy pro příslušný úsek zvlášť. Na malém plameni vychází myrkandit průměrně na **264,9 rud** a **737,7 ingotů**. Při Inteligenci 18 se stejný myrkanditový úsek na velkém plameni zkrátí na Ø **198,8 rud**.
-
-### Pravidlo pro herní zkoušku
-
-Do obou míst, která v `ATS_CalculateSmeltingSuccess` předávají jeden bod do `ATS_RaiseTradeskill`, patří pro nové rudy stejná podmínka. Ruda může dát bod pod vlastní triviální hranicí. Když už původní hod bod přidělil, druhý hod s pravděpodobností 95 %, 90,25 % nebo 85,7375 % rozhodne o potvrzení tohoto jediného bodu. Běžné rudy mají faktor 1. Kvalita zbraní a zbrojí používá tavičskou zručnost podle K1.
-
-V pilotu zkontrolovat stejné ATS a plamen po jednotlivých rudách, spotřebu při nezdaru, bodový přírůstek a výstup v dávce. Na hranicích 360, 390 a 420 zkontrolovat konec učení z dané nové rudy. Základní kontrola po spuštění dolů má ověřit první tavbu všech tří kovů v peci.
+Minimum dovoluje zkoušet rudu. Sloupec **Průchod ATS** přechází na další kov v bodě, kde dává alespoň stejnou šanci na zlepšení jako předchozí. Od 5 do 500 ATS plán spotřebuje **2 675,9 rudy** a dá Ø **3 127,1 ingotu**. Bez zpomalení o 5 % na další kov by při stejných nových prazích stál **2 539,4 rudy**. Ze tří vzácných rud spotřebuje Ø **1 176,7 kusu**, z toho Ø **720,6 myrkanditu**. Výcvik 400–500 ATS má sto bodů a na jeden bod vychází Ø 7,21 pokusu. [Všech dvanáct rud a pokusy po úsecích](vycvik-ats.md#tavení)
 
 ## Dostupnost rud a návaznost těžby
 
-Soupis v instalovaném K1 dává dvě značky s rubicitem, tři se syenitem a **nula** pro každou ze tří vzácných rud. Rubicit má kapacitu Ø 59 a syenit Ø 89 rud za úplnou obnovu při 99% úspěchu. Běžný tavičský průchod tak spotřebuje přibližně pět úplných obnov rubicitu a tři a půl obnovy syenitu. Zdroje mithrilu, adamantinu a myrkanditu mají tři místní exporty připravovaných dolů.
+Horník dokončí s účinnou Silou 17 souvislý postup ke 320 ATS. Účinná Síla 30 otevře v tomto bodě rubicit. Syenit je triviální na 400 ATS a navazuje na něj mithril do 450, adamantin do 480 a myrkandit do 510 ATS. U drahokamů odpovídají prahy jejich dolům.
 
-Pro horníka je syenit triviální při **400 ATS**. S účinnou Silou 17 se souvislá těžba zastaví na verdicitu při 320 ATS, protože rubicit při této Síle připustí první bod až od 327. Účinná Síla 30 otevře rubicit už při 320 ATS. První možnost získat bod je tam z neúspěchu, první možnost získat rudu od 321. Místní zdroje pro most jsou rubicit v Rudých Dolech u Jezera Lávy a následně syenit ve Sněhové Hoře. Tavič může vstupy získat také od jiného horníka.
+| Kov nebo kámen | Min. při Síle 17 / 30 | Triviální ATS | Hlavní výskyt |
+| --- | ---: | ---: | --- |
+| Rubín | 378 / 370 | 430 | Bílá Žíla II |
+| Mithril | 398 / 390 | 450 | Bílá Žíla II |
+| Smaragd | 408 / 400 | 460 | Černý kráter |
+| Adamantin | 428 / 420 | 480 | Černý kráter |
+| Diamant | 443 / 435 | 495 | Krvavá puklina |
+| Myrkandit | 458 / 450 | 510 | Krvavá puklina II–IV |
 
-Následující rozpočet používá stávající těžební hody a už dosažených 400 ATS s účinnou Silou 30 a Inteligencí 10. U vysoké zručnosti je kapacita úplné obnovy počítaná pro všechny zdroje dané rudy. Skutečné získávání rudy při učení má nižší úspěšnost.
+| Ruda | Ø rud k výcviku tavby | Ø rud na plnou obnovu | Ekvivalent úplných obnov |
+| --- | ---: | ---: | ---: |
+| Mithril | 224,9 | 48,9 | 4,6 |
+| Adamantin | 231,2 | 52,6 | 4,4 |
+| Myrkandit | 720,6 | 30,7 | 23,4 |
 
-| Kov a zdroj | Pásmo těžby | Značek | Obnova po vyčerpání | Ø rud z plné obnovy při 99 % | Ø úderů / rud při výcviku těžby | Ø rud pro tavbu | Rozdíl z vlastního výcviku |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Mithril · Bílá Žíla | 400–450 | 21 | 8–12 min | 60,9 | 304,6 / 223,1 | 223,1 | zhruba pokryto v průměru |
-| Adamantin · Černý kráter | 450–480 | 18 | 12–18 min | 45,5 | 210,2 / 188,2 | 234,9 | 46,7 ks |
-| Myrkandit · Krvavá puklina | 480–510 | 21 | 18–25 min | 37,4 | 210,2 / 188,2 | 247,2 | 59,1 ks |
-
-Kdyby tavič pořizoval všechny tři rudy mimo vlastní výcvik těžby, odpovídají průměrné náklady asi **3,7 / 5,2 / 6,6 úplným obnovám** na mithril, adamantin a myrkandit při vysoké zručnosti. Při výcviku obou řemesel na jedné postavě vychází navíc přibližně **47 adamantinových a 59 myrkanditových rud**. Dostupnost v dolech tak ovlivňuje celkovou dobu víc než samotný pětiprocentní rozdíl v učení. Časy obnovy zahrnují čekání po vyčerpání ložiska. Přesuny, boj a délku skutečné obchůzky je potřeba změřit v herní zkoušce.
-
-Další zdroje a jejich kapacity podává [rozpočet zásobování](suroviny-a-zasobovani.md#těžba-a-tavení-podle-velikosti-ložisek).
+Kapacita je vážený součet všech pilotních ložisek dostupných pro příslušnou rudu při 99% úspěchu. Každé ložisko po obnově vybírá jednu surovinu. Výlet do části dolu i nižší zručnost sníží reálný výnos. Úzké hrdlo je závěrečných sto bodů tavení, kde příprava Ø 721 myrkanditových rud odpovídá zhruba **23 plným obnovám** pilotních zdrojů. Tato spotřeba se do rovnováhy promítne silněji než samotné zpomalení šance o 5 %. [Váhy nalezišť po patrech](suroviny-a-zasobovani.md#osazení-patrových-dolů)
 
 ## Zdroje a ověření
 
@@ -87,3 +79,5 @@ Výpočet používá instalovaný modul `Kandelabrie201126.mod` s SHA-256 `c9eea
 - Výpočet úspěchu a bodu je v `ats_forge_smelt.nss:48–84` a `ats_config.nss:39–63`. Spotřebu, výstup kovu a účinek plamene řídí `ats_forge_smelt.nss:95–145,159–177`. Počítám jednotlivé zpracované rudy, pec může v jednom spuštění zpracovat celý zásobník.
 - Těžba vychází z `ats_const_skill.nss:117–128`, `ats_inc_skill_mn.nss:99–138` a `ats_mrock_atk.nss:31–57`. Kapacity používají značky `ATS_MSP_WP` v osazených oblastech a jejich konfigurace `MST`, `XST`, materiálové váhy a `DUR`.
 - Ověřená kapacita rozšíření vychází ze souborů `Kandelabrie - Bila Zila.mod`, `Kandelabrie - Cerny krater.mod` a `Kandelabrie - Krvava puklina.mod`. Existující předlohy rud mají koncovky `ats_r_ore1_n_mit`, `_ada`, `_myr`, ingoty `ats_c_b001_n_mit`, `_ada`, `_myr`.
+
+Změny tavení a těžby jsou zkompilované v pilotu pěti kopií modulů. Úspěch v peci, okamžik zisku bodu a počet rud z celého okruhu je třeba změřit ve hře. [Sestavení a konfigurace pilotu](suroviny-a-zasobovani.md#sestavení-zkušební-kopie)
