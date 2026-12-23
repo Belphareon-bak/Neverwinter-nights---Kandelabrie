@@ -15,7 +15,7 @@ from aurora import EXT, TYPE, GameResources, Record, bite, dword, erf_encode, fl
 from build import compile_scripts
 from module_io import append, table_data
 from sestav_k1 import digest, read_archive, write_archive
-from world import Area
+from world import Area, object_fields, variables
 
 
 MODULE = "Kandelabrie - Finalni sestava.mod"
@@ -215,8 +215,6 @@ def transfer_areas(resources, source, mountain, mapping):
             new_threshold.fields["TemplateResRef"] = ref("hvd_sill00")
             git.value("Placeable List").append(new_threshold)
             gic.value("Placeable List").append(Record(new_threshold.ident, Comment=string("")))
-            marker.fields.update(HasMapNote=bite(1), MapNoteEnabled=bite(1),
-                                 MapNote=localized("Přechod · Výstupová římsa"))
             encode(resources, name, "gic", gic)
         elif name == "hvd_rim":
             gic = decode(source, name, "gic")
@@ -276,7 +274,11 @@ def install_events(resources, base, mount, market, observatory, game, compiler):
     else ExecuteScript("{activate}", OBJECT_SELF);
 }}
 """}
-    wrappers["k1f_rope"] = (Path(__file__).with_name("skripty") / "k1f_rope.nss").read_text(encoding="utf-8")
+    scripts = Path(__file__).with_name("skripty")
+    for name in ("k1f_rope", "k1f_sacred", "k1f_frost_see", "k1f_frost_death",
+                 "k1f_frost_loot", "k1f_frost_share", "k1f_fire_use", "k1f_fire_close",
+                 "k1f_fire_done", "k1f_fire_state"):
+        wrappers[name] = (scripts / (name + ".nss")).read_text(encoding="utf-8")
     for field, (wrapper, original, added) in events.items():
         ifo.fields[field] = ref(wrapper)
         wrappers[wrapper] = f'''void main()
@@ -327,12 +329,9 @@ def merge(base, mountain, market, observatory):
     return resources
 
 
-def mark_mountain_paths(resources, art):
-    models = {
-        "k1f_ropepost": Mesh(),
-        "k1f_pathcairn": Mesh(),
-    }
-    rope = models["k1f_ropepost"]
+def install_valley_rope(resources, art):
+    model = "k1f_ropepost"
+    rope = Mesh()
     rope.box(BASALT, 0, 0, .13, 1.03, .76, .52)
     rope.box(LIMESTONE, 0, 0, .92, .42, .42, 1.42)
     rope.box(BASALT, 0, 0, 1.61, .49, .49, .18)
@@ -340,57 +339,150 @@ def mark_mountain_paths(resources, art):
         rope.tube(GILT, (0, 0, z - .026), (0, 0, z + .026), .255, sides=12)
     rope.trace(GILT, (0, -.22, 1.09), (.85, -.16, .95), .10)
     rope.trace(GILT, (.85, -.16, .95), (1.45, -.13, .52), .10)
-    cairn = models["k1f_pathcairn"]
-    cairn.box(BASALT, 0, 0, .05, .69, .56, .70)
-    cairn.box(LIMESTONE, 0, 0, .49, .48, .43, .22)
-    cairn.box(GILT, 0, 0, .63, .34, .32, .09)
     table_key = "placeables", TYPE["2da"]
     columns, rows = tables(art[table_key])
-    index = max(rows) + 1
-    looks = {}
-    for i, (name, mesh) in enumerate(models.items(), index):
-        looks[name] = i
-        rows[i] = f"{name} 8932 {name} **** **** **** **** 0 1 0 **** **** 1"
-        art[name, TYPE["mdl"]] = mesh.mdl(name)
+    appearance = max(rows) + 1
+    rows[appearance] = f"{model} 8932 {model} **** **** **** **** 0 1 0 **** **** 1"
+    art[model, TYPE["mdl"]] = rope.mdl(model)
     art[table_key] = table_data(columns, rows)
 
-    route_marks = {
-        "sevkanddr": (("kv_s_v", 2.30, -.15),),
-        "draudo": (("kv_v_s", -2.35, .10), ("kv_v_a", 0., -2.20)),
-        "kv_vystup": (("kv_a_v", 0., 2.20), ("kv_a_c", -.12, -2.10)),
-        "hvd_camp": (("kv_c_a", 0., 2.15),),
-    }
-    for code, marks in route_marks.items():
-        git, gic = (decode(resources, code, extension) for extension in ("git", "gic"))
-        placed = Area(code, "", "", 1, 1, [], "")
-        for tag, dx, dy in marks:
-            crossing = next(t for t in git.value("TriggerList") if t.value("Tag") == tag)
-            x, y, z = (crossing.value(axis) for axis in ("XPosition", "YPosition", "ZPosition"))
-            placed.prop(looks["k1f_pathcairn"], "Patník horské stezky", x + dx, y + dy, z=z)
-            placed.places[-1].fields["LocName"] = localized("Patník horské stezky")
-        if code == "draudo":
-            sides = (
-                ("low", "Lano na horní stezku", (77.75, 6.7, 15.11), 0, "kv_v_sedlo"),
-                ("high", "Lano dolů do Sněhového Údolí", (107.15, 7.0, 25.49), 180, "k1f_rope_landing"),
-            )
-            for side, label, (x, y, z), facing, dest in sides:
-                tag = "k1f_rope_" + side
-                placed.prop(looks["k1f_ropepost"], label, x, y, z=z, tag=tag, bearing=facing,
-                            action="climb", landing=dest)
-                item = placed.places[-1]
-                item.fields["OnUsed"] = ref("k1f_rope")
-                item.fields["TemplateResRef"] = ref(tag)
-                item.fields["LocName"] = localized(label)
-                placed.point(tag + "_map", x, y, facing, label, z=z)
-                placed.waypoints[-1].fields.update(LocalizedName=localized(label), MapNote=localized(label))
-                template = Record(PaletteID=bite(0), **{field: value for field, value in item.fields.items()
-                                  if field not in ("X", "Y", "Z", "Bearing")})
-                encode(resources, tag, "utp", template)
-            placed.point("k1f_rope_landing", 75.5, 6.0, 270, z=15.10)
-        append(git, gic, "Placeable List", placed.places)
-        append(git, gic, "WaypointList", placed.waypoints)
-        encode(resources, code, "git", git)
-        encode(resources, code, "gic", gic)
+    code = "draudo"
+    git, gic = (decode(resources, code, extension) for extension in ("git", "gic"))
+    placed = Area(code, "", "", 1, 1, [], "")
+    sides = (
+        ("low", "Lano na horní stezku", (77.75, 6.7, 15.11), 0, "kv_v_sedlo"),
+        ("high", "Lano dolů do Sněhového Údolí", (107.15, 7.0, 25.49), 180, "k1f_rope_landing"),
+    )
+    for side, label, (x, y, z), facing, dest in sides:
+        tag = "k1f_rope_" + side
+        placed.prop(appearance, label, x, y, z=z, tag=tag, bearing=facing,
+                    action="climb", landing=dest)
+        item = placed.places[-1]
+        item.fields.update(OnUsed=ref("k1f_rope"), TemplateResRef=ref(tag), LocName=localized(label))
+        placed.point(tag + "_map", x, y, facing, label, z=z)
+        placed.waypoints[-1].fields.update(LocalizedName=localized(label), MapNote=localized(label))
+        template = Record(PaletteID=bite(0), **{field: value for field, value in item.fields.items()
+                          if field not in ("X", "Y", "Z", "Bearing")})
+        encode(resources, tag, "utp", template)
+    placed.point("k1f_rope_landing", 75.5, 6.0, 270, z=15.10)
+    append(git, gic, "Placeable List", placed.places)
+    append(git, gic, "WaypointList", placed.waypoints)
+    encode(resources, code, "git", git)
+    encode(resources, code, "gic", gic)
+
+
+def prepare_mountain_camp(resources, art):
+    _, appearances = tables(art["placeables", TYPE["2da"]])
+    models = {fields[2].lower(): index for index, row in appearances.items()
+              if len(fields := shlex.split(row, posix=False)) > 2}
+    cairn = models["kv_cairn"]
+    oathstone = models["plc_x0_rs1"]
+    reference = decode(resources, "kanzap01", "git")
+    stock_fire = next(place for place in reference.value("Placeable List") if place.value("Tag") == "Ohnist")
+    stock_rest = next(trigger for trigger in reference.value("TriggerList") if trigger.value("Tag") == "RestArea")
+    menu = decode(resources, stock_fire.value("Conversation"), "dlg")
+    menu.fields.update(EndConversation=ref("k1f_fire_done"), EndConverAbort=ref("k1f_fire_done"))
+    encode(resources, "k1f_fire_menu", "dlg", menu)
+    for area in ("sevkanddr", "draudo", "kv_vystup", "hvd_camp", "hvd_rim"):
+        git, gic = (decode(resources, area, field) for field in ("git", "gic"))
+        kept = []
+        comments = []
+        for place, comment in zip(git.value("Placeable List"), gic.value("Placeable List"), strict=True):
+            name = place.value("LocName") or place.value("LocalizedName")
+            label = next(iter(name[1].values()), b"").decode("cp1250") if name else ""
+            if area == "hvd_camp" and place.value("Tag") == "hvd_campfire":
+                fields = dict(stock_fire.fields)
+                fields.update({key: place.fields[key] for key in ("X", "Y", "Z", "Bearing")})
+                fields.update(LocName=localized("Táborové ohniště"), Description=localized(
+                    "V závětří u ohně můžeš odpočívat. Do ohniště lze vložit syrové maso a opéct je."),
+                    Conversation=ref("k1f_fire_menu"), OnUsed=ref("k1f_fire_use"), OnClosed=ref("k1f_fire_close"))
+                kept.append(Record(place.ident, **fields))
+                comments.append(comment)
+            elif area == "hvd_camp" and label == "Kamenný mezník Výstupové římsy":
+                place.fields.update(Tag=string("k1f_sacred_stone"), LocName=localized("Kámen vyvolených"),
+                                    Description=localized("Tato stezka je posvátná. Kráčet po ní smějí jen vyvolení."),
+                                    Appearance=dword(oathstone), Static=bite(0), Useable=bite(1),
+                                    Plot=bite(1), OnUsed=ref("k1f_sacred"))
+                kept.append(place)
+                comments.append(comment)
+            elif place.value("Appearance") != cairn and not (area == "hvd_rim" and label == "Zlomený mezník"):
+                kept.append(place)
+                comments.append(comment)
+        git.fields["Placeable List"] = lst(kept)
+        gic.fields["Placeable List"] = lst(comments)
+        for marker in git.value("WaypointList"):
+            if marker.value("Tag") in ({"kv_tabor_mapa", "hvd_route"} if area == "hvd_camp" else {"kv_tabor_mapa"}):
+                marker.fields.update(HasMapNote=bite(0), MapNoteEnabled=bite(0))
+        if area == "hvd_camp":
+            rest = next(t for t in git.value("TriggerList") if t.value("Tag") == "RestArea")
+            rest.fields.update({key: stock_rest.fields[key] for key in ("ScriptOnEnter", "ScriptOnExit")})
+        encode(resources, area, "git", git)
+        encode(resources, area, "gic", gic)
+
+
+def install_frost_dragon(resources, game_assets):
+    dragon_key = "k1f_frostwyrm"
+    dragon = decode(resources, "drggreen004", "utc")
+    white = gff_decode(game_assets.read("nw_drgwhite003", "utc"), "latin1")
+    skin = decode(resources, "it_creitemdrl001", "uti")
+    white_skin = gff_decode(game_assets.read("nw_it_creitemdru", "uti"), "latin1")
+    skin_key = "k1f_frost_skin"
+    skin.fields.update(Tag=string(skin_key), TemplateResRef=ref(skin_key))
+    skin.fields["PropertiesList"] = lst([
+        *(prop for prop in skin.value("PropertiesList") if prop.value("PropertyName") != 20),
+        *(prop for prop in white_skin.value("PropertiesList") if prop.value("PropertyName") in (20, 24)),
+    ])
+    encode(resources, skin_key, "uti", skin)
+    for item in dragon.value("Equip_ItemList"):
+        if item.value("EquippedRes") == "it_creitemdrl001":
+            item.fields["EquippedRes"] = ref(skin_key)
+    innate = list(white.value("SpecAbilityList"))
+    # Native Ice Storm and Cone of Cold, twice each, at the caster level of Arg’Krah's spells.
+    for spell in (368, 368, 25, 25):
+        innate.append(Record(4, Spell=word(spell), SpellFlags=bite(1), SpellCasterLevel=bite(15)))
+    dragon.fields.update(
+        TemplateResRef=ref(dragon_key), Tag=string(dragon_key), FirstName=localized("Prastarý ledový drak"),
+        Appearance_Type=white.fields["Appearance_Type"], SoundSetFile=white.fields["SoundSetFile"],
+        PortraitId=white.fields["PortraitId"], Conversation=ref(""),
+        Description=localized("Starý strážce rozsedliny. Na bílé šupiny mu sedá jinovatka."),
+        SpecAbilityList=lst(innate), ItemList=lst([]), Lootable=bite(0),
+        ScriptOnNotice=ref("k1f_frost_see"), ScriptDeath=ref("k1f_frost_death"),
+    )
+    encode(resources, dragon_key, "utc", dragon)
+    area = "kv_vystup"
+    git = decode(resources, area, "git")
+    instance = next(record for record in git.value("Encounter List") if record.value("Tag") == "kv_dragon")
+    template = gff_decode(resources["kv_dragon", 2040][1], "latin1")
+    for encounter in (instance, template):
+        members = encounter.value("CreatureList")
+        if len(members) != 1:
+            raise ValueError("Dutina pod ledem nemá očekávaný jediný střet s drakem.")
+        members[0].fields.update(ResRef=ref(dragon_key), CR=dragon.fields["ChallengeRating"])
+    resources["kv_dragon", 2040] = "kv_dragon", gff_encode("ute", template, "latin1")
+    encode(resources, area, "git", git)
+
+    stock = next(place for place in decode(resources, "slotzbran", "git").value("Placeable List")
+                 if place.value("Tag") == "container_socket_tier3")
+    contents = list(dict.fromkeys(item.value("TemplateResRef") for item in stock.value("ItemList")))
+    metals = ("wswmgs4", "astralcep4", "wswmrp4", "wswmsc4")
+    slots = [item for item in contents if item.startswith("slot_3_0_")]
+    stones = [item for item in contents if item.startswith("kamenslot_")
+              and (item.endswith("_09") or item == "kamenslot_at4")]
+    pools = {"metal": metals, "slot": slots, "stone": stones}
+    rolls = {}
+    for kind, choices in pools.items():
+        if not choices or any((item, TYPE["uti"]) not in resources for item in choices):
+            raise ValueError(f"Chybí předlohy kořisti ledového draka pro {kind}.")
+        rolls[f"k1f_{kind}_count"] = len(choices)
+        rolls.update({f"k1f_{kind}_{index}": item for index, item in enumerate(choices)})
+    remains = "k1f_frost_bones"
+    fields = object_fields(remains, "Ostatky ledového draka", "Mezi kostmi se pod sněhem leskne dračí kořist.")
+    fields.update(LocName=localized("Ostatky ledového draka"),
+                  Description=localized("Mezi kostmi se pod sněhem leskne dračí kořist."),
+                  TemplateResRef=ref(remains), Appearance=dword(186), PaletteID=bite(0),
+                  Static=bite(0), Useable=bite(1), HasInventory=bite(0), OnUsed=ref("k1f_frost_loot"),
+                  Plot=bite(1), VarTable=variables(**rolls))
+    encode(resources, remains, "utp", Record(**fields))
 
 
 def build_final(base, mountain, market, observatory, profile, game, compiler, output):
@@ -424,7 +516,9 @@ def build_final(base, mountain, market, observatory, profile, game, compiler, ou
             art.setdefault(key, data)
     resources = merge(base_data, mount_data, market_data, obs_data)
     transfer_areas(resources, obs_data, mount_data, mapping)
-    mark_mountain_paths(resources, art)
+    prepare_mountain_camp(resources, art)
+    install_valley_rope(resources, art)
+    install_frost_dragon(resources, game_assets)
     required = install_events(resources, base_data, mount_data, market_data, obs_data, game, compiler)
     output.mkdir()
     with (output / MODULE).open("xb") as file:
