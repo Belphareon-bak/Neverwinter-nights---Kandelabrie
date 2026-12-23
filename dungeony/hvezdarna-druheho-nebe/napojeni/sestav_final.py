@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from math import degrees
 from pathlib import Path
 import shlex
 import struct
@@ -274,7 +275,7 @@ def install_events(resources, base, mount, market, observatory, game, compiler):
 }}
 """}
     scripts = Path(__file__).with_name("skripty")
-    for name in ("k1f_sacred", "k1f_frost_see", "k1f_frost_death",
+    for name in ("k1f_sacred", "k1f_frost_enter", "k1f_frost_see", "k1f_frost_death",
                  "k1f_frost_loot", "k1f_frost_share", "k1f_fire_use", "k1f_fire_close",
                  "k1f_fire_done", "k1f_fire_state"):
         wrappers[name] = (scripts / (name + ".nss")).read_text(encoding="utf-8")
@@ -422,16 +423,26 @@ def install_frost_dragon(resources, game_assets):
     )
     encode(resources, dragon_key, "utc", dragon)
     area = "kv_vystup"
+    are = decode(resources, area, "are")
     git = decode(resources, area, "git")
-    instance = next(record for record in git.value("Encounter List") if record.value("Tag") == "kv_dragon")
-    template = gff_decode(resources["kv_dragon", 2040][1], "latin1")
-    for encounter in (instance, template):
-        members = encounter.value("CreatureList")
-        if len(members) != 1:
-            raise ValueError("Dutina pod ledem nemá očekávaný jediný střet s drakem.")
-        members[0].fields.update(ResRef=ref(dragon_key), CR=dragon.fields["ChallengeRating"])
-    resources["kv_dragon", 2040] = "kv_dragon", gff_encode("ute", template, "latin1")
+    gic = decode(resources, area, "gic")
+    encounters = git.value("Encounter List")
+    index = next(i for i, record in enumerate(encounters) if record.value("Tag") == "kv_dragon")
+    spawn, = encounters.pop(index).value("SpawnPointList")
+    gic.value("Encounter List").pop(index)
+    del resources["kv_dragon", TYPE["ute"]]
+
+    # Keep the authored lair even when a player approaches it outside the old encounter polygon.
+    lair = Area(area, "", "", 0, 0, [], "")
+    lair.point("k1f_frost_home", spawn.value("X"), spawn.value("Y"),
+               bearing=degrees(spawn.value("Orientation")), z=spawn.value("Z"))
+    append(git, gic, "WaypointList", lair.waypoints)
+    if are.value("OnEnter") != "kxh_k1_enter":
+        raise ValueError("Rozsedlina nemá očekávaný skript při vstupu.")
+    are.fields["OnEnter"] = ref("k1f_frost_enter")
+    encode(resources, area, "are", are)
     encode(resources, area, "git", git)
+    encode(resources, area, "gic", gic)
 
     stock = next(place for place in decode(resources, "slotzbran", "git").value("Placeable List")
                  if place.value("Tag") == "container_socket_tier3")

@@ -8,7 +8,7 @@ Oblasti dungeonu mají předponu **Hvězdárna -** a schválené načítací ilu
 
 V Horském táboře se u ohniště odpočívá klávesou **R** s přikrývkou a zásobami. Vlož syrové maso do ohniště, zavři jeho inventář a zvol **Upéci maso**. Odbočku k Hvězdárně v táboře označuje Kámen vyvolených.
 
-V Rozsedlině střeží odbočku pod ledem prastarý ledový drak. Základní vlastnosti, životy a přirozené obranné číslo vycházejí z Arg’Kraha v Dračí jeskyni na Blatech. Drak používá mrazivý dech, Kužel mrazu, Ledovou bouři a ledový štít. Z postav přítomných v dosahu při jeho porážce si každá může jednou z ostatků vyzvednout 2 000–4 000 zl., jednu kovovou zbraň +4 a zbraň se třemi sloty. Každý podíl má vlastní 20% šanci na silný slotový kámen ze sady K1.
+V Rozsedlině střeží odbočku pod ledem prastarý ledový drak. Objeví se v doupěti při vstupu prvního hráče do Rozsedliny a po porážce se obnoví až při restartu modulu. Základní vlastnosti, životy a přirozené obranné číslo vycházejí z Arg’Kraha v Dračí jeskyni na Blatech. Drak používá mrazivý dech, Kužel mrazu, Ledovou bouři a ledový štít. Z postav přítomných v dosahu při jeho porážce si každá může jednou z ostatků vyzvednout 2 000–4 000 zl., jednu kovovou zbraň +4 a zbraň se třemi sloty. Každý podíl má vlastní 20% šanci na silný slotový kámen ze sady K1.
 
 Větrov, přístav v Kandaháru a Předměstí Yue mají po šesti veřejných výlohách. Nabídky a potvrzené tržby využívají databázi výloh a stávající bankovní účet postavy. Provozní data hlavní Kandelábrie dodává její serverový profil. [Rozmístění výloh](../../../verejne-vylohy/README.md)
 
