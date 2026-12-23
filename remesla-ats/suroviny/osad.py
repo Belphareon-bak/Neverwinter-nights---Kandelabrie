@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 HERE = Path(__file__).resolve().parent
 HVEZDARNA = HERE.parents[1] / 'dungeony/hvezdarna-druheho-nebe'
 sys.path[:0] = [str(HVEZDARNA / 'zdroje'), str(HVEZDARNA / 'napojeni')]
-from aurora import TYPE, Record, bite, flt, gff_decode, gff_encode, integer, loc, lst, ref, string
+from aurora import TYPE, Record, bite, dword, flt, gff_decode, gff_encode, integer, loc, lst, ref, string
 from sestav_k1 import read_archive, write_archive
 
 
@@ -139,7 +139,8 @@ def mining(resources, site, group):
 
 def variables(**pairs):
     types={int:(1,integer), float:(2,flt), str:(3,string)}
-    return lst([Record(0, Name=string(n), Type=integer(types[type(v)][0]), Value=types[type(v)][1](v))
+    # Aurora načítá kód typu proměnné jako DWORD. Pole Value má vlastní typ.
+    return lst([Record(0, Name=string(n), Type=dword(types[type(v)][0]), Value=types[type(v)][1](v))
                 for n,v in pairs.items()])
 
 

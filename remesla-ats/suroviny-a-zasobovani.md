@@ -66,7 +66,7 @@ Konfigurace uvádí oblasti a procenta pro všech 63 dotčených ložisek i sou�
 
 Sestavovač používá příslušný export K1, společné nástroje Aurora a kompilátor NWScript. První argument je existující modul a druhý nová cesta pro zkušební kopii. Tím lze ověřovat tavení, nové těžební váhy a pět opravdu sběratelných surovin na izolované kopii. Předlohy lektvarů a nové výrobní recepty jsou rozpracované v sešitu. [Sestavovač a parametry](suroviny/osad.py) · [Návrh alchymie](alchymie-navrh.md#3-pět-lektvarů-pro-rozšířené-lokace)
 
-V pěti izolovaných sestaveních prošla kompilace skriptů a kontrola uložených GFF dat. Herní přístup ke všem sběrným bodům, interakce s pecí a výtěžnost v souvislé obchůzce čekají na průchod v klientu.
+V kombinované sestavě K1 s Bílou Žílou a Hvězdárnou prošel v NWN:EE sběr stříbrné rosnatky a hvězdného tymiánu. Stanoviště používá typ proměnné DWORD, který Aurora načte i u nově osazeného objektu. V klientu prošly také zkušební tavby z připravených surovin na nových hranicích ATS. Zbývá obchůzka všech stanovišť a měření výtěžnosti dolů.
 
 ## Žluté krejčovství
 
