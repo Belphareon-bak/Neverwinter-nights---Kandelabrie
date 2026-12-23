@@ -262,11 +262,18 @@ def draw_area(canvas, code, title):
         canvas.line(x, y + row * pitch, x + w * pitch, y + row * pitch)
     ink(canvas, FRAME, .95)
     canvas.rect(x, y, w * pitch, h * pitch)
-    y += h * pitch - 17
-    fill(canvas, PAPER)
-    canvas.rect(x + 1, y, w * pitch - 2, 16, stroke=0, fill=1)
     size = 8.4 if w == 3 else 10.2
-    text(canvas, x + 5, y + 4, title, size, bold=True)
+    lines = [title]
+    if pdfmetrics.stringWidth(title, "Bold", size) > w * pitch - 10:
+        prefix, separator, specific = title.partition(" - ")
+        if separator:
+            lines = [prefix + " -", specific]
+    height = 16 + 11 * (len(lines) - 1)
+    y += h * pitch - height - 1
+    fill(canvas, PAPER)
+    canvas.rect(x + 1, y, w * pitch - 2, height, stroke=0, fill=1)
+    for index, line in enumerate(reversed(lines)):
+        text(canvas, x + 5, y + 4 + 11 * index, line, size, bold=True)
 
 
 def badge(canvas, x, y, value, color):
@@ -360,7 +367,7 @@ def draw(target, module, font_dir):
     text(canvas, 42, 1251, "Úrovně 38–40", 12, color=MUTED)
     text(canvas, 42, 687, "Dolní okruh", 15, bold=True)
     text(canvas, 42, 666, "Úrovně 35–37", 12, color=MUTED)
-    text(canvas, LEGEND_X, 367, "Světelný servis je odsazený kvůli čitelnosti.", 10, color=MUTED)
+    text(canvas, LEGEND_X, 389, "Světelný servis je odsazený kvůli čitelnosti.", 10, color=MUTED)
     badge(canvas, LEGEND_X + 9, 799, "H", PATROL)
     text(canvas, LEGEND_X + 28, 796, "Hlídka na konci Visutých ochozů", 10.2, bold=True)
     text(canvas, LEGEND_X + 28, 781, "Obdélníky spouštějí střet, body označují příchod hlídky.", 8.6, color=MUTED)
