@@ -18,7 +18,7 @@ Ithrenovy české repliky pro jednotlivce i družinu jsou součástí HAKu. Hlas
 
 HAK obsahuje devět načítacích ilustrací pro jedenáct oblastí. Chodby clon sdílejí obraz se Světelným servisem a Schody do nebe s Visutými ochozy. [Přiřazení ilustrací](../zdroje/loadscreens.py)
 
-Ve Světelném servisu se velká zrcadla a malá odrazná zrcátka otáčejí kliknutím přímo na ně. Rubín odráží červenou a safír modrou. Ostatní barvy sklem procházejí rovně. Pro lucernu musí červená a modrá sdílet dráhu až do světlovodu a čistá zelená musí dopadnout na čidlo uvedené na ověřovací tabulce.
+Dvě přívodní zrcadla ve Filtrovně vedou světlo do Sálu skládání s třinácti optickými stanovišti. Kliknutím se přestavují velké sloupy i malá zrcátka. Na barevném sloupu lze také přetočit rubín na safír a na převodových zrcadlech nastavit obyčejnou odraznou plochu. V pěti rozloženích lze vést všech sedm barev a složit purpur i ve slepé větvi. Správná trasa se vrací kolem obou ramen. Do světlovodu dovede purpur a na čidlo označené tabulkou čistou zelenou.
 
 ## Sestavení
 

@@ -9,7 +9,7 @@ from opticky_plan import (B, BEAM_HEIGHT as HEIGHT, FEED_RAY, G, IRIS, OLD_BLUE_
                        OPTICAL_SLOT, OPTICS, OUTLET, OUTLET_PANEL, OUTLET_RELAY, PILOT_IRIS, PILOT_STAR,
                        R, REPAIR_LAYOUTS, RUBBLE, RUBBLE_BLOCKS, SOURCE, SOURCE_LIP, WHITE,
                        WHITE_TO_RUBBLE, BLUE_TO_RUBBLE, WHITE_TO_GAUGE, Z2)
-from svetlovod import LAYOUTS, SOURCE as MIX_ENTRY, instruments, network, receivers, validate
+from svetlovod import LAYOUTS, SOURCE as MIX_ENTRY, STAR, instruments, network, receivers, validate
 
 
 LIGHT_TONES = {
@@ -361,7 +361,8 @@ def furnish(area):
     area.point('hvd_sun_iris',*IRIS,90)
     area.point('hvd_outlet_panel',*OUTLET_PANEL,90)
     prop('hvd_suncatch','Pevný přijímač denního světla',SOURCE,action='read',
-         text='Světlo přichází sběrnou čočkou v otevřeném skalním světlíku. Pevné ložisko vede paprsek k Z1.')
+         text='Bílé světlo ze sběrné čočky míří na první velké zrcadlo. Původní vedení končí v suti. '
+              'Náhradní paprsek prochází mosazným průzorem do Sálu skládání.')
     prop('hvd_sunshaft','Skalní světlík Filtrovny',SOURCE)
     prop('hvd_daylight','Sluneční paprsky ve světlíku',SOURCE)
     prop('hvd_sun_feed','Stálý paprsek do přívodního zrcadla Z1',SOURCE,tag='hvd_sun_feed')
@@ -369,14 +370,15 @@ def furnish(area):
     prop('hvd_irisstand','Kamenná patka výstupní clony',IRIS)
     prop('hvd_sunslot','Průzor z Filtrovny do Sálu skládání',OPTICAL_SLOT)
     prop('hvd_outlet_board','Tabulka u světlovodu',OUTLET_PANEL,action='repair_outlet',tag='hvd_optic_board',
-         text='Rubín odrazí jen červenou a safír jen modrou. Ostatní barvy sklem projdou rovně. '
-              'Purpur vznikne, když červená a modrá sdílejí stejnou dráhu. Čistá zelená patří na zapojené čidlo.')
+         text='Jeden paprsek může sklem projít a druhý se v něm odrazit do stejné dráhy. '
+              'Výstup bere purpur a zapojené čidlo bere jen čistou zelenou.')
     for index,shape in enumerate(RUBBLE):
         prop(f'hvd_collapse{index}','Rozbitý průzor a sesuté zdivo',rubble_origin(shape),
              tag=f'hvd_service_rubble{index}')
 
     for variant, layout in enumerate(LAYOUTS, 1):
         routes = network(layout)
+        optics = instruments(layout)
 
         def departures(node):
             fields = {}
@@ -386,8 +388,11 @@ def furnish(area):
             return fields
 
         area.point(f"hvd_fr{variant}n1", *MIX_ENTRY, sensor=layout.sensor, **departures(1))
-        for index, optic in enumerate(instruments(layout), 1):
-            turns = {f"turn{i}": value for i, value in enumerate(optic.detents)}
+        for index, optic in enumerate(optics, 1):
+            modes = {}
+            for mark, (turn, color) in enumerate(optic.detents):
+                head = index if index < 3 else {R: 4, B: 6, WHITE: 1, 0: 0}[color]
+                modes.update({f"turn{mark}": turn, f"mask{mark}": color, f"head{mark}": head})
             edges = departures(index - 1) if index >= 3 else {}
             if index < 3:
                 options = ((WHITE_TO_RUBBLE[-1], Z2, (39.4, 38.1)),
@@ -395,7 +400,8 @@ def furnish(area):
                 for mark, (x, y) in enumerate(options):
                     edges.update({f"x{mark}": float(x), f"y{mark}": float(y)})
             area.point(f"hvd_rep_m{variant}{index}", *optic.point, bearing=90, label=optic.name,
-                       mask=optic.reflect, head=optic.head, initial=optic.initial, marks=len(optic.detents),
-                       **turns, **edges)
+                       tall=int(optic.tall), initial=layout.initial[index - 1], marks=len(optic.detents),
+                       **modes, **edges)
         for code, position in receivers(layout).items():
-            area.point(f"hvd_fr{variant}n{8 + code}", *position, bearing=90)
+            facing = 0 if code == STAR and layout.offset_green else 90
+            area.point(f"hvd_fr{variant}n{len(optics) - 1 + code}", *position, bearing=facing)

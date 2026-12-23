@@ -1,9 +1,9 @@
-const int HVD_REPAIR_OPTICS = 9;
+const int HVD_REPAIR_OPTICS = 15;
 const int HVD_REPAIR_LAYOUTS = 5;
 const int HVD_REPAIR_INLET = 1;
-const int HVD_REPAIR_OUTLET = 9;
-const int HVD_REPAIR_SUN = 10;
-const int HVD_REPAIR_STAR = 11;
+const int HVD_REPAIR_OUTLET = 15;
+const int HVD_REPAIR_SUN = 16;
+const int HVD_REPAIR_STAR = 17;
 const int HVD_REPAIR_WEST = 2;
 const float HVD_REPAIR_HEIGHT = 2.62;
 const float HVD_REPAIR_BEAM_LENGTH = 2.20;
@@ -65,7 +65,7 @@ vector HVD_RepairAim(object mount, int mark)
     return Vector(GetLocalFloat(mount, "x" + mode), GetLocalFloat(mount, "y" + mode), GetPosition(mount).z);
 }
 
-float HVD_RepairFacing(object mount, int slot, int turn, int head)
+float HVD_RepairFacing(object mount, int slot, int turn, int tall)
 {
     if (slot <= 2)
     {
@@ -76,8 +76,8 @@ float HVD_RepairFacing(object mount, int slot, int turn, int head)
         vector normal = incoming - outgoing;
         return VectorMagnitude(normal) > 0.01 ? VectorToAngle(normal) : VectorToAngle(incoming) + 90.0;
     }
-    if (turn == 2) return 0.0; // Edge-on in the westward outlet line.
-    if (head) return turn == 0 ? 135.0 : 45.0;
+    if (turn == 2) return 0.0;
+    if (tall) return turn == 0 ? 135.0 : 45.0;
     return turn == 0 ? 45.0 : 315.0;
 }
 
@@ -119,17 +119,32 @@ void HVD_FitRepairMirrors()
         string slot = IntToString(index);
         string anchor = HVD_RepairMountTag(index);
         object mount = GetWaypointByTag(anchor);
-        int head = GetLocalInt(mount, "head");
-        int turn = GetLocalInt(mount, "turn" + IntToString(HVD_RepairMark(index)));
-        float direction = HVD_RepairFacing(mount, index, turn, head);
+        string mark = IntToString(HVD_RepairMark(index));
+        int tall = GetLocalInt(mount, "tall");
+        int head = GetLocalInt(mount, "head" + mark);
+        int mask = GetLocalInt(mount, "mask" + mark);
+        int turn = GetLocalInt(mount, "turn" + mark);
+        float direction = HVD_RepairFacing(mount, index, turn, tall);
         string part = "hvd_fold_control" + slot;
-        HVD_PlacePart(part, head ? "hvd_sunstand" : "hvd_fixedoptic", anchor, head ? 0.0 : direction);
+        HVD_PlacePart(part, tall ? "hvd_sunstand" : "hvd_fixedoptic", anchor, tall ? 0.0 : direction);
         object control = GetLocalObject(module, part);
         SetTag(control, "hvd_rep_ctl" + slot);
-        SetName(control, GetLocalString(mount, "label"));
+        string label = GetLocalString(mount, "label");
+        if (index > 2)
+        {
+            if (mask == 1) label += " · rubín";
+            else if (mask == 4) label += " · safír";
+            else if (!mask) label += " · sklopené";
+        }
+        SetName(control, label);
         SetLocalString(control, "action", "repair_turn");
         SetLocalInt(control, "mirror", index);
-        if (head) HVD_PlacePart("hvd_fold_glass" + slot, "hvd_rm" + IntToString(head), anchor, direction);
+        if (!tall)
+            SetObjectVisualTransform(control, OBJECT_VISUAL_TRANSFORM_SCALE, turn == 2 ? 0.68 : 1.0);
+        else if (head)
+            HVD_PlacePart("hvd_fold_glass" + slot, "hvd_rm" + IntToString(head), anchor, direction);
+        else
+            HVD_Extinguish("hvd_fold_glass" + slot);
     }
 }
 
@@ -272,11 +287,15 @@ int HVD_TraceRepairColor(int color)
     while (node && node < HVD_REPAIR_OUTLET)
     {
         object mount = GetWaypointByTag(HVD_RepairNodeTag(node));
-        if (node > HVD_REPAIR_INLET && (GetLocalInt(mount, "mask") & color))
+        if (node > HVD_REPAIR_INLET)
         {
-            int turn = GetLocalInt(mount, "turn" + IntToString(HVD_RepairMark(node + 1)));
-            if (turn == 0) direction = direction ^ 1;
-            else if (turn == 1) direction = 3 - direction;
+            string mark = IntToString(HVD_RepairMark(node + 1));
+            if (GetLocalInt(mount, "mask" + mark) & color)
+            {
+                int turn = GetLocalInt(mount, "turn" + mark);
+                if (turn == 0) direction = direction ^ 1;
+                else if (turn == 1) direction = 3 - direction;
+            }
         }
         string beam = "lit" + IntToString(direction);
         int existing = GetLocalInt(mount, beam);
@@ -295,11 +314,28 @@ int HVD_RenderRepairHall(object area, int opened, int count)
         object mount = GetWaypointByTag(HVD_RepairNodeTag(node));
         for (direction = 0; direction < 4; ++direction)
         {
+            string edge = IntToString(direction);
+            int color = GetLocalInt(mount, "lit" + edge);
+            if (!color) continue;
+            int next = GetLocalInt(mount, "next" + edge);
+            vector from = GetPosition(mount);
             vector aim = HVD_RepairAim(mount, direction);
-            if (!opened && GetLocalInt(mount, "next" + IntToString(direction)) == HVD_REPAIR_OUTLET)
+            if (!opened && next == HVD_REPAIR_OUTLET)
                 aim = GetPosition(GetWaypointByTag("hvd_sun_iris"));
-            int color = GetLocalInt(mount, "lit" + IntToString(direction));
-            count = HVD_AddRepairRay(area, GetPosition(mount), aim, color, count);
+            if (next > HVD_REPAIR_INLET && next < HVD_REPAIR_OUTLET)
+            {
+                object opposite = GetWaypointByTag(HVD_RepairNodeTag(next));
+                int backward = GetLocalInt(opposite, "lit" + IntToString((direction + 2) % 4));
+                if (backward == color && next < node) continue;
+                if (backward && backward != color)
+                {
+                    // Opposite rays pass each other without appearing as one mixed beam.
+                    vector shift = VectorNormalize(Vector(aim.y - from.y, from.x - aim.x, 0.0)) * 0.085;
+                    from = from + shift;
+                    aim = aim + shift;
+                }
+            }
+            count = HVD_AddRepairRay(area, from, aim, color, count);
         }
     }
     return count;
@@ -348,7 +384,8 @@ int HVD_TraceRepair(object player = OBJECT_INVALID)
     int sensor = 0;
     if (fed)
     {
-        int active = 8 + GetLocalInt(GetWaypointByTag(HVD_RepairNodeTag(HVD_REPAIR_INLET)), "sensor");
+        int active = HVD_REPAIR_OUTLET - 1 +
+            GetLocalInt(GetWaypointByTag(HVD_RepairNodeTag(HVD_REPAIR_INLET)), "sensor");
         int hue;
         for (hue = 1; hue <= 4; hue *= 2)
         {
@@ -380,11 +417,14 @@ int HVD_TraceRepair(object player = OBJECT_INVALID)
             HVD_AreaMessage(GetArea(player),
                 "Purpurový paprsek vstoupil do světlovodu. Vítr utichl a hlídky se rozešly. Ohlaste opravu Ithrenovi.");
     }
-    else if (color && GetIsObjectValid(player) && !GetLocalInt(module, "hvd_repair_done"))
+    int status = opened ? color : (color == 5 ? 8 : 0);
+    if (status && status != GetLocalInt(module, "hvd_fold_notice") && !received &&
+        GetIsObjectValid(player) && !GetLocalInt(module, "hvd_repair_done"))
     {
         if (opened) SendMessageToPC(player, "Tato kombinace světla není správná. Lucerna potřebuje purpurovou.");
         else HVD_RepairOutletHint(player);
     }
+    SetLocalInt(module, "hvd_fold_notice", status);
     return received;
 }
 
