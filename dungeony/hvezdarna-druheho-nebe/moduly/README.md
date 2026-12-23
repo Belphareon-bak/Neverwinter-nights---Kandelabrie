@@ -27,7 +27,6 @@ python3 ../zdroje/build.py --game "/cesta/k/Neverwinter Nights/game" \
   --compiler /cesta/k/nwn_script_comp --output ./sestava
 ```
 
-- `--test-guide` přidá do zkušebního pouzdra u písaře řešení brány pro danou výpravu.
 - `--xp-module` načte `pwfxp.ncs` z lokálního modulu Kandelábrie a zapne její pravidla pro přidělování XP družině. Sólová základní odměna vychází v obou sestavách z křivky Hvězdárny.
 
 Při sestavení se trojice pro všech dvanáct hesel sejfu odvodí z úvodu Deníku hvězdárny. Výpravy střídají hesla v náhodném pořadí, vždy po jednom z celého výběru. [Texty zápisů](../zdroje/knihy.txt) · [Zdroj šifry](../zdroje/mechanismy.py)

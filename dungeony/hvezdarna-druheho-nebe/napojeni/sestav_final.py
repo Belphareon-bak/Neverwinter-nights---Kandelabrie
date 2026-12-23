@@ -9,10 +9,9 @@ import sys
 from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "zdroje"))
-from architecture import BASALT, LIMESTONE
-from art import GILT, Mesh
 from aurora import EXT, TYPE, GameResources, Record, bite, dword, erf_encode, flt, gff_decode, gff_encode, integer, loc, lst, ref, string, word
 from build import compile_scripts
+from horska_stezka import valley_trail
 from module_io import append, table_data
 from sestav_k1 import digest, read_archive, write_archive
 from world import Area, object_fields, variables
@@ -275,7 +274,7 @@ def install_events(resources, base, mount, market, observatory, game, compiler):
 }}
 """}
     scripts = Path(__file__).with_name("skripty")
-    for name in ("k1f_rope", "k1f_sacred", "k1f_frost_see", "k1f_frost_death",
+    for name in ("k1f_sacred", "k1f_frost_see", "k1f_frost_death",
                  "k1f_frost_loot", "k1f_frost_share", "k1f_fire_use", "k1f_fire_close",
                  "k1f_fire_done", "k1f_fire_state"):
         wrappers[name] = (scripts / (name + ".nss")).read_text(encoding="utf-8")
@@ -304,7 +303,7 @@ def merge(base, mountain, market, observatory):
     resources = dict(base)
     for key, item in mountain.items():
         name, _ = key
-        if key not in GLOBAL and not name.startswith(("hvd_", "hvi_", "hvw_", "hvb_", "hvl_", "hvs_")):
+        if key not in GLOBAL and not name.startswith(("hvd_", "hvi_", "hvw_", "hvb_", "hvl_", "hvs_", "hvh_")):
             resources[key] = item
     for key, item in market.items():
         if key in GLOBAL or item == base.get(key):
@@ -329,46 +328,19 @@ def merge(base, mountain, market, observatory):
     return resources
 
 
-def install_valley_rope(resources, art):
-    model = "k1f_ropepost"
-    rope = Mesh()
-    rope.box(BASALT, 0, 0, .13, 1.03, .76, .52)
-    rope.box(LIMESTONE, 0, 0, .92, .42, .42, 1.42)
-    rope.box(BASALT, 0, 0, 1.61, .49, .49, .18)
-    for z in (.98, 1.08, 1.18):
-        rope.tube(GILT, (0, 0, z - .026), (0, 0, z + .026), .255, sides=12)
-    rope.trace(GILT, (0, -.22, 1.09), (.85, -.16, .95), .10)
-    rope.trace(GILT, (.85, -.16, .95), (1.45, -.13, .52), .10)
-    table_key = "placeables", TYPE["2da"]
-    columns, rows = tables(art[table_key])
-    appearance = max(rows) + 1
-    rows[appearance] = f"{model} 8932 {model} **** **** **** **** 0 1 0 **** **** 1"
-    art[model, TYPE["mdl"]] = rope.mdl(model)
-    art[table_key] = table_data(columns, rows)
-
-    code = "draudo"
-    git, gic = (decode(resources, code, extension) for extension in ("git", "gic"))
-    placed = Area(code, "", "", 1, 1, [], "")
-    sides = (
-        ("low", "Lano na horní stezku", (77.75, 6.7, 15.11), 0, "kv_v_sedlo"),
-        ("high", "Lano dolů do Sněhového Údolí", (107.15, 7.0, 25.49), 180, "k1f_rope_landing"),
-    )
-    for side, label, (x, y, z), facing, dest in sides:
-        tag = "k1f_rope_" + side
-        placed.prop(appearance, label, x, y, z=z, tag=tag, bearing=facing,
-                    action="climb", landing=dest)
-        item = placed.places[-1]
-        item.fields.update(OnUsed=ref("k1f_rope"), TemplateResRef=ref(tag), LocName=localized(label))
-        placed.point(tag + "_map", x, y, facing, label, z=z)
-        placed.waypoints[-1].fields.update(LocalizedName=localized(label), MapNote=localized(label))
-        template = Record(PaletteID=bite(0), **{field: value for field, value in item.fields.items()
-                          if field not in ("X", "Y", "Z", "Bearing")})
-        encode(resources, tag, "utp", template)
-    placed.point("k1f_rope_landing", 75.5, 6.0, 270, z=15.10)
-    append(git, gic, "Placeable List", placed.places)
-    append(git, gic, "WaypointList", placed.waypoints)
-    encode(resources, code, "git", git)
-    encode(resources, code, "gic", gic)
+def install_valley_trail(resources, art, profile):
+    kinds = {TYPE["set"], TYPE["wok"]}
+    hak_dir = profile / "hak"
+    terrain = hak_files(hak_dir / "kandelabrie_tl.hak", kinds)
+    terrain.update(hak_files(hak_dir / "kxh_hvezdna_hora.hak", kinds))
+    valley = decode(resources, "draudo", "are")
+    art.update(valley_trail(valley, terrain))
+    encode(resources, "draudo", "are", valley)
+    # Keep the retired rope's appearance number vacant so the mine add-on keeps its IDs.
+    key = "placeables", TYPE["2da"]
+    columns, rows = tables(art[key])
+    rows[max(rows) + 1] = " ".join(["****"] * len(columns))
+    art[key] = table_data(columns, rows)
 
 
 def prepare_mountain_camp(resources, art):
@@ -517,7 +489,7 @@ def build_final(base, mountain, market, observatory, profile, game, compiler, ou
     resources = merge(base_data, mount_data, market_data, obs_data)
     transfer_areas(resources, obs_data, mount_data, mapping)
     prepare_mountain_camp(resources, art)
-    install_valley_rope(resources, art)
+    install_valley_trail(resources, art, profile)
     install_frost_dragon(resources, game_assets)
     required = install_events(resources, base_data, mount_data, market_data, obs_data, game, compiler)
     output.mkdir()

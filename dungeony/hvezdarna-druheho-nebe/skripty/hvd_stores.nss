@@ -49,14 +49,6 @@ void HVD_FillStores(int run, int restock)
         HVD_Stock(guard, "hvd_glass");
         HVD_Stock(guard, "hvd_heal", 3);
     }
-
-    if (GetLocalInt(HVD_Module(),"hvd_test_guide"))
-    {
-        object testCase = GetObjectByTag("hvd_test_case");
-        HVD_Stock(testCase,"hvd_book_test");
-        object testBook = GetItemPossessedBy(testCase,"hvd_book_test");
-        if (GetIsObjectValid(testBook)) SetDescription(testBook,HVD_TestGuide());
-    }
 }
 
 void HVD_ResetStores(int restock)
@@ -69,6 +61,5 @@ void HVD_ResetStores(int restock)
         HVD_ClearStock("hvd_study_cache", TRUE);
     }
     else SetLocked(GetObjectByTag("hvd_study_cache"), TRUE);
-    HVD_ClearStock("hvd_test_case");
     DelayCommand(0.15, HVD_FillStores(HVD_Run(), restock));
 }

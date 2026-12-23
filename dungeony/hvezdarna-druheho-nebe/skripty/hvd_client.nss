@@ -18,8 +18,6 @@ void main()
     if (activation) HVD_WatchSeal(player, activation);
     object area = GetArea(player);
     HVD_UpdateUpperWind(player, area);
-    if (GetStringLeft(GetTag(area), 4) != "hvd_") return;
-    SendMessageToPC(player, "Hvězdárna druhého nebe. Než vyrazíš z tábora, můžeš u pultu zvolit obtížnost výpravy.");
-    if (GetHitDice(player) < 35)
+    if (GetStringLeft(GetTag(area), 4) == "hvd_" && GetHitDice(player) < 35)
         SendMessageToPC(player, "Dolní okruh je určen pro úrovně 35–37, horní pro 38–40.");
 }

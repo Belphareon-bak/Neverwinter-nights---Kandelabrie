@@ -18,7 +18,7 @@ Sněhové Sedlo leží v atlasu jihovýchodně od Sněhového Údolí. Z **horn�
 
 [![Horská stezka v atlasu Kandelábrie a osmnáct přechodů](pudorys-hvezdne-hory.png)](pudorys-hvezdne-hory.png)
 
-Finální sestava s výlohami přidává ve Sněhovém Údolí lano z dolního příchodu na horní stezku. Na horní cestě vede přechod přes Rozsedlinu k lávce před táborem. [Finální sestava](../napojeni/README.md#finální-sestava-s-výlohami)
+Ve finální sestavě s výlohami spojí pěšina na jižním úbočí dolní příchod do Sněhového Údolí s horní stezkou. Ta pokračuje přes Rozsedlinu k lávce před táborem. [Finální sestava](../napojeni/README.md#finální-sestava-s-výlohami)
 
 ## Pracovna správkyně
 

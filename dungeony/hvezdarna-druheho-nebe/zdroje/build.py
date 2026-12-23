@@ -47,7 +47,7 @@ HAK_NAME = "hvd_obs_v24"  # Stable resource name referenced by the standalone mo
 TEXT_ENCODING = "cp1250"
 
 
-def metadata(zones, test_guide):
+def metadata(zones):
     scripts = {
         "Mod_OnModLoad": "hvd_load",
         "Mod_OnClientEntr": "hvd_client",
@@ -68,8 +68,8 @@ def metadata(zones, test_guide):
         Mod_Name=loc("Hvězdárna druhého nebe"),
         Mod_Tag=string("HVEZDARNA"), Mod_Hak=string(""),
         Mod_HakList=lst([Record(8, Mod_Hak=string(HAK_NAME))]), Mod_CustomTlk=string(""),
-        Mod_Description=loc("Horská výprava pro úrovně 35–40. V táboře lze zvolit doporučenou nebo velmi těžkou "
-                            "obtížnost. Větrní elementálové, Schody do nebe, čtyři pečetě a poslední služba solara Ithrena."),
+        Mod_Description=loc("Horská výprava pro úrovně 35–40. Větrní elementálové, Schody do nebe, "
+                            "čtyři pečetě a poslední služba solara Ithrena."),
         Mod_IsSaveGame=bite(0), Mod_Entry_Area=ref(zones[0].key),
         Mod_Entry_X=start.fields["XPosition"], Mod_Entry_Y=start.fields["YPosition"],
         Mod_Entry_Z=start.fields["ZPosition"], Mod_Entry_Dir_X=start.fields["XOrientation"],
@@ -80,10 +80,7 @@ def metadata(zones, test_guide):
         Mod_Area_list=lst([Record(6, Area_Name=ref(zone.key)) for zone in zones]),
         **{event: ref(script) for event, script in scripts.items()},
     )
-    settings = {"hvd_secret_level": SECRET_LEVEL}
-    if test_guide:
-        settings["hvd_test_guide"] = 1
-    info.fields["VarTable"] = variables(**settings)
+    info.fields["VarTable"] = variables(hvd_secret_level=SECRET_LEVEL)
     return info
 
 
@@ -123,11 +120,11 @@ def visual_blueprint(key, label, appearance):
     return Record(PaletteID=bite(0), **fields)
 
 
-def build(game_path, compiler, directory, scripts, *, test_guide=False, xp_module=None):
+def build(game_path, compiler, directory, scripts, *, xp_module=None):
     game = GameResources(game_path)
     resources = {}
     cloak_model, cloak_art = star_cloak_assets(game)
-    prototypes = items(test_guide=test_guide, cloak_model=cloak_model)
+    prototypes = items(cloak_model=cloak_model)
     gate_scenery, gate_visuals = gate_models()
     sills = route_assets()
     additions = {name: (NAMES[name], mesh) for name, mesh in SKY_MODELS.items()}
@@ -149,7 +146,7 @@ def build(game_path, compiler, directory, scripts, *, test_guide=False, xp_modul
     terrace_tiles, work_tiles, castle_tiles = tile_assets(game, workshop_tiles())
     art.update(castle_tiles)
     art.update(interior_tiles(game))
-    zones = areas(appearances, terrace_tiles, work_tiles, test_guide=test_guide)
+    zones = areas(appearances, terrace_tiles, work_tiles)
     screen_ids, screen_art = loading_screens(game)
     if set(screen_ids) != {zone.key for zone in zones}:
         raise ValueError("The loading-screen assignments must cover every Observatory area")
@@ -184,7 +181,7 @@ def build(game_path, compiler, directory, scripts, *, test_guide=False, xp_modul
         for extension, record in zone.records(tiles[zone.tileset]).items():
             resources[f"{zone.key}.{extension}"] = gff_encode(extension, record, TEXT_ENCODING)
 
-    resources["module.ifo"] = gff_encode("IFO", metadata(zones, test_guide), TEXT_ENCODING)
+    resources["module.ifo"] = gff_encode("IFO", metadata(zones), TEXT_ENCODING)
     resources["repute.fac"] = gff_encode("FAC", factions(), TEXT_ENCODING)
     for name, group in (("hvd_ithren", False), ("hvd_ithren_grp", True)):
         dialogue = conversation(group=group)
@@ -203,9 +200,6 @@ def build(game_path, compiler, directory, scripts, *, test_guide=False, xp_modul
     for key, label in visual_labels:
         appearance = appearances["hvd_refractor" if key == "hvd_tube" else key]
         resources[f"{key}.utp"] = gff_encode("UTP",visual_blueprint(key,label,appearance),TEXT_ENCODING)
-    board = visual_blueprint("hvd_dif_board", "Pult obtížnosti výpravy", appearances["hvd_dial"])
-    board.fields.update(Useable=bite(1), OnUsed=ref("hvd_diff_open"))
-    resources["hvd_dif_board.utp"] = gff_encode("UTP", board, TEXT_ENCODING)
     control = visual_blueprint("hvd_rep_use", "Páka natáčecí optiky", appearances["hvd_turnlever"])
     control.fields.update(Useable=bite(1), OnUsed=ref("hvd_use"))
     resources["hvd_rep_use.utp"] = gff_encode("UTP", control, TEXT_ENCODING)
@@ -242,12 +236,10 @@ def main():
     parser.add_argument("--compiler", required=True, type=Path, help="Linux nwn_script_comp compiler")
     parser.add_argument("--scripts", type=Path, default=MODULE_DIR / "skripty", help="Directory containing the NWScript sources")
     parser.add_argument("--output", type=Path, default=MODULE_DIR / "build", help="Directory for the module, character and HAK")
-    parser.add_argument("--test-guide", action="store_true",
-                        help="Add a book with the current gate solution to the test chest")
     parser.add_argument("--xp-module", type=Path, help="Lokální modul Kandelábrie pro přibalení jeho pwfxp.ncs")
     args = parser.parse_args()
     build(args.game.resolve(), args.compiler.resolve(), args.output.resolve(), args.scripts.resolve(),
-          test_guide=args.test_guide, xp_module=args.xp_module)
+          xp_module=args.xp_module)
 
 
 if __name__ == "__main__":

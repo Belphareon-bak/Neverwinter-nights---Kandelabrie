@@ -356,7 +356,7 @@ def walks(art, terrain):
     return a
 
 
-def gate(art, terrain, *, test_guide):
+def gate(art, terrain):
     a = scene(art, "hvd_gate", "Předbraní Horních sfér", "tcm02",
               "Optický dvůr se třemi sloupy, závorou a schodištěm k Bráně tří paprsků.",
               ambient=(111, 124, 172), diffuse=(204, 214, 251), fog=1, sky=4, music=27, wind=30,
@@ -388,9 +388,6 @@ def gate(art, terrain, *, test_guide):
     feature(a, "hvd_dial", "Mechanismus výměny ztracených pečetí", west_x-.61,west_y-2.37,
             action="recap", tag="hvd_recap",
             text="Vrátí pečeť z této výpravy, kterou už hlídka získala a která právě chybí u družiny i v paticích.")
-    if test_guide:
-        a.stash(7, "TEST · Pouzdro s řešením brány", west_x-.62,west_y+2.37, "hvd_test_case",
-                bearing=90,text="Zkušební list obsahuje přesnou sestavu pro tuto výpravu.")
     a.stash(8, "Schránka poslední hlídky", 54.45, 37.55, "hvd_guard_cache")
     a.trap("Výboj optických sloupů", "hvd_gatespark", (26, 24, 44, 36), hazard=0)
     fixture(a, [(453,"Socha navracejícího světlo",27.8,55.6,178),
@@ -459,11 +456,11 @@ def study(art):
     return a
 
 
-def areas(art, terrain, work_tiles, *, test_guide=False):
+def areas(art, terrain, work_tiles):
     check_plan()
     zones = [
         camp(art), mountain(art), halls(art), workshops(art,work_tiles), dome(art), steps(art, terrain),
-        walks(art, terrain), gate(art, terrain, test_guide=test_guide),
+        walks(art, terrain), gate(art, terrain),
         summit(art, terrain), study(art), light_service(art),
     ]
     place_transitions(zones)

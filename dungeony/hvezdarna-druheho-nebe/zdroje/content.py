@@ -102,7 +102,7 @@ BOOKS = {
 }
 
 
-def items(*, test_guide=False, cloak_model=15):
+def items(*, cloak_model=15):
     result = {}
     for key, (name, model, description) in BOOKS.items():
         result[key] = item(key, 74, name, description, model=BOOK_MODELS[model], plot=1)
@@ -111,9 +111,6 @@ def items(*, test_guide=False, cloak_model=15):
         result[key] = item(key, 24, f"Pečeť {name}", "Osmiboká mosazná raznice se znakem nebeské hlídky. "
                            "V předbraní otevři patici sloupu nebo závoru a přesuň do ní pečeť z inventáře.",
                            model=model)
-    if test_guide:
-        result["hvd_book_test"] = item("hvd_book_test", 74, "Zkušební list · řešení brány",
-                                      "Pracovní list se sestavou pro aktuální výpravu.", model=6, plot=1)
     descriptors = [
         ("hvd_mirror", 24, "Přenosné zkušební zrcadlo",
          "V Ithrenově chrámu ho usaď do mosazné patice vpravo pod schody, dřív než se postavíš Ithrenovi. "
@@ -371,20 +368,6 @@ def creatures():
         if ghost:
             standard.fields["Lootable"] = bite(0)
         result[key] = standard
-        if ghost:  # Both doors lead to a single native encounter with one blueprint.
-            continue
-        hard_key = "hvh_" + key[4:]
-        hard_hp = hp * 7 // 5
-        traits.update(hvd_hard=1, combat_ab=attack + 5 if attack else 0,
-                      combat_damage=damage + 5 if damage else 0)
-        if key in WHIRLWINDS:
-            traits["whirlwind_dc"] += 3
-            traits["whirlwind_dice"] += 7
-        result[hard_key] = Record(**(standard.fields | dict(
-            TemplateResRef=ref(hard_key), NaturalAC=bite(armor + 4),
-            HitPoints=(SHORT, hard_hp - level * 3), CurrentHitPoints=(SHORT, hard_hp - level * 3),
-            MaxHitPoints=(SHORT, hard_hp), VarTable=variables(**traits),
-        )))
     result["hvd_suncaster"] = Record(
         TemplateResRef=ref("hvd_suncaster"), Tag=string("hvd_suncaster"),
         FirstName=loc("Poslední lucerna"), LastName=loc(""), Appearance_Type=word(569),

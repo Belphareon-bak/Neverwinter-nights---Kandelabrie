@@ -4,7 +4,7 @@
 
 Sestavovač `sestav_final.py` spojí původní Kandelábrii I, ověřený horský přístup, poslední samostatnou Hvězdárnu a revizi městských výloh. Vytvoří `Kandelabrie - Finalni sestava.mod`, vlastní HAK `kand_hvezdarna.hak` a soupis kontrolních součtů. Používá původní vstupní lokaci, světové události a českou textovou tabulku Kandelábrie. V profilu potřebuje původní HAKy a čtyři HAKy horského přístupu. Výsledný modul používá původní HAKy, tři terénní HAKy horského přístupu a nový HAK prostředků Hvězdárny.
 
-Oblasti dungeonu mají předponu **Hvězdárna -** a schválené načítací ilustrace. Na prahy navazují kamenné a mosazné vložky. Ve Sněhovém Údolí je od dolního příchodu přístupné obousměrné lano na horní stezku. Mezi horní stezkou, Rozsedlinou a táborem vedou pěší přechody.
+Oblasti dungeonu mají předponu **Hvězdárna -** a schválené načítací ilustrace. Na prahy navazují kamenné a mosazné vložky. Od dolního příchodu do Sněhového Údolí stoupá po jižním úbočí pěšina na horní stezku. Přes Rozsedlinu pak dojdeš k lávce před Horským táborem.
 
 V Horském táboře se u ohniště odpočívá klávesou **R** s přikrývkou a zásobami. Vlož syrové maso do ohniště, zavři jeho inventář a zvol **Upéci maso**. Odbočku k Hvězdárně v táboře označuje Kámen vyvolených.
 

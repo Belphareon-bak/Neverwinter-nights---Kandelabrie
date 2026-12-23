@@ -31,33 +31,6 @@ int HVD_LootEpoch()
     return epoch ? epoch : HVD_Run();
 }
 
-int HVD_HardMode()
-{
-    return GetLocalInt(HVD_Module(), "hvd_hard_mode");
-}
-
-string HVD_DifficultyName()
-{
-    return HVD_HardMode() ? "Velmi těžká" : "Doporučená";
-}
-
-void HVD_LockDifficulty()
-{
-    SetLocalInt(HVD_Module(), "hvd_difficulty_lock", TRUE);
-}
-
-void HVD_PlaceDifficultyBoard()
-{
-    if (GetIsObjectValid(GetObjectByTag("hvd_dif_board"))) return;
-    object start = GetWaypointByTag("hvd_start");
-    if (!GetIsObjectValid(start)) return;
-    object area = GetArea(start);
-    vector point = GetPosition(start) + Vector(-2.2, 1.8, 0.0);
-    float z = GetGroundHeight(Location(area, point, 0.0));
-    if (z > -5.9) point.z = z;
-    CreateObject(OBJECT_TYPE_PLACEABLE, "hvd_dif_board", Location(area, point, 0.0));
-}
-
 int HVD_IsPlayer(object player)
 {
     return GetIsPC(player) && !GetIsDM(player) && !GetIsDead(player);
@@ -464,23 +437,6 @@ string HVD_FilterName(int index)
 
 #include "kxh_book_clues"
 
-string HVD_TestGuide()
-{
-    object module = HVD_Module();
-    int order = GetLocalInt(module, "hvd_order");
-    int filters = GetLocalInt(module, "hvd_lens_order");
-    return "ZKUŠEBNÍ LIST · Výprava " + IntToString(HVD_Run()) + "\n\n"
-        + "Vezmi Kotvu v dílnách, Křídlo na schodech a Kopí s Lucernou na ochozech. "
-        + "Otevři každý sloup a přesuň do něj příslušnou pečeť z inventáře. "
-        + "Páčkou na boku sloupu nastav symbol, který má svítit na čelním skle.\n\n"
-        + "Západní sloup: " + HVD_Sign(HVD_Digit(order,1)) + " · " + HVD_FilterName(HVD_Digit(filters,1)) + "\n"
-        + "Střední sloup: " + HVD_Sign(HVD_Digit(order,2)) + " · " + HVD_FilterName(HVD_Digit(filters,2)) + "\n"
-        + "Východní sloup: " + HVD_Sign(HVD_Digit(order,3)) + " · " + HVD_FilterName(HVD_Digit(filters,3)) + "\n"
-        + "Závora u spouště: " + HVD_Sign(HVD_ShutterSign(order)) + "\n\n"
-        + "Zatáhni za Spoušť tří paprsků a počkej, až se na schodišti spojí světlo. "
-        + "Potom vystup do zjevené brány. Po nové výpravě otevři pouzdro pro nový list.";
-}
-
 string HVD_SealKey(int sign)
 {
     return "hvd_seal" + IntToString(sign);
@@ -833,11 +789,9 @@ void HVD_DestroyMobs(object area, string group = "")
 object HVD_MobAt(string resource, object spot, int seal = 0, int elite = 0, string group = "", int leash = 30)
 {
     if (!GetIsObjectValid(spot)) return OBJECT_INVALID;
-    string blueprint = HVD_HardMode() ? "hvh_" + GetStringRight(resource, GetStringLength(resource) - 4) : resource;
-    object mob = CreateObject(OBJECT_TYPE_CREATURE, blueprint, GetLocation(spot));
+    object mob = CreateObject(OBJECT_TYPE_CREATURE, resource, GetLocation(spot));
     if (GetIsObjectValid(mob))
     {
-        HVD_LockDifficulty();
         SetLocalInt(mob, "hvd_managed", TRUE);
         SetLocalInt(mob, "hvd_seal", seal);
         SetLocalInt(mob, "hvd_elite", elite);
@@ -1073,9 +1027,6 @@ void HVD_NewRun()
     SetLocalInt(module, "hvd_loot_epoch", oldLoot ? oldLoot : run);
     DeleteLocalInt(module, "hvd_camp_rearm");
     KXH_DrawSafePassword();
-    DeleteLocalInt(module, "hvd_hard_mode");
-    DeleteLocalInt(module, "hvd_difficulty_lock");
-    HVD_PlaceDifficultyBoard();
     SetLocalInt(module, "hvd_order", order);
     SetLocalInt(module, "hvd_lens_order", HVD_LensOrder());
     SetLocalInt(module, "hvd_optics_pair", optics);
