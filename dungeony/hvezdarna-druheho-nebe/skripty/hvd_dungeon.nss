@@ -12,6 +12,54 @@ int HVD_InBox(object trigger, object player)
         position.y <= GetLocalFloat(trigger, "y1");
 }
 
+object HVD_PlayerOnTrigger(object trigger, int searching)
+{
+    object player = GetFirstPC();
+    while (GetIsObjectValid(player))
+    {
+        if (HVD_IsPlayer(player) && HVD_InBox(trigger, player) &&
+            (!searching || HVD_CanSearchSecret(player))) return player;
+        player = GetNextPC();
+    }
+    return OBJECT_INVALID;
+}
+
+void HVD_ActivateEncounterForOccupant(object area, object trigger, string group)
+{
+    object player = HVD_PlayerOnTrigger(trigger, FALSE);
+    if (GetIsObjectValid(player)) HVD_ActivateEncounter(area, group, player);
+}
+
+void HVD_CheckWalkEncounters(object area)
+{
+    if (!HVD_AreaCount(area))
+    {
+        DeleteLocalInt(area, "hvd_walk_encounter_check");
+        return;
+    }
+    if (!GetLocalInt(area, "hvd_wind_calm"))
+    {
+        object trigger = GetFirstObjectInArea(area, OBJECT_TYPE_TRIGGER);
+        while (GetIsObjectValid(trigger))
+        {
+            object next = GetNextObjectInArea(area, OBJECT_TYPE_TRIGGER);
+            string group = GetLocalString(trigger, "encounter");
+            if (group != "" && !HVD_EncounterActive(area, group))
+                HVD_ActivateEncounterForOccupant(area, trigger, group);
+            trigger = next;
+        }
+    }
+    // Direct movement can cross an entire trigger between area heartbeats.
+    DelayCommand(0.25, HVD_CheckWalkEncounters(area));
+}
+
+void HVD_StartWalkEncounterChecks(object area)
+{
+    if (GetTag(area) != "hvd_walks" || GetLocalInt(area, "hvd_walk_encounter_check")) return;
+    SetLocalInt(area, "hvd_walk_encounter_check", TRUE);
+    HVD_CheckWalkEncounters(area);
+}
+
 void HVD_TrapLine(object trigger, int visual)
 {
     vector left = GetPosition(trigger);

@@ -10,6 +10,7 @@ void main()
     HVD_UpgradeIounStones(player);
     HVD_PlaceBooks(OBJECT_SELF);
     HVD_UpdateUpperWind(player, OBJECT_SELF, TRUE);
+    HVD_StartWalkEncounterChecks(OBJECT_SELF);
     string area = GetTag(OBJECT_SELF);
     if (area == "hvd_camp")
         HVD_RearmAfterRetreat(player);

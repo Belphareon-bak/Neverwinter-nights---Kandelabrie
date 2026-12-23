@@ -1,17 +1,5 @@
 #include "hvd_final"
 
-object PlayerOnTrigger(object trigger, int searching)
-{
-    object player = GetFirstPC();
-    while (GetIsObjectValid(player))
-    {
-        if (HVD_IsPlayer(player) && HVD_InBox(trigger, player) &&
-            (!searching || HVD_CanSearchSecret(player))) return player;
-        player = GetNextPC();
-    }
-    return OBJECT_INVALID;
-}
-
 void main()
 {
     if (GetTag(OBJECT_SELF) == "hvd_halls")
@@ -30,6 +18,7 @@ void main()
     }
     if (GetTag(OBJECT_SELF) == "hvd_top" && HVD_LanternCharged() &&
         !GetIsObjectValid(GetLocalObject(HVD_Module(), "hvd_sun_caster"))) HVD_StartLantern();
+    HVD_StartWalkEncounterChecks(OBJECT_SELF);
     object trigger = GetFirstObjectInArea(OBJECT_SELF, OBJECT_TYPE_TRIGGER);
     while (GetIsObjectValid(trigger))
     {
@@ -38,13 +27,10 @@ void main()
         string secret = GetLocalString(trigger, "secret");
         string group = GetLocalString(trigger, "encounter");
         if (group != "" && !HVD_EncounterActive(OBJECT_SELF, group))
-        {
-            object player = PlayerOnTrigger(trigger, FALSE);
-            if (GetIsObjectValid(player)) HVD_ActivateEncounter(OBJECT_SELF, group, player);
-        }
+            HVD_ActivateEncounterForOccupant(OBJECT_SELF, trigger, group);
         else if (kind || secret != "")
         {
-            object player = PlayerOnTrigger(trigger, secret != "");
+            object player = HVD_PlayerOnTrigger(trigger, secret != "");
             if (GetIsObjectValid(player))
             {
                 if (secret != "") HVD_InspectSecret(player, secret);

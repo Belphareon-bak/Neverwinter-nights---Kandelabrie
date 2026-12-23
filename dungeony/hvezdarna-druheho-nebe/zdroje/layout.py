@@ -318,13 +318,15 @@ def walks(art, terrain):
         (3,"kopi","hvd_kopi","hvd_elit_vrhac",(11.75,74.75),(14.62,74.52),"hvd_elit_strh",(9.35,73.35)),
         (4,"lucerna","hvd_svetlonos","hvd_elit_strh",(70.01,74.98),(67.05,74.22),"hvd_elit_vrhac",(73.02,74.1)),
     )
-    for shrine,(sign,group,mob,escort,first,extra,last_escort,last) in zip(SHRINES,guards,strict=True):
+    shrine_approaches = ((4.5, 72.0, 20.55, 82.0), (59.35, 72.0, 77.55, 82.0))
+    for shrine, approach, guard in zip(SHRINES, shrine_approaches, guards, strict=True):
+        sign, group, mob, escort, first, extra, last_escort, last = guard
         x,y=shrine.center
         feature(a,f"hvd_tholos_{shrine.key.lower()}",shrine.name,x,y,bearing=shrine.entrance+90)
         a.point(f"hvd_shrine_{shrine.key.lower()}",x,y,270,shrine.name)
         feature(a,"hvd_sealstand","Oltář pečeti · "+shrine.name,*shrine.seal,action="seal",seal=sign,
                 tag="hvd_spear_seal" if sign==3 else "hvd_lamp_seal")
-        a.encounter(group,"Stráž · "+shrine.name,(x-3.2,y-3.2,x+3.2,y+3.2))
+        a.encounter(group,"Stráž · "+shrine.name,approach)
         a.mob(group,mob,*shrine.stand,seal=sign,elite=1,bearing=shrine.entrance,leash=6)
         a.mob(group,escort,*first,bearing=shrine.entrance,leash=6)
         a.mob(group,last_escort,*last,bearing=shrine.entrance,leash=7)
@@ -336,15 +338,17 @@ def walks(art, terrain):
         lantern(a,x,y,15107 if x<30 else 15113)
     for x,y in ((18.65,63.70),(65.97,63.84)):
         feature(a,"hvd_ledgecover","Balvan využívaný jako kryt hlídky",x,y,cover=1)
-    wind_pack(a,"rim_low_w","Dolní západní křižovatka",((18.2,21.5,32.8,24.7),(20.0,29.8,32.8,32.0)),
+    # Each approach cuts across its entire bank in plan.WALK_BANDS, including the shoulders.
+    # The two halves of each crossing meet, so return trips reach the same group.
+    wind_pack(a,"rim_low_w","Dolní západní křižovatka",((17.5,24.0,35.6,28.8),(19.1,28.8,36.0,32.5)),
               ((23.2,24.8),(27.1,25.7),(24.2,28.3),(28.0,29.4)),leash=9)
-    wind_pack(a,"rim_low_e","Dolní východní křižovatka",((47.2,21.5,65.1,24.8),(46.5,29.8,60.8,32.0)),
+    wind_pack(a,"rim_low_e","Dolní východní křižovatka",((44.8,24.0,64.4,28.8),(44.5,28.8,62.0,32.5)),
               ((50.8,24.6),(54.5,25.6),(55.8,28.75),(52.4,29.3)),leash=9)
-    wind_pack(a,"rim_west","Poryvy na západní římse",((18.3,54,29,57.5),(19.5,61,30,63.2)),
+    wind_pack(a,"rim_west","Poryvy na západní římse",((14.8,52.0,31.4,58.0),(12.7,58.0,33.7,62.0)),
               ((24.9,55.7),(25.9,58.0),(22.1,57.2),(24.3,59.8)),leash=8)
-    wind_pack(a,"rim_east","Proud pod východní svatyní",((50.8,52.1,64,55),(50,60.25,64,62.3)),
+    wind_pack(a,"rim_east","Proud pod východní svatyní",((49.3,51.8,67.45,57.0),(47.4,57.0,69.2,62.0)),
               ((54.5,55.15),(56.9,58.1),(60.0,57.0),(61.9,59.6)),leash=8,bearing=250)
-    wind_pack(a,"rim_end","Hlídka na konci ochozu",((13,94,25.6,96.1),(10.7,105,19.3,107)),
+    wind_pack(a,"rim_end","Hlídka na konci ochozu",((8.2,92.7,28.0,99.6),(8.2,99.6,23.5,106.8)),
               ((14.7,99.2),(17.2,100.8),(13.1,101.7),(16.4,102.8)),leash=12)
     feature(a,"hvd_adit_mouth","Ústí zarostlého odvodňovacího kanálu",*ADIT_CENTER,bearing=180)
     a.point("hvd_walks_cover_home",75,4.96,270)
