@@ -1,5 +1,27 @@
 # Hvězdná hora v Kandelábrii I
 
+## Finální sestava s výlohami
+
+Sestavovač `sestav_final.py` spojí původní Kandelábrii I, ověřený horský přístup, poslední samostatnou Hvězdárnu a revizi městských výloh. Vytvoří `Kandelabrie - Finalni sestava.mod`, vlastní HAK `kand_hvezdarna.hak` a soupis kontrolních součtů. Používá původní vstupní lokaci, světové události a českou textovou tabulku Kandelábrie. V profilu potřebuje původní HAKy a čtyři HAKy horského přístupu. Výsledný modul používá původní HAKy, tři terénní HAKy horského přístupu a nový HAK prostředků Hvězdárny.
+
+Oblasti dungeonu mají předponu **Hvězdárna -** a schválené načítací ilustrace. Na prahy navazují kamenné a mosazné vložky. Ve Sněhovém Údolí je od dolního příchodu přístupné obousměrné lano na horní stezku. Mezi horní stezkou, Rozsedlinou a táborem vedou pěší přechody.
+
+Větrov, přístav v Kandaháru a Předměstí Yue mají po šesti veřejných výlohách. Nabídky a potvrzené tržby využívají databázi výloh a stávající bankovní účet postavy. Provozní data hlavní Kandelábrie dodává její serverový profil. [Rozmístění výloh](../../../verejne-vylohy/README.md)
+
+```bash
+python3 sestav_final.py \
+  --base "/cesta/Kandelabrie201126.mod" \
+  --mountain "/cesta/Kandelabrie - Hvezdna hora.mod" \
+  --market "/cesta/Kandelabrie - Trziste revize.mod" \
+  --observatory "../moduly/Hvezdarna druheho nebe.mod" \
+  --profile "/cesta/profilu NwN" \
+  --game "/cesta/ke hre/game" \
+  --compiler "/cesta/nwn_script_comp" \
+  --output "/cesta/k/nove-slozce"
+```
+
+## Samostatné vydání Hvězdné hory
+
 Napojení přidává Hvězdárnu s jedenácti oblastmi a horský výstup. Přístup vede přes **Hvězdná hora - Rozsedlina** a **Hvězdná hora - Tábor**. Oblasti dungeonu začínají předponou **Hvězdárna -**. Horní stezka je ověřená od horního nástupu. Z původních dolních příchodů v Sedle a Údolí na ni ještě chybí schůdný svah. [Mapa přístupu a popisky](../podklady/README.md#přístup-z-kandelábrie-i)
 
 ## Potřebné soubory

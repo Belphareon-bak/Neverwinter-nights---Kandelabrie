@@ -67,7 +67,7 @@ Ithren nabízí dýku, krátký meč, kukri, kamu, ruční sekeru, lehké kladiv
 
 **Měňavcova božská pečeť.** Od 30. úrovně ji měňavec může před proměnou aktivovat až dvakrát za odpočinek. Při zásahu zbraní nebo přirozeným útokem se základní kostky tohoto útoku hodí i pro božské zranění. Například železný golem přidá 2k10 božského zranění. Účinek trvá do konce podoby. [Účinek pečeti](skripty/hvd_shape_seal.nss)
 
-Iounský kámen je přenosný, zabírá 2×2 políčka a lze jej použít od 10. úrovně. Barva runy na přívěsku určuje účinek. Každá postava může mít jeden aktivní kámen a účinek skončí po dokončení odpočinku. Na výběr je +2 k vybrané vlastnosti, +2 k obrannému číslu jako úhybný bonus, +5 ke všem záchranným hodům, odolnost 15 proti vybranému elementu nebo +10 fyzického zranění při zásahu zbraní. Úhybný bonus se uplatní při vyhodnocení útoku i u postavy na stropu úhybných bonusů výstroje. [Účinky kamenů](skripty/hvd_ioun.nss)
+Iounský kámen je přenosný, zabírá 2×2 políčka a lze jej použít od 10. úrovně. Barva runy na přívěsku určuje účinek. Po použití v téže barvě obíhají kolem postavy světelné kuličky. Každá postava může mít jeden aktivní kámen a účinek skončí po dokončení odpočinku. Na výběr je +2 k vybrané vlastnosti, +2 k obrannému číslu jako úhybný bonus, +5 ke všem záchranným hodům, odolnost 15 proti vybranému elementu nebo +10 fyzického zranění při zásahu zbraní. Úhybný bonus se uplatní při vyhodnocení útoku i u postavy na stropu úhybných bonusů výstroje. [Účinky kamenů](skripty/hvd_ioun.nss)
 
 ## Protivníci
 

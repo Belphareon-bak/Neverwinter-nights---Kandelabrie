@@ -1,14 +1,14 @@
 """Doorway positions, navigation inlays and their native transition volumes."""
 
 from dataclasses import dataclass
-from struct import pack
 
 from architecture import BASALT, LIMESTONE
-from art import GILT, Material, Mesh
+from art import GILT, Mesh
 from aurora import bite
 from flights import terrace_view
 from interiors import VIEW_MODELS, shared_view_assets
 from lightart import ADIT_CENTER, service_mouth
+from opticky_plan import REPAIR_PASSAGES
 from plan import JOINS, LANDING_INSET, PASSAGE_WIDTH, SECRET_LEVEL, SKY_JOINS, THRESHOLD_INSET, ZONES
 
 
@@ -48,39 +48,13 @@ TERRACE_VIEWS = {
     for join in JOINS if join.label in SKY_JOINS
     for index,target in enumerate((join.first,join.second))
 }
-
-LETTERS = {
-    'A': (14, 17, 17, 31, 17, 17, 17), 'B': (30, 17, 17, 30, 17, 17, 30),
-    'C': (14, 17, 16, 16, 16, 17, 14), 'D': (30, 17, 17, 17, 17, 17, 30),
-    'E': (31, 16, 16, 30, 16, 16, 31), 'H': (17, 17, 17, 31, 17, 17, 17),
-    'I': (31, 4, 4, 4, 4, 4, 31), 'K': (17, 18, 20, 24, 20, 18, 17),
-    'L': (16, 16, 16, 16, 16, 16, 31), 'M': (17, 27, 21, 21, 17, 17, 17),
-    'N': (17, 25, 21, 19, 17, 17, 17), 'O': (14, 17, 17, 17, 17, 17, 14),
-    'P': (30, 17, 17, 30, 16, 16, 16), 'R': (30, 17, 17, 30, 20, 18, 17),
-    'S': (15, 16, 16, 14, 1, 1, 30), 'T': (31, 4, 4, 4, 4, 4, 4),
-    'U': (17, 17, 17, 17, 17, 17, 14), 'V': (17, 17, 17, 17, 17, 10, 4),
-    'Y': (17, 17, 10, 4, 4, 4, 4), 'Z': (31, 1, 2, 4, 8, 16, 31),
-    ' ': (0,) * 7,
+REPAIR_SIGNS = {"halls": ("hvd_sill_rh", "FILTROVNA", 90), "service": ("hvd_sill_rs", "CHODBY CLON", 270)}
+REPAIR_THRESHOLDS = {
+    source: Threshold((bounds[0] + bounds[2]) / 2, (bounds[1] + bounds[3]) / 2,
+                      REPAIR_SIGNS[source][2], bounds[2] - bounds[0],
+                      REPAIR_SIGNS[source][1], (bounds[3] - bounds[1]) / 2)
+    for source, _, _, bounds, _ in REPAIR_PASSAGES
 }
-
-
-def label_texture(label):
-    width, height = 256, 32
-    start = (width - (6 * len(label) - 1) * 2) // 2
-    body = bytearray(bytes((40, 31, 20)) * (width * height))
-    for i, letter in enumerate(label):
-        for y, row in enumerate(LETTERS[letter]):
-            for x in range(5):
-                if row & (1 << (4 - x)):
-                    for dy in range(2):
-                        p = ((22 - 2 * y - dy) * width + start + (6 * i + x) * 2) * 3
-                        body[p:p + 6] = bytes((161, 216, 244)) * 2
-    return pack('<BBBHHBHHHHBB', 0, 0, 2, 0, 0, 0, 0, 0, width, height, 24, 0) + body
-
-
-LABELS = {label: f'hvd_dir{index:02}' for index, label in enumerate(
-    dict.fromkeys(sill.label for sill in THRESHOLDS.values()))}
-
 
 def sill_model(sill):
     mesh = Mesh()
@@ -88,12 +62,6 @@ def sill_model(sill):
     mesh.box(BASALT, 0, 0, -.027, sill.width, .88, .066)
     for y in (-.39, .39):
         mesh.box(LIMESTONE, 0, y, .022, sill.width, .095, .024)
-    ink = Material((1, 1, 1), LABELS[sill.label], (.30, .28, .22))
-    sign_width = min(sill.width - .18, .76 + .206 * len(sill.label))
-    mesh.box(GILT, 0, -.81, -.020, sign_width + .11, .65, .061)
-    mesh.polygon(ink, ((-sign_width / 2, -1.11, .045), (sign_width / 2, -1.11, .045),
-                       (sign_width / 2, -.51, .045), (-sign_width / 2, -.51, .045)),
-                 ((0, 0), (1, 0), (1, 1), (0, 1)))
     for x in (-half + .35, 0, half - .35):
         for d in (-1, 1):
             mesh.trace(GILT, (x + d * .21, -.16, .047), (x, .16, .047), .069)
@@ -103,11 +71,14 @@ def sill_model(sill):
 def route_assets():
     appearances = {NAMES[route]: (f'Práh · {sill.label}', lambda sill=sill: sill_model(sill))
                    for route, sill in THRESHOLDS.items()}
-    textures = {f'{resource}.tga': label_texture(label) for label, resource in LABELS.items()}
+    appearances.update({
+        REPAIR_SIGNS[source][0]: (f'Práh · {sill.label}', lambda sill=sill: sill_model(sill))
+        for source, sill in REPAIR_THRESHOLDS.items()
+    })
     terraces = {model: ('Podesta za prahem',lambda join=join,target=target:terrace_view(join,target))
                 for (_,target),(model,join) in TERRACE_VIEWS.items()}
     terraces['hvd_adit_view']=('Zmrzlá římsa za ústím štoly',adit_view)
-    return appearances | shared_view_assets() | terraces, textures
+    return appearances | shared_view_assets() | terraces
 
 
 def adit_view():
@@ -160,3 +131,12 @@ def place_transitions(zones):
                     x,y = join.point(source)
                     area.prop(area.art['hvd_skyport'], 'Sdílené kamenné ostění',
                               x,y,bearing=sill.bearing)
+    for source, target, label, bounds, landing in REPAIR_PASSAGES:
+        area = areas[source]
+        sill = REPAIR_THRESHOLDS[source]
+        destination = f'hvd_land_{target}_r1'
+        area.trigger(label, f'hvt_repair_{source}', bounds, 'hvd_travel',
+                     target=destination, repair_entry=int(source == 'halls'))
+        area.prop(area.art[REPAIR_SIGNS[source][0]], label, sill.x, sill.y, bearing=sill.bearing)
+        area.point('hvd_route', sill.x, sill.y, sill.facing, f'Přechod · {label}', target=destination)
+        areas[target].point(destination, *landing)

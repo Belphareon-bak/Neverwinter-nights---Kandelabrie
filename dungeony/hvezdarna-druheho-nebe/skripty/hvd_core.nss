@@ -1129,9 +1129,12 @@ void HVD_NewRun()
     object area = GetFirstArea();
     while (GetIsObjectValid(area))
     {
-        DeleteLocalInt(area, "hvd_mixed_styles");
-        HVD_ResetEncounters(area);
-        HVD_UpdateAreaWind(area);
+        if (GetStringLeft(GetTag(area), 4) == "hvd_")
+        {
+            DeleteLocalInt(area, "hvd_mixed_styles");
+            HVD_ResetEncounters(area);
+            HVD_UpdateAreaWind(area);
+        }
         area = GetNextArea();
     }
 }

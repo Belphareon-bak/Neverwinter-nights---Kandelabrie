@@ -6,7 +6,7 @@ from opticky_plan import (ACCESS_TURN, HALL_ACCESS, HALL_PREVIEW, R1_APPROACH, R
                        check_ray_paths, check_solution)
 
 
-VERSION = 39
+VERSION = 40
 TILE = 10
 THRESHOLD_INSET = 1.55
 LANDING_INSET = 5.0

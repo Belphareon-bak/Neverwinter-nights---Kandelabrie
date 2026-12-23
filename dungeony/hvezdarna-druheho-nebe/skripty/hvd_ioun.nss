@@ -1,20 +1,30 @@
 const string HVD_IOUN_DB = "hvezdarna_nebe";
 const string HVD_IOUN_EFFECT = "hvd_ioun_orbit";
 
+int HVD_IounIndex(object stone)
+{
+    string resource = GetResRef(stone);
+    if (GetStringLeft(resource, 4) != "hvi_") return -1;
+    int index = StringToInt(GetStringRight(resource, GetStringLength(resource) - 4));
+    if (resource != "hvi_" + IntToString(index)) return -1;
+    return index;
+}
+
 void HVD_UpgradeIounStones(object player)
 {
     object item = GetFirstItemInInventory(player);
     while (GetIsObjectValid(item))
     {
         object next = GetNextItemInInventory(player);
-        string resource = GetResRef(item);
         int kind = GetLocalInt(item, "hvd_ioun_kind");
-        if (kind && GetBaseItemType(item) == BASE_ITEM_MISCSMALL && GetStringLeft(resource, 4) == "hvi_" &&
+        int index = HVD_IounIndex(item);
+        int appearance = index < 0 ? 0 : StringToInt(Get2DAString("hvd_iounstyle", "BaseItem", index));
+        if (kind && appearance > 0 && GetBaseItemType(item) != appearance &&
             !GetLocalInt(item, "hvd_ioun_upgraded") &&
-            GetBaseItemFitsInInventory(BASE_ITEM_MISCMEDIUM, player))
+            GetBaseItemFitsInInventory(appearance, player))
         {
-            object pendant = CreateItemOnObject(resource, player);
-            if (GetItemPossessor(pendant) == player && GetBaseItemType(pendant) == BASE_ITEM_MISCMEDIUM &&
+            object pendant = CreateItemOnObject(GetResRef(item), player);
+            if (GetItemPossessor(pendant) == player && GetBaseItemType(pendant) == appearance &&
                 GetLocalInt(pendant, "hvd_ioun_kind") == kind &&
                 GetLocalInt(pendant, "hvd_ioun_value") == GetLocalInt(item, "hvd_ioun_value"))
             {
@@ -57,6 +67,14 @@ effect HVD_IounBonus(int kind, int value)
     return EffectDamageIncrease(DAMAGE_BONUS_10, DAMAGE_TYPE_SLASHING);
 }
 
+int HVD_IounVisual(object stone)
+{
+    int index = HVD_IounIndex(stone);
+    if (index < 0) return VFX_DUR_IOUNSTONE;
+    int visual = StringToInt(Get2DAString("hvd_iounstyle", "VFX", index));
+    return visual > 0 ? visual : VFX_DUR_IOUNSTONE;
+}
+
 int HVD_UseIoun(object player, object stone)
 {
     int kind = GetLocalInt(stone, "hvd_ioun_kind");
@@ -73,7 +91,7 @@ int HVD_UseIoun(object player, object stone)
         return FALSE;
     }
     int value = GetLocalInt(stone, "hvd_ioun_value");
-    effect bonus = EffectLinkEffects(HVD_IounBonus(kind, value), EffectVisualEffect(VFX_DUR_IOUNSTONE));
+    effect bonus = EffectLinkEffects(HVD_IounBonus(kind, value), EffectVisualEffect(HVD_IounVisual(stone)));
     SetCampaignInt(HVD_IOUN_DB, "ioun_used", TRUE, player);
     if (!GetCampaignInt(HVD_IOUN_DB, "ioun_used", player))
     {

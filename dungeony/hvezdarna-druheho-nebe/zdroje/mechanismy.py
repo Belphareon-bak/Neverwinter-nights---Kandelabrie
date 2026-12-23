@@ -247,13 +247,7 @@ def install_book_displays(resources, assets):
     assets["placeables.2da"] = table_data(columns, rows)
 
 
-def strip_transition_labels(git, gic, sill_looks):
-    props = git.value("Placeable List")
-    comments = gic.value("Placeable List")
-    for index in reversed(range(len(props))):
-        if props[index].value("Appearance") in sill_looks:
-            props.pop(index)
-            comments.pop(index)
+def hide_transition_labels(git):
     for point in git.value("WaypointList"):
         if point.value("Tag") in {"hvd_route", "hvd_upper_note"}:
             point.fields.update(HasMapNote=bite(0), MapNoteEnabled=bite(0), MapNote=loc(""))
@@ -268,9 +262,6 @@ def strip_transition_labels(git, gic, sill_looks):
 def update_areas(resources, assets, inherited_looks, draft_path):
     looks = assets_and_blueprints(resources, assets, inherited_looks)
     codes = install_books(resources, draft_path)
-    sill_looks = {index for name, index in inherited_looks.items() if name.startswith("hvd_sill")}
-    if not sill_looks:
-        raise ValueError("Missing Observatory threshold appearances")
     remove = {
         "camp": {"hvd_reset"}, "works": {"hvd_work_chime", "hvd_keycase"},
         "steps": {"hvd_steps_chime"}, "walks": {"hvd_walk_cache"},
@@ -314,10 +305,9 @@ def update_areas(resources, assets, inherited_looks, draft_path):
 
     dungeon = {"hvd_" + name for name in ZONES} | {"hvd_service"}
     for key in sorted(dungeon):
-        git, gic = (edit(resources, key, kind) for kind in ("git", "gic"))
-        strip_transition_labels(git, gic, sill_looks)
+        git = edit(resources, key, "git")
+        hide_transition_labels(git)
         put(resources, key, "git", git)
-        put(resources, key, "gic", gic)
     workkey = edit(resources, "hvd_workkey", "uti")
     description = loc(
         "Klíč správkyně odemkne oboje dveře pracovny a odpojí pasti v přilehlé chodbě. "

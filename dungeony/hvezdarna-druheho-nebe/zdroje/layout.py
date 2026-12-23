@@ -7,7 +7,7 @@ from gateart import GATE, SHUTTER, SOCKETS
 from interiors import TILESET, repair_door_tiles, tile_assignments
 from lightart import (ADIT_CENTER, LAST_LANTERN, LAST_TOWER, LANTERN_SINK, LANTERN_TURN,
                       REFRACTOR, STAIR_PORTAL)
-from opticky_plan import ACCESS_DOOR, ACCESS_SIGN, OUTLET, PRISM, R1_SAFE_RETURN, REPAIR_PASSAGES, SHRINES, SOURCE
+from opticky_plan import ACCESS_DOOR, ACCESS_SIGN, OUTLET, PRISM, R1_SAFE_RETURN, SHRINES, SOURCE
 from plan import (ENTRY_X, GATE_CLERK, GATE_WEST_BAY, RIM_ENTRY_X, STORM_CABINET,
                   TOP_COLUMNS, TOP_GUARDS, TOP_MIRROR, WING_POST, WORK_STATIONS, ZONES,
                   check_plan)
@@ -469,9 +469,6 @@ def areas(art, terrain, work_tiles, *, test_guide=False):
     place_transitions(zones)
     by_code = {area.key[4:]: area for area in zones}
     by_code['halls'].point('hvd_r1_safe_return',*R1_SAFE_RETURN)
-    for source, target, name, bounds, landing in REPAIR_PASSAGES:
-        target_tag = f'hvd_land_{target}_r1'
-        by_code[source].trigger(name,f'hvt_repair_{source}',bounds,'hvd_travel',
-                                target=target_tag,repair_entry=int(source=='halls'))
-        by_code[target].point(target_tag,*landing)
+    for zone in zones:
+        zone.title = "Hvězdárna - " + zone.title
     return zones

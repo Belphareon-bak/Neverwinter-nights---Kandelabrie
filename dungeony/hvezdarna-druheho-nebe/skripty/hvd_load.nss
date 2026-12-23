@@ -9,8 +9,11 @@ void main()
     object area = GetFirstArea();
     while (GetIsObjectValid(area))
     {
-        if (GetTilesetResRef(area) == "tcm02") SetAreaTileBorderDisabled(area, TRUE);
-        ++count;
+        if (GetStringLeft(GetTag(area), 4) == "hvd_")
+        {
+            if (GetTilesetResRef(area) == "tcm02") SetAreaTileBorderDisabled(area, TRUE);
+            ++count;
+        }
         area = GetNextArea();
     }
     PrintString("HVEZDARNA loaded " + IntToString(count) + " areas; run " + IntToString(HVD_Run()));

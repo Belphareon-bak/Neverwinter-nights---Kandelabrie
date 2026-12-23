@@ -1,6 +1,6 @@
 # Mapy Hvězdárny
 
-[Přehled dungeonu](../README.md) · [Půdorys dungeonu](#půdorys-dungeonu) · [Přístup z Kandelábrie I](#přístup-z-kandelábrie-i) · [Pracovna správkyně](#pracovna-správkyně)
+[Přehled dungeonu](../README.md) · [Půdorys dungeonu](#půdorys-dungeonu) · [Přístup z Kandelábrie I](#přístup-z-kandelábrie-i) · [Pracovna správkyně](#pracovna-správkyně) · [Filtrovna světla](#filtrovna-světla)
 
 Mapy obsahují místa zápisů a skryté odbočky. Na půdorysech jedno pole odpovídá jedné dlaždici Aurora o rozměru 10 × 10 m. Orientaci ukazuje legenda každého obrázku.
 
@@ -18,11 +18,19 @@ Sněhové Sedlo leží v atlasu jihovýchodně od Sněhového Údolí. Z **horn�
 
 [![Horská stezka v atlasu Kandelábrie a osmnáct přechodů](pudorys-hvezdne-hory.png)](pudorys-hvezdne-hory.png)
 
+Finální sestava s výlohami přidává ve Sněhovém Údolí lano z dolního příchodu na horní stezku. Na horní cestě vede přechod přes Rozsedlinu k lávce před táborem. [Finální sestava](../napojeni/README.md#finální-sestava-s-výlohami)
+
 ## Pracovna správkyně
 
 Vlevo je průchod od římsy po Visuté ochozy. Výřezy ukazují oba přístupy, pracovní stůl a sejf v mapovém archivu. Starší výřez zachycuje i někdejší přívod plynu od ochozů. V aktuální sestavě zůstává plynová past s vnitřní pákou na straně římsy. Od ochozů vede řetězový výboj a mráz k rozbitným dveřím s 500 HP a tvrdostí 30. Klíč správkyně deaktivuje pasti v chodbě u odemykaných dveří. [Mechanismy pracovny a sejfu](../pruvodce.md#odbočky-a-odměny)
 
 [![Detail pracovny s popisky, pastmi, stolem a sejfem](pudorys-pracovny.png)](pudorys-pracovny.png)
+
+## Filtrovna světla
+
+Přehled obsahuje řešení všech pěti variant. Červená s modrou se skládají v purpurovou pro lucernu. Zelený paprsek vede zvlášť na čidlo Slunce, které otevře výstupní clonu. Původní přívod a původní modrou větev po sesuvu přerušuje zával.
+
+[![Půdorysy filtrovny, trasy paprsků a polohy ovladačů](filtrovna-vsechny-varianty.png)](filtrovna-vsechny-varianty.png)
 
 ## Obnovení půdorysu dungeonu
 

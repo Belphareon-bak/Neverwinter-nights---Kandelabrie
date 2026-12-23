@@ -26,6 +26,7 @@ from interiors import tileset as interior_tiles, workshop_tiles, yard_wall_asset
 from ithren import conversation, journal, voices
 from layout import areas
 from loadscreens import loading_screens
+from iounart import orbit_assets
 from skies import sky_assets
 from shrines import SCENERY as SHRINE_SCENERY
 from sunrepair import SCENERY as REPAIR_SCENERY, VISUALS as REPAIR_VISUALS
@@ -128,7 +129,7 @@ def build(game_path, compiler, directory, scripts, *, test_guide=False, xp_modul
     cloak_model, cloak_art = star_cloak_assets(game)
     prototypes = items(test_guide=test_guide, cloak_model=cloak_model)
     gate_scenery, gate_visuals = gate_models()
-    sills, inscriptions = route_assets()
+    sills = route_assets()
     additions = {name: (NAMES[name], mesh) for name, mesh in SKY_MODELS.items()}
     additions.update(gate_scenery | gate_visuals | WORKSHOP_SCENERY | WORKSHOP_VISUALS | sills | FURNISHINGS)
     additions.update(LINK_SCENERY | LINK_VISUALS | yard_wall_assets())
@@ -139,8 +140,8 @@ def build(game_path, compiler, directory, scripts, *, test_guide=False, xp_modul
     art.update(portable_mirror_assets())
     art.update(book_assets())
     art.update(loot.reward_assets(game, prototypes))
+    art.update(orbit_assets(game))
     art.update(cloak_art)
-    art.update(inscriptions)
     art.update({f"{name}.pwk": walkmesh(name) for name in FOOTPRINTS})
     art.update(architecture_textures())
     sky_ids, skies = sky_assets(game)
