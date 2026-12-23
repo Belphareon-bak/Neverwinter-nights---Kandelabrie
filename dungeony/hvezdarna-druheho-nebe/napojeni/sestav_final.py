@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "zdroje"))
 from aurora import EXT, TYPE, GameResources, Record, bite, dword, erf_encode, flt, gff_decode, gff_encode, integer, loc, lst, ref, string, word
-from build import compile_scripts
+from build import GRID_HAK, compile_scripts
 from horska_stezka import valley_trail
 from module_io import append, table_data
 from sestav_k1 import digest, read_archive, write_archive
@@ -478,6 +478,11 @@ def build_final(base, mountain, market, observatory, profile, game, compiler, ou
     _, _, obs_data = read_archive(observatory)
     art_source = observatory.with_name("hvd_obs_v24.hak")
     art = hak_files(art_source)
+    optika = observatory.with_name(GRID_HAK + ".hak")
+    standalone_haks = decode(obs_data, "module", "ifo").value("Mod_HakList")
+    has_optika = any(row.value("Mod_Hak") == GRID_HAK for row in standalone_haks)
+    if has_optika:
+        art.update(hak_files(optika))
     upstream = {}
     game_assets = GameResources(game)
     occupied = set(game_assets.index)
@@ -519,6 +524,8 @@ def build_final(base, mountain, market, observatory, profile, game, compiler, ou
         "tlk": mount_info.value("Mod_CustomTlk") + ".tlk",
         "areas": len(mount_info.value("Mod_Area_list")),
     }
+    if has_optika:
+        manifest["inputs"]["hvezdarna_optika"] = digest(optika)
     (output / "obsah.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(manifest, indent=2))
 

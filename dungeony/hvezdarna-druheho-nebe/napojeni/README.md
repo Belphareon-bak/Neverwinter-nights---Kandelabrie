@@ -2,7 +2,7 @@
 
 ## Finální sestava s výlohami
 
-Sestavovač `sestav_final.py` spojí původní Kandelábrii I, ověřený horský přístup, poslední samostatnou Hvězdárnu a revizi městských výloh. Vytvoří `Kandelabrie - Finalni sestava.mod`, vlastní HAK `kand_hvezdarna.hak` a soupis kontrolních součtů. Používá původní vstupní lokaci, světové události a českou textovou tabulku Kandelábrie. V profilu potřebuje původní HAKy a čtyři HAKy horského přístupu. Výsledný modul používá původní HAKy, tři terénní HAKy horského přístupu a nový HAK prostředků Hvězdárny.
+Sestavovač `sestav_final.py` spojí původní Kandelábrii I, ověřený horský přístup, poslední samostatnou Hvězdárnu a revizi městských výloh. Vedle samostatného modulu potřebuje `hvd_obs_v24.hak` a `hvd_optika.hak` ze stejné revize. Vytvoří `Kandelabrie - Finalni sestava.mod`, sloučený HAK `kand_hvezdarna.hak` a soupis kontrolních součtů. Používá původní vstupní lokaci, světové události a českou textovou tabulku Kandelábrie. V profilu potřebuje původní HAKy a čtyři HAKy horského přístupu. Výsledný modul používá původní HAKy, tři terénní HAKy horského přístupu a sloučený HAK prostředků Hvězdárny.
 
 Oblasti dungeonu mají předponu **Hvězdárna -** a schválené načítací ilustrace. Na prahy navazují kamenné a mosazné vložky. Od dolního příchodu do Sněhového Údolí stoupá po jižním úbočí pěšina na horní stezku. Přes Rozsedlinu pak dojdeš k lávce před Horským táborem.
 

@@ -13,7 +13,7 @@ from architecture import MODELS as ARCHITECTURE, SKY_MODELS, architecture_textur
 from art import assets
 from aurora import (GameResources, Record, TYPE, VOID, bite, dword, erf_encode, erf_index, gff_encode,
                     integer, loc, lst, ref, string, word)
-from collision import FOOTPRINTS, walkmesh
+from collision import FOOTPRINTS, ring, walkmesh
 from content import creature_palette, creatures, factions, hero, items
 from dressing import NAMES, dress_areas
 from flights import tile_assets
@@ -29,7 +29,7 @@ from loadscreens import loading_screens
 from iounart import orbit_assets
 from skies import sky_assets
 from shrines import SCENERY as SHRINE_SCENERY
-from sunrepair import SCENERY as REPAIR_SCENERY, VISUALS as REPAIR_VISUALS
+from sunrepair import SCENERY as REPAIR_SCENERY, VISUALS as REPAIR_VISUALS, matrix_assets
 from temple import SCENERY as TEMPLE_SCENERY
 from workart import SCENERY as WORKSHOP_SCENERY, VISUALS as WORKSHOP_VISUALS
 from workart import portable_mirror_assets
@@ -44,6 +44,7 @@ MODULE_DIR = Path(__file__).resolve().parent.parent
 MODULE_NAME = "Hvezdarna druheho nebe.mod"
 CHARACTER_NAME = "Radan Hvezdar.bic"
 HAK_NAME = "hvd_obs_v24"  # Stable resource name referenced by the standalone module.
+GRID_HAK = "hvd_optika"
 TEXT_ENCODING = "cp1250"
 
 
@@ -67,7 +68,7 @@ def metadata(zones):
         Mod_Creator_ID=integer(0), Mod_Version=dword(VERSION), Expansion_Pack=word(3),
         Mod_Name=loc("Hvězdárna druhého nebe"),
         Mod_Tag=string("HVEZDARNA"), Mod_Hak=string(""),
-        Mod_HakList=lst([Record(8, Mod_Hak=string(HAK_NAME))]), Mod_CustomTlk=string(""),
+        Mod_HakList=lst([Record(8, Mod_Hak=string(name)) for name in (GRID_HAK, HAK_NAME)]), Mod_CustomTlk=string(""),
         Mod_Description=loc("Horská výprava pro úrovně 35–40. Větrní elementálové, Schody do nebe, "
                             "čtyři pečetě a poslední služba solara Ithrena."),
         Mod_IsSaveGame=bite(0), Mod_Entry_Area=ref(zones[0].key),
@@ -115,7 +116,7 @@ def visual_blueprint(key, label, appearance):
     fields = object_fields(key, label, "")
     fields.update(Appearance=dword(appearance), Static=bite(0), Useable=bite(0),
                   Type=bite(0), HasInventory=bite(0), TemplateResRef=ref(key))
-    if key in SECRET_SILLS or key in ("hvd_sunstand", "hvd_fixedoptic"):
+    if key in SECRET_SILLS or key in ("hvd_sunstand", "hvd_fixedoptic", "hvd_gridped"):
         fields.update(Useable=bite(1), OnUsed=ref("hvd_use"))
     return Record(PaletteID=bite(0), **fields)
 
@@ -210,6 +211,12 @@ def build(game_path, compiler, directory, scripts, *, xp_module=None):
     mechanismy.update_areas(built, art, appearances, Path(__file__).with_name("knihy.txt"))
     loot.update_areas(built)
     resources = write_resources(built)
+    grid_looks, grid_art = matrix_assets(art["placeables.2da"])
+    for key, (appearance, title) in grid_looks.items():
+        resources[f"{key}.utp"] = gff_encode("UTP", visual_blueprint(key, title, appearance), TEXT_ENCODING)
+    for key in ("hvd_gridped", "hvd_gridfixed", "hvd_gridiris"):
+        radius = .49 if key == "hvd_gridiris" else .36
+        grid_art[f"{key}.pwk"] = walkmesh(key, (ring(radius),))
     compile_scripts(resources, game_path, compiler, scripts)
     if xp_module is not None:
         pwfxp = erf_index(xp_module).get(("pwfxp", TYPE["ncs"]))
@@ -222,10 +229,13 @@ def build(game_path, compiler, directory, scripts, *, xp_module=None):
     module_file.write_bytes(erf_encode(resources))
     hak_file = directory / f"{HAK_NAME}.hak"
     hak_file.write_bytes(erf_encode(art, "HAK"))
+    grid_file = directory / f"{GRID_HAK}.hak"
+    grid_file.write_bytes(erf_encode(grid_art, "HAK"))
     character_file.write_bytes(gff_encode("BIC", hero(prototypes), TEXT_ENCODING))
     print(f"{len(zones)} areas, {sum(len(zone.places) for zone in zones)} placeables, {len(resources)} resources")
     print(module_file)
     print(hak_file)
+    print(grid_file)
     print(character_file)
 
 

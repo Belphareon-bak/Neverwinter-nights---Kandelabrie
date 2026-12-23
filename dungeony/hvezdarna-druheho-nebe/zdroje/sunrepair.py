@@ -5,11 +5,13 @@ from random import Random
 
 from architecture import BASALT, LIMESTONE, MASONRY
 from art import BRASS, GILT, TRIM, Material, Mesh
+from module_io import table, table_data
 from opticky_plan import (B, BEAM_HEIGHT as HEIGHT, FEED_RAY, G, IRIS, OLD_BLUE_PATH, OLD_WHITE_PATH,
                        OPTICAL_SLOT, OPTICS, OUTLET, OUTLET_PANEL, OUTLET_RELAY, PILOT_IRIS, PILOT_STAR,
                        R, REPAIR_LAYOUTS, RUBBLE, RUBBLE_BLOCKS, SOURCE, SOURCE_LIP, WHITE,
                        WHITE_TO_RUBBLE, BLUE_TO_RUBBLE, WHITE_TO_GAUGE, Z2)
-from svetlovod import LAYOUTS, SOURCE as MIX_ENTRY, STAR, instruments, network, receivers, validate
+from svetlovod import (FEED_ELBOW, FIRST_RECEIVER, INTAKE, LAYOUTS, POINTS,
+                       SOURCE as MIX_SOURCE, label, network, receivers, validate)
 
 
 LIGHT_TONES = {
@@ -168,7 +170,7 @@ def iris(opened):
     return mesh
 
 
-def iris_stand():
+def iris_stand(*, guides=True):
     mesh=Mesh()
     mesh.disc(BASALT,(0,0,0),(0,0,.23),.49,sides=10)
     mesh.tube(MASONRY,(0,0,.22),(0,0,HEIGHT-.52),.33,.26,sides=10)
@@ -177,10 +179,63 @@ def iris_stand():
         p=(0,.57*cos(a),HEIGHT+.57*sin(a))
         q=(0,.57*cos(b),HEIGHT+.57*sin(b))
         mesh.tube(BRASS,p,q,.075,sides=7)
-    for x,y in (PILOT_IRIS,PILOT_STAR):
-        for side in (-.06,.06):
-            mesh.tube(GILT,(side,.04,.055),(x-IRIS[0]+side,y-IRIS[1],.055),.021,sides=6)
+    if guides:
+        for x,y in (PILOT_IRIS,PILOT_STAR):
+            for side in (-.06,.06):
+                mesh.tube(GILT,(side,.04,.055),(x-IRIS[0]+side,y-IRIS[1],.055),.021,sides=6)
     return mesh
+
+
+def grid_pedestal():
+    mesh = Mesh()
+    mesh.disc(BASALT, (0, 0, 0), (0, 0, .13), .38, sides=8)
+    mesh.tube(LIMESTONE, (0, 0, .13), (0, 0, .24), .33, .24, sides=8)
+    mesh.tube(MASONRY, (0, 0, .24), (0, 0, HEIGHT-.39), .20, .14, sides=8)
+    mesh.tube(BRASS, (0, 0, HEIGHT-.39), (0, 0, HEIGHT-.27), .16, .18, sides=10)
+    return mesh
+
+
+def grid_pane(hue):
+    mesh = Mesh()
+    tint = (.81, .90, .95) if hue == WHITE else LIGHT_TONES[hue]
+    glass = Material(tint, "hvd_raylight", tuple(value * .60 for value in tint))
+    mesh.disc(BRASS, (-.030, 0, HEIGHT), (.030, 0, HEIGHT), .358, sides=16)
+    mesh.disc(glass, (-.040, 0, HEIGHT), (.040, 0, HEIGHT), .311, sides=16)
+    # A colored bead on the top edge makes the pane identifiable when seen from above.
+    mesh.disc(glass, (0, 0, HEIGHT + .345), (0, 0, HEIGHT + .385), .079, sides=10)
+    return mesh
+
+
+def grid_frame():
+    mesh = Mesh()
+    x0, y0 = POINTS[0]
+    xs = sorted({x - x0 for x, _ in POINTS})
+    ys = sorted({y - y0 for _, y in POINTS})
+    inlay = Material((.61, .57, .46), "hvd_brass", (.085, .064, .034))
+    for x in xs:
+        mesh.trace(inlay, (x, -.48, .045), (x, ys[-1] + .48, .045), .036)
+    for y in ys:
+        mesh.trace(inlay, (-.48, y, .045), (xs[-1] + .48, y, .045), .036)
+    return mesh
+
+
+def matrix_assets(placeables):
+    columns, rows = table(placeables)
+    pedestal = grid_pedestal()
+    assets = {
+        "hvd_gridped": ("Otočný sloupek matice", pedestal),
+        "hvd_gridfixed": ("Pevný optický přívod", pedestal),
+        "hvd_gridframe": ("Rysky optické matice", grid_frame()),
+        "hvd_gridiris": ("Ložisko výstupní clony", iris_stand(guides=False)),
+        **{f"hvd_gridg{hue}": ("Odrazná plocha", grid_pane(hue)) for hue in LIGHT_TONES},
+    }
+    appearances, resources = {}, {}
+    for index, (name, (label, mesh)) in enumerate(assets.items(), max(rows) + 1):
+        appearances[name] = index, label
+        rows[index] = f"{name} 8932 {name} **** **** **** **** 0 1 0 **** **** 1"
+        resources[f"{name}.mdl"] = mesh.mdl(name)
+    resources["placeables.2da"] = table_data(columns, rows)
+    return appearances, resources
 
 
 def pilot_emblem(mesh, route, origin, horizontal, material, radius):
@@ -360,6 +415,8 @@ def furnish(area):
     # CreateObject treats a facing of 90 as the model's authored bearing of zero.
     area.point('hvd_sun_iris',*IRIS,90)
     area.point('hvd_outlet_panel',*OUTLET_PANEL,90)
+    area.point("hvd_grid_origin", *POINTS[0], bearing=90)
+    area.point("hvd_feed_elbow", *FEED_ELBOW, bearing=90)
     prop('hvd_suncatch','Pevný přijímač denního světla',SOURCE,action='read',
          text='Bílé světlo ze sběrné čočky míří na první velké zrcadlo. Původní vedení končí v suti. '
               'Náhradní paprsek prochází mosazným průzorem do Sálu skládání.')
@@ -367,18 +424,16 @@ def furnish(area):
     prop('hvd_daylight','Sluneční paprsky ve světlíku',SOURCE)
     prop('hvd_sun_feed','Stálý paprsek do přívodního zrcadla Z1',SOURCE,tag='hvd_sun_feed')
     prop('hvd_sunout','Světlovod ochranné lucerny',OUTLET,action='repair_outlet',tag='hvd_repair_outlet')
-    prop('hvd_irisstand','Kamenná patka výstupní clony',IRIS)
     prop('hvd_sunslot','Průzor z Filtrovny do Sálu skládání',OPTICAL_SLOT)
     prop('hvd_outlet_board','Tabulka u světlovodu',OUTLET_PANEL,action='repair_outlet',tag='hvd_optic_board',
-         text='Jeden paprsek může sklem projít a druhý se v něm odrazit do stejné dráhy. '
-              'Výstup bere purpur a zapojené čidlo bere jen čistou zelenou.')
+         text='Barevná plocha odráží své složky světla a ostatní propouští. Dvě plochy na jednom sloupku '
+              'mohou poslat barvy různými směry. Výstup bere purpur a zapojené čidlo čistou zelenou.')
     for index,shape in enumerate(RUBBLE):
         prop(f'hvd_collapse{index}','Rozbitý průzor a sesuté zdivo',rubble_origin(shape),
              tag=f'hvd_service_rubble{index}')
 
     for variant, layout in enumerate(LAYOUTS, 1):
         routes = network(layout)
-        optics = instruments(layout)
 
         def departures(node):
             fields = {}
@@ -387,21 +442,17 @@ def furnish(area):
                 fields.update({f"next{direction}": next_node, f"x{direction}": float(x), f"y{direction}": float(y)})
             return fields
 
-        area.point(f"hvd_fr{variant}n1", *MIX_ENTRY, sensor=layout.sensor, **departures(1))
-        for index, optic in enumerate(optics, 1):
-            modes = {}
-            for mark, (turn, color) in enumerate(optic.detents):
-                head = index if index < 3 else {R: 4, B: 6, WHITE: 1, 0: 0}[color]
-                modes.update({f"turn{mark}": turn, f"mask{mark}": color, f"head{mark}": head})
-            edges = departures(index - 1) if index >= 3 else {}
-            if index < 3:
-                options = ((WHITE_TO_RUBBLE[-1], Z2, (39.4, 38.1)),
-                           (WHITE_TO_GAUGE[-1], MIX_ENTRY, (41.55, 22.25)))[index - 1]
-                for mark, (x, y) in enumerate(options):
-                    edges.update({f"x{mark}": float(x), f"y{mark}": float(y)})
-            area.point(f"hvd_rep_m{variant}{index}", *optic.point, bearing=90, label=optic.name,
-                       tall=int(optic.tall), initial=layout.initial[index - 1], marks=len(optic.detents),
-                       **modes, **edges)
+        area.point(f"hvd_fr{variant}n1", *MIX_SOURCE, sensor=layout.sensor, **departures(1))
+        feed = ((OPTICS[0].center, "Velké přívodní zrcadlo", (WHITE_TO_RUBBLE[-1], Z2, (39.4, 38.1))),
+                (Z2, "Velké zrcadlo u průzoru", (WHITE_TO_GAUGE[-1], INTAKE, (41.55, 22.25))))
+        for index, (point, title, aims) in enumerate(feed, 1):
+            edges = {f"{axis}{mark}": float(value) for mark, aim in enumerate(aims)
+                     for axis, value in zip("xy", aim, strict=True)}
+            area.point(f"hvd_rep_m{variant}{index}", *point, bearing=90,
+                       label=title, initial=layout.feed[index - 1], marks=3, **edges)
+        for index, (point, mirrors) in enumerate(zip(POINTS, layout.mirrors, strict=True)):
+            slash, back = mirrors
+            area.point(f"hvd_rep_m{variant}{index + 3}", *point, bearing=90, label=label(index, mirrors),
+                       initial=layout.initial[index], marks=2, slash=slash, back=back, **departures(index + 2))
         for code, position in receivers(layout).items():
-            facing = 0 if code == STAR and layout.offset_green else 90
-            area.point(f"hvd_fr{variant}n{len(optics) - 1 + code}", *position, bearing=facing)
+            area.point(f"hvd_fr{variant}n{FIRST_RECEIVER - 1 + code}", *position, bearing=90)
