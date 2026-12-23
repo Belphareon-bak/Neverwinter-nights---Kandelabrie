@@ -115,7 +115,7 @@ def visual_blueprint(key, label, appearance):
     fields = object_fields(key, label, "")
     fields.update(Appearance=dword(appearance), Static=bite(0), Useable=bite(0),
                   Type=bite(0), HasInventory=bite(0), TemplateResRef=ref(key))
-    if key in SECRET_SILLS:
+    if key in SECRET_SILLS or key in ("hvd_sunstand", "hvd_fixedoptic"):
         fields.update(Useable=bite(1), OnUsed=ref("hvd_use"))
     return Record(PaletteID=bite(0), **fields)
 
@@ -194,15 +194,14 @@ def build(game_path, compiler, directory, scripts, *, xp_module=None):
         ("hvd_mirror_set","Zrcadlo zasazené v patici"),
         ("hvd_bookpanel","Zadní police archivu"),
         ("hvd_stonepanel","Kamenný kryt"),
+        ("hvd_green_eye", "Čidlo pojistky · Slunce"),
+        ("hvd_green_star", "Čidlo pojistky · Hvězda"),
         ("hvd_eddy", NAMES["hvd_eddy"]),
     ) + tuple((key, label) for key, (label, _) in
               (gate_visuals | WORKSHOP_VISUALS | sills | LINK_VISUALS | REPAIR_VISUALS).items())
     for key, label in visual_labels:
         appearance = appearances["hvd_refractor" if key == "hvd_tube" else key]
         resources[f"{key}.utp"] = gff_encode("UTP",visual_blueprint(key,label,appearance),TEXT_ENCODING)
-    control = visual_blueprint("hvd_rep_use", "Páka natáčecí optiky", appearances["hvd_turnlever"])
-    control.fields.update(Useable=bite(1), OnUsed=ref("hvd_use"))
-    resources["hvd_rep_use.utp"] = gff_encode("UTP", control, TEXT_ENCODING)
     built = read_resources(resources)
     study_tiles = edit(built, pracovna.STUDY, "are").value("Tile_List")
     study_art, study_looks = pracovna.assets(study_tiles, art["placeables.2da"])

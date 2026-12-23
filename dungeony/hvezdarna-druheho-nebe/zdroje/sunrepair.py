@@ -1,14 +1,15 @@
 """Stonework and optical instruments for the restoration of the watch light."""
 
-from math import atan2, cos, degrees, sin, tau
+from math import cos, sin, tau
 from random import Random
 
 from architecture import BASALT, LIMESTONE, MASONRY
 from art import BRASS, GILT, TRIM, Material, Mesh
 from opticky_plan import (B, BEAM_HEIGHT as HEIGHT, FEED_RAY, G, IRIS, OLD_BLUE_PATH, OLD_WHITE_PATH,
-                       OPTICAL_SLOT, OPTICS, OUTLET, OUTLET_PANEL, OUTLET_RELAY, PILOT, PILOT_IRIS, PILOT_STAR,
+                       OPTICAL_SLOT, OPTICS, OUTLET, OUTLET_PANEL, OUTLET_RELAY, PILOT_IRIS, PILOT_STAR,
                        R, REPAIR_LAYOUTS, RUBBLE, RUBBLE_BLOCKS, SOURCE, SOURCE_LIP, WHITE,
-                       WHITE_TO_RUBBLE, BLUE_TO_RUBBLE)
+                       WHITE_TO_RUBBLE, BLUE_TO_RUBBLE, WHITE_TO_GAUGE, Z2)
+from svetlovod import LAYOUTS, SOURCE as MIX_ENTRY, instruments, network, receivers, validate
 
 
 LIGHT_TONES = {
@@ -49,13 +50,6 @@ def ray_mesh(origin, rays, color=0, *, sealed=False):
         just_before=(end[0]-.045*(x-u)/length,end[1]-.045*(y-v)/length,HEIGHT)
         mesh.disc(glowing(hue),just_before,end,.085,sides=9)
     return mesh
-
-
-def heading(aim):
-    _,path = aim.rays[-1] if aim.mode==4 else aim.rays[0]
-    (x,y),(u,v)=path[:2]
-    # Aurora reports a placeable's facing in whole degrees.
-    return float(round(degrees(atan2(v-y,u-x))) % 360)
 
 
 def stand():
@@ -309,9 +303,7 @@ def ward_glow(color=R|B):
     return mesh
 
 
-FIXED_ENDPOINTS = {WHITE_TO_RUBBLE[-1], BLUE_TO_RUBBLE[-1], OUTLET, PILOT_IRIS, PILOT_STAR}
 RAY_MODELS = {}
-RAY_NAMES = {}
 for variant, layout in enumerate(REPAIR_LAYOUTS, 1):
     for index, optic in enumerate(layout.optics, 1):
         for mark, choice in enumerate(optic.aims):
@@ -319,7 +311,6 @@ for variant, layout in enumerate(REPAIR_LAYOUTS, 1):
             # Reuse the same geometry when variants differ only in the lever's mark.
             if shape not in RAY_MODELS:
                 RAY_MODELS[shape] = (f'hvd_rp{variant}{index}{mark}', choice.title)
-            RAY_NAMES[variant, index, mark] = RAY_MODELS[shape][0]
 
 SCENERY = {
     'hvd_turnlever': ('Páka natáčecí optiky',optic_control),
@@ -361,6 +352,8 @@ VISUALS = {
 
 
 def furnish(area):
+    validate()
+
     def prop(asset, name, point, **settings):
         area.prop(area.art[asset],name,*point,**settings)
 
@@ -374,35 +367,35 @@ def furnish(area):
     prop('hvd_sun_feed','Stálý paprsek do přívodního zrcadla Z1',SOURCE,tag='hvd_sun_feed')
     prop('hvd_sunout','Světlovod ochranné lucerny',OUTLET,action='repair_outlet',tag='hvd_repair_outlet')
     prop('hvd_irisstand','Kamenná patka výstupní clony',IRIS)
-    for asset, label, sensor in (('hvd_green_eye','Čidlo výstupní clony · Slunce',PILOT_IRIS),
-                                 ('hvd_green_star','Zkušební čidlo · Hvězda',PILOT_STAR)):
-        bearing=degrees(atan2(PILOT[1]-sensor[1],PILOT[0]-sensor[0]))-90
-        prop(asset,label,sensor,bearing=bearing)
     prop('hvd_sunslot','Průzor z Filtrovny do Sálu skládání',OPTICAL_SLOT)
     prop('hvd_outlet_board','Tabulka u světlovodu',OUTLET_PANEL,action='repair_outlet',tag='hvd_optic_board',
-         text='Trojúhelník a kruh dávají purpurovou. Sleduj paprsek přes odrazná zrcadla až do světlovodu. '
-              'Zelená kontrolka potvrdí, že světlo dorazilo k lucerně.')
+         text='Rubín odrazí jen červenou a safír jen modrou. Ostatní barvy sklem projdou rovně. '
+              'Purpur vznikne, když červená a modrá sdílejí stejnou dráhu. Čistá zelená patří na zapojené čidlo.')
     for index,shape in enumerate(RUBBLE):
         prop(f'hvd_collapse{index}','Rozbitý průzor a sesuté zdivo',rubble_origin(shape),
              tag=f'hvd_service_rubble{index}')
-    for point in (*OLD_WHITE_PATH[1:-1], *OLD_BLUE_PATH[1:-1]):
-        prop('hvd_fixedoptic','Pevný hranol původního vedení',point)
-    for variant,layout in enumerate(REPAIR_LAYOUTS,1):
-        stations = {optic.center for optic in layout.optics} | FIXED_ENDPOINTS
-        stops = {path[-1]:path[-2] for optic in layout.optics for choice in optic.aims
-                 for _,path in choice.rays if path[-1] not in stations}
-        for index,((x,y),(px,py)) in enumerate(sorted(stops.items()),1):
-            area.point(f'hvd_rs{variant}{index}',x,y,degrees(atan2(py-y,px-x)))
-        for index,point in enumerate(layout.relays,1):
-            area.point(f'hvd_rr{variant}{index}',*point)
-        for index,optic in enumerate(layout.optics,1):
-            active={f'mode{mark}':choice.mode for mark,choice in enumerate(optic.aims)}
-            labels={f'aim{mark}':choice.title for mark,choice in enumerate(optic.aims)}
-            angles={f'angle{mark}':heading(choice) for mark,choice in enumerate(optic.aims)}
-            rays={f'beam{mark}':RAY_NAMES[variant,index,mark] for mark in range(len(optic.aims))}
-            x,y=optic.center
-            dx,dy=optic.approach[0]-x,optic.approach[1]-y
-            bearing=degrees(atan2(dy,dx))
-            area.point(f'hvd_rep_m{variant}{index}',x,y,90,
-                       label=optic.label,initial=optic.initial,forward=layout.solution[index-1],use_facing=bearing,
-                       use_x=optic.approach[0],use_y=optic.approach[1],**active,**labels,**angles,**rays)
+
+    for variant, layout in enumerate(LAYOUTS, 1):
+        routes = network(layout)
+
+        def departures(node):
+            fields = {}
+            for direction in range(4):
+                next_node, (x, y) = routes[node, direction]
+                fields.update({f"next{direction}": next_node, f"x{direction}": float(x), f"y{direction}": float(y)})
+            return fields
+
+        area.point(f"hvd_fr{variant}n1", *MIX_ENTRY, sensor=layout.sensor, **departures(1))
+        for index, optic in enumerate(instruments(layout), 1):
+            turns = {f"turn{i}": value for i, value in enumerate(optic.detents)}
+            edges = departures(index - 1) if index >= 3 else {}
+            if index < 3:
+                options = ((WHITE_TO_RUBBLE[-1], Z2, (39.4, 38.1)),
+                           (WHITE_TO_GAUGE[-1], MIX_ENTRY, (41.55, 22.25)))[index - 1]
+                for mark, (x, y) in enumerate(options):
+                    edges.update({f"x{mark}": float(x), f"y{mark}": float(y)})
+            area.point(f"hvd_rep_m{variant}{index}", *optic.point, bearing=90, label=optic.name,
+                       mask=optic.reflect, head=optic.head, initial=optic.initial, marks=len(optic.detents),
+                       **turns, **edges)
+        for code, position in receivers(layout).items():
+            area.point(f"hvd_fr{variant}n{8 + code}", *position, bearing=90)

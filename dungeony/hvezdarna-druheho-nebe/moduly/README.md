@@ -18,6 +18,8 @@ Ithrenovy české repliky pro jednotlivce i družinu jsou součástí HAKu. Hlas
 
 HAK obsahuje devět načítacích ilustrací pro jedenáct oblastí. Chodby clon sdílejí obraz se Světelným servisem a Schody do nebe s Visutými ochozy. [Přiřazení ilustrací](../zdroje/loadscreens.py)
 
+Ve Světelném servisu se velká zrcadla a malá odrazná zrcátka otáčejí kliknutím přímo na ně. Rubín odráží červenou a safír modrou. Ostatní barvy sklem procházejí rovně. Pro lucernu musí červená a modrá sdílet dráhu až do světlovodu a čistá zelená musí dopadnout na čidlo uvedené na ověřovací tabulce.
+
 ## Sestavení
 
 K sestavení ze zdrojů použij Python 3.10 nebo novější s knihovnou Pillow, herní složku s `data/` a `ovr/` a kompilátor NWScriptu. Příkaz spusť ze složky tohoto návodu.
