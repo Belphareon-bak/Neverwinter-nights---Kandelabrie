@@ -7,8 +7,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 from opticky_plan import (
     B, G, R, WHITE, FEED_RAY, FILTER_ROOM, MIXING_ROOM, OLD_BLUE_PATH, OLD_WHITE_PATH,
-    ORIGINAL_SETUP, OUTLET, OPTICAL_SLOT, PILOT_IRIS, REPAIR_LAYOUTS, RUBBLE, WHITE_TO_RUBBLE,
-    BLUE_TO_RUBBLE, check_ray_paths, check_solution,
+    ORIGINAL_SETUP, OPTICS, OUTLET, OPTICAL_SLOT, PILOT_IRIS, REPAIR_LAYOUTS, RUBBLE, WHITE_TO_RUBBLE,
+    BLUE_TO_RUBBLE, check_ray_paths, check_solution, minimum_turns,
 )
 
 
@@ -20,7 +20,8 @@ MUTED = "#B3C5DF"
 ROMAN = ("I", "II", "III")
 LABELS = (
     "Z1", "Z2", "Hranol", "Červené zrcadlo", "Zelené zrcadlo", "Modré zrcadlo",
-    "Směšovač", "Zelená pojistka", "Výstup",
+    "Směšovač", "Zelená pojistka", "Výstup", "Mezilehlé zrcadlo Z1b",
+    "Červený obchvat", "Modrý obchvat", "Rozřazovací zrcadlo", "Předávací zrcadlo",
 )
 
 
@@ -37,11 +38,11 @@ def map_panel(draw, origin, layout, number=None):
     title = f"Varianta {number}" if number else "Původní cesta před sesuvem"
     label(draw, (left + 26, top + 22), title, 30, bold=True)
     if number:
-        x, y = layout.optics[1].center
-        x2, y2 = layout.optics[6].center
-        description = f"Z2 ({x:g}, {y:g})   •   směšovač ({x2:g}, {y2:g})"
+        description = f"Nejkratší řešení z výchozí polohy  ·  {minimum_turns(layout)} otočení"
     else:
         description = "Dva přímé průchody dnes končí v závalu"
+    optics = layout.optics if number else OPTICS
+    marks = layout.solution if number else ORIGINAL_SETUP
     label(draw, (left + 26, top + 64), description, 19, MUTED)
 
     def pos(point):
@@ -66,10 +67,10 @@ def map_panel(draw, origin, layout, number=None):
     for boundary in RUBBLE:
         draw.polygon([pos(point) for point in boundary], fill="#5D525C", outline="#CDA698", width=2)
     label(draw, pos((38.7, 40.3)), "FILTROVNA", 17, MUTED, anchor="mm")
-    label(draw, pos((17.0, 27.1)), "SÁL SKLÁDÁNÍ", 17, MUTED)
+    label(draw, pos((12.8, 27.1)), "SÁL SKLÁDÁNÍ", 17, MUTED)
     draw.line((pos((31.5, OPTICAL_SLOT[1])), pos((33., OPTICAL_SLOT[1]))), fill="#B3C4DB", width=11)
     ray(WHITE, FEED_RAY)
-    for index, (optic, mark) in enumerate(zip(layout.optics, layout.solution if number else ORIGINAL_SETUP), 1):
+    for index, (optic, mark) in enumerate(zip(optics, marks, strict=True), 1):
         if not number and index in (1, 2, 6):
             continue
         for color, points in optic.aims[mark].rays:
@@ -81,7 +82,7 @@ def map_panel(draw, origin, layout, number=None):
             x, y = pos(point)
             draw.line((x - 7, y - 7, x + 7, y + 7), fill="#FFD2AE", width=4)
             draw.line((x + 7, y - 7, x - 7, y + 7), fill="#FFD2AE", width=4)
-    for index, optic in enumerate(layout.optics, 1):
+    for index, optic in enumerate(optics, 1):
         x, y = pos(optic.center)
         draw.ellipse((x-11, y-11, x+11, y+11), fill="#101825", outline=INK, width=2)
         label(draw, (x, y), str(index), 15, bold=True, anchor="mm")
@@ -89,27 +90,26 @@ def map_panel(draw, origin, layout, number=None):
         x, y = pos(point)
         draw.ellipse((x - 6, y - 6, x + 6, y + 6), fill=COLORS[key])
     label(draw, (left + 26, top + 511), "Nastavení", 20, MUTED)
-    marks = layout.solution if number else ORIGINAL_SETUP
     for index, mark in enumerate(marks):
-        x = left + 176 + index * 56
+        x = left + 153 + index * 37
         label(draw, (x, top + 506), str(index + 1), 15, MUTED, anchor="mm")
         label(draw, (x, top + 532), ROMAN[mark], 23, bold=True, anchor="mm")
 
 
 def draw(destination):
-    count = check_solution()
+    count = f"{check_solution():,}".replace(",", " ")
     check_ray_paths()
-    image = Image.new("RGB", (2148, 1420), "#101725")
+    image = Image.new("RGB", (2148, 1504), "#101725")
     canvas = ImageDraw.Draw(image)
     label(canvas, (32, 30), "Filtrovna světla · cestou k Poslední lucerně", 47, bold=True)
-    label(canvas, (35, 95), f"Pět funkčních variant po sesuvu a původní vedení. Ověřeno {count:,} nastavení.".replace(",", " "),
+    label(canvas, (35, 95), f"Pět variant se 14 ovladači, každá s jediným řešením. Ověřeno {count} kombinací.",
           25, MUTED)
     for i, layout in enumerate((*REPAIR_LAYOUTS, REPAIR_LAYOUTS[0])):
         x, y = 30 + (i % 3) * 704, 145 + (i // 3) * 564
         canvas.rounded_rectangle((x, y, x + 682, y + 548), 18, fill="#1B2538", outline="#344863", width=2)
         map_panel(canvas, (x, y), layout, i + 1 if i < len(REPAIR_LAYOUTS) else None)
     for i, name in enumerate(LABELS, 1):
-        x, y = 38 + ((i - 1) % 3) * 333, 1282 + ((i - 1) // 3) * 38
+        x, y = 38 + ((i - 1) % 3) * 345, 1282 + ((i - 1) // 3) * 38
         label(canvas, (x, y), f"{i}. {name}", 22, bold=True)
     label(canvas, (1070, 1282), "Červený a modrý kanál vytvoří purpurovou.", 23, COLORS[R | B])
     label(canvas, (1070, 1320), "Zelený paprsek otevře clonu přes čidlo Slunce.", 23, COLORS[G])

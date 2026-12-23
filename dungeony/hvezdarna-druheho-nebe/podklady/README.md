@@ -28,7 +28,7 @@ Vlevo je průchod od římsy po Visuté ochozy. Výřezy ukazují oba přístupy
 
 ## Filtrovna světla
 
-Přehled obsahuje řešení všech pěti variant. Červená s modrou se skládají v purpurovou pro lucernu. Zelený paprsek vede zvlášť na čidlo Slunce, které otevře výstupní clonu. Původní přívod a původní modrou větev po sesuvu přerušuje zával.
+Přehled obsahuje řešení všech pěti variant se čtrnácti ovladači. Červená a modrá procházejí vlastními obchvaty a ve směšovači dávají purpurovou pro lucernu. Zelený paprsek vede zvlášť k čidlu Slunce, které otevře výstupní clonu. Přes ni vede paprsek z předávacího zrcadla. Původní přívod a původní modrou větev po sesuvu přerušuje zával.
 
 [![Půdorysy filtrovny, trasy paprsků a polohy ovladačů](filtrovna-vsechny-varianty.png)](filtrovna-vsechny-varianty.png)
 

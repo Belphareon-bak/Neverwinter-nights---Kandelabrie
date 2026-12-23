@@ -217,6 +217,8 @@ CREATURES = (
      7, 6, 40, 46, 6450, 42, 30, 22),
     ("hvd_valkyra", "Valkýra nebeské jízdy", "Okřídlená elitní strážkyně odpovídá na rozkaz solara.",
      8, 6, 39, 41, 450, 37, 32, 26),
+    ("hvd_study_ghost", "Strážce pracovny", "Duch dávného dveřníka stále střeží stůl správkyně.",
+     9, 11, 40, 42, 1500, 35, 30, 22),
 )
 
 WHIRLWINDS = {
@@ -238,6 +240,7 @@ COMBAT_BONUS = {
     "hvd_svetlonos": (0, 0),
     "hvd_ithren": (10, 8),
     "hvd_valkyra": (14, 5),
+    "hvd_study_ghost": (10, 8),
 }
 
 # UTC bonuses above the saves from race, class and Constitution.
@@ -254,6 +257,7 @@ SAVE_BONUS = {
     "hvd_svetlonos": (33, 6, 25),
     "hvd_ithren": (35, 8, 22),  # Divine Grace contributes the remaining +10.
     "hvd_valkyra": (31, 22, 28),
+    "hvd_study_ghost": (31, 12, 13),
 }
 
 CREATURE_FOLDER_ID = 180
@@ -289,6 +293,7 @@ def creatures():
         elemental = role <= 4
         humanoid = appearance == 6
         caster = role == 6
+        ghost = role == 9
         equip = {
             1 << 16: "hvd_windhit2" if role in (1, 2) else "hvd_windhit",
             **({1 << 17: "hvd_windskin"} if elemental else {}),
@@ -297,7 +302,9 @@ def creatures():
             armor_item = {5: "hvd_kopiarmor", 7: "hvd_solararmor", 8: "hvd_valkarmor"}.get(role, "hvd_guardarmor")
             weapon = {7: "hvd_holy_avenger", 8: "hvd_solarblade"}.get(role, "hvd_spear")
             equip = {2: armor_item} if caster else {2: armor_item, 16: weapon}
-        feats = (2, 3, 4, 32, 45) if humanoid else (46,) if role == 2 else ()
+        if ghost:
+            equip = {16: "nw_it_crewgs005"}  # The stock Battle Horror greatsword.
+        feats = (2, 3, 4, 32, 45) if humanoid or ghost else (46,) if role == 2 else ()
         if role == 5:
             feats += (9, 16, 17, 23, 46, 175, 592)
         if caster:
@@ -312,7 +319,8 @@ def creatures():
         if role == 3:
             traits["nature_caster_level"] = 40
         # Epic abilities stay in the ability list. Standard spells use wizard slots.
-        abilities = {3: (114, 169), 6: (640, 636, 695), 7: (42,)}  # Ithren's Divine Power is innate.
+        abilities = {3: (114, 169), 6: (640, 636, 695), 7: (42,),
+                     9: (72, 14, 462)}  # Greater Spell Breach, Chain Lightning, Bigby's Clenched Fist.
         spells = abilities.get(role, ())
         prepared = {
             f"MemorizedList{circle}": lst([
@@ -324,31 +332,33 @@ def creatures():
         fortitude, reflex, will = SAVE_BONUS[key]
         standard = Record(
             TemplateResRef=ref(key), Tag=string(key), FirstName=loc(name), LastName=loc(""),
-            Description=loc(description), Race=bite(16 if elemental else 20),
+            Description=loc(description), Race=bite(24 if ghost else 16 if elemental else 20),
             Appearance_Type=word(appearance), Gender=bite(role == 8), Phenotype=integer(0),
             PortraitId=word(0), Conversation=ref(key if role == 7 else ""), IsPC=bite(0),
             FactionID=word(2 if role == 7 else 1),
             Disarmable=bite(0), Subrace=string(""), Deity=string("Helm" if role == 7 else ""),
-            Wings=bite(2 if humanoid else 0), Tail=bite(0), SoundSetFile=word(0),
+            Wings=bite(2 if humanoid else 0), Tail=bite(0), SoundSetFile=word(54 if ghost else 0),
             Plot=bite(role == 7), Interruptable=bite(1), NoPermDeath=bite(0), BodyBag=bite(0),
             Appearance_Head=bite(16 if role == 7 else 5), Color_Skin=bite(3), Color_Hair=bite(17),
             Color_Tattoo1=bite(0), Color_Tattoo2=bite(0),
             Str=bite(strength), Dex=bite(dexterity), Con=bite(16), Int=bite(72 if caster else 13),
-            Wis=bite(14), Cha=bite(30 if role == 7 else 14),
+            Wis=bite(14), Cha=bite(46 if ghost else 30 if role == 7 else 14),
             WalkRate=integer(0), NaturalAC=bite(armor),
             # Aurora applies Constitution to the stored current HP when spawning a creature.
             HitPoints=(SHORT, hp - level * 3), CurrentHitPoints=(SHORT, hp - level * 3), MaxHitPoints=(SHORT, hp),
             refbonus=(SHORT, reflex), willbonus=(SHORT, will), fortbonus=(SHORT, fortitude),
             GoodEvil=bite(100 if role >= 5 else 50), LawfulChaotic=bite(100 if role >= 5 else 50),
             ChallengeRating=flt(cr), CRAdjust=integer(0), PerceptionRange=bite(11),
-            SkillList=lst([Record(0, Rank=bite(43 if (role == 5 and index == 3) or (caster and index == 1) else 0))
+            SkillList=lst([Record(0, Rank=bite(43 if (role == 5 and index == 3)
+                                             or ((caster or ghost) and index == 1) else 0))
                            for index in range(28)]),
             FeatList=lst([Record(1, Feat=word(feat)) for feat in feats]),
-            ClassList=lst([Record(2, Class=integer(10 if caster else 6 if role == 7 else 4 if humanoid else 16),
+            ClassList=lst([Record(2, Class=integer(10 if caster else 6 if role == 7 else 4 if humanoid or ghost else 16),
                                         ClassLevel=(SHORT, level), **prepared)]),
             Equip_ItemList=lst([Record(slot, EquippedRes=ref(name)) for slot, name in equip.items()]),
             ItemList=lst([]), TemplateList=lst([]),
-            SpecAbilityList=lst([Record(4, Spell=word(spell), SpellFlags=bite(1), SpellCasterLevel=bite(level if role in (6, 7) else 15))
+            SpecAbilityList=lst([Record(4, Spell=word(spell), SpellFlags=bite(1),
+                                        SpellCasterLevel=bite(level if role in (6, 7, 9) else 15))
                                  for spell in spells]),
             ScriptSpawn=ref("hvd_cre_spawn"), ScriptHeartbeat=ref("hvd_cre_tick"),
             ScriptOnNotice=ref("hvd_cre_tick"), ScriptAttacked=ref("hvd_cre_tick"),
@@ -358,7 +368,11 @@ def creatures():
             ScriptUserDefine=ref(""), ScriptOnBlocked=ref(""),
             VarTable=variables(**traits), PaletteID=bite(CREATURE_FOLDER_ID), Comment=string("Hvězdárna druhého nebe"),
         )
+        if ghost:
+            standard.fields["Lootable"] = bite(0)
         result[key] = standard
+        if ghost:  # Both doors lead to a single native encounter with one blueprint.
+            continue
         hard_key = "hvh_" + key[4:]
         hard_hp = hp * 7 // 5
         traits.update(hvd_hard=1, combat_ab=attack + 5 if attack else 0,

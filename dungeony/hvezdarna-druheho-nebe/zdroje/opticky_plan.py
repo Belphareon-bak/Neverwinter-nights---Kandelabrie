@@ -57,6 +57,7 @@ OUTLET = (12.85, 36.55)
 IRIS = (14.35, 36.55)
 PILOT_IRIS = (13.3, 33.75)
 PILOT_STAR = (16.9, 31.65)
+OUTLET_RELAY = (16.55, 36.55)
 OUTLET_PANEL = (12.22, 34.52)
 LANTERN = (38.15, 55.5)
 ITHREN = (35.0, 50.82)
@@ -169,7 +170,7 @@ class RepairLayout:
     solution: tuple[int, ...]
 
 
-def repair_layout(z2_x, mixer, red_relays, blue_relays, shifts):
+def repair_layout(z2_x, mixer, red_relays, blue_relays, shifts, relay_marks, relay_turns):
     moved = {Z2: (z2_x, Z2[1]), MIXER: mixer}
     rerouted = {RED_TO_MIX: (RED, *red_relays, mixer),
                 BLUE_TO_MIX: (BLUE, *blue_relays, mixer)}
@@ -184,58 +185,121 @@ def repair_layout(z2_x, mixer, red_relays, blue_relays, shifts):
         center = moved.get(optic.center, optic.center)
         dx, dy = optic.approach[0]-optic.center[0], optic.approach[1]-optic.center[1]
         optics.append(replace(optic, center=center, approach=(center[0]+dx, center[1]+dy), aims=tuple(aims)))
-    solution = tuple((mark + shift) % 3 for mark, shift in zip(SOLUTION, shifts, strict=True))
-    return RepairLayout(tuple(optics), tuple(dict.fromkeys((*red_relays, *blue_relays))), solution)
+    white = (Z1[0] + .6*(z2_x - Z1[0]), Z1[1] + .6*(Z2[1] - Z1[1]))
+    red, blue = red_relays[0], blue_relays[0]
+    green_x = 17.45
+    green = (green_x, PILOT[1] + (GREEN[1] - PILOT[1]) * (green_x - PILOT[0]) / (GREEN[0] - PILOT[0]))
+    branches = (
+        (0, 'Z1b · Mezilehlé zrcadlo', white, (-.75, -1.10), (moved[Z2],), 'dále na Z2', WHITE,
+         (aim('stupnice v západním výklenku', (white, (35.0, 28.1))),
+          aim('východní záchyt', (white, (41.65, 29.8))))),
+        (3, 'Červený obchvat', red, (.10, -1.05), (*red_relays[1:], mixer), 'červený vstup směšovače', R,
+         (aim('západní kontrolní deska', (red, (red[0] - 1.55, red[1] + .53)), R),
+          aim('východní zkušební destička', (red, (red[0] + 1.60, red[1] - .60)), R))),
+        (5, 'Modrý obchvat', blue, (.10 if blue[0] <= 25.0 else .88, -1.10),
+         (*blue_relays[1:], mixer), 'modrý vstup směšovače', B,
+         (aim('jihozápadní záchyt', (blue, (blue[0] - 1.60, blue[1] - .70)), B),
+          aim('kontrolní destička před sutí', (blue, (blue[0] + .95, blue[1] + 1.05)), B))),
+        (4, 'Rozřazovací zrcadlo zelené větve', green, (-.16, -1.13), (PILOT,), 'k zelené pojistce', G,
+         (aim('zelený vstup směšovače', (green, mixer), G, 2),
+          aim('jižní kontrolní destička', (green, (13.9, 27.1)), G))),
+        (8, 'Předávací zrcadlo světlovodu', OUTLET_RELAY, (-1.0, -1.0), (OUTLET,), 'přes clonu do světlovodu', 0,
+         (aim('severní kontrolní destička', (OUTLET_RELAY, (16.85, 38.45)), 0),
+          aim('jižní záchyt', (OUTLET_RELAY, (15.44, 34.5)), 0))),
+    )
+    for (upstream, label, center, offset, onward, destination, hue, stops), mark, turns in zip(
+        branches, relay_marks, relay_turns, strict=True
+    ):
+        optic = optics[upstream]
+        aims = tuple(replace(choice, rays=((hue, (optic.center, center)),)) if choice.mode == 1 else choice
+                     for choice in optic.aims)
+        optics[upstream] = replace(optic, aims=aims)
+        choices = list(stops)
+        choices.insert(mark, aim(destination, (center, *onward), hue, 1))
+        approach = (center[0] + offset[0], center[1] + offset[1])
+        optics.append(Optic(label, center, approach, (mark - turns) % 3, tuple(choices)))
+    fixed_relays = tuple(dict.fromkeys((*red_relays[1:], *blue_relays[1:])))
+    solution = tuple((mark + shift) % 3 for mark, shift in zip(SOLUTION, shifts, strict=True)) + relay_marks
+    return RepairLayout(tuple(optics), fixed_relays, solution)
 
 
 REPAIR_LAYOUTS = (
-    repair_layout(39.0, MIXER, ((19.75,34.1),), ((24.75,30.7),), (0,0,0,0,0,0,0,0,0)),
+    repair_layout(39.0, MIXER, ((19.75,34.1),), ((24.75,30.7),), (0,0,0,0,0,0,0,0,0),
+                  (2,1,0,2,0), (2,1,2,1,2)),
     repair_layout(38.1, (20.6,36.1), ((18.6,28.9),(16.4,34.9)), ((27.2,31.55),(24.4,32.4)),
-                  (2,1,1,0,2,1,0,1,2)),
+                  (2,1,1,0,2,1,0,1,2), (0,2,1,0,2), (1,2,1,2,1)),
     repair_layout(40.2, (22.8,38.35), ((22.0,30.1),(20.3,36.6)), ((23.7,27.8),(24.65,33.15)),
-                  (0,2,1,2,0,2,1,2,1)),
+                  (0,2,1,2,0,2,1,2,1), (1,0,2,0,1), (1,1,2,1,2)),
     repair_layout(41.1, (21.05,38.2), ((20.8,31.8),(19.65,37.55)), ((25.25,28.0),(24.8,37.8)),
-                  (1,2,2,1,2,0,2,0,1)),
+                  (1,2,2,1,2,0,2,0,1), (2,0,1,1,2), (1,2,1,1,2)),
     repair_layout(37.8, (21.6,37.55), ((18.7,30.9),(16.75,37.1)), ((26.3,31.7),(24.7,36.2)),
-                  (2,0,2,2,1,1,1,2,0)),
+                  (2,0,2,2,1,1,1,2,0), (0,1,2,1,0), (2,1,1,2,1)),
 )
 
 
 def light_result(settings, layout=REPAIR_LAYOUTS[0], *, collapsed=True):
-    z1, z2, prism, red, green, blue, mixer, pilot, exit_ = (
-        optic.aims[mark].mode for optic, mark in zip(layout.optics, settings, strict=True)
-    )
-    if not (z1 == 1 and z2 == 1 or z1 == 2 and not collapsed):
+    original = not collapsed and layout is REPAIR_LAYOUTS[0]
+    if original and len(settings) == len(OPTICS):
+        settings = (*settings, *layout.solution[len(OPTICS):])
+    modes = tuple(optic.aims[mark].mode for optic, mark in zip(layout.optics, settings, strict=True))
+    return trace_modes(modes, collapsed=not original)
+
+
+def trace_modes(modes, *, collapsed=True):
+    z1, z2, prism, red, green, blue, mixer, pilot, exit_, feed, red_bend, blue_bend, green_bend, output = modes
+    if not collapsed:
+        feed = red_bend = blue_bend = green_bend = output = 1
+    if not (z1 == z2 == feed == 1 or z1 == 2 and not collapsed):
         return 0, False
-    mixed = (R if prism == 1 and red == 1 else 0) | (G if prism == 1 and green == 2 else 0)
-    if prism and (blue == 1 or blue == 2 and not collapsed):
+    mixed = (R if prism == red == red_bend == 1 else 0)
+    if prism == 1 and (green == 2 or green == 1 and green_bend == 2):
+        mixed |= G
+    if prism and (blue == blue_bend == 1 or blue == 2 and not collapsed):
         mixed |= B
-    opens = prism == 1 and green == 1 and pilot == 1
-    return mixed, opens and bool(mixer and exit_) and mixed == R | B
+    opens = prism == green == green_bend == pilot == 1
+    return mixed, opens and mixer == exit_ == output == 1 and mixed == R | B
+
+
+def minimum_turns(layout, controls=None):
+    optics = layout.optics if controls is None else layout.optics[:controls]
+    return sum((target - optic.initial) % len(optic.aims) for optic, target in zip(optics, layout.solution))
 
 
 def check_solution():
     solutions = set()
     for number, layout in enumerate(REPAIR_LAYOUTS, 1):
-        results = [(marks, light_result(marks, layout)) for marks in product(range(3), repeat=len(OPTICS))]
-        valid = [marks for marks, (_, received) in results if received]
-        colors = {color for _, (color, _) in results}
-        if valid != [layout.solution] or not {R, B, G, WHITE} <= colors:
+        mode_rows = tuple(tuple(choice.mode for choice in optic.aims) for optic in layout.optics)
+        # Without the Z1, Z2 and Z1b alignment the prism is dark for every other setting.
+        feed_parts = (0, 1, 9)
+        candidates = [tuple(mark for mark, mode in enumerate(row) if mode == 1) if i in feed_parts else range(3)
+                      for i, row in enumerate(mode_rows)]
+        valid = []
+        colors = {0}
+        for marks in product(*candidates):
+            modes = tuple(row[mark] for row, mark in zip(mode_rows, marks, strict=True))
+            mixed, received = trace_modes(modes)
+            colors.add(mixed)
+            if received:
+                valid.append(marks)
+        if valid != [layout.solution] or colors != set(range(WHITE + 1)):
             raise ValueError(f'Expected one path and alternative colors in layout {number}, got {valid}, {colors}')
         if light_result(tuple(optic.initial for optic in layout.optics), layout)[1]:
             raise ValueError(f'Layout {number} starts solved')
+        if 2 * minimum_turns(layout) < 3 * minimum_turns(layout, len(OPTICS)):
+            raise ValueError(f'Layout {number} needs at least 50% more turns than without the relays')
         solutions.update(valid)
     if len(solutions) != len(REPAIR_LAYOUTS):
         raise ValueError('The layouts need distinct solutions')
-    if light_result(ORIGINAL_SETUP, collapsed=False) != (R | B, True) or light_result(ORIGINAL_SETUP)[1]:
+    old_marks = (*ORIGINAL_SETUP, *REPAIR_LAYOUTS[0].solution[len(OPTICS):])
+    if light_result(ORIGINAL_SETUP, collapsed=False) != (R | B, True) or light_result(old_marks)[1]:
         raise ValueError('The original configuration must work only before the collapse')
-    return len(REPAIR_LAYOUTS) * 3**len(OPTICS)
+    return sum(3**len(layout.optics) for layout in REPAIR_LAYOUTS)
 
 
 def check_ray_paths():
     slot_y = OPTICAL_SLOT[1]
     beam_space = (*FILTER_FLOOR, *MIXING_FLOOR, (31.5, slot_y-SLOT_WIDTH/2, 33.0, slot_y+SLOT_WIDTH/2))
-    paths = [FEED_RAY, (DEFLECTOR, IRIS)]
+    paths = [FEED_RAY, (OUTLET_RELAY, IRIS)]
     paths.extend(path for layout in REPAIR_LAYOUTS for optic in layout.optics for choice in optic.aims
                  for _, path in choice.rays)
     for path in (*paths, OLD_WHITE_PATH, OLD_BLUE_PATH):

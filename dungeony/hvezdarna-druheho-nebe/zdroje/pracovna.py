@@ -3,7 +3,7 @@
 from dataclasses import replace
 
 from module_io import append, edit, put, reset_list, table, table_data
-from aurora import SHORT, bite, dword, flt, integer, loc, ref, string
+from aurora import SHORT, Record, bite, dword, flt, integer, loc, lst, ref, string
 from world import Area, variables
 
 
@@ -142,6 +142,31 @@ def open_service_route(git, gic, way_out, landing):
             data.value("WaypointList").pop(index)
 
 
+def add_guardian(combined, git, gic):
+    ghost = "hvd_study_ghost"
+    guard = edit(combined, ghost, "utc")
+    tag = "hvd_study_guard"
+    reusable = dict(
+        Tag=string(tag), LocalizedName=loc("Strážce pracovny"), TemplateResRef=ref(tag),
+        Active=bite(1), Difficulty=integer(2), DifficultyIndex=integer(2),
+        Faction=dword(1), MaxCreatures=integer(1), RecCreatures=integer(1), PlayerOnly=bite(1),
+        Reset=bite(1), ResetTime=integer(600), Respawns=integer(-1), SpawnOption=integer(0),
+        CreatureList=lst([Record(0, Appearance=integer(guard.value("Appearance_Type")),
+                                 CR=guard.fields["ChallengeRating"], ResRef=ref(ghost), SingleSpawn=bite(1))]),
+        **{event: ref("") for event in ("OnEntered", "OnExit", "OnExhausted", "OnHeartbeat", "OnUserDefined")},
+    )
+    put(combined, tag, "ute", Record(PaletteID=bite(0), **reusable))
+    # One polygon covers the office floor beyond both doors and shares one respawn timer.
+    x, y = 14.4, 40.9
+    bounds = ((5.15, 34.11), (23.65, 34.11), (23.65, 47.64), (5.15, 47.64))
+    encounter = Record(
+        7, **reusable, XPosition=flt(x), YPosition=flt(y), ZPosition=flt(0),
+        Geometry=lst([Record(1, X=flt(px - x), Y=flt(py - y), Z=flt(0)) for px, py in bounds]),
+        SpawnPointList=lst([Record(2, X=flt(x), Y=flt(y), Z=flt(0), Orientation=flt(-1.57))]),
+    )
+    append(git, gic, "Encounter List", [encounter])
+
+
 def refurnish(scene, looks, ids):
     def prop(model, name, x, y, bearing=0, *, z=0., **kwargs):
         scene.prop(looks[model], name, x, y, bearing=bearing, z=z, **kwargs)
@@ -215,6 +240,7 @@ def update(combined, looks, ids):
         scene = Area(key, "", are.value("Tileset"), are.value("Width"), are.value("Height"), [], "")
         if key == STUDY:
             refurnish(scene, looks, ids)
+            add_guardian(combined, git, gic)
             are.fields["ShadowOpacity"] = bite(28)
             reset_list(git, gic, "Placeable List", scene.places)
             erase(git, gic, "WaypointList", {"hvd_study_exit_cover_home"})

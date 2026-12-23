@@ -411,7 +411,7 @@ void HVD_RefreshPursuit(object mob)
         return;
     }
 
-    float reach = role == 2 || role == 6 ? 21.0 : RADIUS_SIZE_LARGE;
+    float reach = role == 2 || role == 6 ? 21.0 : role == 9 ? 15.0 : RADIUS_SIZE_LARGE;
     if (!GetLocalInt(mob, "hvd_aim") && !GetLocalInt(mob, "hvd_change_weapon") &&
         GetCurrentAction(mob) != ACTION_CASTSPELL)
     {
@@ -607,6 +607,24 @@ void HVD_LightThink(object source, object target)
     HVD_LightCast(source, target, spell, metamagic);
 }
 
+void HVD_StudyGuardThink(object mob, object target, float distance)
+{
+    if (GetLocalInt(mob, "hvd_aim") || GetCurrentAction(mob) == ACTION_CASTSPELL) return;
+    int casts = GetLocalInt(mob, "hvd_study_casts");
+    if (distance <= 15.0 && casts < 3 && !GetLocalInt(mob, "hvd_cast"))
+    {
+        int spell = SPELL_CHAIN_LIGHTNING;
+        if (casts == 1) spell = SPELL_BIGBYS_CLENCHED_FIST;
+        if (casts == 2) spell = SPELL_GREATER_SPELL_BREACH;
+        SetLocalInt(mob, "hvd_study_casts", casts + 1);
+        AssignCommand(mob, ClearAllActions());
+        HVD_Cooldown(mob, 12.0, 6.0);
+        HVD_LightCast(mob, target, spell, METAMAGIC_ANY);
+        return;
+    }
+    HVD_NormalAttack(mob, target);
+}
+
 void HVD_SpearPrayer(object mob)
 {
     SetLocalInt(mob, "hvd_spear_prayed", TRUE);
@@ -693,6 +711,11 @@ void HVD_MobThink(object mob)
     if (role == 6)
     {
         if (distance <= 21.0) HVD_LightThink(mob, target);
+        return;
+    }
+    if (role == 9)
+    {
+        HVD_StudyGuardThink(mob, target, distance);
         return;
     }
     if (role == 2)

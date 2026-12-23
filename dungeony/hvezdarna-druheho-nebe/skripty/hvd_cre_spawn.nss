@@ -93,10 +93,16 @@ void main()
     {
         ApplyEffectToObject(DURATION_TYPE_PERMANENT,
             ExtraordinaryEffect(EffectDamageImmunityDecrease(DAMAGE_TYPE_DIVINE, 20)), OBJECT_SELF);
+    }
+    if ((role >= 1 && role <= 4) || role == 9)
+    {
         ApplyEffectToObject(DURATION_TYPE_PERMANENT, TagEffect(ExtraordinaryEffect(EffectHaste()), "hvd_haste"),
                             OBJECT_SELF);
         ApplyEffectToObject(DURATION_TYPE_PERMANENT, ExtraordinaryEffect(EffectConcealment(30)), OBJECT_SELF);
     }
+    if (role == 9)
+        ApplyEffectToObject(DURATION_TYPE_PERMANENT,
+            ExtraordinaryEffect(EffectVisualEffect(VFX_DUR_GHOSTLY_VISAGE_NO_SOUND)), OBJECT_SELF);
     if (role >= 1 && role <= 3)
         ApplyEffectToObject(DURATION_TYPE_PERMANENT,
             TagEffect(ExtraordinaryEffect(EffectSeeInvisible()), "hvd_see_invisible"), OBJECT_SELF);

@@ -13,7 +13,7 @@ int HVD_XPReward(object mob, int level)
     int elite = role >= 4 || GetLocalInt(mob, "elite");
     int award = StringToInt(GetSubString(elite ? HVD_ELITE_XP : HVD_LOWER_XP, 4 * (level - 30), 3));
     if (role == 7) return award + 35;
-    if (role >= 4 && role <= 6) return award + 15;
+    if ((role >= 4 && role <= 6) || role == 9) return award + 15;
     return award;
 }
 

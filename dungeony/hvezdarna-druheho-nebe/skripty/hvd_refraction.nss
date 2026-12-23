@@ -1,6 +1,11 @@
-const int HVD_REPAIR_OPTICS = 9;
+const int HVD_REPAIR_OPTICS = 14;
 const int HVD_REPAIR_LAYOUTS = 5;
 const int HVD_REPAIR_RELAYS = 4;
+const int HVD_RELAY_WHITE = 10;
+const int HVD_RELAY_RED = 11;
+const int HVD_RELAY_BLUE = 12;
+const int HVD_RELAY_GREEN = 13;
+const int HVD_RELAY_OUTPUT = 14;
 
 void HVD_RepairJournal(object player)
 {
@@ -74,6 +79,13 @@ void HVD_FitRepairMirrors()
         if (GetIsObjectValid(GetWaypointByTag(anchor))) HVD_PlacePart(part, "hvd_fixedoptic", anchor, 0.0);
         else HVD_Extinguish(part);
     }
+    string stops = "hvd_rs" + IntToString(variant);
+    for (index = 1; GetIsObjectValid(GetWaypointByTag(stops + IntToString(index))); ++index)
+        HVD_PlacePart("hvd_repair_stop" + IntToString(index), "hvd_teststop", stops + IntToString(index), 0.0);
+    int count = index - 1;
+    for (; index <= GetLocalInt(module, "hvd_repair_stop_count"); ++index)
+        HVD_Extinguish("hvd_repair_stop" + IntToString(index));
+    SetLocalInt(module, "hvd_repair_stop_count", count);
     SetLocalInt(module, "hvd_repair_fitted", variant);
 }
 
@@ -176,19 +188,29 @@ void HVD_RepairSignals()
     }
 }
 
-void HVD_RepairRay(int index, int live, int color = 0, int sealed = FALSE)
+void HVD_RepairRay(int index, int live, int color = 0, int sealed = FALSE, int mark = -1)
 {
-    string slot = IntToString(index);
-    string part = "hvd_repair_ray" + slot;
+    string part = "hvd_repair_ray" + IntToString(index);
     if (!live)
     {
         HVD_Extinguish(part);
         return;
     }
-    string resource = "hvd_rp" + IntToString(HVD_RepairVariant()) + slot + IntToString(HVD_RepairMark(index));
+    string anchor = HVD_RepairMountTag(index);
+    if (mark < 0) mark = HVD_RepairMark(index);
+    string resource = GetLocalString(GetWaypointByTag(anchor), "beam" + IntToString(mark));
     if (sealed) resource = "hvd_rq" + IntToString(color);
     else if (color) resource += IntToString(color);
-    HVD_PlacePart(part, resource, HVD_RepairMountTag(index), 0.0);
+    HVD_PlacePart(part, resource, anchor, 0.0);
+}
+
+int HVD_RepairRelay(int index, int live, int original, int color = 0, int closed = FALSE)
+{
+    object mount = GetWaypointByTag(HVD_RepairMountTag(index));
+    int mark = original ? GetLocalInt(mount, "forward") : HVD_RepairMark(index);
+    int mode = GetLocalInt(mount, "mode" + IntToString(mark));
+    HVD_RepairRay(index, live, color, closed && mode == 1, mark);
+    return live ? mode : 0;
 }
 
 void HVD_StopRepairBells(int run)
@@ -223,8 +245,9 @@ int HVD_TraceRepair(object player = OBJECT_INVALID, int collapsed = TRUE)
     if (direct) HVD_PlacePart("hvd_repair_ray1", "hvd_old_feed", HVD_RepairMountTag(1), 0.0);
     else HVD_RepairRay(1, live);
     int detour = live && HVD_RepairMode(1) == 1;
-    HVD_RepairRay(2, detour);
-    int fed = direct || (detour && HVD_RepairMode(2) == 1);
+    int reachesZ2 = HVD_RepairRelay(HVD_RELAY_WHITE, detour, original) == 1;
+    HVD_RepairRay(2, reachesZ2);
+    int fed = direct || (reachesZ2 && HVD_RepairMode(2) == 1);
     HVD_RepairRay(3, fed);
     HVD_OpticHum("hvd_sfx_prism", fed);
 
@@ -237,19 +260,23 @@ int HVD_TraceRepair(object player = OBJECT_INVALID, int collapsed = TRUE)
     if (oldBlue) HVD_PlacePart("hvd_repair_ray6", "hvd_old_blue", HVD_RepairMountTag(6), 0.0);
     else HVD_RepairRay(6, spectrum || prism == 4);
     int green = spectrum ? HVD_RepairMode(5) : 0;
+    int redRelay = HVD_RepairRelay(HVD_RELAY_RED, spectrum && HVD_RepairMode(4) == 1, original);
+    int blueRelay = HVD_RepairRelay(HVD_RELAY_BLUE, blue == 1, original);
+    int greenRelay = HVD_RepairRelay(HVD_RELAY_GREEN, green == 1, original);
     int color = 0;
-    if (spectrum && HVD_RepairMode(4) == 1) color += 1;
-    if (green == 2) color += 2;
-    if (blue == 1 || oldBlue) color += 4;
+    if (redRelay == 1) color += 1;
+    if (green == 2 || greenRelay == 2) color += 2;
+    if (blueRelay == 1 || oldBlue) color += 4;
     HVD_RepairRay(7, color > 0, color);
-    HVD_RepairRay(8, green == 1);
+    HVD_RepairRay(8, greenRelay == 1);
 
-    int opened = green == 1 && HVD_RepairMode(8) == 1;
+    int opened = greenRelay == 1 && HVD_RepairMode(8) == 1;
     int output = color > 0 && HVD_RepairMode(7) == 1;
-    int toLantern = output && HVD_RepairMode(9) == 1;
-    int received = toLantern && opened && color == 5;
+    HVD_RepairRay(9, output, color);
+    int toRelay = output && HVD_RepairMode(9) == 1;
+    int atOutlet = HVD_RepairRelay(HVD_RELAY_OUTPUT, toRelay, original, color, !opened) == 1;
+    int received = atOutlet && opened && color == 5;
     HVD_PlacePart("hvd_output_iris", opened ? "hvd_iris_open" : "hvd_iris_closed", "hvd_sun_iris", 0.0);
-    HVD_RepairRay(9, output, color, toLantern && !opened);
     HVD_RepairBoard(received);
 
     object module = HVD_Module();
@@ -267,8 +294,11 @@ int HVD_TraceRepair(object player = OBJECT_INVALID, int collapsed = TRUE)
             HVD_AreaMessage(GetArea(player),
                 "Purpurový paprsek vstoupil do světlovodu. Vítr utichl a hlídky se rozešly. Ohlaste opravu Ithrenovi.");
     }
-    else if (toLantern && GetIsObjectValid(player) && !GetLocalInt(module, "hvd_repair_done"))
-        HVD_RepairOutletHint(player);
+    else if (atOutlet && GetIsObjectValid(player) && !GetLocalInt(module, "hvd_repair_done"))
+    {
+        if (opened) SendMessageToPC(player, "Tato kombinace světla není správná. Lucerna potřebuje purpurovou.");
+        else HVD_RepairOutletHint(player);
+    }
     return received;
 }
 
