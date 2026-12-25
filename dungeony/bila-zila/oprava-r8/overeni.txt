@@ -1,0 +1,19 @@
+Ověření ve hře NWN:EE 89.8193.37-17, 25. 12. 2026
+
+Výchozí r7
+Postava s neodjištěnou západkou došla do prostoru průlezu a nedostala odpověď. Po použití západky fungoval výstup i návrat.
+
+Aktualizace r8
+Testovací kopie r8 použila jednu postavu a oddělený profil. Skript připravil pozice postavy před prahy. Přechody spustila chůze a západku aktivovala herní interakce s objektem.
+Při pokusu o vstup před odjištěním klient zobrazil „Průlez do Bílé Žíly je zajištěný zevnitř. Západku odjistíš ve Spodních mithrilových štolách (P-5).“
+Po odjištění šlo projít opačným směrem i po smazání místního příznaku postavy. Přechod potom načetl uložený příznak z kampaně.
+Nativní dveře mezi Centrálním sklepením a Odpadovou šachtou se ověřily ručně kliknutím v obou směrech. Po každém kliknutí klient načetl sousední oblast.
+V produkčním modulu se změnil zdroj a kompilovaná verze jediného skriptu wbd_travel.
+
+[Fri Dec 25 23:18:51] K1M5|vstup-pred-odjistenim|PASS|FEN_AR_ZV_SACHTA|x= 23.62|y= 68.30|z=  0.25|facing= 180.0|local=0|campaign=0
+[Fri Dec 25 23:19:00] K1M5|pouziti-zapadky|PASS|wbmi_dul2|x=132.97|y= 75.39|z=  0.00|facing=   1.0|local=1|campaign=1
+[Fri Dec 25 23:19:10] K1M5|vychod-do-sachty|PASS|FEN_AR_ZV_SACHTA|x= 26.40|y= 68.30|z=  0.00|facing=   0.0|local=1|campaign=1
+[Fri Dec 25 23:19:19] K1M5|vstup-po-odjisteni|PASS|wbmi_dul2|x=134.80|y= 74.00|z=  0.00|facing= 180.0|local=0|campaign=1
+[Fri Dec 25 23:19:26] K1M5|pokracovani-ve-stole|PASS|wbmi_dul2|x=129.20|y= 74.00|z=  0.00|facing= 176.0|local=0|campaign=1
+[Fri Dec 25 23:19:42] K1M5|M1-do-udoli|PASS|wbmi_sedlo|x=295.00|y=  3.80|z=  0.19|facing=  90.0|local=0|campaign=1
+[Fri Dec 25 23:19:54] K1M5|M1-do-vetrova|PASS|CesVetrov|x= 75.00|y=136.20|z= -0.04|facing= 270.0|local=0|campaign=1
