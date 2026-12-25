@@ -32,7 +32,8 @@ Finální katalog výrobků a navazující trasy pro všech 11 řemesel. [Řemes
 
 | Sestava | Co je potřeba | Návod |
 | --- | --- | --- |
-| Kandelábrie I · kompletní sestava | NWN:EE, modul, 28 HAKů a český TLK z balíku | [ZIP pro Linux](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20261225-r4) |
+| Kandelábrie I · kompletní sestava | NWN:EE, modul, 28 HAKů a český TLK z balíku | [ZIP pro Linux](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20261225-r6) |
+| Kandelábrie I · aktualizace r7 | Nainstalovaná kompletní sestava r6 | [ZIP pro Linux](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20261225-r7) · [Randal Kirk](spolecne/obchody/randal-kirk/README.md) |
 | Samostatná Hvězdárna | NWN:EE, modul a jeden přiložený HAK | [Instalace a sestavení](dungeony/hvezdarna-druheho-nebe/moduly/README.md) |
 | Kandelábrie · Hvězdná hora | Odpovídající Kandelábrie I, její HAKy včetně CEP 2, český TLK a čtyři přiložené HAKy | [Napojení a úplný soupis závislostí](dungeony/hvezdarna-druheho-nebe/napojeni/README.md) |
 | Kandelábrie · Bílá Žíla | NWN:EE, ZIP Bílé Žíly, původní modul a 20 HAKů Kandelábrie I, český TLK | [Stažení, sestavení a první spuštění](dungeony/bila-zila/INSTALACE.md) |

@@ -1,0 +1,32 @@
+NWN:EE 89.8193.37-17 · lokální klient · 25. 12. 2026
+
+PASS | 4 UTI přidány; upravena pouze obchodní předloha, nabídka dvou obchodů v jedné oblasti a dva nové řádky v iprp_spells.2da.
+PASS | Všechny ostatní zdroje .mod a HAK jsou shodné po bajtech. Původní inventáře a nastavení obou obchodů jsou shodné.
+
+[Fri Dec 25 23:02:40] RKQA|enter|store=ObchodRandal
+[Fri Dec 25 23:02:42] RKQA|state|gold=60020|neg=0|death=0|immDeath=0|immNegLevel=0
+[Fri Dec 25 23:02:47] RKQA|where|oblast003
+[Fri Dec 25 23:03:07] RKQA|negative-damage|before=530|after=495
+[Fri Dec 25 23:03:08] RKQA|shop|ObchodRandal
+[Fri Dec 25 23:03:08] RKQA|stock|k1rk_death1|1|value=500
+[Fri Dec 25 23:03:08] RKQA|stock|k1rk_death10|10|value=5000
+[Fri Dec 25 23:03:08] RKQA|stock|k1rk_neg1|1|value=200
+[Fri Dec 25 23:03:08] RKQA|stock|k1rk_neg10|10|value=2000
+[Fri Dec 25 23:03:19] RKQA|state|gold=59820|neg=1|death=0|immDeath=0|immNegLevel=0
+[Fri Dec 25 23:03:20] RKQA|state|gold=57820|neg=11|death=0|immDeath=0|immNegLevel=0
+[Fri Dec 25 23:03:21] RKQA|state|gold=57320|neg=11|death=1|immDeath=0|immNegLevel=0
+[Fri Dec 25 23:03:22] RKQA|state|gold=52320|neg=11|death=11|immDeath=0|immNegLevel=0
+[Fri Dec 25 23:03:24] RKQA|shop|ObchodRandal1
+[Fri Dec 25 23:03:24] RKQA|stock|k1rk_death1|1|value=500
+[Fri Dec 25 23:03:24] RKQA|stock|k1rk_death10|10|value=5000
+[Fri Dec 25 23:03:24] RKQA|stock|k1rk_neg1|1|value=200
+[Fri Dec 25 23:03:24] RKQA|stock|k1rk_neg10|10|value=2000
+[Fri Dec 25 23:03:27] RKQA|state|gold=50820|neg=21|death=11|immDeath=0|immNegLevel=0
+[Fri Dec 25 23:03:28] RKQA|state|gold=50445|neg=21|death=12|immDeath=0|immNegLevel=0
+[Fri Dec 25 23:03:29] RKQA|state|gold=46695|neg=21|death=22|immDeath=0|immNegLevel=0
+[Fri Dec 25 23:04:18] RKQA|state|gold=46545|neg=22|death=22|immDeath=0|immNegLevel=0
+[Fri Dec 25 23:04:19] RKQA|drink|k1rk_neg10
+[Fri Dec 25 23:04:22] RKQA|state|gold=46545|neg=21|death=22|immDeath=0|immNegLevel=1
+[Fri Dec 25 23:04:22] RKQA|negative-damage|before=530|after=530
+[Fri Dec 25 23:04:23] RKQA|drink|k1rk_death10
+[Fri Dec 25 23:04:25] RKQA|state|gold=46545|neg=21|death=21|immDeath=1|immNegLevel=1
