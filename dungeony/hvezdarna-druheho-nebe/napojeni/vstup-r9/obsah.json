@@ -1,0 +1,14 @@
+{
+  "vstupy": [
+    "beaea6f6207eac2988930e21fc2aa274d5b1e760ec34960c53086e0c4270ffd8",
+    "2024d3c50de1bd424cf29fbfb8a2d87550caff01136754d773b4bcb9bee237bc"
+  ],
+  "modul_sha256": "751f9ef35e6cc7e66c04b1b8f8be040f60f147fb271d9dd453b86dbfb7e647ea",
+  "erf_sha256": "6b1690bedd00a3e8d0f4ddf95b4c896355a279f84d4778fba61d47aefbb55780",
+  "hak_ats_sha256": "de844218da6d2989a410cc314125ecea052f32381bdeb5cd18307633aade8563",
+  "oblasti_upravene_vstupem": [
+    "draudo",
+    "sevkanddr",
+    "kv_vystup"
+  ]
+}

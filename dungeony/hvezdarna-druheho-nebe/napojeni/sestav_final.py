@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "zdroje"))
 from aurora import EXT, TYPE, GameResources, Record, bite, dword, erf_encode, flt, gff_decode, gff_encode, integer, loc, lst, ref, string, word
 from build import GRID_HAK, compile_scripts
-from horska_stezka import valley_trail
+from vstup_ze_sedla import restore_approach
 from module_io import append, table_data
 from sestav_k1 import digest, read_archive, write_archive
 from world import Area, object_fields, variables
@@ -329,15 +329,8 @@ def merge(base, mountain, market, observatory):
     return resources
 
 
-def install_valley_trail(resources, art, profile):
-    kinds = {TYPE["set"], TYPE["wok"]}
-    hak_dir = profile / "hak"
-    terrain = hak_files(hak_dir / "kandelabrie_tl.hak", kinds)
-    terrain.update(hak_files(hak_dir / "kxh_hvezdna_hora.hak", kinds))
-    valley = decode(resources, "draudo", "are")
-    art.update(valley_trail(valley, terrain))
-    encode(resources, "draudo", "are", valley)
-    # Keep the retired rope's appearance number vacant so the mine add-on keeps its IDs.
+def reserve_rope_appearance(art):
+    # The mine add-on already references the appearance IDs after this unused row.
     key = "placeables", TYPE["2da"]
     columns, rows = tables(art[key])
     rows[max(rows) + 1] = " ".join(["****"] * len(columns))
@@ -505,7 +498,8 @@ def build_final(base, mountain, market, observatory, profile, game, compiler, ou
     resources = merge(base_data, mount_data, market_data, obs_data)
     transfer_areas(resources, obs_data, mount_data, mapping)
     prepare_mountain_camp(resources, art)
-    install_valley_trail(resources, art, profile)
+    restore_approach(resources, base_data)
+    reserve_rope_appearance(art)
     install_frost_dragon(resources, game_assets)
     required = install_events(resources, base_data, mount_data, market_data, obs_data, game, compiler)
     output.mkdir()

@@ -1,0 +1,18 @@
+NWN:EE 89.8193.37-17, 26. 12. 2026
+
+Sněhové Údolí má shodné prostředky ARE, GIT i GIC jako základní Kandelabrie201126.mod.
+Porovnáno všech 360 dlaždic a 37 použitých definic tilesetu tpms1.
+V GIT Sedla je stejný práh kv_s_v s cílem na původní nástup v Rozsedlině.
+V GIT Rozsedliny je stejný práh kv_a_v s cílem na pěšinu před prahem v Sedle.
+Ze zkušební pozice v Sedle přešla postava pěšky přes práh do Rozsedliny, pokračovala po stezce a pěšky se vrátila do Sedla. Kamera snímků byla nastavená v dočasné testovací kopii.
+
+[Sat Dec 26 00:01:11] K1SEDLO|foto-poloha-udoli|draudo|DraUdo|x=147.40|y= 71.50|z=  0.00|povrch=19
+[Sat Dec 26 00:01:13] K1SEDLO|foto-udoli|draudo|DraUdo|x=147.40|y= 71.50|z=  0.00|povrch=19
+[Sat Dec 26 00:01:21] K1SEDLO|foto-poloha-sedlo|sevkanddr|SevKandDr|x= 94.50|y=173.60|z= 55.76|povrch=3
+[Sat Dec 26 00:01:24] K1SEDLO|foto-sedlo|sevkanddr|SevKandDr|x= 94.50|y=173.60|z= 55.76|povrch=3
+[Sat Dec 26 00:01:33] K1SEDLO|foto-pruchod|kv_vystup|kv_vystup|x= 25.10|y= 70.00|z= 29.07|povrch=3
+[Sat Dec 26 00:01:36] K1SEDLO|foto-rozsedlina|kv_vystup|kv_vystup|x= 25.10|y= 70.00|z= 29.07|povrch=3
+[Sat Dec 26 00:01:46] K1SEDLO|pruchozi-stezka|kv_vystup|kv_vystup|x= 32.50|y= 70.00|z= 30.07|povrch=3
+[Sat Dec 26 00:01:49] K1SEDLO|foto-rozsedlina-stezka|kv_vystup|kv_vystup|x= 32.50|y= 70.00|z= 30.07|povrch=3
+[Sat Dec 26 00:01:59] K1SEDLO|zpet-do-sedla|sevkanddr|SevKandDr|x= 94.50|y=173.60|z= 55.76|povrch=3
+[Sat Dec 26 00:02:03] K1SEDLO|navrat-ukoncen|sevkanddr|SevKandDr|x= 94.50|y=173.60|z= 55.76|povrch=3
