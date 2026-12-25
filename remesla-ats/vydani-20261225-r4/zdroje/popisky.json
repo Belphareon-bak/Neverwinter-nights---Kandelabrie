@@ -1,0 +1,2501 @@
+[
+  {
+    "ref": "ats_c_a002_e_ada",
+    "tag": "ATS_C_A002_E_ADA",
+    "old": "Šupinové brnění z adamantinu · výjimečná jakost",
+    "title": "Šupinové brnění z adamantinu · výjimečná jakost",
+    "description": "Šupinové brnění vyrobené v kovárně."
+  },
+  {
+    "ref": "ats_c_a002_e_mit",
+    "tag": "ATS_C_A002_E_MIT",
+    "old": "Šupinové brnění z mithrilu · výjimečná jakost",
+    "title": "Šupinové brnění z mithrilu · výjimečná jakost",
+    "description": "Šupinové brnění vyrobené v kovárně."
+  },
+  {
+    "ref": "ats_c_a002_e_myr",
+    "tag": "ATS_C_A002_E_MYR",
+    "old": "Šupinové brnění z myrkanditu · výjimečná jakost",
+    "title": "Šupinové brnění z myrkanditu · výjimečná jakost",
+    "description": "Šupinové brnění vyrobené v kovárně."
+  },
+  {
+    "ref": "ats_c_a002_n_ada",
+    "tag": "ATS_C_A002_N_ADA",
+    "old": "Šupinové brnění z adamantinu",
+    "title": "Šupinové brnění z adamantinu",
+    "description": "Šupinové brnění vyrobené v kovárně."
+  },
+  {
+    "ref": "ats_c_a002_n_mit",
+    "tag": "ATS_C_A002_N_MIT",
+    "old": "Šupinové brnění z mithrilu",
+    "title": "Šupinové brnění z mithrilu",
+    "description": "Šupinové brnění vyrobené v kovárně."
+  },
+  {
+    "ref": "ats_c_a002_n_myr",
+    "tag": "ATS_C_A002_N_MYR",
+    "old": "Šupinové brnění z myrkanditu",
+    "title": "Šupinové brnění z myrkanditu",
+    "description": "Šupinové brnění vyrobené v kovárně."
+  },
+  {
+    "ref": "ats_c_av2064",
+    "tag": "ATS_C_A002_E_VER",
+    "old": "Šupinové brnění · Verdicit · výjimečná jakost",
+    "title": "Šupinové brnění · Verdicit · výjimečná jakost",
+    "description": "Šupinové brnění výjimečné jakosti."
+  },
+  {
+    "ref": "ats_c_av2066",
+    "tag": "ATS_C_A002_E_GOL",
+    "old": "Šupinové brnění · Zlato · výjimečná jakost",
+    "title": "Šupinové brnění · Zlato · výjimečná jakost",
+    "description": "Šupinové brnění výjimečné jakosti."
+  },
+  {
+    "ref": "ats_c_c005_e_mit",
+    "tag": "ATS_C_C005_E_MIT",
+    "old": "Krátký luk s mithrilovým vyztužením · výjimečná jakost",
+    "title": "Krátký luk s mithrilovým vyztužením · výjimečná jakost",
+    "description": "Dřevina · Buk\nTětiva · Konopná\nVyztužení · Mithril"
+  },
+  {
+    "ref": "ats_c_c005_n_mit",
+    "tag": "ATS_C_C005_N_MIT",
+    "old": "Krátký luk s mithrilovým vyztužením",
+    "title": "Krátký luk s mithrilovým vyztužením",
+    "description": "Dřevina · Buk\nTětiva · Konopná\nVyztužení · Mithril"
+  },
+  {
+    "ref": "ats_c_c105_e_mit",
+    "tag": "ATS_C_C105_E_MIT",
+    "old": "Dlouhý luk s mithrilovým vyztužením · výjimečná jakost",
+    "title": "Dlouhý luk s mithrilovým vyztužením · výjimečná jakost",
+    "description": "Dřevina · Buk\nTětiva · Konopná\nVyztužení · Mithril"
+  },
+  {
+    "ref": "ats_c_c105_n_mit",
+    "tag": "ATS_C_C105_N_MIT",
+    "old": "Dlouhý luk s mithrilovým vyztužením",
+    "title": "Dlouhý luk s mithrilovým vyztužením",
+    "description": "Dřevina · Buk\nTětiva · Konopná\nVyztužení · Mithril"
+  },
+  {
+    "ref": "ats_c_c205_e_mit",
+    "tag": "ATS_C_C205_E_MIT",
+    "old": "Lehká kuše s mithrilovým vyztužením · výjimečná jakost",
+    "title": "Lehká kuše s mithrilovým vyztužením · výjimečná jakost",
+    "description": "Dřevina · Buk\nTětiva · Konopná\nVyztužení · Mithril"
+  },
+  {
+    "ref": "ats_c_c205_n_mit",
+    "tag": "ATS_C_C205_N_MIT",
+    "old": "Lehká kuše s mithrilovým vyztužením",
+    "title": "Lehká kuše s mithrilovým vyztužením",
+    "description": "Dřevina · Buk\nTětiva · Konopná\nVyztužení · Mithril"
+  },
+  {
+    "ref": "ats_c_c309_e_mit",
+    "tag": "ATS_C_C309_E_MIT",
+    "old": "Těžká kuše s mithrilovým vyztužením · výjimečná jakost",
+    "title": "Těžká kuše s mithrilovým vyztužením · výjimečná jakost",
+    "description": "Dřevina · Buk\nTětiva · Konopná\nVyztužení · Mithril"
+  },
+  {
+    "ref": "ats_c_c309_n_mit",
+    "tag": "ATS_C_C309_N_MIT",
+    "old": "Těžká kuše s mithrilovým vyztužením",
+    "title": "Těžká kuše s mithrilovým vyztužením",
+    "description": "Dřevina · Buk\nTětiva · Konopná\nVyztužení · Mithril"
+  },
+  {
+    "ref": "ats_c_c981_n_oak",
+    "tag": "ATS_C_C981_N_OAK",
+    "old": "Opracované akátové tělo kuše",
+    "title": "Opracované akátové tělo kuše",
+    "description": "Dřevina · Akát\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_c983_n_oak",
+    "tag": "ATS_C_C983_N_OAK",
+    "old": "Vyvážená javorová ramena",
+    "title": "Vyvážená javorová ramena",
+    "description": "Dřevina · Javor\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3066",
+    "tag": "ATS_C_C203_N_AKA",
+    "old": "Vyrobená Akátovo Hedvábná Lehká Kuše",
+    "title": "Vyrobená akátová lehká kuše s hedvábnou tětivou",
+    "description": "Dřevina · Akát\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3067",
+    "tag": "ATS_C_C307_N_LKA",
+    "old": "Vyrobená Akátovo Hedvábná Těžká Kuše",
+    "title": "Vyrobená akátová těžká kuše s hedvábnou tětivou",
+    "description": "Dřevina · Akát\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3068",
+    "tag": "ATS_C_C201_N_AKA",
+    "old": "Vyrobená Akátovo Konopná Lehká Kuše",
+    "title": "Vyrobená akátová lehká kuše s konopnou tětivou",
+    "description": "Dřevina · Akát\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3069",
+    "tag": "ATS_C_C305_N_LKA",
+    "old": "Vyrobená Akátovo Konopná Těžká Kuše",
+    "title": "Vyrobená akátová těžká kuše s konopnou tětivou",
+    "description": "Dřevina · Akát\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3070",
+    "tag": "ATS_C_C203_N_BUK",
+    "old": "Vyrobená Bukovo Hedvábná Lehká Kuše",
+    "title": "Vyrobená buková lehká kuše s hedvábnou tětivou",
+    "description": "Dřevina · Buk\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3071",
+    "tag": "ATS_C_C307_N_LUK",
+    "old": "Vyrobená Bukovo Hedvábná Těžká Kuše",
+    "title": "Vyrobená buková těžká kuše s hedvábnou tětivou",
+    "description": "Dřevina · Buk\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3072",
+    "tag": "ATS_C_C201_N_BUK",
+    "old": "Vyrobená Bukovo Konopná Lehká Kuše",
+    "title": "Vyrobená buková lehká kuše s konopnou tětivou",
+    "description": "Dřevina · Buk\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3073",
+    "tag": "ATS_C_C305_N_LUK",
+    "old": "Vyrobená Bukovo Konopná Těžká Kuše",
+    "title": "Vyrobená buková těžká kuše s konopnou tětivou",
+    "description": "Dřevina · Buk\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3074",
+    "tag": "ATS_C_C203_N_OAK",
+    "old": "Vyrobená Dubovo Hedvábná Lehká Kuše",
+    "title": "Vyrobená dubová lehká kuše s hedvábnou tětivou",
+    "description": "Dřevina · Dub\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3075",
+    "tag": "ATS_C_C307_N_LAK",
+    "old": "Vyrobená Dubovo Hedvábná Těžká Kuše",
+    "title": "Vyrobená dubová těžká kuše s hedvábnou tětivou",
+    "description": "Dřevina · Dub\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3076",
+    "tag": "ATS_C_C201_N_OAK",
+    "old": "Vyrobená Dubovo Konopná Lehká Kuše",
+    "title": "Vyrobená dubová lehká kuše s konopnou tětivou",
+    "description": "Dřevina · Dub\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3077",
+    "tag": "ATS_C_C305_N_LAK",
+    "old": "Vyrobená Dubovo Konopná Těžká  Kuše",
+    "title": "Vyrobená dubová těžká kuše s konopnou tětivou",
+    "description": "Dřevina · Dub\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3078",
+    "tag": "ATS_C_C203_N_ASH",
+    "old": "Vyrobená Jasanovo Hedvábná Lehká Kuše",
+    "title": "Vyrobená jasanová lehká kuše s hedvábnou tětivou",
+    "description": "Dřevina · Jasan\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3079",
+    "tag": "ATS_C_C307_N_LSH",
+    "old": "Vyrobená Jasanovo Hedvábná Těžká Kuše",
+    "title": "Vyrobená jasanová těžká kuše s hedvábnou tětivou",
+    "description": "Dřevina · Jasan\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3080",
+    "tag": "ATS_C_C201_N_ASH",
+    "old": "Vyrobená Jasanovo Konopná Lehká Kuše",
+    "title": "Vyrobená jasanová lehká kuše s konopnou tětivou",
+    "description": "Dřevina · Jasan\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3081",
+    "tag": "ATS_C_C305_N_LSH",
+    "old": "Vyrobená Jasanovo Konopná Těžká Kuše",
+    "title": "Vyrobená jasanová těžká kuše s konopnou tětivou",
+    "description": "Dřevina · Jasan\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3082",
+    "tag": "ATS_C_C203_N_JAV",
+    "old": "Vyrobená Javorovo Hedvábná Lehká Kuše",
+    "title": "Vyrobená javorová lehká kuše s hedvábnou tětivou",
+    "description": "Dřevina · Javor\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3083",
+    "tag": "ATS_C_C307_N_LAV",
+    "old": "Vyrobená Javorovo Hedvábná Těžká Kuše",
+    "title": "Vyrobená javorová těžká kuše s hedvábnou tětivou",
+    "description": "Dřevina · Javor\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3084",
+    "tag": "ATS_C_C201_N_JAV",
+    "old": "Vyrobená Javorovo Konopná Lehká Kuše",
+    "title": "Vyrobená javorová lehká kuše s konopnou tětivou",
+    "description": "Dřevina · Javor\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3085",
+    "tag": "ATS_C_C305_N_LAV",
+    "old": "Vyrobená Javorovo Konopná Těžká Kuše",
+    "title": "Vyrobená javorová těžká kuše s konopnou tětivou",
+    "description": "Dřevina · Javor\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3090",
+    "tag": "ATS_C_C103_N_LKA",
+    "old": "Vyrobený Akátovo Hedvábný Dlouhý Luk",
+    "title": "Vyrobený akátový dlouhý luk s hedvábnou tětivou",
+    "description": "Dřevina · Akát\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3091",
+    "tag": "ATS_C_C003_N_AKA",
+    "old": "Vyrobený Akátovo Hedvábný Krátký Luk",
+    "title": "Vyrobený akátový krátký luk s hedvábnou tětivou",
+    "description": "Dřevina · Akát\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3092",
+    "tag": "ATS_C_C101_N_LKA",
+    "old": "Vyrobený Akátovo Konopný Dlouhý Luk",
+    "title": "Vyrobený akátový dlouhý luk s konopnou tětivou",
+    "description": "Dřevina · Akát\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3093",
+    "tag": "ATS_C_C001_N_AKA",
+    "old": "Vyrobený Akátovo Konopný Krátký Luk",
+    "title": "Vyrobený akátový krátký luk s konopnou tětivou",
+    "description": "Dřevina · Akát\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3094",
+    "tag": "ATS_C_C103_N_LUK",
+    "old": "Vyrobený Bukovo Hedvábný Dlouhý Luk",
+    "title": "Vyrobený bukový dlouhý luk s hedvábnou tětivou",
+    "description": "Dřevina · Buk\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3095",
+    "tag": "ATS_C_C003_N_BUK",
+    "old": "Vyrobený Bukovo Hedvábný Krátký Luk",
+    "title": "Vyrobený bukový krátký luk s hedvábnou tětivou",
+    "description": "Dřevina · Buk\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3096",
+    "tag": "ATS_C_C101_N_LUK",
+    "old": "Vyrobený Bukovo Konopný Dlouhý Luk",
+    "title": "Vyrobený bukový dlouhý luk s konopnou tětivou",
+    "description": "Dřevina · Buk\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3097",
+    "tag": "ATS_C_C001_N_BUK",
+    "old": "Vyrobený Bukovo Konopný Krátký Luk",
+    "title": "Vyrobený bukový krátký luk s konopnou tětivou",
+    "description": "Dřevina · Buk\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3098",
+    "tag": "ATS_C_C103_N_LAK",
+    "old": "Vyrobený Dubovo Hedvábný Dlouhý Luk",
+    "title": "Vyrobený dubový dlouhý luk s hedvábnou tětivou",
+    "description": "Dřevina · Dub\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3099",
+    "tag": "ATS_C_C003_N_OAK",
+    "old": "Vyrobený Dubovo Hedvábný Krátký Luk",
+    "title": "Vyrobený dubový krátký luk s hedvábnou tětivou",
+    "description": "Dřevina · Dub\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3100",
+    "tag": "ATS_C_C101_N_LAK",
+    "old": "Vyrobený Dubovo Konopný Dlouhý Luk",
+    "title": "Vyrobený dubový dlouhý luk s konopnou tětivou",
+    "description": "Dřevina · Dub\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3101",
+    "tag": "ATS_C_C001_N_OAK",
+    "old": "Vyrobený Dubovo Konopný Krátký Luk",
+    "title": "Vyrobený dubový krátký luk s konopnou tětivou",
+    "description": "Dřevina · Dub\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3102",
+    "tag": "ATS_C_C103_N_LSH",
+    "old": "Vyrobený Jasanovo Hedvábný Dlouhý Luk",
+    "title": "Vyrobený jasanový dlouhý luk s hedvábnou tětivou",
+    "description": "Dřevina · Jasan\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3103",
+    "tag": "ATS_C_C003_N_ASH",
+    "old": "Vyrobený Jasanovo Hedvábný Krátký Luk",
+    "title": "Vyrobený jasanový krátký luk s hedvábnou tětivou",
+    "description": "Dřevina · Jasan\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3104",
+    "tag": "ATS_C_C101_N_LSH",
+    "old": "Vyrobený Jasanovo Konopný Dlouhý Luk",
+    "title": "Vyrobený jasanový dlouhý luk s konopnou tětivou",
+    "description": "Dřevina · Jasan\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3105",
+    "tag": "ATS_C_C001_N_ASH",
+    "old": "Vyrobený Jasanovo Konopný Krátký Luk",
+    "title": "Vyrobený jasanový krátký luk s konopnou tětivou",
+    "description": "Dřevina · Jasan\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3106",
+    "tag": "ATS_C_C103_N_LAV",
+    "old": "Vyrobený Javorovo Hedvábný Dlouhý Luk",
+    "title": "Vyrobený javorový dlouhý luk s hedvábnou tětivou",
+    "description": "Dřevina · Javor\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3107",
+    "tag": "ATS_C_C003_N_JAV",
+    "old": "Vyrobený Javorovo Hedvábný Krátký Luk",
+    "title": "Vyrobený javorový krátký luk s hedvábnou tětivou",
+    "description": "Dřevina · Javor\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3108",
+    "tag": "ATS_C_C101_N_LAV",
+    "old": "Vyrobený Javorovo Konopný Dlouhý Luk",
+    "title": "Vyrobený javorový dlouhý luk s konopnou tětivou",
+    "description": "Dřevina · Javor\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3109",
+    "tag": "ATS_C_C001_N_JAV",
+    "old": "Vyrobený Javorovo Konopný Krátký Luk",
+    "title": "Vyrobený javorový krátký luk s konopnou tětivou",
+    "description": "Dřevina · Javor\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3114",
+    "tag": "ATS_C_C204_N_AKA",
+    "old": "Vyřezávaná Akátovo Hedvábná Lehká Kuše",
+    "title": "Vyřezávaná akátová lehká kuše s hedvábnou tětivou",
+    "description": "Dřevina · Akát\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3115",
+    "tag": "ATS_C_C308_N_LKA",
+    "old": "Vyřezávaná Akátovo Hedvábná Těžká Kuše",
+    "title": "Vyřezávaná akátová těžká kuše s hedvábnou tětivou",
+    "description": "Dřevina · Akát\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3116",
+    "tag": "ATS_C_C202_N_AKA",
+    "old": "Vyřezávaná Akátovo Konopná Lehká Kuše",
+    "title": "Vyřezávaná akátová lehká kuše s konopnou tětivou",
+    "description": "Dřevina · Akát\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3117",
+    "tag": "ATS_C_C306_N_LKA",
+    "old": "Vyřezávaná Akátovo Konopná Těžká Kuše",
+    "title": "Vyřezávaná akátová těžká kuše s konopnou tětivou",
+    "description": "Dřevina · Akát\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3118",
+    "tag": "ATS_C_C204_N_BUK",
+    "old": "Vyřezávaná Bukovo Hedvábná Lehká Kuše",
+    "title": "Vyřezávaná buková lehká kuše s hedvábnou tětivou",
+    "description": "Dřevina · Buk\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3119",
+    "tag": "ATS_C_C308_N_LUK",
+    "old": "Vyřezávaná Bukovo Hedvábná Těžká Kuše",
+    "title": "Vyřezávaná buková těžká kuše s hedvábnou tětivou",
+    "description": "Dřevina · Buk\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3120",
+    "tag": "ATS_C_C202_N_BUK",
+    "old": "Vyřezávaná Bukovo Konopná Lehká Kuše",
+    "title": "Vyřezávaná buková lehká kuše s konopnou tětivou",
+    "description": "Dřevina · Buk\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3121",
+    "tag": "ATS_C_C306_N_LUK",
+    "old": "Vyřezávaná Bukovo Konopná Těžká Kuše",
+    "title": "Vyřezávaná buková těžká kuše s konopnou tětivou",
+    "description": "Dřevina · Buk\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3122",
+    "tag": "ATS_C_C204_N_OAK",
+    "old": "Vyřezávaná Dubovo Hedvábná Lehká Kuše",
+    "title": "Vyřezávaná dubová lehká kuše s hedvábnou tětivou",
+    "description": "Dřevina · Dub\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3123",
+    "tag": "ATS_C_C308_N_LAK",
+    "old": "Vyřezávaná Dubovo Hedvábná Těžká Kuše",
+    "title": "Vyřezávaná dubová těžká kuše s hedvábnou tětivou",
+    "description": "Dřevina · Dub\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3124",
+    "tag": "ATS_C_C202_N_OAK",
+    "old": "Vyřezávaná Dubovo Konopná Lehká Kuše",
+    "title": "Vyřezávaná dubová lehká kuše s konopnou tětivou",
+    "description": "Dřevina · Dub\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3125",
+    "tag": "ATS_C_C306_N_LAK",
+    "old": "Vyřezávaná Dubovo Konopná Těžká Kuše",
+    "title": "Vyřezávaná dubová těžká kuše s konopnou tětivou",
+    "description": "Dřevina · Dub\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3126",
+    "tag": "ATS_C_C204_N_ASH",
+    "old": "Vyřezávaná Jasanovo Hedvábná Lehká Kuše",
+    "title": "Vyřezávaná jasanová lehká kuše s hedvábnou tětivou",
+    "description": "Dřevina · Jasan\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3127",
+    "tag": "ATS_C_C308_N_LSH",
+    "old": "Vyřezávaná Jasanovo Hedvábná Těžká Kuše",
+    "title": "Vyřezávaná jasanová těžká kuše s hedvábnou tětivou",
+    "description": "Dřevina · Jasan\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3128",
+    "tag": "ATS_C_C202_N_ASH",
+    "old": "Vyřezávaná Jasanovo Konopná Lehká Kuše",
+    "title": "Vyřezávaná jasanová lehká kuše s konopnou tětivou",
+    "description": "Dřevina · Jasan\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3129",
+    "tag": "ATS_C_C306_N_LSH",
+    "old": "Vyřezávaná Jasanovo Konopná Těžká Kuše",
+    "title": "Vyřezávaná jasanová těžká kuše s konopnou tětivou",
+    "description": "Dřevina · Jasan\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3130",
+    "tag": "ATS_C_C204_N_JAV",
+    "old": "Vyřezávaná Javorovo Hedvábná Lehká Kuše",
+    "title": "Vyřezávaná javorová lehká kuše s hedvábnou tětivou",
+    "description": "Dřevina · Javor\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3131",
+    "tag": "ATS_C_C308_N_LAV",
+    "old": "Vyřezávaná Javorovo Hedvábná Těžká Kuše",
+    "title": "Vyřezávaná javorová těžká kuše s hedvábnou tětivou",
+    "description": "Dřevina · Javor\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3132",
+    "tag": "ATS_C_C202_N_JAV",
+    "old": "Vyřezávaná Javorovo Konopná Lehká Kuše",
+    "title": "Vyřezávaná javorová lehká kuše s konopnou tětivou",
+    "description": "Dřevina · Javor\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3133",
+    "tag": "ATS_C_C306_N_LAV",
+    "old": "Vyřezávaná Javorovo Konopná Těžká Kuše",
+    "title": "Vyřezávaná javorová těžká kuše s konopnou tětivou",
+    "description": "Dřevina · Javor\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3138",
+    "tag": "ATS_C_C104_N_LKA",
+    "old": "Vyřezávaný Akátovo Hedvábný Dlouhý Luk",
+    "title": "Vyřezávaný akátový dlouhý luk s hedvábnou tětivou",
+    "description": "Dřevina · Akát\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3139",
+    "tag": "ATS_C_C004_N_AKA",
+    "old": "Vyřezávaný Akátovo Hedvábný Krátký Luk",
+    "title": "Vyřezávaný akátový krátký luk s hedvábnou tětivou",
+    "description": "Dřevina · Akát\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3140",
+    "tag": "ATS_C_C102_N_LKA",
+    "old": "Vyřezávaný Akátovo Konopný Dlouhý Luk",
+    "title": "Vyřezávaný akátový dlouhý luk s konopnou tětivou",
+    "description": "Dřevina · Akát\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3141",
+    "tag": "ATS_C_C002_N_AKA",
+    "old": "Vyřezávaný Akátovo Konopný Krátký Luk",
+    "title": "Vyřezávaný akátový krátký luk s konopnou tětivou",
+    "description": "Dřevina · Akát\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3142",
+    "tag": "ATS_C_C104_N_LUK",
+    "old": "Vyřezávaný Bukovo Hedvábný Dlouhý Luk",
+    "title": "Vyřezávaný bukový dlouhý luk s hedvábnou tětivou",
+    "description": "Dřevina · Buk\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3143",
+    "tag": "ATS_C_C004_N_BUK",
+    "old": "Vyřezávaný Bukovo Hedvábný Krátký Luk",
+    "title": "Vyřezávaný bukový krátký luk s hedvábnou tětivou",
+    "description": "Dřevina · Buk\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3144",
+    "tag": "ATS_C_C102_N_LUK",
+    "old": "Vyřezávaný Bukovo Konopný Dlouhý Luk",
+    "title": "Vyřezávaný bukový dlouhý luk s konopnou tětivou",
+    "description": "Dřevina · Buk\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3145",
+    "tag": "ATS_C_C002_N_BUK",
+    "old": "Vyřezávaný Bukovo Konopný Krátký Luk",
+    "title": "Vyřezávaný bukový krátký luk s konopnou tětivou",
+    "description": "Dřevina · Buk\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3146",
+    "tag": "ATS_C_C104_N_LAK",
+    "old": "Vyřezávaný Dubovo Hedvábný Dlouhý Luk",
+    "title": "Vyřezávaný dubový dlouhý luk s hedvábnou tětivou",
+    "description": "Dřevina · Dub\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3147",
+    "tag": "ATS_C_C004_N_OAK",
+    "old": "Vyřezávaný Dubovo Hedvábný Krátký Luk",
+    "title": "Vyřezávaný dubový krátký luk s hedvábnou tětivou",
+    "description": "Dřevina · Dub\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3148",
+    "tag": "ATS_C_C102_N_LAK",
+    "old": "Vyřezávaný Dubovo Konopný Dlouhý Luk",
+    "title": "Vyřezávaný dubový dlouhý luk s konopnou tětivou",
+    "description": "Dřevina · Dub\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3149",
+    "tag": "ATS_C_C002_N_OAK",
+    "old": "Vyřezávaný Dubovo Konopný Krátký Luk",
+    "title": "Vyřezávaný dubový krátký luk s konopnou tětivou",
+    "description": "Dřevina · Dub\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3150",
+    "tag": "ATS_C_C104_N_LSH",
+    "old": "Vyřezávaný Jasanovo Hedvábný Dlouhý Luk",
+    "title": "Vyřezávaný jasanový dlouhý luk s hedvábnou tětivou",
+    "description": "Dřevina · Jasan\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3151",
+    "tag": "ATS_C_C004_N_ASH",
+    "old": "Vyřezávaný Jasanovo Hedvábný Krátký Luk",
+    "title": "Vyřezávaný jasanový krátký luk s hedvábnou tětivou",
+    "description": "Dřevina · Jasan\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3152",
+    "tag": "ATS_C_C102_N_LSH",
+    "old": "Vyřezávaný Jasanovo Konopný Dlouhý Luk",
+    "title": "Vyřezávaný jasanový dlouhý luk s konopnou tětivou",
+    "description": "Dřevina · Jasan\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3153",
+    "tag": "ATS_C_C002_N_ASH",
+    "old": "Vyřezávaný Jasanovo Konopný Krátký Luk",
+    "title": "Vyřezávaný jasanový krátký luk s konopnou tětivou",
+    "description": "Dřevina · Jasan\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3154",
+    "tag": "ATS_C_C104_N_LAV",
+    "old": "Vyřezávaný Javorovo Hedvábný Dlouhý Luk",
+    "title": "Vyřezávaný javorový dlouhý luk s hedvábnou tětivou",
+    "description": "Dřevina · Javor\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3155",
+    "tag": "ATS_C_C004_N_JAV",
+    "old": "Vyřezávaný Javorovo Hedvábný Krátký Luk",
+    "title": "Vyřezávaný javorový krátký luk s hedvábnou tětivou",
+    "description": "Dřevina · Javor\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3156",
+    "tag": "ATS_C_C102_N_LAV",
+    "old": "Vyřezávaný Javorovo Konopný Dlouhý Luk",
+    "title": "Vyřezávaný javorový dlouhý luk s konopnou tětivou",
+    "description": "Dřevina · Javor\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3157",
+    "tag": "ATS_C_C002_N_JAV",
+    "old": "Vyřezávaný Javorovo Konopný Krátký Luk",
+    "title": "Vyřezávaný javorový krátký luk s konopnou tětivou",
+    "description": "Dřevina · Javor\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3162",
+    "tag": "ATS_C_C203_E_AKA",
+    "old": "Výjimečná Vyrobená Akátovo Hedvábná Lehká Kuše",
+    "title": "Vyrobená akátová lehká kuše s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Akát\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3163",
+    "tag": "ATS_C_C307_E_LKA",
+    "old": "Výjimečná Vyrobená Akátovo Hedvábná Těžká Kuše",
+    "title": "Vyrobená akátová těžká kuše s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Akát\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3164",
+    "tag": "ATS_C_C201_E_AKA",
+    "old": "Výjimečná Vyrobená Akátovo Konopná Lehká Kuše",
+    "title": "Vyrobená akátová lehká kuše s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Akát\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3165",
+    "tag": "ATS_C_C305_E_LKA",
+    "old": "Výjimečná Vyrobená Akátovo Konopná Těžká Kuše",
+    "title": "Vyrobená akátová těžká kuše s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Akát\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3166",
+    "tag": "ATS_C_C203_E_BUK",
+    "old": "Výjimečná Vyrobená Bukovo Hedvábná Lehká Kuše",
+    "title": "Vyrobená buková lehká kuše s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Buk\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3167",
+    "tag": "ATS_C_C307_E_LUK",
+    "old": "Výjimečná Vyrobená Bukovo Hedvábná Těžká Kuše",
+    "title": "Vyrobená buková těžká kuše s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Buk\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3168",
+    "tag": "ATS_C_C201_E_BUK",
+    "old": "Výjimečná Vyrobená Bukovo Konopná Lehká Kuše",
+    "title": "Vyrobená buková lehká kuše s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Buk\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3169",
+    "tag": "ATS_C_C305_E_LUK",
+    "old": "Výjimečná Vyrobená Bukovo Konopná Těžká Kuše",
+    "title": "Vyrobená buková těžká kuše s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Buk\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3170",
+    "tag": "ATS_C_C203_E_OAK",
+    "old": "Výjimečná Vyrobená Dubovo Hedvábná Lehká Kuše",
+    "title": "Vyrobená dubová lehká kuše s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Dub\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3171",
+    "tag": "ATS_C_C307_E_LAK",
+    "old": "Výjimečná Vyrobená Dubovo Hedvábná Těžká Kuše",
+    "title": "Vyrobená dubová těžká kuše s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Dub\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3172",
+    "tag": "ATS_C_C201_E_OAK",
+    "old": "Výjimečná Vyrobená Dubovo Konopná Lehká Kuše",
+    "title": "Vyrobená dubová lehká kuše s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Dub\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3173",
+    "tag": "ATS_C_C305_E_LAK",
+    "old": "Výjimečná Vyrobená Dubovo Konopná Těžká  Kuše",
+    "title": "Vyrobená dubová těžká kuše s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Dub\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3174",
+    "tag": "ATS_C_C203_E_ASH",
+    "old": "Výjimečná Vyrobená Jasanovo Hedvábná Lehká Kuše",
+    "title": "Vyrobená jasanová lehká kuše s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Jasan\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3175",
+    "tag": "ATS_C_C307_E_LSH",
+    "old": "Výjimečná Vyrobená Jasanovo Hedvábná Těžká Kuše",
+    "title": "Vyrobená jasanová těžká kuše s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Jasan\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3176",
+    "tag": "ATS_C_C201_E_ASH",
+    "old": "Výjimečná Vyrobená Jasanovo Konopná Lehká Kuše",
+    "title": "Vyrobená jasanová lehká kuše s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Jasan\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3177",
+    "tag": "ATS_C_C305_E_LSH",
+    "old": "Výjimečná Vyrobená Jasanovo Konopná Těžká Kuše",
+    "title": "Vyrobená jasanová těžká kuše s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Jasan\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3178",
+    "tag": "ATS_C_C203_E_JAV",
+    "old": "Výjimečná Vyrobená Javorovo Hedvábná Lehká Kuše",
+    "title": "Vyrobená javorová lehká kuše s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Javor\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3179",
+    "tag": "ATS_C_C307_E_LAV",
+    "old": "Výjimečná Vyrobená Javorovo Hedvábná Těžká Kuše",
+    "title": "Vyrobená javorová těžká kuše s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Javor\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3180",
+    "tag": "ATS_C_C201_E_JAV",
+    "old": "Výjimečná Vyrobená Javorovo Konopná Lehká Kuše",
+    "title": "Vyrobená javorová lehká kuše s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Javor\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3181",
+    "tag": "ATS_C_C305_E_LAV",
+    "old": "Výjimečná Vyrobená Javorovo Konopná Těžká Kuše",
+    "title": "Vyrobená javorová těžká kuše s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Javor\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3186",
+    "tag": "ATS_C_C204_E_AKA",
+    "old": "Výjimečná Vyřezávaná Akátovo Hedvábná Lehká Kuše",
+    "title": "Vyřezávaná akátová lehká kuše s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Akát\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3187",
+    "tag": "ATS_C_C308_E_LKA",
+    "old": "Výjimečná Vyřezávaná Akátovo Hedvábná Těžká Kuše",
+    "title": "Vyřezávaná akátová těžká kuše s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Akát\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3188",
+    "tag": "ATS_C_C202_E_AKA",
+    "old": "Výjimečná Vyřezávaná Akátovo Konopná Lehká Kuše",
+    "title": "Vyřezávaná akátová lehká kuše s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Akát\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3189",
+    "tag": "ATS_C_C306_E_LKA",
+    "old": "Výjimečná Vyřezávaná Akátovo Konopná Těžká Kuše",
+    "title": "Vyřezávaná akátová těžká kuše s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Akát\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3190",
+    "tag": "ATS_C_C204_E_BUK",
+    "old": "Výjimečná Vyřezávaná Bukovo Hedvábná Lehká Kuše",
+    "title": "Vyřezávaná buková lehká kuše s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Buk\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3191",
+    "tag": "ATS_C_C308_E_LUK",
+    "old": "Výjimečná Vyřezávaná Bukovo Hedvábná Těžká Kuše",
+    "title": "Vyřezávaná buková těžká kuše s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Buk\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3192",
+    "tag": "ATS_C_C202_E_BUK",
+    "old": "Výjimečná Vyřezávaná Bukovo Konopná Lehká Kuše",
+    "title": "Vyřezávaná buková lehká kuše s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Buk\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3193",
+    "tag": "ATS_C_C306_E_LUK",
+    "old": "Výjimečná Vyřezávaná Bukovo Konopná Těžká Kuše",
+    "title": "Vyřezávaná buková těžká kuše s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Buk\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3194",
+    "tag": "ATS_C_C204_E_OAK",
+    "old": "Výjimečná Vyřezávaná Dubovo Hedvábná Lehká Kuše",
+    "title": "Vyřezávaná dubová lehká kuše s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Dub\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3195",
+    "tag": "ATS_C_C308_E_LAK",
+    "old": "Výjimečná Vyřezávaná Dubovo Hedvábná Těžká Kuše",
+    "title": "Vyřezávaná dubová těžká kuše s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Dub\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3196",
+    "tag": "ATS_C_C202_E_OAK",
+    "old": "Výjimečná Vyřezávaná Dubovo Konopná Lehká Kuše",
+    "title": "Vyřezávaná dubová lehká kuše s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Dub\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3197",
+    "tag": "ATS_C_C306_E_LAK",
+    "old": "Výjimečná Vyřezávaná Dubovo Konopná Těžká Kuše",
+    "title": "Vyřezávaná dubová těžká kuše s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Dub\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3198",
+    "tag": "ATS_C_C204_E_ASH",
+    "old": "Výjimečná Vyřezávaná Jasanovo Hedvábná Lehká Kuše",
+    "title": "Vyřezávaná jasanová lehká kuše s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Jasan\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3199",
+    "tag": "ATS_C_C308_E_LSH",
+    "old": "Výjimečná Vyřezávaná Jasanovo Hedvábná Těžká Kuše",
+    "title": "Vyřezávaná jasanová těžká kuše s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Jasan\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3200",
+    "tag": "ATS_C_C202_E_ASH",
+    "old": "Výjimečná Vyřezávaná Jasanovo Konopná Lehká Kuše",
+    "title": "Vyřezávaná jasanová lehká kuše s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Jasan\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3201",
+    "tag": "ATS_C_C306_E_LSH",
+    "old": "Výjimečná Vyřezávaná Jasanovo Konopná Těžká Kuše",
+    "title": "Vyřezávaná jasanová těžká kuše s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Jasan\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3202",
+    "tag": "ATS_C_C204_E_JAV",
+    "old": "Výjimečná Vyřezávaná Javorovo Hedvábná Lehká Kuše",
+    "title": "Vyřezávaná javorová lehká kuše s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Javor\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3203",
+    "tag": "ATS_C_C308_E_LAV",
+    "old": "Výjimečná Vyřezávaná Javorovo Hedvábná Těžká Kuše",
+    "title": "Vyřezávaná javorová těžká kuše s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Javor\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3204",
+    "tag": "ATS_C_C202_E_JAV",
+    "old": "Výjimečná Vyřezávaná Javorovo Konopná Lehká Kuše",
+    "title": "Vyřezávaná javorová lehká kuše s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Javor\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3205",
+    "tag": "ATS_C_C306_E_LAV",
+    "old": "Výjimečná Vyřezávaná Javorovo Konopná Těžká Kuše",
+    "title": "Vyřezávaná javorová těžká kuše s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Javor\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3210",
+    "tag": "ATS_C_C103_E_LKA",
+    "old": "Výjimečný Vyrobený Akátovo Hedvábný Dlouhý Luk",
+    "title": "Vyrobený akátový dlouhý luk s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Akát\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3211",
+    "tag": "ATS_C_C003_E_AKA",
+    "old": "Výjimečný Vyrobený Akátovo Hedvábný Krátký Luk",
+    "title": "Vyrobený akátový krátký luk s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Akát\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3212",
+    "tag": "ATS_C_C101_E_LKA",
+    "old": "Výjimečný Vyrobený Akátovo Konopný Dlouhý Luk",
+    "title": "Vyrobený akátový dlouhý luk s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Akát\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3213",
+    "tag": "ATS_C_C001_E_AKA",
+    "old": "Výjimečný Vyrobený Akátovo Konopný Krátký Luk",
+    "title": "Vyrobený akátový krátký luk s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Akát\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3214",
+    "tag": "ATS_C_C103_E_LUK",
+    "old": "Výjimečný Vyrobený Bukovo Hedvábný Dlouhý Luk",
+    "title": "Vyrobený bukový dlouhý luk s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Buk\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3215",
+    "tag": "ATS_C_C003_E_BUK",
+    "old": "Výjimečný Vyrobený Bukovo Hedvábný Krátký Luk",
+    "title": "Vyrobený bukový krátký luk s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Buk\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3216",
+    "tag": "ATS_C_C101_E_LUK",
+    "old": "Výjimečný Vyrobený Bukovo Konopný Dlouhý Luk",
+    "title": "Vyrobený bukový dlouhý luk s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Buk\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3217",
+    "tag": "ATS_C_C001_E_BUK",
+    "old": "Výjimečný Vyrobený Bukovo Konopný Krátký Luk",
+    "title": "Vyrobený bukový krátký luk s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Buk\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3218",
+    "tag": "ATS_C_C103_E_LAK",
+    "old": "Výjimečný Vyrobený Dubovo Hedvábný Dlouhý Luk",
+    "title": "Vyrobený dubový dlouhý luk s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Dub\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3219",
+    "tag": "ATS_C_C003_E_OAK",
+    "old": "Výjimečný Vyrobený Dubovo Hedvábný Krátký Luk",
+    "title": "Vyrobený dubový krátký luk s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Dub\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3220",
+    "tag": "ATS_C_C101_E_LAK",
+    "old": "Výjimečný Vyrobený Dubovo Konopný Dlouhý Luk",
+    "title": "Vyrobený dubový dlouhý luk s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Dub\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3221",
+    "tag": "ATS_C_C001_E_OAK",
+    "old": "Výjimečný Vyrobený Dubovo Konopný Krátký Luk",
+    "title": "Vyrobený dubový krátký luk s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Dub\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3222",
+    "tag": "ATS_C_C103_E_LSH",
+    "old": "Výjimečný Vyrobený Jasanovo Hedvábný Dlouhý Luk",
+    "title": "Vyrobený jasanový dlouhý luk s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Jasan\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3223",
+    "tag": "ATS_C_C003_E_ASH",
+    "old": "Výjimečný Vyrobený Jasanovo Hedvábný Krátký Luk",
+    "title": "Vyrobený jasanový krátký luk s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Jasan\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3224",
+    "tag": "ATS_C_C101_E_LSH",
+    "old": "Výjimečný Vyrobený Jasanovo Konopný Dlouhý Luk",
+    "title": "Vyrobený jasanový dlouhý luk s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Jasan\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3225",
+    "tag": "ATS_C_C001_E_ASH",
+    "old": "Výjimečný Vyrobený Jasanovo Konopný Krátký Luk",
+    "title": "Vyrobený jasanový krátký luk s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Jasan\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3226",
+    "tag": "ATS_C_C103_E_LAV",
+    "old": "Výjimečný Vyrobený Javorovo Hedvábný Dlouhý Luk",
+    "title": "Vyrobený javorový dlouhý luk s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Javor\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3227",
+    "tag": "ATS_C_C003_E_JAV",
+    "old": "Výjimečný Vyrobený Javorovo Hedvábný Krátký Luk",
+    "title": "Vyrobený javorový krátký luk s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Javor\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3228",
+    "tag": "ATS_C_C101_E_LAV",
+    "old": "Výjimečný Vyrobený Javorovo Konopný Dlouhý Luk",
+    "title": "Vyrobený javorový dlouhý luk s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Javor\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3229",
+    "tag": "ATS_C_C001_E_JAV",
+    "old": "Výjimečný Vyrobený Javorovo Konopný Krátký Luk",
+    "title": "Vyrobený javorový krátký luk s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Javor\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3234",
+    "tag": "ATS_C_C104_E_LKA",
+    "old": "Výjimečný Vyřezávaný Akátovo Hedvábný Dlouhý Luk",
+    "title": "Vyřezávaný akátový dlouhý luk s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Akát\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3235",
+    "tag": "ATS_C_C004_E_AKA",
+    "old": "Výjimečný Vyřezávaný Akátovo Hedvábný Krátký Luk",
+    "title": "Vyřezávaný akátový krátký luk s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Akát\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3236",
+    "tag": "ATS_C_C102_E_LKA",
+    "old": "Výjimečný Vyřezávaný Akátovo Konopný Dlouhý Luk",
+    "title": "Vyřezávaný akátový dlouhý luk s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Akát\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3237",
+    "tag": "ATS_C_C002_E_AKA",
+    "old": "Výjimečný Vyřezávaný Akátovo Konopný Krátký Luk",
+    "title": "Vyřezávaný akátový krátký luk s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Akát\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3238",
+    "tag": "ATS_C_C104_E_LUK",
+    "old": "Výjimečný Vyřezávaný Bukovo Hedvábný Dlouhý Luk",
+    "title": "Vyřezávaný bukový dlouhý luk s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Buk\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3239",
+    "tag": "ATS_C_C004_E_BUK",
+    "old": "Výjimečný Vyřezávaný Bukovo Hedvábný Krátký Luk",
+    "title": "Vyřezávaný bukový krátký luk s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Buk\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3240",
+    "tag": "ATS_C_C102_E_LUK",
+    "old": "Výjimečný Vyřezávaný Bukovo Konopný Dlouhý Luk",
+    "title": "Vyřezávaný bukový dlouhý luk s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Buk\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3241",
+    "tag": "ATS_C_C002_E_BUK",
+    "old": "Výjimečný Vyřezávaný Bukovo Konopný Krátký Luk",
+    "title": "Vyřezávaný bukový krátký luk s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Buk\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3242",
+    "tag": "ATS_C_C104_E_LAK",
+    "old": "Výjimečný Vyřezávaný Dubovo Hedvábný Dlouhý Luk",
+    "title": "Vyřezávaný dubový dlouhý luk s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Dub\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3243",
+    "tag": "ATS_C_C004_E_OAK",
+    "old": "Výjimečný Vyřezávaný Dubovo Hedvábný Krátký Luk",
+    "title": "Vyřezávaný dubový krátký luk s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Dub\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3244",
+    "tag": "ATS_C_C102_E_LAK",
+    "old": "Výjimečný Vyřezávaný Dubovo Konopný Dlouhý Luk",
+    "title": "Vyřezávaný dubový dlouhý luk s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Dub\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3245",
+    "tag": "ATS_C_C002_E_OAK",
+    "old": "Výjimečný Vyřezávaný Dubovo Konopný Krátký Luk",
+    "title": "Vyřezávaný dubový krátký luk s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Dub\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3246",
+    "tag": "ATS_C_C104_E_LSH",
+    "old": "Výjimečný Vyřezávaný Jasanovo Hedvábný Dlouhý Luk",
+    "title": "Vyřezávaný jasanový dlouhý luk s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Jasan\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3247",
+    "tag": "ATS_C_C004_E_ASH",
+    "old": "Výjimečný Vyřezávaný Jasanovo Hedvábný Krátký Luk",
+    "title": "Vyřezávaný jasanový krátký luk s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Jasan\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3248",
+    "tag": "ATS_C_C102_E_LSH",
+    "old": "Výjimečný Vyřezávaný Jasanovo Konopný Dlouhý Luk",
+    "title": "Vyřezávaný jasanový dlouhý luk s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Jasan\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3249",
+    "tag": "ATS_C_C002_E_ASH",
+    "old": "Výjimečný Vyřezávaný Jasanovo Konopný Krátký Luk",
+    "title": "Vyřezávaný jasanový krátký luk s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Jasan\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3250",
+    "tag": "ATS_C_C104_E_LAV",
+    "old": "Výjimečný Vyřezávaný Javorovo Hedvábný Dlouhý Luk",
+    "title": "Vyřezávaný javorový dlouhý luk s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Javor\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3251",
+    "tag": "ATS_C_C004_E_JAV",
+    "old": "Výjimečný Vyřezávaný Javorovo Hedvábný Krátký Luk",
+    "title": "Vyřezávaný javorový krátký luk s hedvábnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Javor\nTětiva · Hedvábná"
+  },
+  {
+    "ref": "ats_c_cv3252",
+    "tag": "ATS_C_C102_E_LAV",
+    "old": "Výjimečný Vyřezávaný Javorovo Konopný Dlouhý Luk",
+    "title": "Vyřezávaný javorový dlouhý luk s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Javor\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_cv3253",
+    "tag": "ATS_C_C002_E_JAV",
+    "old": "Výjimečný Vyřezávaný Javorovo Konopný Krátký Luk",
+    "title": "Vyřezávaný javorový krátký luk s konopnou tětivou · výjimečná jakost",
+    "description": "Dřevina · Javor\nTětiva · Konopná"
+  },
+  {
+    "ref": "ats_c_g001_e_amy",
+    "tag": "ATS_C_G001_E_AMY",
+    "old": "Idealní Ametyst · výjimečná jakost",
+    "title": "Ideální Ametyst · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_g001_e_bsp",
+    "tag": "ATS_C_G001_E_BSP",
+    "old": "Idealní Černý Safír · výjimečná jakost",
+    "title": "Ideální Černý Safír · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_g001_e_dia",
+    "tag": "ATS_C_G001_E_DIA",
+    "old": "Idealní Diamant · výjimečná jakost",
+    "title": "Ideální Diamant · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_g001_e_eme",
+    "tag": "ATS_C_G001_E_EME",
+    "old": "Idealní Smaragd · výjimečná jakost",
+    "title": "Ideální Smaragd · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_g001_e_fop",
+    "tag": "ATS_C_G001_E_FOP",
+    "old": "Idealní Ohnivý Opál · výjimečná jakost",
+    "title": "Ideální Ohnivý Opál · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_g001_e_jde",
+    "tag": "ATS_C_G001_E_JDE",
+    "old": "Idealní Jade · výjimečná jakost",
+    "title": "Ideální Jadeit · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_g001_e_laz",
+    "tag": "ATS_C_G001_E_LAZ",
+    "old": "Idealní Lapis Lazuli · výjimečná jakost",
+    "title": "Ideální Lapis Lazuli · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_g001_e_mal",
+    "tag": "ATS_C_G001_E_MAL",
+    "old": "Idealní Malachit · výjimečná jakost",
+    "title": "Ideální Malachit · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_g001_e_opl",
+    "tag": "ATS_C_G001_E_OPL",
+    "old": "Idealní Opál · výjimečná jakost",
+    "title": "Ideální Opál · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_g001_e_oyx",
+    "tag": "ATS_C_G001_E_OYX",
+    "old": "Idealní Onyx · výjimečná jakost",
+    "title": "Ideální Onyx · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_g001_e_prl",
+    "tag": "ATS_C_G001_E_PRL",
+    "old": "Idealní Perla · výjimečná jakost",
+    "title": "Ideální Perla · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_g001_e_rby",
+    "tag": "ATS_C_G001_E_RBY",
+    "old": "Idealní Rubín · výjimečná jakost",
+    "title": "Ideální Rubín · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_g001_e_sap",
+    "tag": "ATS_C_G001_E_SAP",
+    "old": "Idealní Safír · výjimečná jakost",
+    "title": "Ideální Safír · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_g001_e_trq",
+    "tag": "ATS_C_G001_E_TRQ",
+    "old": "Idealní Tyrkys · výjimečná jakost",
+    "title": "Ideální Tyrkys · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_g001_n_jde",
+    "tag": "ATS_C_G001_N_JDE",
+    "old": "Jade",
+    "title": "Jadeit",
+    "description": "Kámen · Jadeit\nVybroušený kámen pro zlatnictví."
+  },
+  {
+    "ref": "ats_c_g001_n_opl",
+    "tag": "ATS_C_G001_N_OPL",
+    "old": "Opál",
+    "title": "Opál",
+    "description": "Kámen · Opál\nVybroušený kámen pro zlatnictví."
+  },
+  {
+    "ref": "ats_c_g001_n_oyx",
+    "tag": "ATS_C_G001_N_OYX",
+    "old": "Onyx",
+    "title": "Onyx",
+    "description": "Kámen · Onyx\nVybroušený kámen pro zlatnictví."
+  },
+  {
+    "ref": "ats_c_g001_n_prl",
+    "tag": "ATS_C_G001_N_PRL",
+    "old": "Perla",
+    "title": "Perla",
+    "description": "Kámen · Perla\nVybroušený kámen pro zlatnictví."
+  },
+  {
+    "ref": "ats_c_g081_n_opl",
+    "tag": "ATS_C_G081_N_OPL",
+    "old": "Přesný výbrus běžného opálu",
+    "title": "Přesný výbrus běžného opálu",
+    "description": "Kámen · Opál\nVybroušený kámen pro zlatnictví."
+  },
+  {
+    "ref": "ats_c_j142_e_amy",
+    "tag": "ATS_C_J142_E_AMY",
+    "old": "Znak autority z adamantinu · výjimečná jakost",
+    "title": "Amulet · Znak autority z adamantinu · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_j142_n_amy",
+    "tag": "ATS_C_J142_N_AMY",
+    "old": "Znak autority z adamantinu",
+    "title": "Amulet · Znak autority z adamantinu",
+    "description": null
+  },
+  {
+    "ref": "ats_c_j143_e_amy",
+    "tag": "ATS_C_J143_E_AMY",
+    "old": "Znak autority z mithrilu · výjimečná jakost",
+    "title": "Amulet · Znak autority z mithrilu · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_j143_n_amy",
+    "tag": "ATS_C_J143_N_AMY",
+    "old": "Znak autority z mithrilu",
+    "title": "Amulet · Znak autority z mithrilu",
+    "description": null
+  },
+  {
+    "ref": "ats_c_j144_e_amy",
+    "tag": "ATS_C_J144_E_AMY",
+    "old": "Znak autority z myrkanditu · výjimečná jakost",
+    "title": "Amulet · Znak autority z myrkanditu · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_j144_n_amy",
+    "tag": "ATS_C_J144_N_AMY",
+    "old": "Znak autority z myrkanditu",
+    "title": "Amulet · Znak autority z myrkanditu",
+    "description": null
+  },
+  {
+    "ref": "ats_c_j173_e_amy",
+    "tag": "ATS_C_J173_E_AMY",
+    "old": "Znak autority · Magnetit · výjimečná jakost",
+    "title": "Amulet · Znak autority · Magnetit · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_j173_n_amy",
+    "tag": "ATS_C_J173_N_AMY",
+    "old": "Znak autority · Magnetit",
+    "title": "Amulet · Znak autority · Magnetit",
+    "description": null
+  },
+  {
+    "ref": "ats_c_j174_e_amy",
+    "tag": "ATS_C_J174_E_AMY",
+    "old": "Znak autority · Rubicit · výjimečná jakost",
+    "title": "Amulet · Znak autority · Rubicit · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_j174_n_amy",
+    "tag": "ATS_C_J174_N_AMY",
+    "old": "Znak autority · Rubicit",
+    "title": "Amulet · Znak autority · Rubicit",
+    "description": null
+  },
+  {
+    "ref": "ats_c_j175_e_amy",
+    "tag": "ATS_C_J175_E_AMY",
+    "old": "Znak autority · Stříbro · výjimečná jakost",
+    "title": "Amulet · Znak autority · Stříbro · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_j175_n_amy",
+    "tag": "ATS_C_J175_N_AMY",
+    "old": "Znak autority · Stříbro",
+    "title": "Amulet · Znak autority · Stříbro",
+    "description": null
+  },
+  {
+    "ref": "ats_c_j176_e_amy",
+    "tag": "ATS_C_J176_E_AMY",
+    "old": "Znak autority · Syenit · výjimečná jakost",
+    "title": "Amulet · Znak autority · Syenit · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_j176_n_amy",
+    "tag": "ATS_C_J176_N_AMY",
+    "old": "Znak autority · Syenit",
+    "title": "Amulet · Znak autority · Syenit",
+    "description": null
+  },
+  {
+    "ref": "ats_c_j177_e_amy",
+    "tag": "ATS_C_J177_E_AMY",
+    "old": "Znak autority · Verdicit · výjimečná jakost",
+    "title": "Amulet · Znak autority · Verdicit · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_j177_n_amy",
+    "tag": "ATS_C_J177_N_AMY",
+    "old": "Znak autority · Verdicit",
+    "title": "Amulet · Znak autority · Verdicit",
+    "description": null
+  },
+  {
+    "ref": "ats_c_j178_e_amy",
+    "tag": "ATS_C_J178_E_AMY",
+    "old": "Znak autority · Zlato · výjimečná jakost",
+    "title": "Amulet · Znak autority · Zlato · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_j178_n_amy",
+    "tag": "ATS_C_J178_N_AMY",
+    "old": "Znak autority · Zlato",
+    "title": "Amulet · Znak autority · Zlato",
+    "description": null
+  },
+  {
+    "ref": "ats_c_j179_e_amy",
+    "tag": "ATS_C_J179_E_AMY",
+    "old": "Znak autority · Železo · výjimečná jakost",
+    "title": "Amulet · Znak autority · Železo · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_j179_n_amy",
+    "tag": "ATS_C_J179_N_AMY",
+    "old": "Znak autority · Železo",
+    "title": "Amulet · Znak autority · Železo",
+    "description": null
+  },
+  {
+    "ref": "ats_c_jv2289",
+    "tag": "ATS_C_J103_N_EME",
+    "old": "Stříbrný amulet s smaragdem",
+    "title": "Stříbrný amulet se smaragdem",
+    "description": null
+  },
+  {
+    "ref": "ats_c_jv2290",
+    "tag": "ATS_C_J103_E_EME",
+    "old": "Stříbrný amulet s smaragdem · výjimečná jakost",
+    "title": "Stříbrný amulet se smaragdem · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_jv2291",
+    "tag": "ATS_C_J115_N_EME",
+    "old": "Stříbrný amulet s smaragdem · ideální výbrus",
+    "title": "Stříbrný amulet se smaragdem · ideální výbrus",
+    "description": null
+  },
+  {
+    "ref": "ats_c_jv2292",
+    "tag": "ATS_C_J115_E_EME",
+    "old": "Stříbrný amulet s smaragdem · ideální výbrus · výjimečná jakost",
+    "title": "Stříbrný amulet se smaragdem · ideální výbrus · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_jv2293",
+    "tag": "ATS_C_J104_N_EME",
+    "old": "Zlatý amulet s smaragdem",
+    "title": "Zlatý amulet se smaragdem",
+    "description": null
+  },
+  {
+    "ref": "ats_c_jv2294",
+    "tag": "ATS_C_J104_E_EME",
+    "old": "Zlatý amulet s smaragdem · výjimečná jakost",
+    "title": "Zlatý amulet se smaragdem · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_jv2295",
+    "tag": "ATS_C_J116_N_EME",
+    "old": "Zlatý amulet s smaragdem · ideální výbrus",
+    "title": "Zlatý amulet se smaragdem · ideální výbrus",
+    "description": null
+  },
+  {
+    "ref": "ats_c_jv2296",
+    "tag": "ATS_C_J116_E_EME",
+    "old": "Zlatý amulet s smaragdem · ideální výbrus · výjimečná jakost",
+    "title": "Zlatý amulet se smaragdem · ideální výbrus · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_jv2549",
+    "tag": "ATS_C_J007_N_EME",
+    "old": "Verdicitový prsten s smaragdem",
+    "title": "Verdicitový prsten se smaragdem",
+    "description": null
+  },
+  {
+    "ref": "ats_c_jv2550",
+    "tag": "ATS_C_J007_E_EME",
+    "old": "Verdicitový prsten s smaragdem · výjimečná jakost",
+    "title": "Verdicitový prsten se smaragdem · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_jv2551",
+    "tag": "ATS_C_J019_N_EME",
+    "old": "Verdicitový prsten s smaragdem · ideální výbrus",
+    "title": "Verdicitový prsten se smaragdem · ideální výbrus",
+    "description": null
+  },
+  {
+    "ref": "ats_c_jv2552",
+    "tag": "ATS_C_J019_E_EME",
+    "old": "Verdicitový prsten s smaragdem · ideální výbrus · výjimečná jakost",
+    "title": "Verdicitový prsten se smaragdem · ideální výbrus · výjimečná jakost",
+    "description": null
+  },
+  {
+    "ref": "ats_c_l103_n_mlh",
+    "tag": "ATS_C_L103_N_MLH",
+    "old": "Vydělaná Střední Bílá Kůze",
+    "title": "Vydělaná střední bílá kůže",
+    "description": null
+  },
+  {
+    "ref": "ats_c_l301_n_llh",
+    "tag": "ATS_C_L301_N_LLH",
+    "old": "Poskozená Velká Kůze",
+    "title": "Poškozená Velká Kůže",
+    "description": null
+  },
+  {
+    "ref": "ats_c_l301_n_mlh",
+    "tag": "ATS_C_L301_N_MLH",
+    "old": "Poskozená Střední Kůze",
+    "title": "Poškozená Střední Kůže",
+    "description": null
+  },
+  {
+    "ref": "ats_c_l301_n_slh",
+    "tag": "ATS_C_L301_N_SLH",
+    "old": "Poskozená Malá Kůze",
+    "title": "Poškozená Malá Kůže",
+    "description": null
+  },
+  {
+    "ref": "ats_c_l302_n_llh",
+    "tag": "ATS_C_L302_N_LLH",
+    "old": "Poskozená Velká Černá Kůze",
+    "title": "Poškozená Velká Černá Kůže",
+    "description": null
+  },
+  {
+    "ref": "ats_c_l302_n_mlh",
+    "tag": "ATS_C_L302_N_MLH",
+    "old": "Poskozená Střední Černá Kůze",
+    "title": "Poškozená Střední Černá Kůže",
+    "description": null
+  },
+  {
+    "ref": "ats_c_l302_n_slh",
+    "tag": "ATS_C_L302_N_SLH",
+    "old": "Poskozená Malá Černá Kůze",
+    "title": "Poškozená Malá Černá Kůže",
+    "description": null
+  },
+  {
+    "ref": "ats_c_l303_n_llh",
+    "tag": "ATS_C_L303_N_LLH",
+    "old": "Poskozená Velká Bílá Kůze",
+    "title": "Poškozená Velká Bílá Kůže",
+    "description": null
+  },
+  {
+    "ref": "ats_c_l303_n_mlh",
+    "tag": "ATS_C_L303_N_MLH",
+    "old": "Poskozená Střední Bílá Kůze",
+    "title": "Poškozená střední bílá kůže",
+    "description": null
+  },
+  {
+    "ref": "ats_c_l303_n_slh",
+    "tag": "ATS_C_L303_N_SLH",
+    "old": "Poskozená Malá Bílá Kůze",
+    "title": "Poškozená Malá Bílá Kůže",
+    "description": null
+  },
+  {
+    "ref": "ats_c_t101_n_c03",
+    "tag": "ATS_C_T101_N_C03",
+    "old": "Vyrobený Lehký Plášt - Modrý",
+    "title": "Vyrobený Lehký Plášť - Modrý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_t101_n_c17",
+    "tag": "ATS_C_T101_N_C17",
+    "old": "Vyrobený Lehký Plášt - Bílý",
+    "title": "Vyrobený Lehký Plášť - Bílý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_t102_n_c03",
+    "tag": "ATS_C_T102_N_C03",
+    "old": "Vyrobený Střední Plášt - Modrý",
+    "title": "Vyrobený Střední Plášť - Modrý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_t102_n_c17",
+    "tag": "ATS_C_T102_N_C17",
+    "old": "Vyrobený Střední Plášt - Bílý",
+    "title": "Vyrobený Střední Plášť - Bílý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_t103_n_c03",
+    "tag": "ATS_C_T103_N_C03",
+    "old": "Vyrobený Velký Plášt - Modrý",
+    "title": "Vyrobený Velký Plášť - Modrý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_t103_n_c17",
+    "tag": "ATS_C_T103_N_C17",
+    "old": "Vyrobený Velký Plášt - Bílý",
+    "title": "Vyrobený Velký Plášť - Bílý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_t306_n_c06",
+    "tag": "ATS_C_T306_N_C06",
+    "old": "Róba Tajemného Lučistníka - Zlatá",
+    "title": "Róba Tajemného Lučištníka - Zlatá",
+    "description": null
+  },
+  {
+    "ref": "ats_c_t306_n_c11",
+    "tag": "ATS_C_T306_N_C11",
+    "old": "Róba Tajemného Lučistníka - Tmavě Modrá",
+    "title": "Róba Tajemného Lučištníka - Tmavě Modrá",
+    "description": null
+  },
+  {
+    "ref": "ats_c_t306_n_c17",
+    "tag": "ATS_C_T306_N_C17",
+    "old": "Róba Tajemného Lučistníka - Bílá",
+    "title": "Róba Tajemného Lučištníka - Bílá",
+    "description": null
+  },
+  {
+    "ref": "ats_c_t998_n_c08",
+    "tag": "ATS_C_T998_N_C08",
+    "old": "Látka - Střední -  Zelená",
+    "title": "Látka - Střední - Zelená",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2760",
+    "tag": "ATS_C_T306_N_C04",
+    "old": "Róba Tajamného Lučistníka - Hnědá",
+    "title": "Róba Tajamného Lučištníka - Hnědá",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2761",
+    "tag": "ATS_C_T306_N_C05",
+    "old": "Róba Tajemného Lučistníka - Bronzová",
+    "title": "Róba Tajemného Lučištníka - Bronzová",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2762",
+    "tag": "ATS_C_T306_N_C13",
+    "old": "Róba Tajemného Lučistníka - Fialová",
+    "title": "Róba Tajemného Lučištníka - Fialová",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2763",
+    "tag": "ATS_C_T306_N_C10",
+    "old": "Róba Tajemného Lučistníka - Kaštanová",
+    "title": "Róba Tajemného Lučištníka - Kaštanová",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2764",
+    "tag": "ATS_C_T306_N_C09",
+    "old": "Róba Tajemného Lučistníka - Limetková",
+    "title": "Róba Tajemného Lučištníka - Limetková",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2765",
+    "tag": "ATS_C_T306_N_C03",
+    "old": "Róba Tajemného Lučistníka - Modrá",
+    "title": "Róba Tajemného Lučištníka - Modrá",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2766",
+    "tag": "ATS_C_T306_N_C12",
+    "old": "Róba Tajemného Lučistníka - Olivová",
+    "title": "Róba Tajemného Lučištníka - Olivová",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2767",
+    "tag": "ATS_C_T306_N_C14",
+    "old": "Róba Tajemného Lučistníka - Rudá",
+    "title": "Róba Tajemného Lučištníka - Rudá",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2768",
+    "tag": "ATS_C_T306_N_C15",
+    "old": "Róba Tajemného Lučistníka - Stříbrná",
+    "title": "Róba Tajemného Lučištníka - Stříbrná",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2769",
+    "tag": "ATS_C_T306_N_C01",
+    "old": "Róba Tajemného Lučistníka - Světle Modrá",
+    "title": "Róba Tajemného Lučištníka - Světle Modrá",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2770",
+    "tag": "ATS_C_T306_N_C16",
+    "old": "Róba Tajemného Lučistníka - Tyrkysová",
+    "title": "Róba Tajemného Lučištníka - Tyrkysová",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2771",
+    "tag": "ATS_C_T306_N_C08",
+    "old": "Róba Tajemného Lučistníka - Zelená",
+    "title": "Róba Tajemného Lučištníka - Zelená",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2772",
+    "tag": "ATS_C_T306_N_C02",
+    "old": "Róba Tajemného Lučistníka - Černá",
+    "title": "Róba Tajemného Lučištníka - Černá",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2773",
+    "tag": "ATS_C_T306_N_C07",
+    "old": "Róba Tajemného Lučistníka - Šedá",
+    "title": "Róba Tajemného Lučištníka - Šedá",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2774",
+    "tag": "ATS_C_T306_N_C18",
+    "old": "Róba Tajemného Lučistníka - Žlutá",
+    "title": "Róba Tajemného Lučištníka - Žlutá",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2890",
+    "tag": "ATS_C_T101_N_C05",
+    "old": "Vyrobený Lehký Plášt - Bronzový",
+    "title": "Vyrobený Lehký Plášť - Bronzový",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2892",
+    "tag": "ATS_C_T101_N_C04",
+    "old": "Vyrobený Lehký Plášt - Hnědý",
+    "title": "Vyrobený Lehký Plášť - Hnědý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2894",
+    "tag": "ATS_C_T101_N_C09",
+    "old": "Vyrobený Lehký Plášt - Limetkový",
+    "title": "Vyrobený Lehký Plášť - Limetkový",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2896",
+    "tag": "ATS_C_T101_N_C14",
+    "old": "Vyrobený Lehký Plášt - Rudý",
+    "title": "Vyrobený Lehký Plášť - Rudý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2897",
+    "tag": "ATS_C_T101_N_C15",
+    "old": "Vyrobený Lehký Plášt - Stříbrný",
+    "title": "Vyrobený Lehký Plášť - Stříbrný",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2898",
+    "tag": "ATS_C_T101_N_C01",
+    "old": "Vyrobený Lehký Plášt - Světle Modrý",
+    "title": "Vyrobený Lehký Plášť - Světle Modrý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2899",
+    "tag": "ATS_C_T101_N_C11",
+    "old": "Vyrobený Lehký Plášt - Tmavě Modrý",
+    "title": "Vyrobený Lehký Plášť - Tmavě Modrý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2901",
+    "tag": "ATS_C_T101_N_C08",
+    "old": "Vyrobený Lehký Plášt - Zelený",
+    "title": "Vyrobený Lehký Plášť - Zelený",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2902",
+    "tag": "ATS_C_T101_N_C06",
+    "old": "Vyrobený Lehký Plášt - Zlatý",
+    "title": "Vyrobený Lehký Plášť - Zlatý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2903",
+    "tag": "ATS_C_T101_N_C02",
+    "old": "Vyrobený Lehký Plášt - Černý",
+    "title": "Vyrobený Lehký Plášť - Černý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2904",
+    "tag": "ATS_C_T101_N_C07",
+    "old": "Vyrobený Lehký Plášt - Šedý",
+    "title": "Vyrobený Lehký Plášť - Šedý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2905",
+    "tag": "ATS_C_T101_N_C18",
+    "old": "Vyrobený Lehký Plášt - Žlutý",
+    "title": "Vyrobený Lehký Plášť - Žlutý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2922",
+    "tag": "ATS_C_T102_N_C05",
+    "old": "Vyrobený Střední Plášt - Bronzový",
+    "title": "Vyrobený Střední Plášť - Bronzový",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2924",
+    "tag": "ATS_C_T102_N_C04",
+    "old": "Vyrobený Střední Plášt - Hnědý",
+    "title": "Vyrobený Střední Plášť - Hnědý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2926",
+    "tag": "ATS_C_T102_N_C09",
+    "old": "Vyrobený Střední Plášt - Limetkový",
+    "title": "Vyrobený Střední Plášť - Limetkový",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2928",
+    "tag": "ATS_C_T102_N_C14",
+    "old": "Vyrobený Střední Plášt - Rudý",
+    "title": "Vyrobený Střední Plášť - Rudý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2929",
+    "tag": "ATS_C_T102_N_C15",
+    "old": "Vyrobený Střední Plášt - Stříbrný",
+    "title": "Vyrobený Střední Plášť - Stříbrný",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2930",
+    "tag": "ATS_C_T102_N_C01",
+    "old": "Vyrobený Střední Plášt - Světle Modrý",
+    "title": "Vyrobený Střední Plášť - Světle Modrý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2931",
+    "tag": "ATS_C_T102_N_C11",
+    "old": "Vyrobený Střední Plášt - Tmavě Modrý",
+    "title": "Vyrobený Střední Plášť - Tmavě Modrý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2933",
+    "tag": "ATS_C_T102_N_C08",
+    "old": "Vyrobený Střední Plášt - Zelený",
+    "title": "Vyrobený Střední Plášť - Zelený",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2934",
+    "tag": "ATS_C_T102_N_C06",
+    "old": "Vyrobený Střední Plášt - Zlatý",
+    "title": "Vyrobený Střední Plášť - Zlatý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2935",
+    "tag": "ATS_C_T102_N_C02",
+    "old": "Vyrobený Střední Plášt - Černý",
+    "title": "Vyrobený Střední Plášť - Černý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2936",
+    "tag": "ATS_C_T102_N_C07",
+    "old": "Vyrobený Střední Plášt - Šedý",
+    "title": "Vyrobený Střední Plášť - Šedý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2937",
+    "tag": "ATS_C_T102_N_C18",
+    "old": "Vyrobený Střední Plášt - Žlutý",
+    "title": "Vyrobený Střední Plášť - Žlutý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2954",
+    "tag": "ATS_C_T103_N_C05",
+    "old": "Vyrobený Velký Plášt - Bronzový",
+    "title": "Vyrobený Velký Plášť - Bronzový",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2956",
+    "tag": "ATS_C_T103_N_C04",
+    "old": "Vyrobený Velký Plášt - Hnědý",
+    "title": "Vyrobený Velký Plášť - Hnědý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2958",
+    "tag": "ATS_C_T103_N_C09",
+    "old": "Vyrobený Velký Plášt - Limetkový",
+    "title": "Vyrobený Velký Plášť - Limetkový",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2960",
+    "tag": "ATS_C_T103_N_C14",
+    "old": "Vyrobený Velký Plášt - Rudý",
+    "title": "Vyrobený Velký Plášť - Rudý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2961",
+    "tag": "ATS_C_T103_N_C15",
+    "old": "Vyrobený Velký Plášt - Stříbrný",
+    "title": "Vyrobený Velký Plášť - Stříbrný",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2962",
+    "tag": "ATS_C_T103_N_C01",
+    "old": "Vyrobený Velký Plášt - Světle Modrý",
+    "title": "Vyrobený Velký Plášť - Světle Modrý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2963",
+    "tag": "ATS_C_T103_N_C11",
+    "old": "Vyrobený Velký Plášt - Tmavě Modrý",
+    "title": "Vyrobený Velký Plášť - Tmavě Modrý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2965",
+    "tag": "ATS_C_T103_N_C08",
+    "old": "Vyrobený Velký Plášt - Zelený",
+    "title": "Vyrobený Velký Plášť - Zelený",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2966",
+    "tag": "ATS_C_T103_N_C06",
+    "old": "Vyrobený Velký Plášt - Zlatý",
+    "title": "Vyrobený Velký Plášť - Zlatý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2967",
+    "tag": "ATS_C_T103_N_C02",
+    "old": "Vyrobený Velký Plášt - Černý",
+    "title": "Vyrobený Velký Plášť - Černý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2968",
+    "tag": "ATS_C_T103_N_C07",
+    "old": "Vyrobený Velký Plášt - Šedý",
+    "title": "Vyrobený Velký Plášť - Šedý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_tv2969",
+    "tag": "ATS_C_T103_N_C18",
+    "old": "Vyrobený Velký Plášt - Žlutý",
+    "title": "Vyrobený Velký Plášť - Žlutý",
+    "description": null
+  },
+  {
+    "ref": "ats_c_w901_n_ada",
+    "tag": "ATS_C_W901_N_ADA",
+    "old": "Dřevorubecká sekera z adamantinu",
+    "title": "Hornická sekera z adamantinu",
+    "description": "Hornická sekera slouží k těžbě rudy."
+  },
+  {
+    "ref": "ats_c_w901_n_mit",
+    "tag": "ATS_C_W901_N_MIT",
+    "old": "Dřevorubecká sekera z mithrilu",
+    "title": "Hornická sekera z mithrilu",
+    "description": "Hornická sekera slouží k těžbě rudy."
+  },
+  {
+    "ref": "ats_c_w901_n_myr",
+    "tag": "ATS_C_W901_N_MYR",
+    "old": "Dřevorubecká sekera z myrkanditu",
+    "title": "Hornická sekera z myrkanditu",
+    "description": "Hornická sekera slouží k těžbě rudy."
+  },
+  {
+    "ref": "ats_c_w903_n_ada",
+    "tag": "ATS_C_W903_N_ADA",
+    "old": "Pilka z adamantinu",
+    "title": "Pilka z adamantinu",
+    "description": "Nástroj pro výrobu luků a kuší."
+  },
+  {
+    "ref": "ats_c_w903_n_mit",
+    "tag": "ATS_C_W903_N_MIT",
+    "old": "Pilka z mithrilu",
+    "title": "Pilka z mithrilu",
+    "description": "Nástroj pro výrobu luků a kuší."
+  },
+  {
+    "ref": "ats_c_w903_n_myr",
+    "tag": "ATS_C_W903_N_MYR",
+    "old": "Pilka z myrkanditu",
+    "title": "Pilka z myrkanditu",
+    "description": "Nástroj pro výrobu luků a kuší."
+  },
+  {
+    "ref": "ats_c_w906_n_ada",
+    "tag": "ATS_C_W906_N_ADA",
+    "old": "Zlatnická hůl z adamantinu",
+    "title": "Zlatnická hůl z adamantinu",
+    "description": "Nástroj pro zlatnictví."
+  },
+  {
+    "ref": "ats_c_w906_n_mit",
+    "tag": "ATS_C_W906_N_MIT",
+    "old": "Zlatnická hůl z mithrilu",
+    "title": "Zlatnická hůl z mithrilu",
+    "description": "Nástroj pro zlatnictví."
+  },
+  {
+    "ref": "ats_c_w906_n_myr",
+    "tag": "ATS_C_W906_N_MYR",
+    "old": "Zlatnická hůl z myrkanditu",
+    "title": "Zlatnická hůl z myrkanditu",
+    "description": "Nástroj pro zlatnictví."
+  },
+  {
+    "ref": "ats_c_w911_n_ada",
+    "tag": "ATS_C_W911_N_ADA",
+    "old": "Kovářské kladívko z adamantinu",
+    "title": "Kovářské kladívko z adamantinu",
+    "description": "Kladívko pro práci u kovadliny."
+  },
+  {
+    "ref": "ats_c_w911_n_mit",
+    "tag": "ATS_C_W911_N_MIT",
+    "old": "Kovářské kladívko z mithrilu",
+    "title": "Kovářské kladívko z mithrilu",
+    "description": "Kladívko pro práci u kovadliny."
+  },
+  {
+    "ref": "ats_c_w911_n_myr",
+    "tag": "ATS_C_W911_N_MYR",
+    "old": "Kovářské kladívko z myrkanditu",
+    "title": "Kovářské kladívko z myrkanditu",
+    "description": "Kladívko pro práci u kovadliny."
+  },
+  {
+    "ref": "ats_c_wv1274",
+    "tag": "ATS_C_W901_N_BRO_DUR35",
+    "old": "Dřevorubecká sekera · Bronz",
+    "title": "Hornická sekera · Bronz",
+    "description": "Hornická sekera slouží k těžbě rudy."
+  },
+  {
+    "ref": "ats_c_wv1275",
+    "tag": "ATS_C_W901_N_COP_DUR20",
+    "old": "Dřevorubecká sekera · Měď",
+    "title": "Hornická sekera · Měď",
+    "description": "Hornická sekera slouží k těžbě rudy."
+  },
+  {
+    "ref": "ats_c_wv1276",
+    "tag": "ATS_C_W901_N_SIL_DUR110",
+    "old": "Dřevorubecká sekera · Stříbro",
+    "title": "Hornická sekera · Stříbro",
+    "description": "Hornická sekera slouží k těžbě rudy."
+  },
+  {
+    "ref": "ats_c_wv1277",
+    "tag": "ATS_C_W901_N_GOL_DUR135",
+    "old": "Dřevorubecká sekera · Zlato",
+    "title": "Hornická sekera · Zlato",
+    "description": "Hornická sekera slouží k těžbě rudy."
+  },
+  {
+    "ref": "ats_c_wv1278",
+    "tag": "ATS_C_W901_N_IRO_DUR75",
+    "old": "Dřevorubecká sekera · Železo",
+    "title": "Hornická sekera · Železo",
+    "description": "Hornická sekera slouží k těžbě rudy."
+  },
+  {
+    "ref": "ats_c_wv1350",
+    "tag": "ATS_C_W911_N_BRO_DUR35",
+    "old": "Kovářské kladívko · Bronz",
+    "title": "Kovářské kladívko · Bronz",
+    "description": "Kladívko pro práci u kovadliny."
+  },
+  {
+    "ref": "ats_c_wv1351",
+    "tag": "ATS_C_W911_N_COP_DUR20",
+    "old": "Kovářské kladívko · Měď",
+    "title": "Kovářské kladívko · Měď",
+    "description": "Kladívko pro práci u kovadliny."
+  },
+  {
+    "ref": "ats_c_wv1352",
+    "tag": "ATS_C_W911_N_SIL_DUR70",
+    "old": "Kovářské kladívko · Stříbro",
+    "title": "Kovářské kladívko · Stříbro",
+    "description": "Kladívko pro práci u kovadliny."
+  },
+  {
+    "ref": "ats_c_wv1353",
+    "tag": "ATS_C_W911_N_GOL_DUR100",
+    "old": "Kovářské kladívko · Zlato",
+    "title": "Kovářské kladívko · Zlato",
+    "description": "Kladívko pro práci u kovadliny."
+  },
+  {
+    "ref": "ats_c_wv1354",
+    "tag": "ATS_C_W911_N_IRO_DUR50",
+    "old": "Kovářské kladívko · Železo",
+    "title": "Kovářské kladívko · Železo",
+    "description": "Kladívko pro práci u kovadliny."
+  },
+  {
+    "ref": "ats_c_wv1514",
+    "tag": "ATS_C_W903_N_BRO_DUR15",
+    "old": "Pilka · Bronz",
+    "title": "Pilka · Bronz",
+    "description": "Nástroj pro výrobu luků a kuší."
+  },
+  {
+    "ref": "ats_c_wv1515",
+    "tag": "ATS_C_W903_N_COP_DUR10",
+    "old": "Pilka · Měď",
+    "title": "Pilka · Měď",
+    "description": "Nástroj pro výrobu luků a kuší."
+  },
+  {
+    "ref": "ats_c_wv1516",
+    "tag": "ATS_C_W903_N_SIL_DUR35",
+    "old": "Pilka · Stříbro",
+    "title": "Pilka · Stříbro",
+    "description": "Nástroj pro výrobu luků a kuší."
+  },
+  {
+    "ref": "ats_c_wv1517",
+    "tag": "ATS_C_W903_N_GOL_DUR50",
+    "old": "Pilka · Zlato",
+    "title": "Pilka · Zlato",
+    "description": "Nástroj pro výrobu luků a kuší."
+  },
+  {
+    "ref": "ats_c_wv1518",
+    "tag": "ATS_C_W903_N_IRO_DUR25",
+    "old": "Pilka · Železo",
+    "title": "Pilka · Železo",
+    "description": "Nástroj pro výrobu luků a kuší."
+  },
+  {
+    "ref": "ats_c_wv1705",
+    "tag": "ATS_C_W906_N_BRO_DUR35",
+    "old": "Zlatnická hůl · Bronz",
+    "title": "Zlatnická hůl · Bronz",
+    "description": "Nástroj pro zlatnictví."
+  },
+  {
+    "ref": "ats_c_wv1706",
+    "tag": "ATS_C_W906_N_COP_DUR20",
+    "old": "Zlatnická hůl · Měď",
+    "title": "Zlatnická hůl · Měď",
+    "description": "Nástroj pro zlatnictví."
+  },
+  {
+    "ref": "ats_c_wv1707",
+    "tag": "ATS_C_W906_N_SIL_DUR85",
+    "old": "Zlatnická hůl · Stříbro",
+    "title": "Zlatnická hůl · Stříbro",
+    "description": "Nástroj pro zlatnictví."
+  },
+  {
+    "ref": "ats_c_wv1708",
+    "tag": "ATS_C_W906_N_GOL_DUR120",
+    "old": "Zlatnická hůl",
+    "title": "Zlatá zlatnická hůl",
+    "description": "Nástroj pro zlatnictví."
+  },
+  {
+    "ref": "ats_c_wv1709",
+    "tag": "ATS_C_W906_N_IRO_DUR55",
+    "old": "Zlatnická hůl · Železo",
+    "title": "Zlatnická hůl · Železo",
+    "description": "Nástroj pro zlatnictví."
+  },
+  {
+    "ref": "ats_c_xv1091",
+    "tag": "ATS_C_X104_N_B04",
+    "old": "Lektvar Hrdinství",
+    "title": "Lektvar aury slávy",
+    "description": "Účinek · Aura slávy\nÚroveň sesilatele · 20"
+  },
+  {
+    "ref": "ats_c_xv1095",
+    "tag": "ATS_C_X103_N_B03",
+    "old": "Lektvar Kůry",
+    "title": "Lektvar kůry",
+    "description": "Účinek · Kůra\nÚroveň sesilatele · 20"
+  },
+  {
+    "ref": "ats_c_xv1098",
+    "tag": "ATS_C_X102_N_B03",
+    "old": "Lektvar Motlitby",
+    "title": "Lektvar Modlitby",
+    "description": null
+  },
+  {
+    "ref": "ats_c_xv1102",
+    "tag": "ATS_C_X102_N_B12",
+    "old": "Lektvar Obrazu",
+    "title": "Lektvar odklonění",
+    "description": "Účinek · Odklonění\nÚroveň sesilatele · 20"
+  },
+  {
+    "ref": "ats_c_xv1103",
+    "tag": "ATS_C_X102_N_B04",
+    "old": "Lektvar Ochrany",
+    "title": "Lektvar ochrany před zlem",
+    "description": "Účinek · Ochrana před zlem\nÚroveň sesilatele · 1"
+  },
+  {
+    "ref": "ats_c_xv1117",
+    "tag": "ATS_C_X103_N_B01",
+    "old": "Lektvar Rozjasnění",
+    "title": "Lektvar jasné mysli",
+    "description": "Účinek · Jasná mysl\nÚroveň sesilatele · 20"
+  },
+  {
+    "ref": "ats_c_xv1129",
+    "tag": "ATS_C_X104_N_B01",
+    "old": "Lektvar Určení",
+    "title": "Lektvar určení předmětu",
+    "description": "Účinek · Určení předmětu\nÚroveň sesilatele · 20"
+  },
+  {
+    "ref": "ats_c_xv1130",
+    "tag": "ATS_C_X104_N_B07",
+    "old": "Lektvar Volnosti",
+    "title": "Lektvar volnosti pohybu",
+    "description": "Účinek · Volnost pohybu\nÚroveň sesilatele · 20"
+  },
+  {
+    "ref": "ats_c_xv1135",
+    "tag": "ATS_C_X104_N_B15",
+    "old": "Lektvar Útočiště",
+    "title": "Lektvar vyššího útočiště",
+    "description": "Účinek · Vyšší útočiště\nÚroveň sesilatele · 20"
+  },
+  {
+    "ref": "ats_c_xv1138",
+    "tag": "ATS_C_X104_N_B05",
+    "old": "Slabý Lektvar Nezranitelnosti",
+    "title": "Lektvar menší sféry nezranitelnosti",
+    "description": "Účinek · Menší sféra nezranitelnosti\nÚroveň sesilatele · 20"
+  },
+  {
+    "ref": "ats_c_xv1139",
+    "tag": "ATS_C_X104_N_B06",
+    "old": "Slabý Lektvar Pláště",
+    "title": "Lektvar slabšího kouzelného pláště",
+    "description": "Účinek · Slabší kouzelný plášť\nÚroveň sesilatele · 20"
+  },
+  {
+    "ref": "ats_c_xv3038",
+    "tag": "ATS_C_X301_N_B10",
+    "old": "Alchymistický Oneň",
+    "title": "Alchymistický Oheň",
+    "description": null
+  },
+  {
+    "ref": "ats_c_xv3039",
+    "tag": "ATS_C_X301_N_B05",
+    "old": "Dusivá Bomba",
+    "title": "Dusivá bomba",
+    "description": "Účinek · Dusivý prach\nÚroveň sesilatele · 1"
+  },
+  {
+    "ref": "ats_c_xv3041",
+    "tag": "ATS_C_X201_N_B13",
+    "old": "Grapa",
+    "title": "Grapa",
+    "description": "Pálenka z tymiánu."
+  },
+  {
+    "ref": "ats_c_xv3042",
+    "tag": "ATS_C_X201_N_B15",
+    "old": "Konopná Pálenka",
+    "title": "Konopná Pálenka",
+    "description": "Pálenka z konopí."
+  },
+  {
+    "ref": "ats_c_xv3043",
+    "tag": "ATS_C_X903_N_B12",
+    "old": "Kyselina",
+    "title": "Kyselina",
+    "description": "Kyselina ze síry. Používá se k vydělávání kůží."
+  },
+  {
+    "ref": "ats_c_xv3049",
+    "tag": "ATS_C_X201_N_B08",
+    "old": "Mačkadlice",
+    "title": "Mačkadlice",
+    "description": "Nápoj z vraního oka."
+  },
+  {
+    "ref": "ats_c_xv3051",
+    "tag": "ATS_C_X201_N_B11",
+    "old": "Odvar z Babského Ucha",
+    "title": "Odvar z Babského Ucha",
+    "description": "Odvar ze šalvěje."
+  },
+  {
+    "ref": "ats_c_xv3053",
+    "tag": "ATS_C_X201_N_B07",
+    "old": "Pampeliškové Víno",
+    "title": "Pampeliškové Víno",
+    "description": "Víno z pampelišky."
+  },
+  {
+    "ref": "ats_c_xv3056",
+    "tag": "ATS_C_X201_N_B14",
+    "old": "Tequila",
+    "title": "Tequila",
+    "description": "Pálenka z meskalita."
+  },
+  {
+    "ref": "ats_c_xv3060",
+    "tag": "ATS_C_X901_N_B12",
+    "old": "Včelí Vosk",
+    "title": "Včelí Vosk",
+    "description": "Vosk získaný ze včelí plástve."
+  },
+  {
+    "ref": "ats_r_gem0_n_jde",
+    "tag": "ATS_R_GEM0_N_JDE",
+    "old": "Surový Jade",
+    "title": "Surový Jadeit",
+    "description": "Kámen · Jadeit\nSurový kámen určený k broušení."
+  },
+  {
+    "ref": "ats_r_gem0_n_opl",
+    "tag": "ATS_R_GEM0_N_OPL",
+    "old": "Surový Opál",
+    "title": "Surový Opál",
+    "description": "Kámen · Opál\nSurový kámen určený k broušení."
+  },
+  {
+    "ref": "ats_r_gem0_n_oyx",
+    "tag": "ATS_R_GEM0_N_OYX",
+    "old": "Surový Onyx",
+    "title": "Surový Onyx",
+    "description": "Kámen · Onyx\nSurový kámen určený k broušení."
+  },
+  {
+    "ref": "ats_r_gem0_n_prl",
+    "tag": "ATS_R_GEM0_N_PRL",
+    "old": "Surová Perla",
+    "title": "Surová Perla",
+    "description": "Kámen · Perla\nSurový kámen určený k broušení."
+  }
+]

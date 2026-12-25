@@ -1,5 +1,14 @@
 # Řemesla ATS v Kandelábrii I
 
+Vydání r4 obsahuje **3 520 výrobních variant a 11 řemesel**. Sešit má samostatné listy oborů, filtry, trasy s nejméně 30 ATS na krok a rozpočty surovin při účinných atributech 8 a 18.
+
+- [Finální katalog a výpočty](vydani-20261225-r4/Kandelabrie-I-ATS.xlsx)
+- [Průchod řemesly](vydani-20261225-r4/usporny-pruchod-ats.md)
+- [Ověření vydání a seznam odebraných receptů](vydani-20261225-r4/overeni-ATS.md)
+- [ZIP pro Linux a interaktivní průvodce](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20261225-r4)
+
+## Podklady původního návrhu
+
 List **Finální návrh** otevírá přehledy všech 11 řemesel s **3 534 záznamy**. U každého receptu je minimum ATS, triviální hranice, požadovaná úroveň výrobku, výrobní dávka a konkrétní účinky. List **Výbava podle tříd** ukazuje safírové prsteny, třídní róby, paladinské zbroje a příklady výstroje pro 12 tříd. [Finální návrh ATS](<Kandelábrie I – Finální návrh ATS.xlsx>)
 
 ## Co se upravuje

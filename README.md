@@ -26,12 +26,13 @@ Samostatný modul pro tvorbu a zkoušení postav. Nabízí nastavení zkušenost
 
 ## Řemesla ATS v Kandelábrii I
 
-Katalog současného K1, plán výcviku všech 11 řemesel a návrh výrobků z mithrilu, adamantinu a myrkanditu. [Řemesla ATS a finální sešit](remesla-ats/README.md)
+Finální katalog výrobků a navazující trasy pro všech 11 řemesel. [Řemesla ATS a finální sešit](remesla-ats/README.md)
 
 ## Stažení a technické podklady
 
 | Sestava | Co je potřeba | Návod |
 | --- | --- | --- |
+| Kandelábrie I · kompletní sestava | NWN:EE, modul, 28 HAKů a český TLK z balíku | [ZIP pro Linux](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20261225-r4) |
 | Samostatná Hvězdárna | NWN:EE, modul a jeden přiložený HAK | [Instalace a sestavení](dungeony/hvezdarna-druheho-nebe/moduly/README.md) |
 | Kandelábrie · Hvězdná hora | Odpovídající Kandelábrie I, její HAKy včetně CEP 2, český TLK a čtyři přiložené HAKy | [Napojení a úplný soupis závislostí](dungeony/hvezdarna-druheho-nebe/napojeni/README.md) |
 | Kandelábrie · Bílá Žíla | NWN:EE, ZIP Bílé Žíly, původní modul a 20 HAKů Kandelábrie I, český TLK | [Stažení, sestavení a první spuštění](dungeony/bila-zila/INSTALACE.md) |

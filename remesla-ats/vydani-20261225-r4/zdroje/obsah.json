@@ -1,0 +1,21 @@
+{
+  "vstup_mod": "3c1f5a51e6e4af36c9c16b4627ed42673e0ff1f49d4ab0fcc4cb9322b95a983c",
+  "vstup_hak": "bc24036c70845672b28e0355b01939a6e0b6043a9e2d3b6cb9768bda5b712c46",
+  "erf_sha256": "efdcc02da72682762d364d25472679e435d8378a71aa20ecf9a64142bb6f9692",
+  "knihovna_sha256": "2a50ee4c4930d949d90d11b8fdd885ce15801327f9be8bca7389cdf07a57269d",
+  "vystup_mod": "072e2fdadaea1acb8e71a89da456422ab75f7270784f258e4f9ecc0df696f26e",
+  "vystup_hak": "5fc73d71c5c7cfd5eb0a695c98471afb801fd5c443f141c0054d34e9c1141fb9",
+  "stropy": {
+    "mining": 510,
+    "blacksmithing": 430,
+    "armorcrafting": 800,
+    "weaponcrafting": 795,
+    "bowyering": 800,
+    "fletching": 795,
+    "jewelcrafting": 800,
+    "tailor": 800,
+    "alchym": 800,
+    "tanning": 185,
+    "gemcutting": 285
+  }
+}
