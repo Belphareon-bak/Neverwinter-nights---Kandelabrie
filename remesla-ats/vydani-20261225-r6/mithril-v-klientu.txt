@@ -1,0 +1,15 @@
+K1MPLAY|start|wbmi_dul2|26|510|ats_c_w908_n_mit|20|ats_mrock_basic
+K1MPLAY|strike|2|18|1|1
+K1MPLAY|strike|4|16|3|1
+K1MPLAY|strike|5|15|5|1
+K1MPLAY|strike|6|14|5|1
+K1MPLAY|strike|8|12|6|2
+K1MPLAY|strike|9|11|8|2
+K1MPLAY|strike|10|10|8|2
+K1MPLAY|strike|12|8|9|3
+K1MPLAY|strike|14|6|11|3
+K1MPLAY|strike|16|4|13|3
+K1MPLAY|strike|18|2|15|3
+K1MPLAY|strike|20|0|17|3
+K1MPLAY|result|20|17|3|0
+K1MPLAY|DONE

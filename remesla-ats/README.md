@@ -1,12 +1,13 @@
 # Řemesla ATS v Kandelábrii I
 
-Vydání r5 obsahuje **3 520 výrobních variant a 11 řemesel**. Sešit má samostatné listy oborů, filtry, trasy s nejméně 30 ATS na krok a rozpočty surovin při účinných atributech 8 a 18.
+Vydání r6 obsahuje **3 520 výrobních variant a 11 řemesel**. Sešit má samostatné listy oborů, filtry, trasy s nejméně 30 ATS na krok a rozpočty surovin při účinných atributech 8 a 18.
 
-- [Finální katalog a výpočty](vydani-20261225-r5/Kandelabrie-I-ATS.xlsx)
-- [Sešit průchodu a statistik](vydani-20261225-r5/Kandel%C3%A1brie%20I%20%E2%80%93%20Pr%C5%AFchod%20%C5%99emesly%20a%20statistiky%20ATS.xlsx)
-- [Průchod řemesly](vydani-20261225-r5/usporny-pruchod-ats.md)
+- [Finální katalog a výpočty](vydani-20261225-r6/Kandelabrie-I-ATS.xlsx)
+- [Sešit průchodu a statistik](vydani-20261225-r6/Kandel%C3%A1brie%20I%20%E2%80%93%20Pr%C5%AFchod%20%C5%99emesly%20a%20statistiky%20ATS.xlsx)
+- [Průchod řemesly](vydani-20261225-r6/usporny-pruchod-ats.md)
+- [Ověření mithrilu a výdrže ložisek](vydani-20261225-r6/overeni-tezby.md)
 - [Ověření vydání a srovnání ATS](vydani-20261225-r5/overeni-ATS.md)
-- [ZIP pro Linux a interaktivní průvodce](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20261225-r5)
+- [ZIP pro Linux a interaktivní průvodce](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20261225-r6)
 
 ## Podklady původního návrhu
 

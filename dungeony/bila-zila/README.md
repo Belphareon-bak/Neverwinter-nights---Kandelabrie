@@ -4,6 +4,10 @@ Mithrilové doly pro Kandelábrii I v Neverwinter Nights: Enhanced Edition, navr
 
 **Pro místní hru potřebuješ NWN:EE, balíček Bílé Žíly a původní data Kandelábrie I.** Balíček obsahuje vlastní HAK a sestavovač, který z `Kandelabrie201126.mod` vytvoří hratelný modul. [Stáhnout balíček Bílé Žíly](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/download/bila-zila-20261215/bila-zila-20261215.zip) · [Návod a přesný seznam souborů](INSTALACE.md)
 
+## Těžba v Kandelábrii I r6
+
+V P−3 až P−5 má každé ložisko standardních 20 úderů. Ve společné sestavě r6 lze mithril těžit při stejném ATS a se stejnou bonifikací Síly jako rubín. [Sestava Kandelábrie I r6](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20261225-r6)
+
 ## Vykácené údolí a cesta na Hradiště
 
 Pěšina spojuje Cestu do Větrova s osadou Na Rovině. Stezka k Severnímu hradišti se od ní odděluje, prochází mezi tesanými mezníky a pokračuje lesem. Dřevěný přístřešek s ohništěm stojí na mýtině východně od této stezky. Prošlapaná půda pozvolna přechází do porostu a suti. Pařezy zůstaly ve skupinách na okrajích mýtin se zbylými smrky.

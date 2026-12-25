@@ -125,7 +125,8 @@ def mining(resources, site, group):
     for r in nodes:
         cfg=loc_text(r,'LocalizedName').split('_')
         assert cfg[0]=='MSP'
-        prefix=[t for t in cfg[1:] if t[:3] in CONTROL]
+        control = CONTROL - {'DUR'} if site in {'wbmi_dul1', 'wbmi_dul2'} else CONTROL
+        prefix=[t for t in cfg[1:] if t[:3] in control]
         new=loc('_'.join(['MSP',*prefix,*(f'{code}{weight:02}' for code,weight in group['materialy'].items())]))
         r.fields['LocalizedName']=new
         blueprint=(r.value('TemplateResRef','').lower(),UTW)

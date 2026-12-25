@@ -1,0 +1,19 @@
+--- a/ats_inc_skill_mn.nss
++++ b/ats_inc_skill_mn.nss
+@@ -37,7 +37,7 @@
+     else if(iOreType == CINT_MATERIAL_SYENITE)
+         return CINT_MINELEVEL_SYENITE;
+     else if(iOreType == CINT_MATERIAL_MITHRAL)
+-        return CINT_MINELEVEL_MITHRAL;
++        return CINT_MINELEVEL_RUBY;
+     else if(iOreType == CINT_MATERIAL_ADAMANTINE)
+         return CINT_MINELEVEL_ADAMANTINE;
+     else if(iOreType == CINT_MATERIAL_MYRKANDITE)
+@@ -113,6 +113,7 @@
+     int iSuccessLevel = distance;
+     if (distance > 0) iSuccessLevel = (50 * distance + 69) / 70;
+     int originalDifficulty = iMaterialDifficulty;
++    if (iMaterialType == CINT_MATERIAL_MITHRAL) originalDifficulty = CINT_MINELEVEL_MITHRAL;
+     if (iMaterialType == CINT_MATERIAL_RUBY) originalDifficulty = 460;
+     if (iMaterialType == CINT_MATERIAL_EMERALD) originalDifficulty = 500;
+     if (iMaterialType == CINT_MATERIAL_DIAMOND) originalDifficulty = 550;
