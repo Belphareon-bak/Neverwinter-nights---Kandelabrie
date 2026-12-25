@@ -1,11 +1,12 @@
 # Řemesla ATS v Kandelábrii I
 
-Vydání r4 obsahuje **3 520 výrobních variant a 11 řemesel**. Sešit má samostatné listy oborů, filtry, trasy s nejméně 30 ATS na krok a rozpočty surovin při účinných atributech 8 a 18.
+Vydání r5 obsahuje **3 520 výrobních variant a 11 řemesel**. Sešit má samostatné listy oborů, filtry, trasy s nejméně 30 ATS na krok a rozpočty surovin při účinných atributech 8 a 18.
 
-- [Finální katalog a výpočty](vydani-20261225-r4/Kandelabrie-I-ATS.xlsx)
-- [Průchod řemesly](vydani-20261225-r4/usporny-pruchod-ats.md)
-- [Ověření vydání a seznam odebraných receptů](vydani-20261225-r4/overeni-ATS.md)
-- [ZIP pro Linux a interaktivní průvodce](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20261225-r4)
+- [Finální katalog a výpočty](vydani-20261225-r5/Kandelabrie-I-ATS.xlsx)
+- [Sešit průchodu a statistik](vydani-20261225-r5/Kandel%C3%A1brie%20I%20%E2%80%93%20Pr%C5%AFchod%20%C5%99emesly%20a%20statistiky%20ATS.xlsx)
+- [Průchod řemesly](vydani-20261225-r5/usporny-pruchod-ats.md)
+- [Ověření vydání a srovnání ATS](vydani-20261225-r5/overeni-ATS.md)
+- [ZIP pro Linux a interaktivní průvodce](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20261225-r5)
 
 ## Podklady původního návrhu
 
@@ -21,7 +22,7 @@ List **Finální návrh** otevírá přehledy všech 11 řemesel s **3 534 záz
 | Třídní sloty | Vrcholné řemeslné vybavení plných sesilatelů končí na VIII. kruhu. IX. dávají předměty z Hvězdárny. Myrkandit dává paladinovi a hraničáři dvakrát každý kruh I–IV. Paladin má plátové brnění i rytířskou zbroj AC 8 v šesti kovech. Myrkanditová rytířská zbroj má 730/800 ATS a úroveň 22/24. [Sloty a paladinské zbroje](remesla.md#paladinské-plátové-brnění-a-rytířská-zbroj) |
 | Krejčovství a dovednosti | 660 záznamů. Střih určuje hlavní dovednost, látka sílu a ochranu. Velký kovový střih vyžaduje úroveň 20/24/28. Boty a pláště stejné látky a střihu mají stejnou hodnotu AC. Pro velké střihy z mithrilu, adamantinu a myrkanditu je to +4/+5/+5. Strop dovednosti je +15 na kus a +45 z výbavy. [Výrobky a účinky](remesla.md#krejčovství-a-běžné-dovednostní-řady) · [Výroba látky a prahy ATS](postup-ats-a-alchymie.md#krejčovský-pilot-s-kovovou-barvou) |
 | Výzbroj | Bonus AC v běžné/výjimečné kvalitě je +3/+4 pro mithril, +4/+5 pro adamantin a +5/+6 pro myrkandit. Úplný set dává 20/35 % imunity, stříbrný 30/45 % a myrkanditový také SR 35/40. Róba s korunkou stejného kovu při volném slotu štítu pokrývá celý set. [Kovy a sety](kovy-a-sety.md) |
-| Alchymie | Uzdrav zranění a Silnější obnova mají čtyři recepty CL 5/10/15/20. Ostatní lektvary s kouzlem míří na CL 20. Jedy mají rostoucí TO a dva přípravky TO 36 pro různé typy cíle. Pro pět nových bylin se při obnově náhodně vybírají čtyři ze šesti připravených stanovišť. [Alchymie](alchymie-navrh.md) |
+| Alchymie | Uzdrav zranění a Silnější obnova mají čtyři recepty CL 5/10/15/20. Ostatní lektvary s kouzlem míří na CL 20. Jedy mají rostoucí TO a dva přípravky TO 36 pro různé typy cíle. Nové byliny používají stálá stanoviště a doplňují zásobu do inventáře rostliny. [Alchymie](alchymie-navrh.md) |
 
 ## Jak číst sešit
 

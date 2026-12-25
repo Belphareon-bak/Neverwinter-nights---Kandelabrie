@@ -71,22 +71,22 @@ Vybraná kouzla mají použitelnou předmětovou aktivaci v instalaci a chybí m
 | Nový lektvar | ATS min.–triv. · úroveň | Účinek první zkoušky | Suroviny na 1 dávku a lokalita |
 | --- | ---: | --- | --- |
 | **Odvar odvahy** | 515–635 · 14 | `Remove Fear` CL **20** (nový řádek odvozený z 232). Odstranění strachu a +4 k Vůli proti strachu podle dosahu kouzla. Skript dává 100 kol. | **2× útesová mateřídouška**, 2× jitrocel, flakon. Horní Mžil – Pramenné terasy (`wbad_horni`) |
-| **Lektvar Arkánního štítu** | 550–670 · 16 | `Shield` CL **20** (nový řádek odvozený z 348). Na 20 tahů +4 AC z odklonění a imunita vůči kouzlu `Magic Missile`. IGMS používá vlastní identifikátor kouzla. | **3× stříbrná rosnatka**, 2× meduňka, flakon. Horská Vesnice – Vykácené údolí (`wbmi_sedlo`) na přístupu k Bílé Žíle |
+| **Lektvar Arkánního štítu** | 550–670 · 16 | `Shield` CL **20** (nový řádek odvozený z 348). Na 20 tahů +4 AC z odklonění a imunita vůči kouzlu `Magic Missile`. IGMS používá vlastní identifikátor kouzla. | **1× stříbrná rosnatka**, 1× meduňka, flakon. Horská Vesnice – Vykácené údolí (`wbmi_sedlo`) na přístupu k Bílé Žíle |
 | **Lektvar Magické odolnosti** | 610–735 · 20 | `Spell Resistance` CL **20** (nový řádek odvozený z 256). **SR 32** na 20 tahů. Zkouška s myrkanditovým setem má potvrdit výsledných **35/40** u nositele setu. | **3× popelavý lišejník**, 2× třezalka, flakon. Černý kráter – II. Dobývky černé brekcie (`wbad_dobyvky`) |
 | **Lektvar Silnějšího rozptýlení** | 685–780 · 22 | `Greater Dispelling` CL **20** (nový řádek odvozený z 124). Rozptýlení na pijícím s limitem ověření +15. Zkouška změří odstranění škodlivých i příznivých efektů. | **4× puklinový mech**, 2× šalvěj, flakon. Krvavá puklina – II. Přerušené galerie (`wbmy_pukl2`) |
-| **Lektvar Ochrany před kouzly** | 730–800 · 24 | `Protection from Spells` CL **20** (ř. 225). Cíl pilotu je **+8 k záchranám proti kouzlům** na 20 tahů na pijícím. Základní skript umí chránit další spojence, proto je pro tento cíl potřeba vlastní jednoúčelová aktivace. | **4× hvězdný tymián**, 2× tymián, flakon. Hvězdárna – Horský tábor (`hvd_camp`) |
+| **Lektvar Ochrany před kouzly** | 730–800 · 24 | `Protection from Spells` CL **20** (ř. 225). Cíl pilotu je **+8 k záchranám proti kouzlům** na 20 tahů na pijícím. Základní skript umí chránit další spojence, proto je pro tento cíl potřeba vlastní jednoúčelová aktivace. | **1× hvězdný tymián**, 1× tymián, flakon. Hvězdárna – Horský tábor (`hvd_camp`) |
 
-U všech pěti lektvarů návrh počítá s plnou ztrátou bylin a zachováním flakonu při nezdařeném pokusu. V pilotní verzi se po obnově vybírají **čtyři náhodná, různá stanoviště ze šesti** pro každý druh. Každá rostlina dá jednu dávku a zmizí. Po intervalu obnovy se čtveřice znovu rozmístí.
+V sestavě r5 mají nové byliny čtyři stálá stanoviště na druh. Sběr otevře inventář rostliny a hráč si z něj vezme zásobu. Po uplynutí intervalu se při dalším otevření doplní zásoba na témže místě.
 
-| Rostlina | Obnova | Výnos jedné rostliny | Výnos celého cyklu |
+| Rostlina | Obnova | Kusy na stanovišti | Kusy ze čtyř stanovišť |
 | --- | ---: | ---: | ---: |
-| Útesová mateřídouška | 25 min | 2–5 | 8–20 |
-| Stříbrná rosnatka | 25 min | 2–5 | 8–20 |
-| Popelavý lišejník | 35 min | 2–4 | 8–16 |
-| Puklinový mech | 40 min | 2–4 | 8–16 |
-| Hvězdný tymián | 45 min | 2–4 | 8–16 |
+| Útesová mateřídouška | 15 min | 2–7 | 8–28 |
+| Stříbrná rosnatka | 15 min | 2–5 | 8–20 |
+| Popelavý lišejník | 30 min | 5–8 | 20–32 |
+| Puklinový mech | 30 min | 2–7 | 8–28 |
+| Hvězdný tymián | 30 min | 1–4 | 4–16 |
 
-V pilotu má každý druh vlastní předlohu sbírané suroviny a sběrnou rostlinu. Recepty lektvarů a nové aktivace jsou specifikace pro herní integraci. [Sestavení a kontrola osazení](suroviny-a-zasobovani.md#sestavení-zkušební-kopie) · [Stanoviště a intervaly](zdroje-lokaci.json)
+V modulu r5 lze sbírat stříbrnou rosnatku a hvězdný tymián. Další tři druhy mají připravenou konfiguraci pro rozpracované doly. [Ověření vydání](vydani-20261225-r5/overeni-ATS.md) · [Stanoviště a intervaly](zdroje-lokaci.json)
 
 Porovnání podle `SpellIndex` a předloh ATS vychází z instalovaných `spells.2da` a `iprp_spells.2da`. Výši, druh a trvání účinků dokládají `nw_s0_rmvfear`, `x0_s0_shield`, `nw_s0_splresis`, `nw_s0_grdispel` a `nw_s0_prspells`. [Pole předmětového kouzla](https://nwn.fandom.com/wiki/Iprp_spells.2da)
 

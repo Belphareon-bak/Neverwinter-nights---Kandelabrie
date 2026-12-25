@@ -14,28 +14,28 @@
   "byliny": {
     "wbad_horni": {
       "nazev":"Útesová mateřídouška", "lektvar":"Odvar odvahy", "kod":"mater", "vzor":1,
-      "davka":[2,5], "obnova_s":1500,
-      "polohy":[[61,54,5.93],[67,65,5.93],[72,56,6.09],[87,68,4.63],[102,83,4.64],[111,68,3.98]]
+      "davka":[2,7], "obnova_s":900,
+      "polohy":[[61,54,5.93],[72,56,6.09],[87,68,4.63],[111,68,3.98]]
     },
     "wbmi_sedlo": {
       "nazev":"Stříbrná rosnatka", "lektvar":"Lektvar Arkánního štítu", "kod":"ros", "vzor":2,
-      "davka":[2,5], "obnova_s":1500,
-      "polohy":[[35,25,2.04],[75,25,2],[115,25,1.16],[155,25,0.98],[195,25,3.27],[235,25,2.98]]
+      "davka":[2,5], "obnova_s":900,
+      "polohy":[[35,25,2.04],[115,25,1.16],[155,25,0.98],[235,25,2.98]]
     },
     "wbad_dobyvky": {
       "nazev":"Popelavý lišejník", "lektvar":"Lektvar Magické odolnosti", "kod":"lisej", "vzor":12,
-      "davka":[2,4], "obnova_s":2100,
-      "polohy":[[245,95,18.08],[215,75,16.3],[185,55,13.83],[155,35,11.23],[105,35,7.73],[55,85,5.20]]
+      "davka":[5,8], "obnova_s":1800,
+      "polohy":[[245,95,18.08],[185,55,13.83],[155,35,11.23],[55,85,5.2]]
     },
     "wbmy_pukl2": {
       "nazev":"Puklinový mech", "lektvar":"Lektvar Silnějšího rozptýlení", "kod":"mech", "vzor":13,
-      "davka":[2,4], "obnova_s":2400,
-      "polohy":[[45,75,19.33],[55,105,15.93],[55,185,7.78],[245,85,17.92],[245,125,14.05],[245,165,9.97]]
+      "davka":[2,7], "obnova_s":1800,
+      "polohy":[[45,75,19.33],[55,185,7.78],[245,85,17.92],[245,165,9.97]]
     },
     "hvd_camp": {
       "nazev":"Hvězdný tymián", "lektvar":"Lektvar Ochrany před kouzly", "kod":"tym", "vzor":14,
-      "davka":[2,4], "obnova_s":2700,
-      "polohy":[[17,55,65.68],[33,51,63.35],[85,76,70.05],[101,73,69.8],[89,84,70.11],[111,104,79.01]]
+      "davka":[1,4], "obnova_s":1800,
+      "polohy":[[17,55,65.68],[85,76,70.05],[101,73,69.8],[111,104,79.01]]
     }
   },
   "prahy_kamenu": {"RUBY":430,"EMERALD":460,"DIAMOND":495}

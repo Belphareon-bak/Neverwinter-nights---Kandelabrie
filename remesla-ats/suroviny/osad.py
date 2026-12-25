@@ -71,7 +71,7 @@ int K1SmeltStep(int ore)
     return {
         'ats_const_skill': const, 'ats_forge_smelt': smith,
         'ats_mrock_atk': resources['ats_mrock_atk', TYPE['nss']][1].decode('cp1250'),
-        **{name:(HERE/f'{name}.nss').read_text() for name in ('k1h_cyklus','k1h_sber')},
+        **{name:(HERE/f'{name}.nss').read_text() for name in ('k1h_sber',)},
     }
 
 
@@ -151,42 +151,41 @@ def blank_scripts(record):
 
 
 def herbs(resources, site, plant):
-    # One invisible manager per species. Resources are private to the new harvesting cycle.
-    item=f'k1h_i_{plant["kod"]}'
-    shoot=f'k1h_p_{plant["kod"]}'
-    manager=f'k1h_m_{plant["kod"]}'
-    layout=gff_decode(resources[site,TYPE['git']][1],'cp1250')
-    if any((n,k) in resources for n,k in [(item,TYPE['uti']),(shoot,TYPE['utp']),(manager,TYPE['utp'])]):
-        raise ValueError(f'{site} má existující variantu tohoto osazení.')
-    variant=plant['vzor']
-    obj=gff_decode(resources[f'ats_byl_b{variant:02}',TYPE['uti']][1],'cp1250')
-    obj.fields.update(Tag=string(item.upper()),TemplateResRef=ref(item),LocalizedName=loc(plant['nazev']))
-    obj.fields['StackSize']=obj.fields.get('StackSize', (2,1))[:1]+(1,)
-    encoded(resources,item,'uti',obj)
+    item = f'k1h_i_{plant["kod"]}'
+    shoot = f'k1h_p_{plant["kod"]}'
+    old_manager = f'k1h_m_{plant["kod"]}'
+    layout = gff_decode(resources[site, TYPE['git']][1], 'latin1')
+    variant = plant['vzor']
 
-    active=gff_decode(resources[f'ats_bylplant_{variant:02}',TYPE['utp']][1],'cp1250')
+    if (item, TYPE['uti']) not in resources:
+        obj = gff_decode(resources[f'ats_byl_b{variant:02}', TYPE['uti']][1], 'latin1')
+        obj.fields.update(Tag=string(item.upper()), TemplateResRef=ref(item), LocalizedName=loc(plant['nazev']))
+        obj.fields['StackSize'] = obj.fields.get('StackSize', (2, 1))[:1] + (1,)
+        encoded(resources, item, 'uti', obj)
+
+    active = gff_decode(resources[f'ats_bylplant_{variant:02}', TYPE['utp']][1], 'latin1')
     blank_scripts(active)
-    active.fields.update(Tag=string(shoot.upper()),TemplateResRef=ref(shoot),LocName=loc(plant['nazev']),
-                         Static=bite(0),Plot=bite(1),HasInventory=bite(0),Useable=bite(1),ItemList=lst([]),
-                         OnUsed=ref('k1h_sber'),VarTable=variables(k1h_item=item,k1h_min_yield=plant['davka'][0],k1h_max_yield=plant['davka'][1]))
-    encoded(resources,shoot,'utp',active)
+    active.fields.update(
+        Tag=string(shoot.upper()), TemplateResRef=ref(shoot), LocName=loc(plant['nazev']),
+        Static=bite(0), Plot=bite(1), HasInventory=bite(1), Useable=bite(1), ItemList=lst([]),
+        OnOpen=ref('k1h_sber'), OnDeath=ref('ats_bylina_dies'),
+        VarTable=variables(k1h_item=item, k1h_min_yield=plant['davka'][0],
+                           k1h_max_yield=plant['davka'][1], k1h_reset=plant['obnova_s']),
+    )
+    encoded(resources, shoot, 'utp', active)
 
-    shape=gff_decode(resources['ats_invis_gemcut',TYPE['utp']][1],'cp1250')
-    blank_scripts(shape)
-    setup={f'k1h_{axis}{i}':float(v) for i,pos in enumerate(plant['polohy']) for axis,v in zip('xyz',pos,strict=True)}
-    setup.update(k1h_plant=shoot,k1h_reset=plant['obnova_s'],k1h_count=len(plant['polohy']))
-    if len(plant['polohy'])!=6 or len({tuple(p) for p in plant['polohy']})!=6:
-        raise ValueError(f'{site} potřebuje šest různých míst.')
-    shape.fields.update(Tag=string(manager.upper()),TemplateResRef=ref(manager),LocName=loc('Obnova bylin'),
-                        Static=bite(0),Plot=bite(1),Useable=bite(0),HasInventory=bite(0),ItemList=lst([]),
-                        OnHeartbeat=ref('k1h_cyklus'),VarTable=variables(**setup))
-    encoded(resources,manager,'utp',shape)
-    x,y,z=plant['polohy'][0]
-    shape.ident=9
-    shape.fields.update(X=flt(x),Y=flt(y),Z=flt(z-1.0),Bearing=flt(0.0))
-    places=layout.value('Placeable List')
-    places.append(shape)
-    encoded(resources,site,'git',layout)
+    positions = [tuple(pos) for pos in plant['polohy']]
+    if not positions or len(positions) != len(set(positions)):
+        raise ValueError(f'{site} potřebuje různá stanoviště pro {plant["nazev"]}.')
+    places = [p for p in layout.value('Placeable List')
+              if p.value('TemplateResRef', '').lower() not in (shoot, old_manager)]
+    for x, y, z in positions:
+        fields = active.fields.copy()
+        fields.update(X=flt(x), Y=flt(y), Z=flt(z), Bearing=flt(0.0))
+        places.append(Record(9, **fields))
+    layout.fields['Placeable List'] = lst(places)
+    encoded(resources, site, 'git', layout)
+    resources.pop((old_manager, TYPE['utp']), None)
 
 
 def assemble(module, output, compiler, game):

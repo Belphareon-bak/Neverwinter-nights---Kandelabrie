@@ -1,0 +1,4 @@
+K1ORC|invisible_entry|4|4|0|0|0|0
+K1ORC|visible|4|4|4|4|0|0
+K1ORC|invisible_again|2|2|2|2|0|0
+K1ORC|DONE

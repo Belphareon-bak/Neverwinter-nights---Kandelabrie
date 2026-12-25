@@ -1,0 +1,5 @@
+Otisk modulu bddf93c94f174c3081f453de2ae68d44e6fdc93e3a3b9b97e30e8ec8e595d2ec
+351 oblastí a 28 HAKů
+K1ATS|DATA_READY | OK
+K1VYLOHY|READY | OK
+HVEZDARNA loaded 11 areas | OK

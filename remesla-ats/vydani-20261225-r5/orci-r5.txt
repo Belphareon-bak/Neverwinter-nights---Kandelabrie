@@ -1,0 +1,5 @@
+K1ORC|invisible_entry|4|0|0|0|0|0|0
+K1ORC|visible|4|4|4|4|0|0|4
+K1ORC|invisible_again|4|0|0|0|0|0|0
+K1ORC|invisible_without_stealth|4|4|0|4|0|0|0
+K1ORC|DONE

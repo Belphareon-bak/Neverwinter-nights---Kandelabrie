@@ -1,0 +1,284 @@
+{
+  "inputs": {
+    "kandelabrie": "c9eea0f0f8d5bbb5205c7787a9ce2aea5741d1cf7ffe8367503f374f64da1b66",
+    "hvezdna_hora": "f90bef08264f044aeff5632d38e20387eb2c06da04c28241ed6665f0a776eaf4",
+    "vylohy": "37d0dca8fffa3013b474d9b8c3844c87d55353dc2e43d5645b54d293b837e23b",
+    "hvezdarna": "b0838cad7d6254173d2bfae2f52bef1cb8dd6aa0a79b96fa10c1bedfc1321cad",
+    "hvezdarna_hak": "d51fbf66dd35725750e726b6c89fef257e33661b535746d665b05a8d6729f366",
+    "final_pred_bilou_zilou": "3515f21b000fe3fe5dda645a7ca4662bfa68895cfd69ef9f0780addddc404111",
+    "bila_zila": "9b16869aa4b6150853c67a1c036cf7c74bf67a33875b87657b037c0054ed16be",
+    "bila_zila_hak": "0fde044568cc71f7932e3c2bdc5d43f240aa39f7555d733547e883f3147fbbdc",
+    "final_pred_nativnimi_vylohami": "d8e049fd99acf6aa7a1f35ea6f69207689d2c60b670fc1ff1c81264476d2813c",
+    "final_pred_ats": "e4aa5dfaccd2f8751e7f5ab285b17c419ba99bf61e1884cd92faf7db69bc80d9",
+    "final_pred_esencemi": "078c939e9c5c0b1495db19d5f1a54a7567e0752a4d758b6e24bf8bd84f1f83e0",
+    "ats_hak_pred_esencemi": "1fdd7ff42b495b7d7e40ef53f5efb8c9abe7d5003a93b1460cd045ad2827eda2",
+    "hvezdarna_pred_filtrovnou": "823ca22be36d78c6b1adc22ee95f4efad421e8c75c5c5e5787f6aae6b6c567ab",
+    "final_pred_filtrovnou": "b06bf86e46101a270fbff64b4d6df729ff83f1f7fe68353e120fcbc8375ae744",
+    "hvezdarna_pred_vratnymi_rameny": "dda2df22550e2289d2d8d3b86ce53b8e1641f1245f935161bc4440b17a5ded67",
+    "final_pred_vratnymi_rameny": "ce941be9ff281a66e894241f909003dfa5c2b0d3ef467f877e5f5a6195926862",
+    "hvezdarna_pred_matici": "5c7a2090f1dcd207f5665ad5e00175788cc6afc7bf89a22827828e368623335d",
+    "final_pred_matici": "caa3ac4f4ab391a02fab703cd247d45e5c8808b4d206e195eeae4a9654b5f666",
+    "hvezdarna_optika": "09dbb511c45b7b591fd842d3c7ed600bbe0909465e24bf3fbf43297b1d197d37",
+    "final_pred_opravou_sestaveni": "7de3d740423e305897acf0afa1bc4164827a4807136f8f5e6ced2979ea27ceaf",
+    "final_pred_limitem_vyloh": "7794b43add4784f179877b0ba93fdb9d6ad7e7fdbd39fee70065392582e13584",
+    "final_pred_limitem_15_vyloh": "03ace17b740c8325745b61a5c963d0c860a0cf1cbcb299fefda13facc80d5257",
+    "final_pred_zbranemi_ats": "296a64b1a031c63829d7689517b03f4c2cf251f71be1cfe5c80cea6f29505a6f",
+    "final_pred_upravou_nabidky_ats": "0344c8d0c9f0082f9fb19c36cf46dfad5dba702d4aed601ee92eb495bcbc7d01",
+    "final_pred_nabidkou_idealniho_vybrusu": "49c33968da39618135a39103716d370b7a2d20a49b879d57a63e32b558395f59",
+    "kand_build_pred_idealnim_vybrusem": "1afb29e48da3f435ec222cc82b11aef2629a05d0f440733e443e8e0b195001d7",
+    "final_pred_vyvazenim_ats": "5e756bdf1b81cd17fa5ebc8bf094d2d2263b2e651a078d83ab9e14915abf8a7f",
+    "kand_build_pred_vyvazenim_ats": "7ce9dd26b1644db1138238aa7e75afae4fe27b06db9f1e411875cfe540d3922d",
+    "final_pred_uspornym_vycvikem_ats": "3c1f5a51e6e4af36c9c16b4627ed42673e0ff1f49d4ab0fcc4cb9322b95a983c",
+    "final_pred_finalni_upravou_ats": "b1063a8a5e1a645a10b7a8bbd61bb4a1d42fc20fe427a4b37d90350cfbde4cf1",
+    "kand_build_pred_finalni_upravou_ats": "bc24036c70845672b28e0355b01939a6e0b6043a9e2d3b6cb9768bda5b712c46",
+    "final_pred_praxí_r5": "072e2fdadaea1acb8e71a89da456422ab75f7270784f258e4f9ecc0df696f26e",
+    "kand_build_pred_praxí_r5": "5fc73d71c5c7cfd5eb0a695c98471afb801fd5c443f141c0054d34e9c1141fb9"
+  },
+  "outputs": {
+    "Kandelabrie - Finalni sestava.mod": "bddf93c94f174c3081f453de2ae68d44e6fdc93e3a3b9b97e30e8ec8e595d2ec",
+    "kand_hvezdarna.hak": "8b2e9cef37a0192244242dc53345187b0f8e02491be1bac6c93df11a49058107",
+    "wb_bila_kamen.hak": "0fde044568cc71f7932e3c2bdc5d43f240aa39f7555d733547e883f3147fbbdc",
+    "kand_bila_spoj.hak": "a2df03d7ff670c98900702380c45675c004cdf4e9aecaa0294b4746bc273189c",
+    "kand_ats.hak": "8f6fdf3e19a936a9b4ac707ab7496d95a606d017f9b5765aaffcef08cc777663",
+    "kand_build.hak": "14185875120a7ec8a66ce67f13ef08d26476a1123555552847d5e0008f923a9a"
+  },
+  "haks": [
+    "kand_build",
+    "kand_ats",
+    "kand_bila_spoj",
+    "kand_hvezdarna",
+    "kxh_hvezdna_hora",
+    "kxh_hora_spoje",
+    "kxh_hora_rimsy",
+    "wb_bila_kamen",
+    "kand_patch_1_71",
+    "kandelabrie_pl",
+    "kand_horses01",
+    "kandelabrie_tl",
+    "cep2da",
+    "cep2_top_v21",
+    "cep2_add_phenos5",
+    "cep2_add_phenos4",
+    "cep2_add_phenos3",
+    "cep2_add_phenos2",
+    "cep2_add_phenos1",
+    "cep2_add_sb_v1",
+    "cep2_core6",
+    "cep2_core5",
+    "cep2_core4",
+    "cep2_core3",
+    "cep2_core2",
+    "cep2_core1",
+    "cep2_core0",
+    "kandelabrie12"
+  ],
+  "tlk": "kand_002.tlk",
+  "areas": 351,
+  "bila_zila_areas": [
+    "wbmi_sedlo",
+    "wbmi_ves",
+    "wbmi_sestup",
+    "wbmi_plus2",
+    "wbmi_plus1",
+    "wbmi_mesto",
+    "wbmi_vyhne",
+    "wbmi_dobyvky",
+    "wbmi_dul1",
+    "wbmi_dul2",
+    "wbmi_sin",
+    "wbmi_kovarna",
+    "wbmi_staje",
+    "wbmi_domek",
+    "wbmi_sluj",
+    "er_va",
+    "er_vb"
+  ],
+  "pilot_ats": {
+    "ložisek": 24,
+    "druhů bylin": 2,
+    "taveni": {
+      "syenit": [
+        260,
+        330
+      ],
+      "mithril": [
+        310,
+        360
+      ],
+      "adamantin": [
+        340,
+        390
+      ],
+      "myrkandit": [
+        370,
+        420
+      ]
+    },
+    "byliny": [
+      "Stříbrná rosnatka",
+      "Hvězdný tymián"
+    ]
+  },
+  "zdroj_sestavovace": "888bdd078159e6fe605279c3e36f992654898922",
+  "vylohy": {
+    "obsluha": "nativni inventar",
+    "oblasti": {
+      "vetrov002": 6,
+      "oblast002": 6,
+      "lyc_yueatpredmes": 6
+    },
+    "protokol": "overeni/nativni-vylohy-20261223/overeni.md",
+    "max_nabidek_na_postavu_a_typ": 15,
+    "overeni_limitu": "overeni/limit-vyloh-15-20261224.txt"
+  },
+  "ats": {
+    "zdroj_revize": "83f49b53e29cffaa4325bc27f5c73e9abf3c04aa",
+    "sesit_sha256": "cb52090b1d6974f2765ba96d9e65781c1a14d4870a9fedefd114df7f025ea9d4",
+    "vyrobni_predlohy": 3322,
+    "byliny_v_sestave": [
+      "Stříbrná rosnatka",
+      "Hvězdný tymián"
+    ],
+    "overeni": "overeni/ats-20261223/overeni.txt",
+    "esence": [
+      {
+        "druh": "Malá",
+        "predloha": "ATS_R_ESS_N_RES",
+        "predloha_stohu": "ATS_R_ES10_N_RES",
+        "cena_kus": 100,
+        "cena_10_kusu": 1000,
+        "imunita_bezna": 1,
+        "imunita_vyjimecna": 2
+      },
+      {
+        "druh": "Velká",
+        "predloha": "ATS_R_ESS_N_VEL",
+        "predloha_stohu": "ATS_R_ES10_N_VEL",
+        "cena_kus": 2000,
+        "cena_10_kusu": 20000,
+        "imunita_bezna": 5,
+        "imunita_vyjimecna": 10
+      }
+    ],
+    "dialog_ponku": "ats_c_jdesk",
+    "overeni_esenci": "overeni/esence-20261223.txt",
+    "navratovy_archiv": "overeni/Kandelabrie - pred esencemi.tar.zst",
+    "kovove_zbrane": {
+      "bezne": 366,
+      "vyjimecne": 364,
+      "stribrne": 60,
+      "bonus_zraneni_bezna": "1d6",
+      "bonus_zraneni_vyjimecna": "1d8",
+      "stribro_rasa": "Undead",
+      "overeni": "overeni/zbrane-ats-20261224/overeni.md"
+    },
+    "nabidka_kovarny": {
+      "odebrano_vycvikovych_receptu": 17,
+      "zbroje": 7,
+      "zbrane": 4,
+      "sperky": 6,
+      "overeni": "overeni/nabidka-kovarny-20261225.md"
+    },
+    "idealni_vybrus": {
+      "recepty": 24,
+      "kameny_od_verdicitu": 120,
+      "overeni": "overeni/idealni-vybrus-20261225.md"
+    },
+    "vyvazeni_20261225": {
+      "puvodni_varianty": 2563,
+      "porovnane_varianty": 3531,
+      "drive_ztizene_varianty": 525,
+      "ats_za_dva_zisky_praxe": 3,
+      "sirka_tezby": 70,
+      "overeni": "overeni/vyvazeni-ats-20261225/overeni.md",
+      "obnovene_idealni_vybrusy": 14,
+      "pruvodce": "ATS - pruvodce remesly.html"
+    },
+    "usporny_vycvik": {
+      "zmenenych_variant_lektvaru": 62,
+      "prodlouzenych_pasem_praxe": 8,
+      "spotreba_lektvaru_ats_5_800": 3070.7,
+      "min_ats_na_recept_zbrane_a_lektvary": 30,
+      "overeni": "overeni/vyvazeni-ats-20261225/usporny-vycvik-overeni.txt",
+      "trasy": "overeni/vyvazeni-ats-20261225/usporny-pruchod-ats.md",
+      "obnova": "overeni/vyvazeni-ats-20261225/obnova-r3-ats.erf"
+    },
+    "vydani_finalni": {
+      "tag": "kandelabrie-i-linux-20261225-r4",
+      "herni_varianty": 3520,
+      "polozky_nabidek": 370,
+      "puvodni_varianty_overene": 2563,
+      "odstranene_vycvikove_recepty": 11,
+      "aktualizovane_popisky_predloh": 357,
+      "stropy_praxe": {
+        "mining": 510,
+        "blacksmithing": 430,
+        "armorcrafting": 800,
+        "weaponcrafting": 795,
+        "bowyering": 800,
+        "fletching": 795,
+        "jewelcrafting": 800,
+        "tailor": 800,
+        "alchym": 800,
+        "tanning": 185,
+        "gemcutting": 285
+      },
+      "minimum_ats_na_usek": 30,
+      "sesit": "Kandelabrie-I-ATS.xlsx",
+      "sesit_sha256": "714d76f0715635dc6106bfc47facb831d008a4efaba41ca4aaf65addba54ead0",
+      "pruchod": "overeni/vyvazeni-ats-20261225/usporny-pruchod-ats.md",
+      "overeni": "overeni/vyvazeni-ats-20261225/overeni-ATS.md"
+    }
+  },
+  "filtrovna": {
+    "github": "303a38fa68c4a8f44485d6787411c2cb72ae8620",
+    "overeni": "overeni/filtrovna-matice-20261223/overeni.txt",
+    "usporadani": 5,
+    "matice": [
+      4,
+      5
+    ],
+    "ovladane_objekty": 22,
+    "svetelne_stavy": 7,
+    "zmenene_zdroje": 28,
+    "reseni_na_varianty": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hvezdarna_optika_sha256": "09dbb511c45b7b591fd842d3c7ed600bbe0909465e24bf3fbf43297b1d197d37",
+    "integrovany_podklad_sha256": "dcfe932501d4224dbd7f9bc92ac6c39785168ed2991c36c697f4fe3d2a4c3257"
+  },
+  "oprava_sestaveni": {
+    "zdroje_v_modulu": 3037,
+    "prevzate_knihovny": 5,
+    "presunute_knihovny": 14,
+    "popisky_uti": 3473
+  },
+  "aktualizace_r5": {
+    "proti": "Kandelabrie201126.mod",
+    "praxe_na_pokus": 1.2,
+    "variant_receptu": 1697,
+    "surovin_tezba_a_taveni": 38,
+    "srovnani": 130610,
+    "trasy": 22,
+    "alchymie_spotreba_8": 3182,
+    "alchymie_spotreba_18": 2954,
+    "byliny": {
+      "Stříbrná rosnatka": [
+        4,
+        2,
+        5,
+        900
+      ],
+      "Hvězdný tymián": [
+        4,
+        1,
+        4,
+        1800
+      ]
+    }
+  }
+}
