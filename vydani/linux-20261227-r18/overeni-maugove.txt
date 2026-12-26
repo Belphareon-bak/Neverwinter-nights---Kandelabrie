@@ -1,0 +1,78 @@
+Bílá Žíla v Kandelábrii I r18 · maugské hlídky
+Modul SHA-256 165968ba169778fc19017c84f132ef1afb85bd8f3ca73e18162b8a5b781cd457
+
+P0 Brána a síň předáků a P−1 Podzemní město mají po šesti stanovištích.
+Při jednotlivých vstupech v klientu naskočilo všech 12 stanovišť se třemi Maugy.
+Do nových stanovišť u Vstupní síně, Kupecké podesty a přítoku se vstoupilo pěšky.
+
+Měření XP použilo sólovou postavu na 21. úrovni a skriptované zabití přiřazené postavě.
+Pro výpočet 22. a 23. úrovně měla postava 231 000 a 253 000 XP. Skript K1 určuje úroveň pro odměnu podle XP.
+P0/P−1 mají v tomto rozsahu stejnou skladbu. Výsledky za 12 hlídek jsou součty, ne měření délky obchůzky.
+
+Úroveň 21  poručík 55 + pěšáci 2 × 40  = 135 XP za hlídku   1 620 XP za 12 hlídek
+Úroveň 22  poručík 50 + pěšáci 2 × 36  = 122 XP za hlídku   1 464 XP za 12 hlídek
+Úroveň 23  poručík 45 + pěšáci 2 × 26  =  97 XP za hlídku   1 164 XP za 12 hlídek
+Dvojice orků ve Vykáceném údolí dala 186 XP na 21. úrovni. Stejný vzorec dává 168 XP na 22. a 152 XP na 23. úrovni.
+
+Pokladnice P+1  kapitán (630 ŽB), kladivoun (585 ŽB), seržant (510 ŽB).
+Přítok P+2      kladivoun (585 ŽB), dva seržanti (každý 510 ŽB).
+Všech šest těžkých strážných si jako cíl vybralo hráče při testu na 21. úrovni.
+
+Obnova je nastavena na 180 s. Časovač běží od zachycení vyčištění stanoviště herním skriptem.
+Opakovaný vstup před uplynutím časovače novou skupinu nevytvořil. Po zhruba 3:10 od posledního zabití
+vytvořil další pěší vstup druhou generaci. Výpis časů uvádí ověření stavu, ne okamžik vstupu do spouště.
+
+Výpis z klienta (pouze ověřovací kopie):
+[Sun Dec 27 00:14:27] WB18QA|START|HD=21|xp=210000
+[Sun Dec 27 00:14:34] WB18QA|GROUP|wbs_p0_hall_m|21|3|generation=1|pos= 68.00, 16.80,  0.00|area=wbmi_sestup|expected=3
+[Sun Dec 27 00:14:35] WB18QA|KILL|wbs_p0_hall_m|21|0|wbmg_mauglxp|xp=55|dead=1
+[Sun Dec 27 00:14:36] WB18QA|KILL|wbs_p0_hall_m|21|1|wbmg_maugfxp|xp=40|dead=1
+[Sun Dec 27 00:14:37] WB18QA|KILL|wbs_p0_hall_m|21|2|wbmg_maugfxp|xp=40|dead=1
+[Sun Dec 27 00:14:44] WB18QA|GROUP|wbs_n1_market_m|22|3|generation=1|pos= 67.40, 63.71,  0.00|area=wbmi_mesto|expected=3
+[Sun Dec 27 00:14:45] WB18QA|KILL|wbs_n1_market_m|22|0|wbmg_mauglxp|xp=50|dead=1
+[Sun Dec 27 00:14:46] WB18QA|KILL|wbs_n1_market_m|22|1|wbmg_maugfxp|xp=36|dead=1
+[Sun Dec 27 00:14:48] WB18QA|KILL|wbs_n1_market_m|22|2|wbmg_maugfxp|xp=36|dead=1
+[Sun Dec 27 00:14:55] WB18QA|GROUP|wbs_p2_water_m|21|3|generation=1|pos= 74.00, 75.30,  2.87|area=wbmi_plus2|expected=3
+[Sun Dec 27 00:14:55] WB18QA|MOB|wbs_p2_water_m|0|wbmg_maugham|hp=585|cr=26.0|dist= 2.10|ground= 3.18|z= 3.18|target=1
+[Sun Dec 27 00:14:55] WB18QA|MOB|wbs_p2_water_m|1|wbmg_maugserg|hp=510|cr=24.0|dist= 3.04|ground= 2.42|z= 2.33|target=1
+[Sun Dec 27 00:14:55] WB18QA|MOB|wbs_p2_water_m|2|wbmg_maugserg|hp=510|cr=24.0|dist= 2.55|ground= 2.97|z= 3.02|target=1
+[Sun Dec 27 00:14:56] WB18QA|KILL|wbs_p2_water_m|21|0|wbmg_maugham|xp=110|dead=1
+[Sun Dec 27 00:14:57] WB18QA|KILL|wbs_p2_water_m|21|1|wbmg_maugserg|xp=101|dead=1
+[Sun Dec 27 00:14:59] WB18QA|KILL|wbs_p2_water_m|21|2|wbmg_maugserg|xp=101|dead=1
+[Sun Dec 27 00:15:06] WB18QA|GROUP|wbs_maugtres_m|21|3|generation=1|pos= 27.50, 13.85,  0.00|area=wbmi_plus1|expected=3
+[Sun Dec 27 00:15:06] WB18QA|MOB|wbs_maugtres_m|0|wbmg_maugcap|hp=630|cr=27.0|dist= 2.10|ground= 0.00|z= 0.00|target=1
+[Sun Dec 27 00:15:06] WB18QA|MOB|wbs_maugtres_m|1|wbmg_maugham|hp=585|cr=26.0|dist= 2.10|ground= 0.00|z= 0.00|target=1
+[Sun Dec 27 00:15:06] WB18QA|MOB|wbs_maugtres_m|2|wbmg_maugserg|hp=510|cr=24.0|dist= 2.72|ground= 0.00|z= 0.00|target=1
+[Sun Dec 27 00:15:08] WB18QA|KILL|wbs_maugtres_m|21|0|wbmg_maugcap|xp=91|dead=1
+[Sun Dec 27 00:15:09] WB18QA|KILL|wbs_maugtres_m|21|1|wbmg_maugham|xp=110|dead=1
+[Sun Dec 27 00:15:10] WB18QA|KILL|wbs_maugtres_m|21|2|wbmg_maugserg|xp=101|dead=1
+[Sun Dec 27 00:15:17] WB18QA|GROUP|wbs_n1_s_m|23|3|generation=1|pos= 76.60, 66.35,  0.00|area=wbmi_mesto|expected=3
+[Sun Dec 27 00:15:18] WB18QA|KILL|wbs_n1_s_m|23|0|wbmg_mauglxp|xp=45|dead=1
+[Sun Dec 27 00:15:20] WB18QA|KILL|wbs_n1_s_m|23|1|wbmg_maugfxp|xp=26|dead=1
+[Sun Dec 27 00:15:21] WB18QA|KILL|wbs_n1_s_m|23|2|wbmg_maugfxp|xp=26|dead=1
+[Sun Dec 27 00:15:28] WB18QA|GROUP|wbs_se1|21|2|generation=1|pos=215.00, 40.00,  2.26|area=wbmi_sedlo|expected=2
+[Sun Dec 27 00:15:29] WB18QA|KILL|wbs_se1|21|0|wbmi_ranar|xp=93|dead=1
+[Sun Dec 27 00:15:30] WB18QA|KILL|wbs_se1|21|1|wbmi_stopar|xp=93|dead=1
+[Sun Dec 27 00:15:38] WB18QA|GROUP|wbs_maugarm_m|21|3|generation=1|pos= 24.25, 35.55,  0.00|area=wbmi_sestup|expected=3
+[Sun Dec 27 00:15:44] WB18QA|GROUP|wbs_p0_va_m|21|3|generation=1|pos= 50.96, 53.05,  0.00|area=wbmi_sestup|expected=3
+[Sun Dec 27 00:15:50] WB18QA|GROUP|wbs_p0_vb_m|21|3|generation=1|pos=106.75, 58.00,  0.00|area=wbmi_sestup|expected=3
+[Sun Dec 27 00:15:56] WB18QA|GROUP|wbs_p0_s_m|21|3|generation=1|pos= 80.65, 64.40,  0.00|area=wbmi_sestup|expected=3
+[Sun Dec 27 00:16:02] WB18QA|GROUP|wbs_p0_kom_m|21|3|generation=1|pos=120.50, 70.55,  0.00|area=wbmi_sestup|expected=3
+[Sun Dec 27 00:16:08] WB18QA|GROUP|wbs_n1_va_m|21|3|generation=1|pos= 50.14, 54.32,  0.00|area=wbmi_mesto|expected=3
+[Sun Dec 27 00:16:14] WB18QA|GROUP|wbs_n1_vb_m|21|3|generation=1|pos=104.70, 54.90,  0.00|area=wbmi_mesto|expected=3
+[Sun Dec 27 00:16:20] WB18QA|GROUP|wbs_n1_skl_m|21|3|generation=1|pos= 93.80, 74.70,  0.00|area=wbmi_mesto|expected=3
+[Sun Dec 27 00:16:26] WB18QA|GROUP|wbs_n1_zas_m|21|3|generation=1|pos= 94.40, 45.80,  0.00|area=wbmi_mesto|expected=3
+[Sun Dec 27 00:17:30] WB18QA|RESET|early-return|active=1|empty=162
+[Sun Dec 27 00:17:44] WB18QA|RESET|ready|active=1|empty=174
+[Sun Dec 27 00:17:51] WB18QA|GROUP|wbs_p0_hall_m|21|3|generation=2|pos= 68.00, 16.80,  0.00|area=wbmi_sestup|expected=3
+[Sun Dec 27 00:17:53] WB18QA|END
+
+Neinstrumentovaný modul na izolovaném serveru.
+Server: Module loaded
+[Sun Dec 27 00:12:45] K1ATS|DATA_READY
+[Sun Dec 27 00:12:46] K1VYLOHY|READY
+
+Pěší průchod po stávajícím schodišti mezi P0 a P−1 oběma směry.
+[Sun Dec 27 00:20:09] WB18QA|NASTUP|0|wbmi_sestup|wbmi_sestup|x= 72.00|y= 54.45|z= -3.02
+[Sun Dec 27 00:20:12] WB18QA|SESTUP|2|wbmi_mesto|wbmi_mesto|x= 80.00|y= 58.25|z=  3.30
+[Sun Dec 27 00:20:18] WB18QA|VYSTUP|3|wbmi_sestup|wbmi_sestup|x= 72.00|y= 53.75|z= -3.30
