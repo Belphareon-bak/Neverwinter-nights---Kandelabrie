@@ -1,0 +1,136 @@
+{
+  "release": "kandelabrie-i-linux-20261226-r11",
+  "module_source": "5a7295767495da2a3746bb0cae2da3569493ec54",
+  "areas": 351,
+  "haks": [
+    "kand_build",
+    "kand_ats",
+    "kand_bila_spoj",
+    "kand_hvezdarna",
+    "kxh_hvezdna_hora",
+    "kxh_hora_spoje",
+    "kxh_hora_rimsy",
+    "wb_bila_kamen",
+    "kand_patch_1_71",
+    "kandelabrie_pl",
+    "kand_horses01",
+    "kandelabrie_tl",
+    "cep2da",
+    "cep2_top_v21",
+    "cep2_add_phenos5",
+    "cep2_add_phenos4",
+    "cep2_add_phenos3",
+    "cep2_add_phenos2",
+    "cep2_add_phenos1",
+    "cep2_add_sb_v1",
+    "cep2_core6",
+    "cep2_core5",
+    "cep2_core4",
+    "cep2_core3",
+    "cep2_core2",
+    "cep2_core1",
+    "cep2_core0",
+    "kandelabrie12"
+  ],
+  "tlk": "kand_002.tlk",
+  "outputs": {
+    "hak/cep2_add_phenos1.hak": "15b86337d045ff658050b888c425034337894c0e0a58ea14f0b110a55bb88b3b",
+    "hak/cep2_add_phenos2.hak": "12302cb0197e22f3aba4742282229978eaed3d253551ce6c067bc62d023a11b5",
+    "hak/cep2_add_phenos3.hak": "6f286d0e04ca935b54de2fb55d9cedd4c68e3ec351f2306a335b59cdb5031112",
+    "hak/cep2_add_phenos4.hak": "a4b441b2f33ea5b8186ffe23fda188ad40c433350f5b77aff1db3eb3ab87b780",
+    "hak/cep2_add_phenos5.hak": "4b7fbfed0aae6d8cdc79d1fac357a0093a66b875b743866722a11ae250596aee",
+    "hak/cep2_add_sb_v1.hak": "c02aaa506dd04827e155b50d0edafedfe2b9dbb7d1a9d510d2727a169247fccf",
+    "hak/cep2_core0.hak": "e4c5a560c2c0101e8d89a7bb17ce435c72533d55eb10d5df1e402d3def272cc3",
+    "hak/cep2_core1.hak": "a28e1a95bf36f166b5e8812cbb1a0e3e5157f43caed2d36ed2be929fb601402e",
+    "hak/cep2_core2.hak": "837ab779c29fa284bc93cf3468ddcd4acb0c0c5802aa17a53a30cd70ea34aba3",
+    "hak/cep2_core3.hak": "99141d94052f25d6050ddcf09751879991a9b77d96780e4a158e9c3d5697ca3c",
+    "hak/cep2_core4.hak": "d5fea16e5f65c28c47f1c0dfb391e00e465be10174a7f0270afcfa643b3b6c51",
+    "hak/cep2_core5.hak": "5ab5f83528d8090e9f9b8273b77da14fb10fb1f49492cd2a8c256bbb3ba0f466",
+    "hak/cep2_core6.hak": "f99efdd4da17e4e21be2f6b1ae03f2c929403847b24c5328ea0214de6639e09d",
+    "hak/cep2_top_v21.hak": "de3fa570eca4a12fd98b4899c72a31cae9798e0141a8cf86f5468901dac2649b",
+    "hak/cep2da.hak": "68d17386ec2e3cc10e13c4dd52412ffff205462c1927735dbe77468387e42f2c",
+    "hak/kand_ats.hak": "de844218da6d2989a410cc314125ecea052f32381bdeb5cd18307633aade8563",
+    "hak/kand_bila_spoj.hak": "a2df03d7ff670c98900702380c45675c004cdf4e9aecaa0294b4746bc273189c",
+    "hak/kand_build.hak": "14185875120a7ec8a66ce67f13ef08d26476a1123555552847d5e0008f923a9a",
+    "hak/kand_horses01.hak": "d40b6769acf1c420c172ac0414b89cdb3cb7c06e39dd3444aca7faf152b43dff",
+    "hak/kand_hvezdarna.hak": "8b2e9cef37a0192244242dc53345187b0f8e02491be1bac6c93df11a49058107",
+    "hak/kand_patch_1_71.hak": "dac046078dd331a57e488cbaf33aaec8bc9a03f7750bf5d8d44b05d1273defc1",
+    "hak/kandelabrie12.hak": "7b37e5ca769a3dccf2a2f22aa56a472c1e7f7b2772a35ce1b2bc0fd305d41772",
+    "hak/kandelabrie_pl.hak": "e01e9474a91ac5f0a3ef1243daf0741f60dcd27ece809162d919db8c34e40a2e",
+    "hak/kandelabrie_tl.hak": "66078ccf8d8ae8e56f445a1430d78ea0709d7a44429f804a6ad26821eff53217",
+    "hak/kxh_hora_rimsy.hak": "fe56976c93cddee5b50ade9bab01252b9c5857630c26439e2db1207fc470e8a3",
+    "hak/kxh_hora_spoje.hak": "25d577c478fad864e4eaaace5c9d7edbbb9679b7695ac11bc7425ae2278f765d",
+    "hak/kxh_hvezdna_hora.hak": "3153ebbb6b1b2c731bfa38a5d06aef88e95ede14cdb4ff2110c732fceb74ca25",
+    "hak/wb_bila_kamen.hak": "0fde044568cc71f7932e3c2bdc5d43f240aa39f7555d733547e883f3147fbbdc",
+    "modules/Kandelabrie - Finalni sestava.mod": "4546cf2be8a6f211b22998a3ab652f67b064ff049ee7ccd3f2afa9b3988d6465",
+    "tlk/kand_002.tlk": "139061b3c6a5662b0f244ca7c2842949e2cdcb9ddf34db5e970f17f4f03aab18"
+  },
+  "ziva_voda": {
+    "aktivace": "k1f_voda",
+    "varianty": [
+      "ATS_C_X104_N_B09",
+      "ATS_C_X104_N_B11"
+    ],
+    "overeni": "overeni/ziva-voda-ocistec.txt"
+  },
+  "vstup_ze_sedla": {
+    "referencni_modul": "Kandelábrie · Hvězdná hora",
+    "referencni_modul_sha256": "f90bef08264f044aeff5632d38e20387eb2c06da04c28241ed6665f0a776eaf4",
+    "referencni_pocet_oblasti": 334,
+    "oblasti": [
+      "sevkanddr",
+      "draudo",
+      "kv_vystup"
+    ],
+    "overeni": "overeni/vstup-ze-snehoveho-sedla.txt"
+  },
+  "teren_snehoveho_udoli": {
+    "predloha": "c9eea0f0f8d5bbb5205c7787a9ce2aea5741d1cf7ffe8367503f374f64da1b66",
+    "prostredky": [
+      "draudo.are"
+    ],
+    "dlazdice": [
+      {
+        "pole": [
+          7,
+          1
+        ],
+        "r10": 2020,
+        "oprava": 144,
+        "natočení": 2,
+        "výška": 1
+      },
+      {
+        "pole": [
+          8,
+          1
+        ],
+        "r10": 2022,
+        "oprava": 28,
+        "natočení": 0,
+        "výška": 1
+      },
+      {
+        "pole": [
+          7,
+          2
+        ],
+        "r10": 2021,
+        "oprava": 144,
+        "natočení": 0,
+        "výška": 1
+      },
+      {
+        "pole": [
+          8,
+          2
+        ],
+        "r10": 2023,
+        "oprava": 15,
+        "natočení": 3,
+        "výška": 0
+      }
+    ],
+    "overeni": "overeni/snehove-udoli.txt"
+  }
+}

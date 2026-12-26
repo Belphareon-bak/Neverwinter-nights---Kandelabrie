@@ -14,6 +14,7 @@ from aurora import EXT, TYPE, GameResources, Record, bite, dword, erf_encode, fl
 from build import GRID_HAK, compile_scripts
 from module_io import append, table_data
 from sestav_k1 import digest, read_archive, write_archive
+from teren_udoli import restore_lower_tiles
 from world import Area, object_fields, variables
 
 
@@ -496,6 +497,7 @@ def build_final(base, mountain, market, observatory, profile, game, compiler, ou
             art.setdefault(key, data)
     resources = merge(base_data, mount_data, market_data, obs_data)
     transfer_areas(resources, obs_data, mount_data, mapping)
+    restore_lower_tiles(resources, base_data)
     prepare_mountain_camp(resources, art)
     reserve_rope_appearance(art)
     install_frost_dragon(resources, game_assets)

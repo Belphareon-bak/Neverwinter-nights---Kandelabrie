@@ -1,0 +1,10 @@
+NWN:EE pro Linux · 2026-12-26T10:23:56+01:00
+Binární revize hry 26c6e57364a45246e3b58e4f2c49366df72d15db
+Čistý profil se soubory rozbalenými z finálního ZIPu r11.
+Načtení modulu | OK | Server: Module loaded
+Řemesla ATS | OK | [Sat Dec 26 10:23:55] K1ATS|DATA_READY
+Výlohy | OK | [Sat Dec 26 10:23:55] K1VYLOHY|READY
+Původní služby Kandelábrie používají provozní tabulky stávajícího serveru.
+
+Rozbaleno 39 souborů. Ověřeno 38 kontrolních součtů, včetně modulu, 28 HAKů a českého TLK.
+Rozbalený modul odpovídá po bajtech lokálnímu sestavení r11.

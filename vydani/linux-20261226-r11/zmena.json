@@ -1,0 +1,51 @@
+{
+  "modul_r10_sha256": "20b09c6ba5eae3a6ffcbe3cfa648fcfa7340bc3d032cd0b7cd76abedab6dee20",
+  "modul_r11_sha256": "4546cf2be8a6f211b22998a3ab652f67b064ff049ee7ccd3f2afa9b3988d6465",
+  "puvodni_kandelabrie_sha256": "c9eea0f0f8d5bbb5205c7787a9ce2aea5741d1cf7ffe8367503f374f64da1b66",
+  "erf_sha256": "e3ab58cb4448d8f616c86aa8deafcf78b18f4caa57d9bd6cdf529fc75dca0094",
+  "aktualizace": [
+    "draudo.are"
+  ],
+  "dlazdice": [
+    {
+      "pole": [
+        7,
+        1
+      ],
+      "r10": 2020,
+      "oprava": 144,
+      "natočení": 2,
+      "výška": 1
+    },
+    {
+      "pole": [
+        8,
+        1
+      ],
+      "r10": 2022,
+      "oprava": 28,
+      "natočení": 0,
+      "výška": 1
+    },
+    {
+      "pole": [
+        7,
+        2
+      ],
+      "r10": 2021,
+      "oprava": 144,
+      "natočení": 0,
+      "výška": 1
+    },
+    {
+      "pole": [
+        8,
+        2
+      ],
+      "r10": 2023,
+      "oprava": 15,
+      "natočení": 3,
+      "výška": 0
+    }
+  ]
+}

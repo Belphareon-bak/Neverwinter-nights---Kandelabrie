@@ -1,0 +1,17 @@
+Sněhové Údolí · oprava svahu v kompletním vydání r11
+
+Čtyři upravené dlaždice v dolním úseku Údolí vytvářely odtržený kus svahu. Mezi sousedními modely byl výškový rozdíl až 10 metrů. Na polích (7, 1), (8, 1), (7, 2) a (8, 2) jsou původní dlaždice Kandelábrie I včetně jejich natočení a výšky.
+
+Před a po v NWN:EE 89.8193.37-17. Pohled ze souřadnic (75,00; 21,00) i z druhé strany (86,40; 34,25) potvrdil, že se sněhový povrch kolem bývalé pukliny spojuje. Snímky byly pořízené s připravenou pozicí a kamerou.
+
+V oblasti draudo byly obnoveny čtyři dlaždice. Horní stezka vede ze Sněhového Sedla přes Údolí a Rozsedlinu.
+
+Pěší zkouška v klientu
+[Sat Dec 26 10:20:53] K1SVAH|DOLNI-VYCHOZI|DraUdo|x= 75.00|y= 21.00|z= 15.00|povrch=3
+[Sat Dec 26 10:21:00] K1SVAH|DOLNI-PRUCHOD|DraUdo|x= 77.80|y= 24.00|z= 15.00|povrch=3
+[Sat Dec 26 10:21:07] K1SVAH|HORNI-SEDLO|SevKandDr|x= 94.50|y=173.60|z= 55.76|povrch=3
+[Sat Dec 26 10:21:13] K1SVAH|PRUCHOD-0|DraUdo|x=105.60|y=  6.40|z= 25.33|povrch=3
+[Sat Dec 26 10:22:08] K1SVAH|PRUCHOD-1|kv_vystup|x= 25.10|y= 70.00|z= 29.07|povrch=3
+[Sat Dec 26 10:22:21] K1SVAH|PRUCHOD-2|DraUdo|x=171.80|y= 69.50|z= 27.78|povrch=3
+[Sat Dec 26 10:23:16] K1SVAH|PRUCHOD-3|SevKandDr|x= 94.50|y=173.60|z= 55.76|povrch=3
+[Sat Dec 26 10:23:16] K1SVAH|HOTOVO|SevKandDr|x= 94.50|y=173.60|z= 55.76|povrch=3
