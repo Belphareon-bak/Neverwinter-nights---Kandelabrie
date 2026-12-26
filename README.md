@@ -32,7 +32,7 @@ Finální katalog výrobků a navazující trasy pro všech 11 řemesel. [Řemes
 
 | Sestava | Co je potřeba | Návod |
 | --- | --- | --- |
-| Kandelábrie I · kompletní sestava r15 | NWN:EE, modul, 28 HAKů a český TLK z balíku | [ZIP pro Linux](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20261226-r15) · [Instalace a ověření](vydani/linux-20261226-r15/README.md) |
+| Kandelábrie I · kompletní sestava r16 | NWN:EE, modul, 28 HAKů a český TLK z balíku | [ZIP pro Linux](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20261226-r16) · [Instalace a ověření](vydani/linux-20261226-r16/README.md) |
 | Kandelábrie I · aktualizace r9 | Kompletní sestava r6 nebo její novější aktualizace | [ZIP pro Linux](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20261226-r9) · [Vstup ze Sněhového Sedla](dungeony/hvezdarna-druheho-nebe/napojeni/vstup-r9/README.md) |
 | Kandelábrie I · aktualizace r8 | Kompletní sestava r6 nebo její aktualizace r7 | [ZIP pro Linux](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20261225-r8) · [Odpadová šachta](dungeony/bila-zila/oprava-r8/README.md) |
 | Kandelábrie I · aktualizace r7 | Nainstalovaná kompletní sestava r6 | [ZIP pro Linux](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20261225-r7) · [Randal Kirk](spolecne/obchody/randal-kirk/README.md) |

@@ -1,0 +1,54 @@
+Bílá Žíla v Kandelábrii I r16 · zkouška v NWN:EE
+Modul SHA-256 b3fc5ec33c343b303b84f1a846fe4abf9763cd4a36795fe23aecf037e9cebb34
+
+Všech 31 původních aktivačních ploch zachovává tvar a umístění z r15.
+Pěšáci, poručík a zbytek šablon jsou bajtově shodné s r15. Stejná je i odměna za zabití.
+Ostatní lokace včetně obou mithrilových pater a Vykáceného údolí mají stejná data střetů.
+
+Sólová postava na 21. úrovni použila klíč pokladnice a vstoupila běžnou chůzí.
+Testovací kopie nastavila vstup a použila skriptované zranění připsané postavě.
+Po 176 s byla hlídka stále vyčištěná. Stanoviště bylo znovu připravené po 187 s.
+Při dalším otevření dveří a vstupu byla po 193 s na místě opět celá trojice.
+23:32:25 WB16R|BEGIN|level=21
+23:32:25 WB16R|OUTSIDE|count=0|sec=180|position=  0.00,  0.00
+23:32:29 WB16R|FIRST|count=3|sec=180|position= 27.17, 13.57
+23:32:29 WB16R|FIRST|wbmg_mauglieu|360|target=1|area=1|spacing=  0.00
+23:32:29 WB16R|FIRST|wbmg_maugfoot|233|target=1|area=1|spacing=  2.11
+23:32:29 WB16R|FIRST|wbmg_maugfoot|233|target=1|area=1|spacing=  2.55
+23:32:30 WB16R|CLEARED|count=0|sec=180|position= 27.33, 20.50
+23:32:30 WB16R|GROUPXP|78
+23:35:26 WB16R|EARLY|count=0|sec=180|position= 27.10, 14.40
+23:35:37 WB16R|READY|active=0
+23:35:43 WB16R|RESPAWN|count=3|sec=180|position= 27.10, 11.87
+23:35:43 WB16R|RESPAWN|wbmg_mauglieu|360|target=1|area=1|spacing=  0.00
+23:35:43 WB16R|RESPAWN|wbmg_maugfoot|233|target=1|area=1|spacing=  1.37
+23:35:43 WB16R|RESPAWN|wbmg_maugfoot|233|target=1|area=1|spacing=  2.01
+23:35:43 WB16R|DONE
+
+Sólová postava na 30. úrovni u pokladnice dostala vyšší složení hlídky.
+WB16H|level=30|count=3|wbmg_maugcap|wbmg_maugham|wbmg_maugfoot
+WB16H|DONE
+
+Měření statistiky a XP z živých šablon na sólové 21. úrovni v r15.
+WB16N|START|21|210000
+WB16N|HOOK|maugs=3|active=1
+WB16N|STAT|wbmg_maugfoot|CR=12|HP=233|AC=27|BAB=13|STR=24|SR=18
+WB16N|XP|wbmg_maugfoot|1|DEAD=1
+WB16N|STAT|wbmg_mauglieu|CR=18|HP=360|AC=30|BAB=16|STR=28|SR=23
+WB16N|XP|wbmg_mauglieu|76|DEAD=1
+WB16N|STAT|wbmg_maugserg|CR=24|HP=510|AC=32|BAB=18|STR=30|SR=26
+WB16N|XP|wbmg_maugserg|101|DEAD=1
+WB16N|STAT|wbmg_maugham|CR=26|HP=585|AC=34|BAB=18|STR=32|SR=28
+WB16N|XP|wbmg_maugham|110|DEAD=1
+WB16N|STAT|wbmg_maugcap|CR=27|HP=630|AC=35|BAB=19|STR=32|SR=30
+WB16N|XP|wbmg_maugcap|91|DEAD=1
+WB16N|STAT|wbmi_ranar|CR=22|HP=325|AC=37|BAB=22|STR=26|SR=0
+WB16N|XP|wbmi_ranar|93|DEAD=1
+WB16N|STAT|wbmi_stopar|CR=22|HP=260|AC=36|BAB=22|STR=22|SR=0
+WB16N|XP|wbmi_stopar|93|DEAD=1
+WB16N|DONE
+
+Neinstrumentovaný modul r16 při startu na odděleném linuxovém serveru.
+Server: Module loaded
+[Sat Dec 26 23:30:10] K1ATS|DATA_READY
+[Sat Dec 26 23:30:10] K1VYLOHY|READY

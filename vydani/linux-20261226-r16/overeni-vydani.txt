@@ -1,0 +1,12 @@
+Ověření vydání Kandelábrie I r16 pro Linux
+
+Kandelabrie-I-Linux-20261226-r16.zip
+1341864384 bajtů
+SHA-256 7a5f8f7bfefd47fad79e1aae6d6fbb77a3e5e3e41c24047900dd071f78d527d6
+
+44 souborů v ZIPu a 43 ověřených SHA-256. Čtení položek ověřilo i CRC.
+351 oblastí, 28 HAKů a český TLK. Opakované sestavení z r15 dalo totožný modul.
+Přesný modul r16 nastartoval na odděleném linuxovém serveru.
+Server: Module loaded
+[Sat Dec 26 23:30:10] K1ATS|DATA_READY
+[Sat Dec 26 23:30:10] K1VYLOHY|READY

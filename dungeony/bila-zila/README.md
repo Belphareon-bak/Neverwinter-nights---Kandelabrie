@@ -1,6 +1,6 @@
 # Bílá Žíla
 
-Aktuální integrovaná [sestava Kandelábrie r15](../../vydani/linux-20261226-r15/README.md) používá upravenou pokladnici, zbrojnici a hlídky. Níže jsou údaje k samostatné sestavě Bílé Žíly.
+Aktuální integrovaná [sestava Kandelábrie r16](../../vydani/linux-20261226-r16/README.md) používá upravenou pokladnici, zbrojnici a hlídky. Níže jsou údaje k samostatné sestavě Bílé Žíly.
 
 Mithrilové doly pro Kandelábrii I v Neverwinter Nights: Enhanced Edition, navržené pro úrovně 29–31. Z osady Na Rovině vede hlavní brána do P0. Schodiště S propojuje všech osm pater. Za provozu náhonu slouží VA k osobní i nákladní přepravě a VB k přepravě osob.
 
