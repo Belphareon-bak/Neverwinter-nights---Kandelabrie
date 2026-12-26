@@ -1,0 +1,12 @@
+Ověření vydání Kandelábrie I r17 pro Linux
+
+Kandelabrie-I-Linux-20261226-r17.zip
+1341866719 bajtů
+SHA-256 24d56294f2819e34de17fdb9cc78075ed75342dfd1d369420a546651bee63015
+
+45 souborů v ZIPu a 44 ověřených SHA-256. Čtení položek ověřilo i CRC.
+351 oblastí, 28 HAKů a český TLK. Opakované sestavení z r16 dalo totožný modul.
+Přesný modul r17 nastartoval na odděleném linuxovém serveru.
+Server: Module loaded
+[Sat Dec 26 23:54:51] K1ATS|DATA_READY
+[Sat Dec 26 23:54:51] K1VYLOHY|READY

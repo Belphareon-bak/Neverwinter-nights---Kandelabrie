@@ -1,0 +1,20 @@
+{
+  "sestava": "kandelabrie-i-linux-20261226-r17",
+  "modul_r16_sha256": "b3fc5ec33c343b303b84f1a846fe4abf9763cd4a36795fe23aecf037e9cebb34",
+  "modul_r17_sha256": "54134c5c8a6b2b3df7804c8069d63d6d37c65a06b850488abe093b59c321bf7f",
+  "erf_sha256": "2a531f0c18918076099952de600ab6cf58b26150293517942c19fe7f6fb66b00",
+  "hak_sha256": "c17b5e67740bbf28a28af42f056638f0f083cbfd9d9c10119d1a4bb4c52a689b",
+  "prostredky": [
+    "wbmg_act.ncs",
+    "wbmg_act.nss",
+    "wbmg_damaged.utc",
+    "wbmg_mithril.utc"
+  ],
+  "feat": "FEAT_DISARM",
+  "feat_id": 9,
+  "golemove": {
+    "wbmg_mithril": 840,
+    "wbmg_damaged": 740
+  },
+  "odstup_mezi_pokusy_kol": 5
+}

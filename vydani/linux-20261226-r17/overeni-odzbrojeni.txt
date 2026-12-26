@@ -1,0 +1,31 @@
+Bílá Žíla v Kandelábrii I r17 · odzbrojení mithrilových golemů
+Modul SHA-256 54134c5c8a6b2b3df7804c8069d63d6d37c65a06b850488abe093b59c321bf7f
+
+V modulu se změnily jen čtyři prostředky. Obě šablony dostaly nativní FEAT_DISARM.
+Změnil se zdroj wbmg_act.nss a odpovídající bytecode. Životy, rozmístění hlídek a XP zůstaly shodné s r16.
+
+V testovací kopii oba golemové použili produkční AI a stávající vstupní spoušť v dolech.
+Každou variantu jsem měřil samostatně proti ozbrojené postavě na 21. úrovni.
+Test držel postavu naživu a snížil její OČ a disciplínu pro ověření úspěšného pokusu.
+Po odhození meče na zem jsem u každé varianty naměřil další běžný zásah.
+
+P−4 Svrchní mithrilové štoly
+WB17QA|BEGIN|21
+WB17QA|CREATURE|wbmg_mithril|feat=1|HP=840
+WB17QA|ARMED|NW_WSWLS001
+WB17QA|DISARM|wbmg_mithril|round=1|weapon-on-ground=1
+WB17QA|AFTER|wbmg_mithril|damage=15
+WB17QA|DONE
+
+P−5 Spodní mithrilové štoly
+WB17QA|BEGIN|21
+WB17QA|CREATURE|wbmg_damaged|feat=1|HP=740
+WB17QA|ARMED|NW_WSWLS001
+WB17QA|DISARM|wbmg_damaged|round=7|weapon-on-ground=1
+WB17QA|AFTER|wbmg_damaged|damage=29
+WB17QA|DONE
+
+Neinstrumentovaný r17 v odděleném linuxovém serveru.
+Server: Module loaded
+[Sat Dec 26 23:54:51] K1ATS|DATA_READY
+[Sat Dec 26 23:54:51] K1VYLOHY|READY
