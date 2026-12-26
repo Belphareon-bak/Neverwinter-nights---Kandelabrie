@@ -1,0 +1,37 @@
+Kandelábrie I r12 · značení a zkušenosti Olog-haiů
+
+Vstupní ZIP r11 byl porovnán s posledním vydáním GitHubu. Modul v ZIPu a místní r11 jsou bitově shodné. Kontrola r8 našla u Olog-haiů death_battle a v r9 a r11 se používá wbd_olog_dead. Skript v r11 byl funkční v nové hře a v sólové zkoušce dával 51 XP.
+
+Změny r12
+Ve Vykáceném údolí bylo vypnuto všech sedm poznámek mapy a odebrány tři směrové tabule. Z Výstupové římsy zmizel dřevěný Směrovník pod průčelím. Kontrola porovnala zbývající objekty, značky pro skripty, spouštěče a přechody. Snímky z klienta používají připravenou pozici a kameru.
+
+Předloha Olog-haie a její čtyři umístění v Severním hradišti mají CR 30 místo 27. Hodnota pro výpočet zkušeností se násobí 1,22 jen u těchto tvorů. Hodnota pro ostatní tvory bez tohoto nastavení je 1. Obsluha smrti a její interval 600 sekund zůstaly bitově shodné. V sólovém testu s 406 000 XP, odpovídajícími 29. úrovni, dostal hráč za každé ze čtyř umístění i za dalšího Olog-haie vytvořeného z téže předlohy po 70 XP. Smrt vyvolalo zkušební poškození přiřazené hráči. Obě verze používaly svůj vydaný skript smrti. Tříčlennou družinu a další běh desetiminutového časovače tato zkouška neopakovala.
+
+Převzaté opravy kontrolované v archivu r12
+- Obě dávky Živé vody mají shodnou obsluhu s r11. Oba tagy předmětů vede událost modulu na k1f_voda. Protokol návratu z očistce je přiložený k ZIPu.
+- Všech 32 prostředků opravy mithrilu r6 souhlasí po bajtech. Mithril se těží jako rubín a 26 ložisek v Bílé Žíle má standardní výdrž 20 úderů.
+- Čtyři stálé Stříbrné rosnatky a čtyři Hvězdné tymiány používají inventář a doplňování přes k1h_sber. Na rosnatkách v upraveném Vykáceném údolí je shodný každý záznam.
+- Ověřeno 429 prostředků craftu z r4 po započtení navazujících změn r5 a r6. Z r5 se shoduje všech 60 ostatních prostředků a bylinná stanoviště oblasti upravené v r12. Součástí je praxe +20 % při stejných podmínkách v původních pracovních pásmech a úspornější alchymie.
+- Vlastní změna obsahuje osm prostředků. Terén původního přístupu ke Hvězdárně, obě dávky Živé vody, všechny HAKy a TLK mají shodný obsah s r11.
+
+Nativní NWN:EE · výpis r11
+[Sat Dec 26 10:50:54] K1R12|VALLEY|wbmi_sedlo|signs=3
+[Sat Dec 26 10:51:07] K1R12|RIM|hvd_rim|signs=1
+[Sat Dec 26 10:51:18] K1R12|BATTLE|lyc_severhradiste|xp=406000
+[Sat Dec 26 10:51:20] K1R12|OLOG|1|cr=27.0|factor=0.00|dead=1|hp=-1200|delta=51|xp=406051|wbd_olog_dead
+[Sat Dec 26 10:51:22] K1R12|OLOG|2|cr=27.0|factor=0.00|dead=1|hp=-1200|delta=51|xp=406102|wbd_olog_dead
+[Sat Dec 26 10:51:24] K1R12|OLOG|3|cr=27.0|factor=0.00|dead=1|hp=-1200|delta=51|xp=406153|wbd_olog_dead
+[Sat Dec 26 10:51:25] K1R12|OLOG|4|cr=27.0|factor=0.00|dead=1|hp=-1200|delta=51|xp=406204|wbd_olog_dead
+[Sat Dec 26 10:51:28] K1R12|OLOG|5|cr=27.0|factor=0.00|dead=1|hp=-1200|delta=51|xp=406255|wbd_olog_dead
+[Sat Dec 26 10:51:29] K1R12|DONE
+
+Nativní NWN:EE · výpis r12
+[Sat Dec 26 10:50:48] K1R12|VALLEY|wbmi_sedlo|signs=0
+[Sat Dec 26 10:51:01] K1R12|RIM|hvd_rim|signs=0
+[Sat Dec 26 10:51:12] K1R12|BATTLE|lyc_severhradiste|xp=406000
+[Sat Dec 26 10:51:14] K1R12|OLOG|1|cr=30.0|factor=1.22|dead=1|hp=-1200|delta=70|xp=406070|wbd_olog_dead
+[Sat Dec 26 10:51:16] K1R12|OLOG|2|cr=30.0|factor=1.22|dead=1|hp=-1200|delta=70|xp=406140|wbd_olog_dead
+[Sat Dec 26 10:51:17] K1R12|OLOG|3|cr=30.0|factor=1.22|dead=1|hp=-1200|delta=70|xp=406210|wbd_olog_dead
+[Sat Dec 26 10:51:19] K1R12|OLOG|4|cr=30.0|factor=1.22|dead=1|hp=-1200|delta=70|xp=406280|wbd_olog_dead
+[Sat Dec 26 10:51:21] K1R12|OLOG|5|cr=30.0|factor=1.22|dead=1|hp=-1200|delta=70|xp=406350|wbd_olog_dead
+[Sat Dec 26 10:51:23] K1R12|DONE

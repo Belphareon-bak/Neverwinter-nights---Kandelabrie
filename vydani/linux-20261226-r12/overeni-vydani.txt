@@ -1,0 +1,11 @@
+Kandelábrie I · ověření úplného Linux vydání r12
+
+22c2629a737f2faba4107dc4e2c9ba3da2e082378a84c69357837eca1fea1ba9  Kandelabrie-I-Linux-20261226-r12.zip
+
+Rozbaleno a ověřeno 39 zařazených souborů příkazem sha256sum --strict -c SHA256SUMS.
+Modul v ZIPu souhlasí s místním kandidátem i výstupem sestav.py. Ověřeno 351 oblastí, 28 HAKů a český TLK.
+Při startu izolovaného serveru byly dostupné ATS a výlohy. Zkušební profil nepoužíval produkční databázi ani trezor.
+
+Server: Module loaded
+[Sat Dec 26 10:55:13] K1ATS|DATA_READY
+[Sat Dec 26 10:55:16] K1VYLOHY|READY

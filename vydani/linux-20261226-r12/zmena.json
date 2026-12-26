@@ -1,0 +1,90 @@
+{
+  "modul_r11_sha256": "4546cf2be8a6f211b22998a3ab652f67b064ff049ee7ccd3f2afa9b3988d6465",
+  "modul_r12_sha256": "a329b9d8dca4433d134e526da8d08bddcada4850aa8dadca06ed52b5695b2936",
+  "erf_sha256": "83f9ddcdccdaff097dcee7fd64c6326bdc28525ea3368d3bf3e01f60e711111b",
+  "aktualizace": [
+    "wbmi_sedlo.git",
+    "wbmi_sedlo.gic",
+    "hvd_rim.git",
+    "hvd_rim.gic",
+    "ork_obranahradis.utc",
+    "lyc_severhradist.git",
+    "pwfxp.nss",
+    "pwfxp.ncs"
+  ],
+  "odebrane_rozcestniky": {
+    "wbmi_sedlo": [
+      {
+        "nazev": "Na Rovině · k západnímu konci údolí",
+        "xyz": [
+          283.7,
+          20.2,
+          1.57
+        ]
+      },
+      {
+        "nazev": "Větrov · po pěšině na východ",
+        "xyz": [
+          13.9,
+          29.8,
+          1.12
+        ]
+      },
+      {
+        "nazev": "Severní Hradiště · po severním hřebeni",
+        "xyz": [
+          119.5,
+          56.2,
+          2.49
+        ]
+      }
+    ],
+    "hvd_rim": [
+      {
+        "nazev": "Směrovník pod průčelím",
+        "xyz": [
+          24.68,
+          17.8,
+          0.0
+        ]
+      }
+    ]
+  },
+  "odebrane_body_na_minimape": [
+    {
+      "tag": "wbm_m1_1",
+      "popisek": "Cesta do Větrova"
+    },
+    {
+      "tag": "wbm_m2_0",
+      "popisek": "Horská Vesnice – Na Rovině"
+    },
+    {
+      "tag": "wbm_hr1_0",
+      "popisek": "Severní Hradiště"
+    },
+    {
+      "tag": "wbd_s_s",
+      "popisek": "Rozcestník k vesnici"
+    },
+    {
+      "tag": "wbd_s_r",
+      "popisek": "Skalní průřez"
+    },
+    {
+      "tag": "wbd_s_hr",
+      "popisek": "Odbočka k Severnímu Hradišti"
+    },
+    {
+      "tag": "wbd_valley_rest",
+      "popisek": "Odpočinek u ohniště"
+    }
+  ],
+  "olog_hai": {
+    "pocet_umisteni": 4,
+    "cr_pred": 27,
+    "cr": 30.0,
+    "nasobitel_xp": 1.22,
+    "obnova_s": 600
+  }
+}
