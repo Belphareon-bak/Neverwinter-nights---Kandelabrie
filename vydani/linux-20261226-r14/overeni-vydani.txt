@@ -1,0 +1,16 @@
+Ověření vydání Kandelábrie I r14 pro Linux
+
+Kandelabrie-I-Linux-20261226-r14.zip
+1341841743 bajtů
+SHA-256 23bd29b1a54ef0324744e2f10fc9d4d0bbd373096d0db4ff8d835213d1b00115
+
+42 souborů v ZIPu a 41 ověřených SHA-256. Čtení všech položek ověřilo i CRC.
+351 oblastí, 28 HAKů a český TLK.
+Oproti úplnému r13 se změnil modul, kand_bila_spoj.hak, instalační návod a oba soupisy.
+Přibyl protokol zkoušky Bílé Žíly v klientu.
+Opakované sestavení z r13 dalo shodný modul i HAK.
+
+Start výsledného modulu na odděleném linuxovém dedikovaném serveru.
+Server: Module loaded
+[Sat Dec 26 22:35:35] K1ATS|DATA_READY
+[Sat Dec 26 22:35:35] K1VYLOHY|READY

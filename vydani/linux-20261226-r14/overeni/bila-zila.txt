@@ -1,0 +1,77 @@
+Bílá Žíla v Kandelábrii I r14, NWN:EE, 26. 12. 2026
+Modul SHA-256 17a244a0abb580eaebdd41a0778c9b874e2c6587307e92f997e0172ecb08fbd8
+HAK SHA-256 c17b5e67740bbf28a28af42f056638f0f083cbfd9d9c10119d1a4bb4c52a689b
+
+Čerstvá hra r13 měla ve skříni jeden společný klíč. Skript ho po odebrání nedoplňoval.
+Hlavní truhla při tomto startu obsahovala dlouhý meč, sekeru, zbroj, štít a zlato.
+Pět krátkých mečů z hráčovy rozehrané hry se v novém startu nepodařilo zopakovat.
+WB14QA|ENTER
+WB14QA|AREA|wbmi_plus1|level=38
+WB14QA|ITEM|cabinet|wb8_seal|wb8_seal|base=65|stack=1
+WB14QA|BOX|cabinet|count=1
+WB14QA|ITEM|treasury|wb8_tresgold|NW_IT_GOLD001|base=76|stack=2400
+WB14QA|ITEM|treasury|wb8_shld3|wb8_shld3|base=56|stack=1
+WB14QA|ITEM|treasury|wb8_plate3|wb8_plate3|base=16|stack=1
+WB14QA|ITEM|treasury|wb8_slotswd3|slot_1_0_dlouhymec|base=1|stack=1
+WB14QA|ITEM|treasury|wb8_slotaxe3|slot_2_0_dwarvenaxe|base=108|stack=1
+WB14QA|BOX|treasury|count=5
+WB14QA|CAB|locked=1|key=1
+WB14QA|DONE
+
+Zkouška r14 s postavou na 21. úrovni v odděleném profilu NWN:EE.
+Testovací kopie nastavila vstup a logovala běžné kliknutí, chůzi a otevření inventáře.
+Klíč přibyl přímo do inventáře. Druhé kliknutí stejný klíč nepřidalo. Dveře se odemkly.
+Staré skripty přechodů se při kontrole výsledného modulu shodovaly se vstupní sestavou.
+WB14QA|ENTER
+WB14QA|CABINET|before|key=0
+WB14QA|CABINET|one-click|key=1
+WB14QA|PHOTO|skrin
+WB14QA|CABINET|repeat-click|key=1
+WB14QA|DOOR|open=1|locked=0
+WB14QA|MAUG-HP|wbmg_maugham|585
+WB14QA|MAUG-HP|wbmg_maugham|585
+WB14QA|MAUG|level=21|count=2
+WB14QA|PHOTO|maugove
+WB14QA|ITEM|treasury|wb8_tresgold|base=76|stack=2400
+WB14QA|ITEM|treasury|wb8_shld3|base=56|stack=1
+WB14QA|ITEM|treasury|wb8_plate3|base=16|stack=1
+WB14QA|ITEM|treasury|wb14_slotbaxe3|base=2|stack=1
+WB14QA|ITEM|treasury|wb8_slotaxe3|base=108|stack=1
+WB14QA|BOX|treasury|count=5
+WB14QA|PHOTO|pokladnice
+WB14QA|ITEM|repeat|wb8_tresgold|base=76|stack=2400
+WB14QA|ITEM|repeat|wb8_shld3|base=56|stack=1
+WB14QA|ITEM|repeat|wb8_plate3|base=16|stack=1
+WB14QA|ITEM|repeat|wb14_slotbaxe3|base=2|stack=1
+WB14QA|ITEM|repeat|wb8_slotaxe3|base=108|stack=1
+WB14QA|BOX|repeat|count=5
+WB14QA|ITEM|metal|ats_c_b001_n_gol|base=29|stack=1
+WB14QA|ITEM|metal|ats_c_b001_n_mit|base=29|stack=1
+WB14QA|BOX|metal|count=2
+WB14QA|ITEM|gems|ats_c_g001_n_sap|base=77|stack=1
+WB14QA|ITEM|gems|ats_c_g001_n_rby|base=77|stack=1
+WB14QA|BOX|gems|count=2
+WB14QA|PHOTO|stojan
+WB14QA|ITEM|rack|wb8_dwaraxe1|base=108|stack=1
+WB14QA|BOX|rack|count=1
+WB14QA|PHOTO|stojan-vystroj
+WB14QA|GOLEM-HP|first|wbmg_damaged|1110
+WB14QA|GOLEM-HP|first|wbmg_mithril|1260
+WB14QA|GOLEM|first|count=2|reset=300
+WB14QA|DONE
+
+Zkouška obnovy v klientu byla spuštěna na variantě před doladěním skříně a portrétu stojanu.
+Porovnání balíků potvrdilo shodné prostředky štol, golemů a skriptů hlídek.
+Po vyčištění hlídky a návratu po pěti minutách se znovu objevili dva golemové.
+[Sat Dec 26 22:29:52] WB14QA|GOLEM|first|count=2|reset=300
+[Sat Dec 26 22:35:01] WB14QA|GOLEM|cleared|count=0|reset=300
+[Sat Dec 26 22:35:06] WB14QA|GOLEM|respawn|count=2|reset=300
+
+Statická kontrola ověřila všech 56 inventářů a dohledání všech šablon kořisti.
+V jejich pevné kořisti není krátký meč. Nejméně dva členy má 31 hlídek Maugů a 11 stanovišť golemů.
+Maximální životy devíti šablon vzrostly o 50 % s běžným zaokrouhlením.
+
+Neinstrumentovaný finální modul načtený v linuxovém dedikovaném serveru.
+Server: Module loaded
+[Sat Dec 26 22:35:35] K1ATS|DATA_READY
+[Sat Dec 26 22:35:35] K1VYLOHY|READY

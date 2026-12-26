@@ -1,0 +1,121 @@
+{
+  "sestava": "kandelabrie-i-linux-20261226-r14",
+  "modul_r13_sha256": "2c485689f8f8eb49828166548c7ab0098d9c5291a4504c1684ca174ae0d37cb7",
+  "hak_r13_sha256": "a2df03d7ff670c98900702380c45675c004cdf4e9aecaa0294b4746bc273189c",
+  "modul_r14_sha256": "17a244a0abb580eaebdd41a0778c9b874e2c6587307e92f997e0172ecb08fbd8",
+  "hak_r14_sha256": "c17b5e67740bbf28a28af42f056638f0f083cbfd9d9c10119d1a4bb4c52a689b",
+  "erf_sha256": "7b5e18f79e83413f7c6f0277e7b39d1e9af9c06baeab35e6a3de2071e2fa98b6",
+  "model_erf_sha256": "48921d71ac1f4ccc60ddebd078df6c7eee38fb56ef44afc1886ef7b9980b334e",
+  "upravenych_prostredku": 60,
+  "vzhled_stojanu": 17241,
+  "zmeny": {
+    "kontejnery": 56,
+    "maugove": 31,
+    "golemove": 11,
+    "ponk": 1,
+    "zasoby": 2,
+    "pokladnice": 1,
+    "skrin": 1,
+    "stojany": 3
+  },
+  "zivoty": {
+    "wbmg_blackrock": [
+      500,
+      750
+    ],
+    "wbmg_damaged": [
+      740,
+      1110
+    ],
+    "wbmg_emerald": [
+      640,
+      960
+    ],
+    "wbmg_maugcap": [
+      420,
+      630
+    ],
+    "wbmg_maugfoot": [
+      155,
+      233
+    ],
+    "wbmg_maugham": [
+      390,
+      585
+    ],
+    "wbmg_mauglieu": [
+      240,
+      360
+    ],
+    "wbmg_maugserg": [
+      340,
+      510
+    ],
+    "wbmg_mithril": [
+      840,
+      1260
+    ]
+  },
+  "upravy_prostredku": [
+    "wb14_axerack.utp",
+    "wb14_slotbaxe3.uti",
+    "wb8_fillbox.ncs",
+    "wb8_fillbox.nss",
+    "wb8_seal_use.ncs",
+    "wb8_seal_use.nss",
+    "wbd_enc.nss",
+    "wbd_enc_enter.ncs",
+    "wbmg_blackrock.utc",
+    "wbmg_damaged.utc",
+    "wbmg_emerald.utc",
+    "wbmg_maugcap.utc",
+    "wbmg_maugfoot.utc",
+    "wbmg_maugham.utc",
+    "wbmg_mauglieu.utc",
+    "wbmg_maugserg.utc",
+    "wbmg_mithril.utc",
+    "wbmg_tick.ncs",
+    "wbmi_dobyvky.git",
+    "wbmi_dul1.gic",
+    "wbmi_dul1.git",
+    "wbmi_dul2.gic",
+    "wbmi_dul2.git",
+    "wbmi_kovarna.git",
+    "wbmi_mesto.git",
+    "wbmi_plus1.git",
+    "wbmi_plus2.git",
+    "wbmi_sestup.git",
+    "wbmi_vyhne.git",
+    "wbs_maugarm.ute",
+    "wbs_maugserv.ute",
+    "wbs_maugtool.ute",
+    "wbs_maugtres.ute",
+    "wbs_n1_s.ute",
+    "wbs_n1_skl.ute",
+    "wbs_n1_va.ute",
+    "wbs_n1_vb.ute",
+    "wbs_n1_zas.ute",
+    "wbs_n2_kov.ute",
+    "wbs_n2_s.ute",
+    "wbs_n2_sl.ute",
+    "wbs_n2_va.ute",
+    "wbs_n2_vb.ute",
+    "wbs_n3_s.ute",
+    "wbs_n3_skl.ute",
+    "wbs_n3_va.ute",
+    "wbs_n3_vb.ute",
+    "wbs_n3_ze.ute",
+    "wbs_n3_zl.ute",
+    "wbs_p0_kom.ute",
+    "wbs_p0_s.ute",
+    "wbs_p0_va.ute",
+    "wbs_p0_vb.ute",
+    "wbs_p1_arch.ute",
+    "wbs_p1_s.ute",
+    "wbs_p1_va.ute",
+    "wbs_p1_vb.ute",
+    "wbs_p2_s.ute",
+    "wbs_p2_va.ute",
+    "wbs_p2_vb.ute"
+  ]
+}

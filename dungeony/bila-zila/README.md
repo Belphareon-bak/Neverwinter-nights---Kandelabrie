@@ -1,5 +1,7 @@
 # Bílá Žíla
 
+Aktuální integrovaná [sestava Kandelábrie r14](../../vydani/linux-20261226-r14/README.md) používá upravenou pokladnici, zbrojnici a hlídky. Níže jsou údaje k samostatné sestavě Bílé Žíly.
+
 Mithrilové doly pro Kandelábrii I v Neverwinter Nights: Enhanced Edition, navržené pro úrovně 29–31. Z osady Na Rovině vede hlavní brána do P0. Schodiště S propojuje všech osm pater. Za provozu náhonu slouží VA k osobní i nákladní přepravě a VB k přepravě osob.
 
 **Pro místní hru potřebuješ NWN:EE, balíček Bílé Žíly a původní data Kandelábrie I.** Balíček obsahuje vlastní HAK a sestavovač, který z `Kandelabrie201126.mod` vytvoří hratelný modul. [Stáhnout balíček Bílé Žíly](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/download/bila-zila-20261215/bila-zila-20261215.zip) · [Návod a přesný seznam souborů](INSTALACE.md)
