@@ -1,0 +1,10 @@
+Ověření vydání Kandelábrie I r15 pro Linux
+
+Kandelabrie-I-Linux-20261226-r15.zip
+1341843472 bajtů
+SHA-256 ffa65160e933b54be7579e7fd97b9019db4b8c11282804840a7d39837db55e51
+
+43 souborů v ZIPu a 42 ověřených SHA-256. Čtení položek ověřilo i CRC.
+351 oblastí, 28 HAKů a český TLK.
+Modul sestavený z r14 a archivní úpravy r15 je bajtově totožný.
+Herní záznamy jsou v overeni-zivoty-a-encountery.txt.

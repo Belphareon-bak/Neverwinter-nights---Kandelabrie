@@ -1,0 +1,282 @@
+{
+  "sestava": "kandelabrie-i-linux-20261226-r15",
+  "modul_r14_sha256": "17a244a0abb580eaebdd41a0778c9b874e2c6587307e92f997e0172ecb08fbd8",
+  "modul_r13_sha256": "2c485689f8f8eb49828166548c7ab0098d9c5291a4504c1684ca174ae0d37cb7",
+  "hak_sha256": "c17b5e67740bbf28a28af42f056638f0f083cbfd9d9c10119d1a4bb4c52a689b",
+  "zivoty_golemu": {
+    "wbmg_blackrock": {
+      "r14": 750,
+      "r15": 500
+    },
+    "wbmg_damaged": {
+      "r14": 1110,
+      "r15": 740
+    },
+    "wbmg_emerald": {
+      "r14": 960,
+      "r15": 640
+    },
+    "wbmg_mithril": {
+      "r14": 1260,
+      "r15": 840
+    }
+  },
+  "zivoty_maugu": {
+    "wbmg_maugcap": {
+      "r13": 420,
+      "r15": 630
+    },
+    "wbmg_maugfoot": {
+      "r13": 155,
+      "r15": 233
+    },
+    "wbmg_maugham": {
+      "r13": 390,
+      "r15": 585
+    },
+    "wbmg_mauglieu": {
+      "r13": 240,
+      "r15": 360
+    },
+    "wbmg_maugserg": {
+      "r13": 340,
+      "r15": 510
+    }
+  },
+  "modul_r15_sha256": "2cf811a4bc6424f9743d27862be6a7b940a2e239dd033d1310571fcfebeda272",
+  "erf_sha256": "f5a2a644b63c3fe0d1e980095dc48aeb221a098d64d28db68256a2ceed6341fe",
+  "patra": {
+    "P+2": {
+      "nazev": "Nádrž a strojovny",
+      "oblast": "wbmi_plus2",
+      "stanoviste": {},
+      "body_blackrocka": []
+    },
+    "P+1": {
+      "nazev": "Síň správy a archiv",
+      "oblast": "wbmi_plus1",
+      "stanoviste": {},
+      "body_blackrocka": []
+    },
+    "P0": {
+      "nazev": "Brána a síň předáků",
+      "oblast": "wbmi_sestup",
+      "stanoviste": {},
+      "body_blackrocka": []
+    },
+    "P-1": {
+      "nazev": "Podzemní město",
+      "oblast": "wbmi_mesto",
+      "stanoviste": {},
+      "body_blackrocka": []
+    },
+    "P-2": {
+      "nazev": "Kovárny a slévárny",
+      "oblast": "wbmi_vyhne",
+      "stanoviste": {},
+      "body_blackrocka": []
+    },
+    "P-3": {
+      "nazev": "Staré dobývky",
+      "oblast": "wbmi_dobyvky",
+      "stanoviste": {},
+      "body_blackrocka": []
+    },
+    "P-4": {
+      "nazev": "Svrchní mithrilové štoly",
+      "oblast": "wbmi_dul1",
+      "stanoviste": {
+        "wbs_mi1": {
+          "spouste": [
+            "wbd_enc"
+          ],
+          "obnova_s": 300,
+          "dvojice": [
+            [
+              "wbmg_damaged",
+              "wbmg_mithril"
+            ],
+            [
+              "wbmg_mithril",
+              "wbmg_damaged"
+            ]
+          ]
+        },
+        "wbs_mi2": {
+          "spouste": [
+            "wbd_enc"
+          ],
+          "obnova_s": 360,
+          "dvojice": [
+            [
+              "wbmg_mithril",
+              "wbmg_damaged"
+            ],
+            [
+              "wbmg_damaged",
+              "wbmg_mithril"
+            ]
+          ]
+        },
+        "wbs_mi_va": {
+          "spouste": [
+            "wbd_enc"
+          ],
+          "obnova_s": 300,
+          "dvojice": [
+            [
+              "wbmg_damaged",
+              "wbmg_mithril"
+            ],
+            [
+              "wbmg_mithril",
+              "wbmg_damaged"
+            ]
+          ]
+        },
+        "wbs_mi_vb": {
+          "spouste": [
+            "wbd_enc"
+          ],
+          "obnova_s": 300,
+          "dvojice": [
+            [
+              "wbmg_mithril",
+              "wbmg_damaged"
+            ],
+            [
+              "wbmg_damaged",
+              "wbmg_mithril"
+            ]
+          ]
+        },
+        "wbs_mi_s": {
+          "spouste": [
+            "wbd_enc"
+          ],
+          "obnova_s": 300,
+          "dvojice": [
+            [
+              "wbmg_damaged",
+              "wbmg_mithril"
+            ],
+            [
+              "wbmg_mithril",
+              "wbmg_damaged"
+            ]
+          ]
+        }
+      },
+      "body_blackrocka": [
+        "wbmg_black4a",
+        "wbmg_black4b"
+      ]
+    },
+    "P-5": {
+      "nazev": "Spodní mithrilové štoly",
+      "oblast": "wbmi_dul2",
+      "stanoviste": {
+        "wbs_ml1": {
+          "spouste": [
+            "wbd_enc"
+          ],
+          "obnova_s": 300,
+          "dvojice": [
+            [
+              "wbmg_damaged",
+              "wbmg_mithril"
+            ],
+            [
+              "wbmg_mithril",
+              "wbmg_damaged"
+            ]
+          ]
+        },
+        "wbs_ml2": {
+          "spouste": [
+            "wbd_enc"
+          ],
+          "obnova_s": 360,
+          "dvojice": [
+            [
+              "wbmg_mithril",
+              "wbmg_emerald"
+            ],
+            [
+              "wbmg_damaged",
+              "wbmg_emerald"
+            ]
+          ]
+        },
+        "wbs_ml3": {
+          "spouste": [
+            "wbd_enc"
+          ],
+          "obnova_s": 360,
+          "dvojice": [
+            [
+              "wbmg_emerald",
+              "wbmg_mithril"
+            ],
+            [
+              "wbmg_mithril",
+              "wbmg_damaged"
+            ]
+          ]
+        },
+        "wbs_ml_va": {
+          "spouste": [
+            "wbd_enc"
+          ],
+          "obnova_s": 300,
+          "dvojice": [
+            [
+              "wbmg_mithril",
+              "wbmg_damaged"
+            ],
+            [
+              "wbmg_damaged",
+              "wbmg_mithril"
+            ]
+          ]
+        },
+        "wbs_ml_vb": {
+          "spouste": [
+            "wbd_enc"
+          ],
+          "obnova_s": 300,
+          "dvojice": [
+            [
+              "wbmg_damaged",
+              "wbmg_mithril"
+            ],
+            [
+              "wbmg_mithril",
+              "wbmg_damaged"
+            ]
+          ]
+        },
+        "wbs_ml_s": {
+          "spouste": [
+            "wbd_enc"
+          ],
+          "obnova_s": 300,
+          "dvojice": [
+            [
+              "wbmg_damaged",
+              "wbmg_mithril"
+            ],
+            [
+              "wbmg_mithril",
+              "wbmg_damaged"
+            ]
+          ]
+        }
+      },
+      "body_blackrocka": [
+        "wbmg_black5a",
+        "wbmg_black5b"
+      ]
+    }
+  }
+}

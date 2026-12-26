@@ -1,0 +1,56 @@
+Kandelábrie I r15 · Bílá Žíla, životy a stanoviště
+Modul SHA-256 2cf811a4bc6424f9743d27862be6a7b940a2e239dd033d1310571fcfebeda272
+HAK kand_bila_spoj.hak SHA-256 c17b5e67740bbf28a28af42f056638f0f083cbfd9d9c10119d1a4bb4c52a689b
+
+Porovnání archivů r14 a r15 změnilo pouze čtyři šablony tvorů. U všech mají původní
+hodnotu z r13 startovní i maximální životy. Těla šablon jsou bajtově shodná s r13.
+
+Blackrock (wbmg_blackrock) 750 → 500 ŽB
+Poškozený mithrilový golem (wbmg_damaged) 1110 → 740 ŽB
+Smaragdový golem (wbmg_emerald) 960 → 640 ŽB
+Mithrilový golem (wbmg_mithril) 1260 → 840 ŽB
+
+Maugům ve všech pěti šablonách zůstává navýšení o 50 % z r14.
+Inventář oblastí a spouští vychází přímo z výsledného modulu r15.
+Každou skupinu představuje jeden řídicí bod ve skriptu wbd_enc_enter.
+Bod pro každého ze dvou golemů patří do stejné skupiny.
+
+P+2 Nádrž a strojovny (wbmi_plus2) · 0 stanovišť
+P+1 Síň správy a archiv (wbmi_plus1) · 0 stanovišť
+P0 Brána a síň předáků (wbmi_sestup) · 0 stanovišť
+P-1 Podzemní město (wbmi_mesto) · 0 stanovišť
+P-2 Kovárny a slévárny (wbmi_vyhne) · 0 stanovišť
+P-3 Staré dobývky (wbmi_dobyvky) · 0 stanovišť
+P-4 Svrchní mithrilové štoly (wbmi_dul1) · 5 stanovišť
+  wbs_mi1 · 300 s · Poškozený mithrilový golem + Mithrilový golem / Mithrilový golem + Poškozený mithrilový golem
+  wbs_mi2 · 360 s · Mithrilový golem + Poškozený mithrilový golem / Poškozený mithrilový golem + Mithrilový golem
+  wbs_mi_va · 300 s · Poškozený mithrilový golem + Mithrilový golem / Mithrilový golem + Poškozený mithrilový golem
+  wbs_mi_vb · 300 s · Mithrilový golem + Poškozený mithrilový golem / Poškozený mithrilový golem + Mithrilový golem
+  wbs_mi_s · 300 s · Poškozený mithrilový golem + Mithrilový golem / Mithrilový golem + Poškozený mithrilový golem
+  Možné body Blackrocka · wbmg_black4a, wbmg_black4b
+P-5 Spodní mithrilové štoly (wbmi_dul2) · 6 stanovišť
+  wbs_ml1 · 300 s · Poškozený mithrilový golem + Mithrilový golem / Mithrilový golem + Poškozený mithrilový golem
+  wbs_ml2 · 360 s · Mithrilový golem + Smaragdový golem / Poškozený mithrilový golem + Smaragdový golem
+  wbs_ml3 · 360 s · Smaragdový golem + Mithrilový golem / Mithrilový golem + Poškozený mithrilový golem
+  wbs_ml_va · 300 s · Mithrilový golem + Poškozený mithrilový golem / Poškozený mithrilový golem + Mithrilový golem
+  wbs_ml_vb · 300 s · Poškozený mithrilový golem + Mithrilový golem / Mithrilový golem + Poškozený mithrilový golem
+  wbs_ml_s · 300 s · Poškozený mithrilový golem + Mithrilový golem / Mithrilový golem + Poškozený mithrilový golem
+  Možné body Blackrocka · wbmg_black5a, wbmg_black5b
+
+Blackrocka spravuje samostatný skript wbmg_tick. Ze dvou možných bodů na každém
+z mithrilových pater vybírá sdílený stav výpravy nejvýše jeden výskyt.
+
+
+Přesný finální modul načtený na odděleném linuxovém serveru NWN:EE.
+Server: Module loaded
+[Sat Dec 26 23:10:39] K1ATS|DATA_READY
+[Sat Dec 26 23:10:39] K1VYLOHY|READY
+
+Měření života při vytvoření tvorů v oddělené testovací kopii serveru.
+Skript pouze spustil běžné vytvoření z původních šablon. Sloupce jsou aktuální a maximální život.
+BZ15QA|wbmg_damaged|740|740
+BZ15QA|wbmg_mithril|840|840
+BZ15QA|wbmg_emerald|640|640
+BZ15QA|wbmg_blackrock|500|500
+BZ15QA|wbmg_maugham|585|585
+BZ15QA|DONE
