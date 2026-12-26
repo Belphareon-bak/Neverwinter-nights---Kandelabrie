@@ -1,0 +1,19 @@
+Původní přístup k Hvězdárně v kompletní sestavě Kandelábrie I
+Předloha Kandelábrie · Hvězdná hora, 334 oblastí
+SHA-256 předlohy f90bef08264f044aeff5632d38e20387eb2c06da04c28241ed6665f0a776eaf4
+
+Sněhové Sedlo → Sněhové Údolí → Rozsedlina → Horský tábor
+Ve finálním modulu byly podle předlohy obnoveny poloha, tvar, popisy i cíle přechodů ze Sedla do Údolí a z Údolí do Rozsedliny v obou směrech. Definice všech 360 dlaždic Sněhového Údolí se shodují s předlohou. Použité řádky tilesetu a modely včetně pochozích ploch jsou shodné.
+
+Horním výstupem Sedla přejde postava na stezku v jižní části Údolí (105,60; 6,40). Cesta sleduje jižní a východní okraj masivu a stáčí se k prahu do Rozsedliny (176,25; 70,00). Při návratu z Rozsedliny se přichází na stezku před stejným prahem (171,80; 69,50).
+
+Ověření vydání r10 v klientu NWN:EE 89.8193.37-17
+Zkušební kopie nastoupila na horní pěšinu před prahem v Sedle.
+Postava po původní horní stezce prošla mezi všemi třemi oblastmi a vrátila se pěšky. Do herních přechodů se při kontrole nezasahovalo.
+Při přesunu v Údolí vedly běžné akce chůze přes jednotlivé zatáčky stezky. Jeden přímý pokyn přes celý masiv v původním modulu skončil na svahu.
+[Sat Dec 26 01:45:06] K1ORIGINAL|SEDLO|SevKandDr|x= 94.50|y=173.60|z= 55.76
+[Sat Dec 26 01:45:16] K1ORIGINAL|PRUCHOD-0|DraUdo|x=105.60|y=  6.40|z= 25.33
+[Sat Dec 26 01:46:14] K1ORIGINAL|PRUCHOD-1|kv_vystup|x= 25.10|y= 70.00|z= 29.07
+[Sat Dec 26 01:46:24] K1ORIGINAL|PRUCHOD-2|DraUdo|x=171.80|y= 69.50|z= 27.78
+[Sat Dec 26 01:47:18] K1ORIGINAL|PRUCHOD-3|SevKandDr|x= 94.50|y=173.60|z= 55.76
+[Sat Dec 26 01:47:18] K1ORIGINAL|HOTOVO|SevKandDr|x= 94.50|y=173.60|z= 55.76

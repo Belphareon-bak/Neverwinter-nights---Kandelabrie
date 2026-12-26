@@ -1,0 +1,14 @@
+{
+  "referencni_hvezdna_hora_sha256": "f90bef08264f044aeff5632d38e20387eb2c06da04c28241ed6665f0a776eaf4",
+  "referencni_hvezdna_hora_oblasti": 334,
+  "vstup_r9_sha256": "751f9ef35e6cc7e66c04b1b8f8be040f60f147fb271d9dd453b86dbfb7e647ea",
+  "modul_r10_sha256": "20b09c6ba5eae3a6ffcbe3cfa648fcfa7340bc3d032cd0b7cd76abedab6dee20",
+  "modul_r10_oblasti": 351,
+  "erf_sha256": "5716a5a34e9c7c3c834332a550e5cb583ace01e8d40ae326f5eba507f601b1e1",
+  "prostredky": [
+    "draudo.are",
+    "draudo.git",
+    "kv_vystup.git",
+    "sevkanddr.git"
+  ]
+}

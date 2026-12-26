@@ -12,7 +12,6 @@ from tempfile import TemporaryDirectory
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "zdroje"))
 from aurora import EXT, TYPE, GameResources, Record, bite, dword, erf_encode, flt, gff_decode, gff_encode, integer, loc, lst, ref, string, word
 from build import GRID_HAK, compile_scripts
-from vstup_ze_sedla import restore_approach
 from module_io import append, table_data
 from sestav_k1 import digest, read_archive, write_archive
 from world import Area, object_fields, variables
@@ -498,7 +497,6 @@ def build_final(base, mountain, market, observatory, profile, game, compiler, ou
     resources = merge(base_data, mount_data, market_data, obs_data)
     transfer_areas(resources, obs_data, mount_data, mapping)
     prepare_mountain_camp(resources, art)
-    restore_approach(resources, base_data)
     reserve_rope_appearance(art)
     install_frost_dragon(resources, game_assets)
     required = install_events(resources, base_data, mount_data, market_data, obs_data, game, compiler)

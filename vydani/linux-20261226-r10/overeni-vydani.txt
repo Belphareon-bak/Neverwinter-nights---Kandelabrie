@@ -1,0 +1,14 @@
+Kandelábrie I · kompletní vydání r10
+
+ZIP 1 324 861 290 B. Rozbaleno 38 souborů. Ověřeno 37 kontrolních součtů, včetně modulu, 28 HAKů a českého TLK.
+Rozbalený modul je po bajtech shodný s modulem sestaveným z vydání r9 a přechodů původní Hvězdné hory.
+
+NWN:EE pro Linux · 2026-12-26T01:49:36+01:00
+Binární revize hry 26c6e57364a45246e3b58e4f2c49366df72d15db
+Čistý profil se soubory rozbalenými z finálního ZIPu r10.
+Běh nativního serveru v oddělené síťové relaci.
+Načtení modulu | OK | Server: Module loaded
+Řemesla ATS | OK | [Sat Dec 26 01:49:31] K1ATS|DATA_READY
+Výlohy | OK | [Sat Dec 26 01:49:35] K1VYLOHY|READY
+V čistém profilu se při startu ozvaly chybějící tabulky původních služeb K1. Stávající server používá svá provozní data.
+Živá voda a pěší průchod mají samostatné klientské protokoly. Start vydání ověřil načtení přesného rozbaleného modulu a jeho závislostí.

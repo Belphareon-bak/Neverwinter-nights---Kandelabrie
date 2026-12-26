@@ -1,0 +1,31 @@
+Živá voda · oživení z očistce v Kandelábrii I
+Vstupní MOD efa01c82ff8cdfdf9187e7fb3ecdb0ae64c7b9db5e6c5570825ebb028f5ad556
+Opravený MOD 2024d3c50de1bd424cf29fbfb8a2d87550caff01136754d773b4bcb9bee237bc
+
+Změněn společný vstup aktivace a přidána obsluha dvou tagů živé vody. Předlohy zásob, výroba, klasická kouzla a ostatní zdroje jsou bitově shodné.
+Živá voda podle označeného těla dohledá vlastníka v očistci. Přemístění na místo těla, odstranění pozůstatků a ztráta XP používají systém smrti K1.
+Slabší dávka nastaví při oživení 1 ŽB přímo. Samostatné vzorkování v klientu zaznamenalo 1 ŽB před přechodem a následně 6 ŽB. Silná dávka vrátila plné životy.
+
+NWN:EE · soukromá zkouška v klientu se skutečnou postavou a standardním přechodem do očistce. Testovací spojenec vyvolal stejnou událost aktivace jako herní předmět. Použil oba výstupy ATS, slabší na klikatelné tělo a silnější na propojené ostatky.
+Výběr živého aktéra vedle těla neměl účinek. Druhá aktivace slabší dávky v jednom okamžiku nezpůsobila druhý odečet XP.
+[Fri Dec 25 23:51:36] VODAQA|START|level=30
+[Fri Dec 25 23:51:40] VODAQA|AFTER-DEATH|area=Kandelabrie|hp=-11/354|xp=435000|dead=1|body=0|panel=0|distance=-1.00
+[Fri Dec 25 23:52:10] VODAQA|SMALL-IN-HELL|area=ds_hell|hp=354/354|xp=435000|dead=0|body=1|panel=1|distance=-1.00
+[Fri Dec 25 23:52:10] VODAQA|BODY|Kandelabrie|linked=1|stored=1
+[Fri Dec 25 23:52:12] VODAQA|AFTER-OLD|area=ds_hell|hp=354/354|xp=435000|dead=0|body=1|panel=1|distance=-1.00
+[Fri Dec 25 23:52:13] VODAQA|AFTER-WRONG-TARGET|area=ds_hell|hp=354/354|xp=435000|dead=0|body=1|panel=1|distance=-1.00
+[Fri Dec 25 23:52:13] VODAQA|ACT|ATS_C_X104_N_B09|ds_corpse_dia|linked=1
+[Fri Dec 25 23:52:13] VODAQA|REPLAY|small
+[Fri Dec 25 23:52:15] VODAQA|SMALL-RETURN|area=Kandelabrie|hp=6/345|xp=434565|dead=0|body=0|panel=0|distance=1.08
+[Fri Dec 25 23:52:49] VODAQA|LARGE-IN-HELL|area=ds_hell|hp=345/345|xp=434565|dead=0|body=1|panel=1|distance=-1.00
+[Fri Dec 25 23:52:51] VODAQA|LARGE-RETURN|area=Kandelabrie|hp=345/345|xp=434348|dead=0|body=0|panel=0|distance=1.08
+[Fri Dec 25 23:52:51] VODAQA|DONE
+
+Vzorkování slabší dávky na stejné verzi skriptu při startu s 450 000 XP
+[Fri Dec 25 23:47:14] VODAQA|PULSE-2|area=ds_hell|hp=1/354|xp=449550|dead=0|body=0|panel=0|distance=-1.00
+[Fri Dec 25 23:47:14] VODAQA|PULSE-3|area=ds_hell|hp=6/354|xp=449550|dead=0|body=0|panel=0|distance=-1.00
+
+Čistý start z finálního souboru
+Server: Module loaded
+[Fri Dec 25 23:53:03] K1ATS|DATA_READY
+[Fri Dec 25 23:53:03] K1VYLOHY|READY
