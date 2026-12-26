@@ -1,0 +1,15 @@
+Kandelábrie I · ověření úplného Linux vydání r13
+
+19103492429467841118676ea91e9572079bcfe47413cad4a1cc9d7d192d2140  Kandelabrie-I-Linux-20261226-r13.zip
+
+Rozbaleno a ověřeno 40 zařazených souborů příkazem sha256sum --strict -c SHA256SUMS.
+Modul v ZIPu souhlasí s místním kandidátem i s výstupem sestav.py. Ověřeno 351 oblastí,
+28 HAKů a český TLK. Test systému pomocníků je v overeni/pomocnici.txt.
+
+Rozbalená sestava se spustila na izolovaném NWN serveru s čistým zkušebním profilem.
+Starší systémy při prázdném profilu hlásí chybějící tabulky pd, IBS_DAMAGE a IBS_PRICE,
+stejně jako ve výchozí sestavě. ATS a veřejné výlohy ohlásily připravenost.
+
+Server: Module loaded
+[Sat Dec 26 20:44:38] K1ATS|DATA_READY
+[Sat Dec 26 20:44:38] K1VYLOHY|READY

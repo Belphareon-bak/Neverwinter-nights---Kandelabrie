@@ -1,0 +1,39 @@
+Kandelábrie I · ověření pronajímaných pomocníků v r13
+26. prosince 2026
+
+Modul r12  a329b9d8dca4433d134e526da8d08bddcada4850aa8dadca06ed52b5695b2936
+Modul r13  2c485689f8f8eb49828166548c7ab0098d9c5291a4504c1684ca174ae0d37cb7
+
+Zkouška v klientu NWN:EE v odděleném profilu. Příprava zajistila vstup v Kandaháru,
+přítomnost místní půjčovny, testovací předmět a změnu herního času. Najmutí i vrácení
+proběhlo běžnou nabídkou půjčovny a ubytovny. Při obnově se načetla vyexportovaná
+postava a původní databáze v novém procesu. Zkušební skripty v balíku chybí.
+
+1. V r12 byl po restartu počet pronajatých pomocníků nula.
+[Sat Dec 26 20:26:52] K1HQA|AFTER-RESTART|helper=0
+
+2. V r13 se u půjčovny strhla jediná záloha 4 000 zl. Za běhu se uložilo 55 životů,
+krátký meč v inventáři a 29 započtených herních hodin. Proces byl vynuceně ukončen.
+[Sat Dec 26 20:35:20] K1HQA|HIRED|hench_straze_01|gold=16000|deposit=4000|saved=1
+[Sat Dec 26 20:35:35] K1HQA|BEFORE-STOP|count=1|hp=55|hours=29|blob=14961|clock=11063843|hb=0
+
+3. V novém procesu se obnovil jeden nájem se stejnou výbavou, životy i zálohou.
+Zlato zůstalo na 16 000. Čas strávený mimo hru se k nájmu nepřičetl.
+[Sat Dec 26 20:37:02] K1HQA|RESTORED|count=1|resref=hench_straze_01|hp=55|item=1|deposit=4000|hours=29|own=1|gold-delta=0
+
+4. Ubytovna počkala na převzetí svěřeného meče. Při dalším potvrzení vrátila
+3 517 zl. a uzavřela nájem. Další spuštění postavu nechalo bez pomocníka.
+[Sat Dec 26 20:37:18] K1HQA|BLOCKED|active=1|saved=1|gold=16000|gear=1|clock=11063838|hb=0
+[Sat Dec 26 20:37:21] K1HQA|GEAR-BACK|active=1|saved=1|gold=16000|gear=0|clock=11063838|hb=0
+[Sat Dec 26 20:37:30] K1HQA|SETTLED|active=0|saved=0|gold=19517|gear=0|clock=11063838|hb=0
+[Sat Dec 26 20:38:22] K1HQA|CLEAN|count=0|saved=0
+
+5. Nový pomocník v téže zkoušce padl. Záznam nájmu byl odstraněn a po dalším
+spuštění se padlý pomocník neobnovil.
+[Sat Dec 26 20:38:37] K1HQA|BEFORE-DEATH|active=1|saved=1|gold=16000|gear=0|clock=11063838|hb=0
+[Sat Dec 26 20:38:39] K1HQA|AFTER-DEATH|active=0|saved=0|gold=16000|gear=0|clock=11063838|hb=0
+[Sat Dec 26 20:39:22] K1HQA|CLEAN|count=0|saved=0
+
+SQLite PRAGMA integrity_check = ok. Konečný počet aktivních nájmů v testu = 0.
+Ověřeno 24 předloh ze šesti půjčoven, 18 zkompilovaných vstupních skriptů,
+351 oblastí a 28 HAKů. Ve finálním modulu se změnilo 37 skriptových prostředků.
