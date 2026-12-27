@@ -1,0 +1,8 @@
+Kandelábrie I r20 · hlídky Bílé Žíly · 27. prosince 2026
+
+Přesný výsledný modul bez měřicích skriptů načetl izolovaný NWN:EE Server.
+Server: Module loaded
+52 souborů se shodnými SHA-256 a ZIP CRC.
+28 identických HAKů, stejný český TLK a ověřený modul r20.
+Kandelabrie-I-Linux-20261227-r20.zip · 1341977909 B
+51e6970fb8930e82862cc36d23ecc0db8054ab2dca32511709f36ff2aa7cfa87  Kandelabrie-I-Linux-20261227-r20.zip

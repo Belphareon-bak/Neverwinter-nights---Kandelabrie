@@ -1,0 +1,84 @@
+Kandelábrie I r20 · hlídky Bílé Žíly · 27. prosince 2026
+
+Přesný výsledný modul bez měřicích skriptů načetl izolovaný NWN:EE Server.
+Server: Module loaded
+K1ATS|DATA_READY
+K1VYLOHY|READY
+
+Kontrola prostředků modulu
+19 změněných prostředků, 2 odstraněné předlohy bez odkazů, 351 oblastí a 28 HAKů.
+Modul r20 SHA-256 4d3d08904ddeae47c43d8c9513f4e29844c63fd3c05b19df833636873ead0da7; nezávislé sestavení dalo bitově shodný soubor.
+wbmg_maugfoot 233 19 ×0.5
+wbmg_mauglieu 300 20 ×0.9
+wbmg_maugserg 375 24 ×1
+wbmg_maugham 400 26 ×1
+wbmg_maugcap 450 26 ×1.15
+wbmi_dobyvky 6 stanovišť, původní aktivační prostory shodné, GIT/GIC souhlasí.
+wbmi_mesto 6 stanovišť, původní aktivační prostory shodné, GIT/GIC souhlasí.
+wbmi_plus1 5 stanovišť, původní aktivační prostory shodné, GIT/GIC souhlasí.
+wbmi_plus2 5 stanovišť, původní aktivační prostory shodné, GIT/GIC souhlasí.
+wbmi_sestup 6 stanovišť, původní aktivační prostory shodné, GIT/GIC souhlasí.
+wbmi_vyhne 6 stanovišť, původní aktivační prostory shodné, GIT/GIC souhlasí.
+34 šestých pozic, minimální odstup od dalších členů 2.51 m.
+8 kapitánských hlídek a 2 elitní stráže. Obnova nastavena na 180 s na všech 34 stanovištích.
+
+Zkouška v NWN:EE 8193.37-17 se stejnou sadou HAKů a TLK.
+V měřicí kopii byly změněny pouze vstupní souřadnice a událost vstupu kvůli měření.
+Vstupní síň se aktivovala při pěším vstupu. Ostatní stanoviště se aktivovala přes běžné OnEnter při přesunu testovací postavy.
+Hrály sólové postavy na 21. a 25. úrovni s 210 000 a 300 000 XP, bez postihu za podrasu.
+Měřicí postavy byly v bezpečí před zraněním a poslední zásah provedl skript v kontextu postavy.
+
+Výsledky na 21. úrovni
+wbs_p0_hall_m · poručík, pěšák, pěšák
+wbs_maugtres_m · kapitán, kladivoun, seržant
+wbs_p2_water_m · kladivoun, seržant, seržant
+poručík · 300 ŽB · 76 XP
+pěšák · 233 ŽB · 40 XP
+kapitán · 450 ŽB · 126 XP
+kladivoun · 400 ŽB · 110 XP
+seržant · 375 ŽB · 101 XP
+
+Vstupní síň měla po porážce v čase +167 s původní generaci. V čase +190 s byla připravená.
+Další pěší vstup založil druhou generaci se třemi Maugy.
+
+Výsledky na 25. úrovni
+Všech 34 stanovišť vytvořilo šest živých Maugů na podlaze. Nové šesté pozice souhlasí s výškou podlahy.
+Střety se spouštěly v klientu; výdrž a průběh soubojů plné družiny tato zkouška neměřila.
+kladivoun · 70 XP
+seržant · 64 XP
+kapitán · 80 XP
+
+wbmi_plus2 · wbs_maugserv_m · 3× kladivoun, 2× seržant, 1× kapitán
+wbmi_plus2 · wbs_p2_va_m · 3× kladivoun, 3× seržant
+wbmi_plus2 · wbs_p2_vb_m · 3× kladivoun, 3× seržant
+wbmi_plus2 · wbs_p2_s_m · 3× kladivoun, 3× seržant
+wbmi_plus2 · wbs_p2_water_m · 3× kladivoun, 2× seržant, 1× kapitán
+wbmi_plus1 · wbs_maugtres_m · 2× kapitán, 2× kladivoun, 2× seržant
+wbmi_plus1 · wbs_p1_va_m · 3× kladivoun, 3× seržant
+wbmi_plus1 · wbs_p1_vb_m · 3× kladivoun, 3× seržant
+wbmi_plus1 · wbs_p1_s_m · 3× kladivoun, 3× seržant
+wbmi_plus1 · wbs_p1_arch_m · 3× kladivoun, 2× seržant, 1× kapitán
+wbmi_sestup · wbs_maugarm_m · 3× kladivoun, 2× seržant, 1× kapitán
+wbmi_sestup · wbs_p0_va_m · 3× kladivoun, 3× seržant
+wbmi_sestup · wbs_p0_vb_m · 3× kladivoun, 3× seržant
+wbmi_sestup · wbs_p0_s_m · 3× kladivoun, 3× seržant
+wbmi_sestup · wbs_p0_kom_m · 3× kladivoun, 2× seržant, 1× kapitán
+wbmi_sestup · wbs_p0_hall_m · 3× kladivoun, 3× seržant
+wbmi_mesto · wbs_n1_va_m · 3× kladivoun, 3× seržant
+wbmi_mesto · wbs_n1_vb_m · 3× kladivoun, 3× seržant
+wbmi_mesto · wbs_n1_s_m · 3× kladivoun, 3× seržant
+wbmi_mesto · wbs_n1_skl_m · 3× kladivoun, 3× seržant
+wbmi_mesto · wbs_n1_zas_m · 3× kladivoun, 3× seržant
+wbmi_mesto · wbs_n1_market_m · 3× kladivoun, 2× seržant, 1× kapitán
+wbmi_vyhne · wbs_maugtool_m · 3× kladivoun, 3× seržant
+wbmi_vyhne · wbs_n2_va_m · 3× kladivoun, 3× seržant
+wbmi_vyhne · wbs_n2_vb_m · 3× kladivoun, 3× seržant
+wbmi_vyhne · wbs_n2_s_m · 3× kladivoun, 3× seržant
+wbmi_vyhne · wbs_n2_kov_m · 3× kladivoun, 2× seržant, 1× kapitán
+wbmi_vyhne · wbs_n2_sl_m · 3× kladivoun, 3× seržant
+wbmi_dobyvky · wbs_n3_va_m · 3× kladivoun, 3× seržant
+wbmi_dobyvky · wbs_n3_vb_m · 3× kladivoun, 3× seržant
+wbmi_dobyvky · wbs_n3_s_m · 3× kladivoun, 3× seržant
+wbmi_dobyvky · wbs_n3_ze_m · 3× kladivoun, 2× seržant, 1× kapitán
+wbmi_dobyvky · wbs_n3_zl_m · 3× kladivoun, 2× seržant, 1× kapitán
+wbmi_dobyvky · wbs_n3_skl_m · 3× kladivoun, 3× seržant

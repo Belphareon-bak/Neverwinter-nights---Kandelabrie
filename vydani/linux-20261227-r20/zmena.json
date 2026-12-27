@@ -1,0 +1,31 @@
+{
+  "sestava": "kandelabrie-i-linux-20261227-r20",
+  "modul_r19_sha256": "dfdae57ff4f853a3cef57c5bc2e1ef10868d49e5e3f13429c2c5e5e99eee8365",
+  "modul_r20_sha256": "4d3d08904ddeae47c43d8c9513f4e29844c63fd3c05b19df833636873ead0da7",
+  "erf_sha256": "0d0c674c5f13c88b8ec1f4cd90085bf264a0c17a8f74c7ac6d7404006eb8149b",
+  "prostredky": [
+    "wbm_enter.ncs",
+    "wbm_enter.nss",
+    "wbmg_maugcap.utc",
+    "wbmg_maugfoot.utc",
+    "wbmg_maugham.utc",
+    "wbmg_mauglieu.utc",
+    "wbmg_maugserg.utc",
+    "wbmi_dobyvky.gic",
+    "wbmi_dobyvky.git",
+    "wbmi_mesto.gic",
+    "wbmi_mesto.git",
+    "wbmi_plus1.gic",
+    "wbmi_plus1.git",
+    "wbmi_plus2.gic",
+    "wbmi_plus2.git",
+    "wbmi_sestup.gic",
+    "wbmi_sestup.git",
+    "wbmi_vyhne.gic",
+    "wbmi_vyhne.git"
+  ],
+  "odstranene_prostredky": [
+    "wbmg_maugfxp.utc",
+    "wbmg_mauglxp.utc"
+  ]
+}

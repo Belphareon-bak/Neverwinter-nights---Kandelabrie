@@ -1,6 +1,8 @@
 # Bílá Žíla
 
-Aktuální integrovaná [sestava Kandelábrie r19](../../vydani/linux-20261227-r19/README.md) používá upravenou pokladnici, zbrojnici a hlídky. Níže jsou údaje k samostatné sestavě Bílé Žíly.
+V [integrované Kandelábrii r20](../../vydani/linux-20261227-r20/README.md) je 34 maugských hlídek po 3–6 tvorech. Na 25. úrovni nastupuje šest Maugů a na určených stanovištích jsou mezi nimi kapitáni. [Životy, XP a srovnání s orky](../../vydani/linux-20261227-r20/maugove-a-orkove.md)
+
+Níže jsou údaje k samostatné sestavě Bílé Žíly.
 
 Mithrilové doly pro Kandelábrii I v Neverwinter Nights: Enhanced Edition, navržené pro úrovně 29–31. Z osady Na Rovině vede hlavní brána do P0. Schodiště S propojuje všech osm pater. Za provozu náhonu slouží VA k osobní i nákladní přepravě a VB k přepravě osob.
 
