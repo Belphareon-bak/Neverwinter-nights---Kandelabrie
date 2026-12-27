@@ -1,0 +1,18 @@
+Kandelábrie I · kompletní vydání r22 pro Linux · 27. prosince 2026
+
+Předchozí vydání    kandelabrie-i-linux-20261227-r21
+Předchozí commit    ff0c9a16ad99aeb94f81c1265186c662864f631e
+Předchozí ZIP       398fda77e3c037cfa2b02272345c069ac2a04c14e5d80e928d1520256f938040
+ZIP r22 SHA-256     bad48bd67dcf297d659c8ec0e53aef0d1a23acbe5984a23eaed6bb2fe215ee28
+Modul r22 SHA-256   37ade2d92a9d0fb8d76a8c6d62745ec93515f1b2a1dafbd768af5d267243fe5d
+
+Modul se podařilo znovu sestavit z ověřeného r21 a přiloženého ERF. Výstup je bajtově shodný s modulem ověřeným v klientu.
+ZIP byl rozbalen do nového adresáře. Všech 65 souborů z SHA256SUMS prošlo kontrolou. Balík obsahuje 351 oblastí, 28 HAKů, český TLK a katalog ATS.
+Linux NWServer 8193.37-17 načetl modul z rozbaleného ZIPu v izolovaném profilu.
+Klientské ověření pokladu a výrobků je v poklad-a-ats.txt.
+
+Katalog ATS má u 31 výstupů doplněnou Upíří regeneraci +2 na oborovém listu i v úplném soupisu.
+Ostatní části XLSX, včetně listů se vzorci a jejich hodnotami, jsou bajtově shodné.
+LibreOffice přepočítal 1265 vzorců v ověřovací kopii bez chyb.
+I [2026-12-27T23:17:58] 1 successful, 0 skipped, 0 errored
+Kompilace obsluhy pokladu je bajtově shodná s vydávaným modulem.

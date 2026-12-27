@@ -1,0 +1,63 @@
+Kandelábrie I · Poklad Železné věže a kovové výrobky ATS
+Zkouška schválených úprav, 27. prosince 2026
+
+Výchozí modul r22  16b5d80fd8065deffc0259f466304ac3871681ed794ab34122bf1bbb610b296f
+Původní modul      abf6b212fa50871e8f5e66ef03465e07f57b75bb85c1cc782c335a02da5ee6a1
+Zkušební export    37ade2d92a9d0fb8d76a8c6d62745ec93515f1b2a1dafbd768af5d267243fe5d
+ERF pracovní úpravy 4f6dd2049699dfd4a558f2370625c2460bcb3734d5ef5c1db002f7df9b85b18e
+
+První návštěva tří postav
+
+Výpočet předpokládá čerstvé naplnění a tři postavy bez dřívějšího osobního podílu, s volným inventářem. Každá z nich otevře truhlu a získá 3 000 až 6 000 zl. a jeden předmět z 52 předloh podle seskupení povolání. Druhý předmět má u každé 20% šanci a bude jiného druhu. Všech devět skupin má na výběr více druhů. Za družinu jde o 9 000 až 18 000 zl. a tři až šest osobních kusů. Šance na alespoň jeden druhý kus v družině je 1 − 0,8³ = 48,8 %.
+
+Společný los při prvním otevření zahrnuje tři nezávislé hody.
+• Jeden původní pojmenovaný předmět, např. Taralash či Crossbow of the Unicorn. Z 64 pozic po 99% hodu jich obsahuje předlohu 22. Celková šance je 34,03125 %. Pravděpodobnost každého ponechaného předmětu je stejná jako v r22.
+• Jeden slotový předmět při 5% hodu. Každá ze 44 možností má stejnou váhu. Třicet zbraní má sloty 3+1. Z kamenů zbývá šest silných 1k10, šest velmi silných 1k12 a dva očarovací +4/+5. Rozdělení celkové šance je přibližně 3,41 % na zbraň a 1,59 % na kámen.
+• Jeden díl Nebeské koruny nebo spojovací listina při 20% hodu a splnění podmínek skriptu artefaktu.
+
+Vyřazeny byly Sling of Seeking, Crossbow of Affliction, Crossbow of the High Forest, šest průměrných kamenů a třicet zbraní s konfigurací 3+0. Další společný los připadá na první otevření po 1 800 s. Osobní podíl je jednorázový a jeho záznam je v databázi.
+
+Vzhled a vlastnosti craftu
+
+U novějších modelů bez přímé původní předlohy se převzala barva ze srovnatelného původního výrobku ze stejného kovu. U starších se porovnala jejich vlastní původní paleta. Helmy a štíty už odpovídaly původnímu vzhledu. U štítů je kov vyjádřen variantou modelu. Zkouška barev proběhla na nově vytvořených výstupech z registru ATS. Snímky před a po ukazují stejný typ zlaté paladinské zbroje na stejné testovací postavě a přiblíženou kameru.
+
+Upíří regeneraci +2 dostalo všech 31 výjimečných adamantinových zbraní v registru včetně vrhacích. Klient ověřil vlastnost na skutečném výstupu výrobního skriptu a běžnou variantu bez této vlastnosti. Léčení po zásahu nebylo měřeno.
+
+Ověření sestavy
+
+Linux NWServer 8193.37-17 načetl přesný zkušební export. Izolovaný klient použil tentýž export s testovacím vstupním skriptem a předlohou původního vzhledu. Záznam níže zachycuje běžnou akci otevření odemčené truhly s jednou postavou v komnatách pána, opakované volání skriptu při aktivním časovači a kontrolované slotové losy. Výsledek pro tři postavy je odvozen ze skriptů a jejich tabulek.
+
+Pomocné moduly aurora.py a sestav_k1.py pro editovatelný zdroj jsou v repozitáři neverwinternights-kandelabrie v commitu ff0c9a16ad99aeb94f81c1265186c662864f631e. Nacházejí se pod dungeony/hvezdarna-druheho-nebe/zdroje a dungeony/hvezdarna-druheho-nebe/napojeni. Vstupy ověřuje prepare_changes.py. Kompilace obsluhy con_zv_wep4_5 používá zdroje z r22 a tři přiložené NWScript soubory.
+
+Porovnání obsahu
+
+Pracovní export lze přesně znovu sestavit z ověřeného modulu r22 a ERF. ZIP a lokální modul zůstaly v původní verzi.
+Rozdíl v exportu: 122 prostředků, {2025: 118, 2010: 1, 2009: 3}
+Zbrojíř: 504 receptů, z toho 87 barevných oprav. U všech ověřen historický vzhled, u upravených mimo paletu zachován celý obsah předlohy.
+Počet jednotlivých variant podle základního typu: {'16': 240, '17': 192, '14': 24, '56': 24, '57': 24}
+Adamantin: 31 výjimečných receptů má nativní Upíří regeneraci +2, žádný jiný rozdíl v předlohách.
+Truhla: 22 původních vah z 64, šance spolu 34,03125 %. Slotový los 5 % mezi 30 zbraněmi 3+1 a 14 kameny. Zásoba jiných truhel a skript artefaktu jsou shodné s r22.
+Osobní odměny: 3 000–6 000 zl. a jeden kus podle buildu, 20 % na druhý. Skript a tabulka osobního podílu shodné s r22.
+
+Protokol klienta
+
+gold_from_craft_registry|PASS|54 -> 9/9
+gold_helm_and_shield|PASS|ats_c_av1779|ats_c_av1903
+vampiric_exceptional_only|PASS|exceptional=2|normal=0
+throwing_blueprint|PASS|ats_c_w501_e_ada
+equipped_before|PASS|qa_gold_pred
+equipped_after|PASS|ats_c_a010_n_gol
+first_tower_open|PASS|5205
+reopen_active_timer|PASS|same_personal_reward|same_chest_contents
+all_eligible_templates_resolve|PASS|22 weighted named entries|44 socket items
+SOCKET|kamenslot_10_09
+SOCKET|slot_3_1_dyka
+SOCKET|slot_3_1_kukri
+SOCKET|kamenslot_07_09
+SOCKET|kamenslot_06_09
+SOCKET|kamenslot_05_09
+SOCKET|kamenslot_07_14
+SOCKET|slot_3_1_remdih
+socket_pool_in_game|PASS|8|denied=0
+removed_legacy_slots|PASS|3 empty and Taralash retained
+DONE

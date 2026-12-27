@@ -1,0 +1,7734 @@
+{
+  "výchozí_modul": "16b5d80fd8065deffc0259f466304ac3871681ed794ab34122bf1bbb610b296f",
+  "původní_modul": "abf6b212fa50871e8f5e66ef03465e07f57b75bb85c1cc782c335a02da5ee6a1",
+  "výsledný_modul": "37ade2d92a9d0fb8d76a8c6d62745ec93515f1b2a1dafbd768af5d267243fe5d",
+  "otisk_vrstvy": "4f6dd2049699dfd4a558f2370625c2460bcb3734d5ef5c1db002f7df9b85b18e",
+  "prostředky": [
+    "ats_c_a002_e_ada.uti",
+    "ats_c_a002_e_mit.uti",
+    "ats_c_a002_e_myr.uti",
+    "ats_c_a002_n_ada.uti",
+    "ats_c_a002_n_mit.uti",
+    "ats_c_a002_n_myr.uti",
+    "ats_c_a003_e_ada.uti",
+    "ats_c_a003_e_mit.uti",
+    "ats_c_a003_e_myr.uti",
+    "ats_c_a003_n_ada.uti",
+    "ats_c_a003_n_mit.uti",
+    "ats_c_a003_n_myr.uti",
+    "ats_c_a004_e_ada.uti",
+    "ats_c_a004_e_mit.uti",
+    "ats_c_a004_e_myr.uti",
+    "ats_c_a004_e_sye.uti",
+    "ats_c_a004_n_ada.uti",
+    "ats_c_a004_n_mit.uti",
+    "ats_c_a004_n_myr.uti",
+    "ats_c_a004_n_sye.uti",
+    "ats_c_a005_e_ada.uti",
+    "ats_c_a005_e_mit.uti",
+    "ats_c_a005_e_myr.uti",
+    "ats_c_a005_n_ada.uti",
+    "ats_c_a005_n_mit.uti",
+    "ats_c_a005_n_myr.uti",
+    "ats_c_a006_e_ada.uti",
+    "ats_c_a006_e_mit.uti",
+    "ats_c_a006_e_myr.uti",
+    "ats_c_a006_n_ada.uti",
+    "ats_c_a006_n_mit.uti",
+    "ats_c_a006_n_myr.uti",
+    "ats_c_a007_e_ada.uti",
+    "ats_c_a007_e_mit.uti",
+    "ats_c_a007_e_myr.uti",
+    "ats_c_a007_n_ada.uti",
+    "ats_c_a007_n_mit.uti",
+    "ats_c_a007_n_myr.uti",
+    "ats_c_a008_e_ada.uti",
+    "ats_c_a008_e_mit.uti",
+    "ats_c_a008_n_ada.uti",
+    "ats_c_a008_n_mit.uti",
+    "ats_c_a008_n_myr.uti",
+    "ats_c_a009_e_ada.uti",
+    "ats_c_a009_e_bla.uti",
+    "ats_c_a009_e_bro.uti",
+    "ats_c_a009_e_cop.uti",
+    "ats_c_a009_e_gol.uti",
+    "ats_c_a009_e_iro.uti",
+    "ats_c_a009_e_mit.uti",
+    "ats_c_a009_e_myr.uti",
+    "ats_c_a009_e_rub.uti",
+    "ats_c_a009_e_sil.uti",
+    "ats_c_a009_e_sye.uti",
+    "ats_c_a009_e_ver.uti",
+    "ats_c_a009_n_ada.uti",
+    "ats_c_a009_n_bla.uti",
+    "ats_c_a009_n_bro.uti",
+    "ats_c_a009_n_cop.uti",
+    "ats_c_a009_n_gol.uti",
+    "ats_c_a009_n_iro.uti",
+    "ats_c_a009_n_mit.uti",
+    "ats_c_a009_n_myr.uti",
+    "ats_c_a009_n_rub.uti",
+    "ats_c_a009_n_sil.uti",
+    "ats_c_a009_n_sye.uti",
+    "ats_c_a009_n_ver.uti",
+    "ats_c_a010_e_ada.uti",
+    "ats_c_a010_e_gol.uti",
+    "ats_c_a010_e_mit.uti",
+    "ats_c_a010_e_myr.uti",
+    "ats_c_a010_e_sye.uti",
+    "ats_c_a010_n_ada.uti",
+    "ats_c_a010_n_gol.uti",
+    "ats_c_a010_n_mit.uti",
+    "ats_c_a010_n_myr.uti",
+    "ats_c_a010_n_sye.uti",
+    "ats_c_a011_e_ada.uti",
+    "ats_c_a011_e_gol.uti",
+    "ats_c_a011_e_mit.uti",
+    "ats_c_a011_e_myr.uti",
+    "ats_c_a011_e_sye.uti",
+    "ats_c_a011_n_ada.uti",
+    "ats_c_a011_n_gol.uti",
+    "ats_c_a011_n_mit.uti",
+    "ats_c_a011_n_myr.uti",
+    "ats_c_a011_n_sye.uti",
+    "ats_c_w001_e_ada.uti",
+    "ats_c_w002_e_ada.uti",
+    "ats_c_w003_e_ada.uti",
+    "ats_c_w004_e_ada.uti",
+    "ats_c_w101_e_ada.uti",
+    "ats_c_w102_e_ada.uti",
+    "ats_c_w103_e_ada.uti",
+    "ats_c_w104_e_ada.uti",
+    "ats_c_w105_e_ada.uti",
+    "ats_c_w106_e_ada.uti",
+    "ats_c_w107_e_ada.uti",
+    "ats_c_w108_e_ada.uti",
+    "ats_c_w201_e_ada.uti",
+    "ats_c_w202_e_ada.uti",
+    "ats_c_w203_e_ada.uti",
+    "ats_c_w204_e_ada.uti",
+    "ats_c_w205_e_ada.uti",
+    "ats_c_w206_e_ada.uti",
+    "ats_c_w207_e_ada.uti",
+    "ats_c_w401_e_ada.uti",
+    "ats_c_w402_e_ada.uti",
+    "ats_c_w403_e_ada.uti",
+    "ats_c_w404_e_ada.uti",
+    "ats_c_w405_e_ada.uti",
+    "ats_c_w406_e_ada.uti",
+    "ats_c_w407_e_ada.uti",
+    "ats_c_w408_e_ada.uti",
+    "ats_c_w409_e_ada.uti",
+    "ats_c_w501_e_ada.uti",
+    "ats_c_w502_e_ada.uti",
+    "ats_c_w503_e_ada.uti",
+    "con_zv_wep4_5.ncs",
+    "con_zv_wep4_5.nss",
+    "k1zv_slots_i.nss",
+    "k1zv_unikat_i.nss"
+  ],
+  "zbrojíř": [
+    {
+      "recept": "ats_c_a001_e_ada",
+      "výstup": "ats_c_av0772",
+      "vzor": "ats_c_a001_e_ada",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 46,
+        "Leather1Color": 23,
+        "Leather2Color": 45,
+        "Metal1Color": 2,
+        "Metal2Color": 31
+      }
+    },
+    {
+      "recept": "ats_c_a001_e_bla",
+      "výstup": "ats_c_av1856",
+      "vzor": "ats_c_a001_e_bla",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 12,
+        "Leather1Color": 45,
+        "Leather2Color": 14,
+        "Metal1Color": 7,
+        "Metal2Color": 3
+      }
+    },
+    {
+      "recept": "ats_c_a001_e_bro",
+      "výstup": "ats_c_av1854",
+      "vzor": "ats_c_a001_e_bro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 15,
+        "Cloth2Color": 14,
+        "Leather1Color": 13,
+        "Leather2Color": 15,
+        "Metal1Color": 22,
+        "Metal2Color": 21
+      }
+    },
+    {
+      "recept": "ats_c_a001_e_cop",
+      "výstup": "ats_c_av1858",
+      "vzor": "ats_c_a001_e_cop",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 5,
+        "Cloth2Color": 7,
+        "Leather1Color": 5,
+        "Leather2Color": 7,
+        "Metal1Color": 17,
+        "Metal2Color": 16
+      }
+    },
+    {
+      "recept": "ats_c_a001_e_gol",
+      "výstup": "ats_c_av1868",
+      "vzor": "ats_c_a001_e_gol",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 8,
+        "Cloth2Color": 9,
+        "Leather1Color": 9,
+        "Leather2Color": 10,
+        "Metal1Color": 9,
+        "Metal2Color": 8
+      }
+    },
+    {
+      "recept": "ats_c_a001_e_iro",
+      "výstup": "ats_c_av1870",
+      "vzor": "ats_c_a001_e_iro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 11,
+        "Cloth2Color": 21,
+        "Leather1Color": 13,
+        "Leather2Color": 14,
+        "Metal1Color": 6,
+        "Metal2Color": 5
+      }
+    },
+    {
+      "recept": "ats_c_a001_e_mit",
+      "výstup": "ats_c_av0774",
+      "vzor": "ats_c_a001_e_mit",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 20,
+        "Cloth2Color": 20,
+        "Leather1Color": 20,
+        "Leather2Color": 20,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a001_e_myr",
+      "výstup": "ats_c_av0776",
+      "vzor": "ats_c_a001_e_myr",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 46,
+        "Leather1Color": 23,
+        "Leather2Color": 45,
+        "Metal1Color": 2,
+        "Metal2Color": 31
+      }
+    },
+    {
+      "recept": "ats_c_a001_e_rub",
+      "výstup": "ats_c_av1860",
+      "vzor": "ats_c_a001_e_rub",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 37,
+        "Cloth2Color": 13,
+        "Leather1Color": 15,
+        "Leather2Color": 14,
+        "Metal1Color": 25,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a001_e_sil",
+      "výstup": "ats_c_av1862",
+      "vzor": "ats_c_a001_e_sil",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 21,
+        "Cloth2Color": 20,
+        "Leather1Color": 13,
+        "Leather2Color": 12,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a001_e_sye",
+      "výstup": "ats_c_av1864",
+      "vzor": "ats_c_a001_e_sye",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 46,
+        "Cloth2Color": 13,
+        "Leather1Color": 15,
+        "Leather2Color": 14,
+        "Metal1Color": 33,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a001_e_ver",
+      "výstup": "ats_c_av1866",
+      "vzor": "ats_c_a001_e_ver",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 31,
+        "Cloth2Color": 13,
+        "Leather1Color": 15,
+        "Leather2Color": 14,
+        "Metal1Color": 41,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a001_n_ada",
+      "výstup": "ats_c_av0771",
+      "vzor": "ats_c_a001_n_ada",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 46,
+        "Leather1Color": 23,
+        "Leather2Color": 45,
+        "Metal1Color": 2,
+        "Metal2Color": 31
+      }
+    },
+    {
+      "recept": "ats_c_a001_n_bla",
+      "výstup": "ats_c_av1855",
+      "vzor": "ats_c_a001_n_bla",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 12,
+        "Leather1Color": 45,
+        "Leather2Color": 14,
+        "Metal1Color": 7,
+        "Metal2Color": 3
+      }
+    },
+    {
+      "recept": "ats_c_a001_n_bro",
+      "výstup": "ats_c_av1853",
+      "vzor": "ats_c_a001_n_bro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 15,
+        "Cloth2Color": 14,
+        "Leather1Color": 13,
+        "Leather2Color": 15,
+        "Metal1Color": 22,
+        "Metal2Color": 21
+      }
+    },
+    {
+      "recept": "ats_c_a001_n_cop",
+      "výstup": "ats_c_av1857",
+      "vzor": "ats_c_a001_n_cop",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 5,
+        "Cloth2Color": 7,
+        "Leather1Color": 5,
+        "Leather2Color": 7,
+        "Metal1Color": 17,
+        "Metal2Color": 16
+      }
+    },
+    {
+      "recept": "ats_c_a001_n_gol",
+      "výstup": "ats_c_av1867",
+      "vzor": "ats_c_a001_n_gol",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 8,
+        "Cloth2Color": 9,
+        "Leather1Color": 9,
+        "Leather2Color": 10,
+        "Metal1Color": 9,
+        "Metal2Color": 8
+      }
+    },
+    {
+      "recept": "ats_c_a001_n_iro",
+      "výstup": "ats_c_av1869",
+      "vzor": "ats_c_a001_n_iro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 11,
+        "Cloth2Color": 21,
+        "Leather1Color": 13,
+        "Leather2Color": 14,
+        "Metal1Color": 6,
+        "Metal2Color": 5
+      }
+    },
+    {
+      "recept": "ats_c_a001_n_mit",
+      "výstup": "ats_c_av0773",
+      "vzor": "ats_c_a001_n_mit",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 20,
+        "Cloth2Color": 20,
+        "Leather1Color": 20,
+        "Leather2Color": 20,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a001_n_myr",
+      "výstup": "ats_c_av0775",
+      "vzor": "ats_c_a001_n_myr",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 46,
+        "Leather1Color": 23,
+        "Leather2Color": 45,
+        "Metal1Color": 2,
+        "Metal2Color": 31
+      }
+    },
+    {
+      "recept": "ats_c_a001_n_rub",
+      "výstup": "ats_c_av1859",
+      "vzor": "ats_c_a001_n_rub",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 37,
+        "Cloth2Color": 13,
+        "Leather1Color": 15,
+        "Leather2Color": 14,
+        "Metal1Color": 25,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a001_n_sil",
+      "výstup": "ats_c_av1861",
+      "vzor": "ats_c_a001_n_sil",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 21,
+        "Cloth2Color": 20,
+        "Leather1Color": 13,
+        "Leather2Color": 12,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a001_n_sye",
+      "výstup": "ats_c_av1863",
+      "vzor": "ats_c_a001_n_sye",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 46,
+        "Cloth2Color": 13,
+        "Leather1Color": 15,
+        "Leather2Color": 14,
+        "Metal1Color": 33,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a001_n_ver",
+      "výstup": "ats_c_av1865",
+      "vzor": "ats_c_a001_n_ver",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 31,
+        "Cloth2Color": 13,
+        "Leather1Color": 15,
+        "Leather2Color": 14,
+        "Metal1Color": 41,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a002_e_ada",
+      "výstup": "ats_c_a002_e_ada",
+      "vzor": "ats_c_a001_e_ada",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a002_e_ada"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 46,
+        "Leather1Color": 23,
+        "Leather2Color": 45,
+        "Metal1Color": 2,
+        "Metal2Color": 31
+      }
+    },
+    {
+      "recept": "ats_c_a002_e_bla",
+      "výstup": "ats_c_av2054",
+      "vzor": "ats_c_a002_e_bla",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 15,
+        "Leather1Color": 15,
+        "Leather2Color": 14,
+        "Metal1Color": 3,
+        "Metal2Color": 7
+      }
+    },
+    {
+      "recept": "ats_c_a002_e_bro",
+      "výstup": "ats_c_av2052",
+      "vzor": "ats_c_a002_e_bro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 11,
+        "Cloth2Color": 13,
+        "Leather1Color": 15,
+        "Leather2Color": 15,
+        "Metal1Color": 22,
+        "Metal2Color": 22
+      }
+    },
+    {
+      "recept": "ats_c_a002_e_cop",
+      "výstup": "ats_c_av2056",
+      "vzor": "ats_c_a002_e_cop",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 11,
+        "Cloth2Color": 3,
+        "Leather1Color": 3,
+        "Leather2Color": 11,
+        "Metal1Color": 18,
+        "Metal2Color": 19
+      }
+    },
+    {
+      "recept": "ats_c_a002_e_gol",
+      "výstup": "ats_c_av2066",
+      "vzor": "ats_c_a002_e_gol",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 9,
+        "Cloth2Color": 1,
+        "Leather1Color": 2,
+        "Leather2Color": 10,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a002_e_iro",
+      "výstup": "ats_c_av2068",
+      "vzor": "ats_c_a002_e_iro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 11,
+        "Cloth2Color": 3,
+        "Leather1Color": 3,
+        "Leather2Color": 11,
+        "Metal1Color": 6,
+        "Metal2Color": 6
+      }
+    },
+    {
+      "recept": "ats_c_a002_e_mit",
+      "výstup": "ats_c_a002_e_mit",
+      "vzor": "ats_c_a001_e_mit",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a002_e_mit"
+      ],
+      "barvy": {
+        "Cloth1Color": 20,
+        "Cloth2Color": 20,
+        "Leather1Color": 20,
+        "Leather2Color": 20,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a002_e_myr",
+      "výstup": "ats_c_a002_e_myr",
+      "vzor": "ats_c_a008_e_myr",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a002_e_myr"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 21,
+        "Leather1Color": 21,
+        "Leather2Color": 22,
+        "Metal1Color": 48,
+        "Metal2Color": 33
+      }
+    },
+    {
+      "recept": "ats_c_a002_e_rub",
+      "výstup": "ats_c_av2058",
+      "vzor": "ats_c_a002_e_rub",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 7,
+        "Cloth2Color": 15,
+        "Leather1Color": 15,
+        "Leather2Color": 14,
+        "Metal1Color": 25,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a002_e_sil",
+      "výstup": "ats_c_av2060",
+      "vzor": "ats_c_a002_e_sil",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 9,
+        "Cloth2Color": 1,
+        "Leather1Color": 2,
+        "Leather2Color": 10,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a002_e_sye",
+      "výstup": "ats_c_av2062",
+      "vzor": "ats_c_a002_e_sye",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 25,
+        "Cloth2Color": 15,
+        "Leather1Color": 15,
+        "Leather2Color": 14,
+        "Metal1Color": 32,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a002_e_ver",
+      "výstup": "ats_c_av2064",
+      "vzor": "ats_c_a002_e_ver",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 49,
+        "Cloth2Color": 15,
+        "Leather1Color": 15,
+        "Leather2Color": 14,
+        "Metal1Color": 41,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a002_n_ada",
+      "výstup": "ats_c_a002_n_ada",
+      "vzor": "ats_c_a001_n_ada",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a002_n_ada"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 46,
+        "Leather1Color": 23,
+        "Leather2Color": 45,
+        "Metal1Color": 2,
+        "Metal2Color": 31
+      }
+    },
+    {
+      "recept": "ats_c_a002_n_bla",
+      "výstup": "ats_c_av2053",
+      "vzor": "ats_c_a002_n_bla",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 15,
+        "Leather1Color": 15,
+        "Leather2Color": 14,
+        "Metal1Color": 3,
+        "Metal2Color": 7
+      }
+    },
+    {
+      "recept": "ats_c_a002_n_bro",
+      "výstup": "ats_c_av2051",
+      "vzor": "ats_c_a002_n_bro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 11,
+        "Cloth2Color": 13,
+        "Leather1Color": 15,
+        "Leather2Color": 15,
+        "Metal1Color": 22,
+        "Metal2Color": 22
+      }
+    },
+    {
+      "recept": "ats_c_a002_n_cop",
+      "výstup": "ats_c_av2055",
+      "vzor": "ats_c_a002_n_cop",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 11,
+        "Cloth2Color": 3,
+        "Leather1Color": 3,
+        "Leather2Color": 11,
+        "Metal1Color": 18,
+        "Metal2Color": 19
+      }
+    },
+    {
+      "recept": "ats_c_a002_n_gol",
+      "výstup": "ats_c_av2065",
+      "vzor": "ats_c_a002_n_gol",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 9,
+        "Cloth2Color": 1,
+        "Leather1Color": 2,
+        "Leather2Color": 10,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a002_n_iro",
+      "výstup": "ats_c_av2067",
+      "vzor": "ats_c_a002_n_iro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 11,
+        "Cloth2Color": 3,
+        "Leather1Color": 3,
+        "Leather2Color": 11,
+        "Metal1Color": 6,
+        "Metal2Color": 6
+      }
+    },
+    {
+      "recept": "ats_c_a002_n_mit",
+      "výstup": "ats_c_a002_n_mit",
+      "vzor": "ats_c_a001_n_mit",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a002_n_mit"
+      ],
+      "barvy": {
+        "Cloth1Color": 20,
+        "Cloth2Color": 20,
+        "Leather1Color": 20,
+        "Leather2Color": 20,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a002_n_myr",
+      "výstup": "ats_c_a002_n_myr",
+      "vzor": "ats_c_a008_e_myr",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a002_n_myr"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 21,
+        "Leather1Color": 21,
+        "Leather2Color": 22,
+        "Metal1Color": 48,
+        "Metal2Color": 33
+      }
+    },
+    {
+      "recept": "ats_c_a002_n_rub",
+      "výstup": "ats_c_av2057",
+      "vzor": "ats_c_a002_n_rub",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 7,
+        "Cloth2Color": 15,
+        "Leather1Color": 15,
+        "Leather2Color": 14,
+        "Metal1Color": 25,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a002_n_sil",
+      "výstup": "ats_c_av2059",
+      "vzor": "ats_c_a002_n_sil",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 9,
+        "Cloth2Color": 22,
+        "Leather1Color": 7,
+        "Leather2Color": 22,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a002_n_sye",
+      "výstup": "ats_c_av2061",
+      "vzor": "ats_c_a002_n_sye",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 25,
+        "Cloth2Color": 15,
+        "Leather1Color": 15,
+        "Leather2Color": 14,
+        "Metal1Color": 32,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a002_n_ver",
+      "výstup": "ats_c_av2063",
+      "vzor": "ats_c_a002_n_ver",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 49,
+        "Cloth2Color": 15,
+        "Leather1Color": 15,
+        "Leather2Color": 14,
+        "Metal1Color": 41,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a003_e_ada",
+      "výstup": "ats_c_a003_e_ada",
+      "vzor": "ats_c_a001_e_ada",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a003_e_ada"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 46,
+        "Leather1Color": 23,
+        "Leather2Color": 45,
+        "Metal1Color": 2,
+        "Metal2Color": 31
+      }
+    },
+    {
+      "recept": "ats_c_a003_e_bla",
+      "výstup": "ats_c_av1874",
+      "vzor": "ats_c_a003_e_bla",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 45,
+        "Cloth2Color": 45,
+        "Leather1Color": 45,
+        "Leather2Color": 45,
+        "Metal1Color": 3,
+        "Metal2Color": 7
+      }
+    },
+    {
+      "recept": "ats_c_a003_e_bro",
+      "výstup": "ats_c_av1872",
+      "vzor": "ats_c_a003_e_bro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 7,
+        "Cloth2Color": 7,
+        "Leather1Color": 7,
+        "Leather2Color": 7,
+        "Metal1Color": 19,
+        "Metal2Color": 19
+      }
+    },
+    {
+      "recept": "ats_c_a003_e_cop",
+      "výstup": "ats_c_av1876",
+      "vzor": "ats_c_a003_e_cop",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 35,
+        "Cloth2Color": 34,
+        "Leather1Color": 35,
+        "Leather2Color": 35,
+        "Metal1Color": 17,
+        "Metal2Color": 18
+      }
+    },
+    {
+      "recept": "ats_c_a003_e_gol",
+      "výstup": "ats_c_av1886",
+      "vzor": "ats_c_a003_e_gol",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 9,
+        "Cloth2Color": 8,
+        "Leather1Color": 8,
+        "Leather2Color": 8,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a003_e_iro",
+      "výstup": "ats_c_av1888",
+      "vzor": "ats_c_a003_e_iro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 3,
+        "Cloth2Color": 2,
+        "Leather1Color": 3,
+        "Leather2Color": 2,
+        "Metal1Color": 6,
+        "Metal2Color": 5
+      }
+    },
+    {
+      "recept": "ats_c_a003_e_mit",
+      "výstup": "ats_c_a003_e_mit",
+      "vzor": "ats_c_a001_e_mit",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a003_e_mit"
+      ],
+      "barvy": {
+        "Cloth1Color": 20,
+        "Cloth2Color": 20,
+        "Leather1Color": 20,
+        "Leather2Color": 20,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a003_e_myr",
+      "výstup": "ats_c_a003_e_myr",
+      "vzor": "ats_c_a008_e_myr",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a003_e_myr"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 21,
+        "Leather1Color": 21,
+        "Leather2Color": 22,
+        "Metal1Color": 48,
+        "Metal2Color": 33
+      }
+    },
+    {
+      "recept": "ats_c_a003_e_rub",
+      "výstup": "ats_c_av1878",
+      "vzor": "ats_c_a003_e_rub",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 52,
+        "Cloth2Color": 37,
+        "Leather1Color": 37,
+        "Leather2Color": 37,
+        "Metal1Color": 24,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a003_e_sil",
+      "výstup": "ats_c_av1880",
+      "vzor": "ats_c_a003_e_sil",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 21,
+        "Cloth2Color": 20,
+        "Leather1Color": 20,
+        "Leather2Color": 21,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a003_e_sye",
+      "výstup": "ats_c_av1882",
+      "vzor": "ats_c_a003_e_sye",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 25,
+        "Cloth2Color": 25,
+        "Leather1Color": 25,
+        "Leather2Color": 25,
+        "Metal1Color": 32,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a003_e_ver",
+      "výstup": "ats_c_av1884",
+      "vzor": "ats_c_a003_e_ver",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 31,
+        "Cloth2Color": 49,
+        "Leather1Color": 49,
+        "Leather2Color": 49,
+        "Metal1Color": 40,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a003_n_ada",
+      "výstup": "ats_c_a003_n_ada",
+      "vzor": "ats_c_a001_n_ada",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a003_n_ada"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 46,
+        "Leather1Color": 23,
+        "Leather2Color": 45,
+        "Metal1Color": 2,
+        "Metal2Color": 31
+      }
+    },
+    {
+      "recept": "ats_c_a003_n_bla",
+      "výstup": "ats_c_av1873",
+      "vzor": "ats_c_a003_n_bla",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 45,
+        "Cloth2Color": 45,
+        "Leather1Color": 45,
+        "Leather2Color": 45,
+        "Metal1Color": 3,
+        "Metal2Color": 7
+      }
+    },
+    {
+      "recept": "ats_c_a003_n_bro",
+      "výstup": "ats_c_av1871",
+      "vzor": "ats_c_a003_n_bro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 7,
+        "Cloth2Color": 7,
+        "Leather1Color": 7,
+        "Leather2Color": 7,
+        "Metal1Color": 19,
+        "Metal2Color": 19
+      }
+    },
+    {
+      "recept": "ats_c_a003_n_cop",
+      "výstup": "ats_c_av1875",
+      "vzor": "ats_c_a003_n_cop",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 35,
+        "Cloth2Color": 34,
+        "Leather1Color": 35,
+        "Leather2Color": 35,
+        "Metal1Color": 17,
+        "Metal2Color": 18
+      }
+    },
+    {
+      "recept": "ats_c_a003_n_gol",
+      "výstup": "ats_c_av1885",
+      "vzor": "ats_c_a003_n_gol",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 9,
+        "Cloth2Color": 8,
+        "Leather1Color": 8,
+        "Leather2Color": 8,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a003_n_iro",
+      "výstup": "ats_c_av1887",
+      "vzor": "ats_c_a003_n_iro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 3,
+        "Cloth2Color": 2,
+        "Leather1Color": 3,
+        "Leather2Color": 2,
+        "Metal1Color": 6,
+        "Metal2Color": 5
+      }
+    },
+    {
+      "recept": "ats_c_a003_n_mit",
+      "výstup": "ats_c_a003_n_mit",
+      "vzor": "ats_c_a001_n_mit",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a003_n_mit"
+      ],
+      "barvy": {
+        "Cloth1Color": 20,
+        "Cloth2Color": 20,
+        "Leather1Color": 20,
+        "Leather2Color": 20,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a003_n_myr",
+      "výstup": "ats_c_a003_n_myr",
+      "vzor": "ats_c_a008_e_myr",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a003_n_myr"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 21,
+        "Leather1Color": 21,
+        "Leather2Color": 22,
+        "Metal1Color": 48,
+        "Metal2Color": 33
+      }
+    },
+    {
+      "recept": "ats_c_a003_n_rub",
+      "výstup": "ats_c_av1877",
+      "vzor": "ats_c_a003_n_rub",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 52,
+        "Cloth2Color": 37,
+        "Leather1Color": 37,
+        "Leather2Color": 37,
+        "Metal1Color": 24,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a003_n_sil",
+      "výstup": "ats_c_av1879",
+      "vzor": "ats_c_a003_n_sil",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 21,
+        "Cloth2Color": 20,
+        "Leather1Color": 20,
+        "Leather2Color": 21,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a003_n_sye",
+      "výstup": "ats_c_av1881",
+      "vzor": "ats_c_a003_n_sye",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 25,
+        "Cloth2Color": 25,
+        "Leather1Color": 25,
+        "Leather2Color": 25,
+        "Metal1Color": 32,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a003_n_ver",
+      "výstup": "ats_c_av1883",
+      "vzor": "ats_c_a003_n_ver",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 31,
+        "Cloth2Color": 49,
+        "Leather1Color": 49,
+        "Leather2Color": 49,
+        "Metal1Color": 40,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a004_e_ada",
+      "výstup": "ats_c_a004_e_ada",
+      "vzor": "ats_c_a001_e_ada",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a004_e_ada"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 46,
+        "Leather1Color": 23,
+        "Leather2Color": 45,
+        "Metal1Color": 2,
+        "Metal2Color": 31
+      }
+    },
+    {
+      "recept": "ats_c_a004_e_bla",
+      "výstup": "ats_c_av1822",
+      "vzor": "ats_c_a004_e_bla",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 23,
+        "Leather1Color": 22,
+        "Leather2Color": 45,
+        "Metal1Color": 3,
+        "Metal2Color": 3
+      }
+    },
+    {
+      "recept": "ats_c_a004_e_bro",
+      "výstup": "ats_c_av1820",
+      "vzor": "ats_c_a004_e_bro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 14,
+        "Cloth2Color": 12,
+        "Leather1Color": 14,
+        "Leather2Color": 15,
+        "Metal1Color": 27,
+        "Metal2Color": 27
+      }
+    },
+    {
+      "recept": "ats_c_a004_e_cop",
+      "výstup": "ats_c_av1824",
+      "vzor": "ats_c_a004_e_cop",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 3,
+        "Cloth2Color": 4,
+        "Leather1Color": 0,
+        "Leather2Color": 1,
+        "Metal1Color": 17,
+        "Metal2Color": 17
+      }
+    },
+    {
+      "recept": "ats_c_a004_e_gol",
+      "výstup": "ats_c_av1832",
+      "vzor": "ats_c_a004_e_gol",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 19,
+        "Cloth2Color": 18,
+        "Leather1Color": 19,
+        "Leather2Color": 50,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a004_e_iro",
+      "výstup": "ats_c_av1834",
+      "vzor": "ats_c_a004_e_iro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 3,
+        "Cloth2Color": 4,
+        "Leather1Color": 1,
+        "Leather2Color": 7,
+        "Metal1Color": 6,
+        "Metal2Color": 6
+      }
+    },
+    {
+      "recept": "ats_c_a004_e_mit",
+      "výstup": "ats_c_a004_e_mit",
+      "vzor": "ats_c_a001_e_mit",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a004_e_mit"
+      ],
+      "barvy": {
+        "Cloth1Color": 20,
+        "Cloth2Color": 20,
+        "Leather1Color": 20,
+        "Leather2Color": 20,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a004_e_myr",
+      "výstup": "ats_c_a004_e_myr",
+      "vzor": "ats_c_a008_e_myr",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a004_e_myr"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 21,
+        "Leather1Color": 21,
+        "Leather2Color": 22,
+        "Metal1Color": 48,
+        "Metal2Color": 33
+      }
+    },
+    {
+      "recept": "ats_c_a004_e_rub",
+      "výstup": "ats_c_av1826",
+      "vzor": "ats_c_a004_e_rub",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 23,
+        "Leather1Color": 22,
+        "Leather2Color": 45,
+        "Metal1Color": 24,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a004_e_sil",
+      "výstup": "ats_c_av1828",
+      "vzor": "ats_c_a004_e_sil",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 11,
+        "Cloth2Color": 9,
+        "Leather1Color": 9,
+        "Leather2Color": 10,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a004_e_sye",
+      "výstup": "ats_c_a004_e_sye",
+      "vzor": "ats_c_a001_e_sye",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a004_e_sye"
+      ],
+      "barvy": {
+        "Cloth1Color": 46,
+        "Cloth2Color": 13,
+        "Leather1Color": 15,
+        "Leather2Color": 14,
+        "Metal1Color": 33,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a004_e_ver",
+      "výstup": "ats_c_av1830",
+      "vzor": "ats_c_a004_e_ver",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 23,
+        "Leather1Color": 22,
+        "Leather2Color": 45,
+        "Metal1Color": 40,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a004_n_ada",
+      "výstup": "ats_c_a004_n_ada",
+      "vzor": "ats_c_a001_n_ada",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a004_n_ada"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 46,
+        "Leather1Color": 23,
+        "Leather2Color": 45,
+        "Metal1Color": 2,
+        "Metal2Color": 31
+      }
+    },
+    {
+      "recept": "ats_c_a004_n_bla",
+      "výstup": "ats_c_av1821",
+      "vzor": "ats_c_a004_n_bla",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 23,
+        "Leather1Color": 22,
+        "Leather2Color": 45,
+        "Metal1Color": 3,
+        "Metal2Color": 3
+      }
+    },
+    {
+      "recept": "ats_c_a004_n_bro",
+      "výstup": "ats_c_av1819",
+      "vzor": "ats_c_a004_n_bro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 14,
+        "Cloth2Color": 12,
+        "Leather1Color": 14,
+        "Leather2Color": 15,
+        "Metal1Color": 27,
+        "Metal2Color": 27
+      }
+    },
+    {
+      "recept": "ats_c_a004_n_cop",
+      "výstup": "ats_c_av1823",
+      "vzor": "ats_c_a004_n_cop",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 3,
+        "Cloth2Color": 4,
+        "Leather1Color": 0,
+        "Leather2Color": 1,
+        "Metal1Color": 17,
+        "Metal2Color": 17
+      }
+    },
+    {
+      "recept": "ats_c_a004_n_gol",
+      "výstup": "ats_c_av1831",
+      "vzor": "ats_c_a004_n_gol",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 32,
+        "Cloth2Color": 32,
+        "Leather1Color": 8,
+        "Leather2Color": 32,
+        "Metal1Color": 8,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a004_n_iro",
+      "výstup": "ats_c_av1833",
+      "vzor": "ats_c_a004_n_iro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 3,
+        "Cloth2Color": 4,
+        "Leather1Color": 1,
+        "Leather2Color": 7,
+        "Metal1Color": 6,
+        "Metal2Color": 6
+      }
+    },
+    {
+      "recept": "ats_c_a004_n_mit",
+      "výstup": "ats_c_a004_n_mit",
+      "vzor": "ats_c_a001_n_mit",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a004_n_mit"
+      ],
+      "barvy": {
+        "Cloth1Color": 20,
+        "Cloth2Color": 20,
+        "Leather1Color": 20,
+        "Leather2Color": 20,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a004_n_myr",
+      "výstup": "ats_c_a004_n_myr",
+      "vzor": "ats_c_a008_e_myr",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a004_n_myr"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 21,
+        "Leather1Color": 21,
+        "Leather2Color": 22,
+        "Metal1Color": 48,
+        "Metal2Color": 33
+      }
+    },
+    {
+      "recept": "ats_c_a004_n_rub",
+      "výstup": "ats_c_av1825",
+      "vzor": "ats_c_a004_n_rub",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 37,
+        "Cloth2Color": 45,
+        "Leather1Color": 22,
+        "Leather2Color": 45,
+        "Metal1Color": 24,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a004_n_sil",
+      "výstup": "ats_c_av1827",
+      "vzor": "ats_c_a004_n_sil",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 11,
+        "Cloth2Color": 9,
+        "Leather1Color": 9,
+        "Leather2Color": 10,
+        "Metal1Color": 56,
+        "Metal2Color": 56
+      }
+    },
+    {
+      "recept": "ats_c_a004_n_sye",
+      "výstup": "ats_c_a004_n_sye",
+      "vzor": "ats_c_a001_n_sye",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a004_n_sye"
+      ],
+      "barvy": {
+        "Cloth1Color": 46,
+        "Cloth2Color": 13,
+        "Leather1Color": 15,
+        "Leather2Color": 14,
+        "Metal1Color": 33,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a004_n_ver",
+      "výstup": "ats_c_av1829",
+      "vzor": "ats_c_a004_n_ver",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 23,
+        "Leather1Color": 22,
+        "Leather2Color": 45,
+        "Metal1Color": 40,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a005_e_ada",
+      "výstup": "ats_c_a005_e_ada",
+      "vzor": "ats_c_a001_e_ada",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a005_e_ada"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 46,
+        "Leather1Color": 23,
+        "Leather2Color": 45,
+        "Metal1Color": 2,
+        "Metal2Color": 31
+      }
+    },
+    {
+      "recept": "ats_c_a005_e_bla",
+      "výstup": "ats_c_av1965",
+      "vzor": "ats_c_a005_e_bla",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 22,
+        "Leather1Color": 23,
+        "Leather2Color": 63,
+        "Metal1Color": 7,
+        "Metal2Color": 3
+      }
+    },
+    {
+      "recept": "ats_c_a005_e_bro",
+      "výstup": "ats_c_av1963",
+      "vzor": "ats_c_a005_e_bro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 15,
+        "Cloth2Color": 7,
+        "Leather1Color": 13,
+        "Leather2Color": 15,
+        "Metal1Color": 22,
+        "Metal2Color": 21
+      }
+    },
+    {
+      "recept": "ats_c_a005_e_cop",
+      "výstup": "ats_c_av1967",
+      "vzor": "ats_c_a005_e_cop",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 15,
+        "Cloth2Color": 15,
+        "Leather1Color": 5,
+        "Leather2Color": 7,
+        "Metal1Color": 18,
+        "Metal2Color": 16
+      }
+    },
+    {
+      "recept": "ats_c_a005_e_gol",
+      "výstup": "ats_c_av1977",
+      "vzor": "ats_c_a005_e_gol",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 15,
+        "Cloth2Color": 10,
+        "Leather1Color": 9,
+        "Leather2Color": 32,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a005_e_iro",
+      "výstup": "ats_c_av1979",
+      "vzor": "ats_c_a005_e_iro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 12,
+        "Cloth2Color": 13,
+        "Leather1Color": 12,
+        "Leather2Color": 15,
+        "Metal1Color": 54,
+        "Metal2Color": 5
+      }
+    },
+    {
+      "recept": "ats_c_a005_e_mit",
+      "výstup": "ats_c_a005_e_mit",
+      "vzor": "ats_c_a001_e_mit",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a005_e_mit"
+      ],
+      "barvy": {
+        "Cloth1Color": 20,
+        "Cloth2Color": 20,
+        "Leather1Color": 20,
+        "Leather2Color": 20,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a005_e_myr",
+      "výstup": "ats_c_a005_e_myr",
+      "vzor": "ats_c_a008_e_myr",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a005_e_myr"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 21,
+        "Leather1Color": 21,
+        "Leather2Color": 22,
+        "Metal1Color": 48,
+        "Metal2Color": 33
+      }
+    },
+    {
+      "recept": "ats_c_a005_e_rub",
+      "výstup": "ats_c_av1969",
+      "vzor": "ats_c_a005_e_rub",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 22,
+        "Cloth2Color": 23,
+        "Leather1Color": 36,
+        "Leather2Color": 37,
+        "Metal1Color": 25,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a005_e_sil",
+      "výstup": "ats_c_av1971",
+      "vzor": "ats_c_a005_e_sil",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 22,
+        "Cloth2Color": 22,
+        "Leather1Color": 21,
+        "Leather2Color": 44,
+        "Metal1Color": 0,
+        "Metal2Color": 38
+      }
+    },
+    {
+      "recept": "ats_c_a005_e_sye",
+      "výstup": "ats_c_av1973",
+      "vzor": "ats_c_a005_e_sye",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 22,
+        "Cloth2Color": 44,
+        "Leather1Color": 24,
+        "Leather2Color": 25,
+        "Metal1Color": 33,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a005_e_ver",
+      "výstup": "ats_c_av1975",
+      "vzor": "ats_c_a005_e_ver",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 22,
+        "Cloth2Color": 10,
+        "Leather1Color": 68,
+        "Leather2Color": 31,
+        "Metal1Color": 41,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a005_n_ada",
+      "výstup": "ats_c_a005_n_ada",
+      "vzor": "ats_c_a001_n_ada",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a005_n_ada"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 46,
+        "Leather1Color": 23,
+        "Leather2Color": 45,
+        "Metal1Color": 2,
+        "Metal2Color": 31
+      }
+    },
+    {
+      "recept": "ats_c_a005_n_bla",
+      "výstup": "ats_c_av1964",
+      "vzor": "ats_c_a005_n_bla",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 22,
+        "Leather1Color": 23,
+        "Leather2Color": 63,
+        "Metal1Color": 7,
+        "Metal2Color": 3
+      }
+    },
+    {
+      "recept": "ats_c_a005_n_bro",
+      "výstup": "ats_c_av1962",
+      "vzor": "ats_c_a005_n_bro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 15,
+        "Cloth2Color": 7,
+        "Leather1Color": 13,
+        "Leather2Color": 15,
+        "Metal1Color": 22,
+        "Metal2Color": 21
+      }
+    },
+    {
+      "recept": "ats_c_a005_n_cop",
+      "výstup": "ats_c_av1966",
+      "vzor": "ats_c_a005_n_cop",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 15,
+        "Cloth2Color": 15,
+        "Leather1Color": 5,
+        "Leather2Color": 7,
+        "Metal1Color": 18,
+        "Metal2Color": 16
+      }
+    },
+    {
+      "recept": "ats_c_a005_n_gol",
+      "výstup": "ats_c_av1976",
+      "vzor": "ats_c_a005_n_gol",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 15,
+        "Cloth2Color": 10,
+        "Leather1Color": 9,
+        "Leather2Color": 32,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a005_n_iro",
+      "výstup": "ats_c_av1978",
+      "vzor": "ats_c_a005_n_iro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 12,
+        "Cloth2Color": 13,
+        "Leather1Color": 12,
+        "Leather2Color": 15,
+        "Metal1Color": 54,
+        "Metal2Color": 5
+      }
+    },
+    {
+      "recept": "ats_c_a005_n_mit",
+      "výstup": "ats_c_a005_n_mit",
+      "vzor": "ats_c_a001_n_mit",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a005_n_mit"
+      ],
+      "barvy": {
+        "Cloth1Color": 20,
+        "Cloth2Color": 20,
+        "Leather1Color": 20,
+        "Leather2Color": 20,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a005_n_myr",
+      "výstup": "ats_c_a005_n_myr",
+      "vzor": "ats_c_a008_e_myr",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a005_n_myr"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 21,
+        "Leather1Color": 21,
+        "Leather2Color": 22,
+        "Metal1Color": 48,
+        "Metal2Color": 33
+      }
+    },
+    {
+      "recept": "ats_c_a005_n_rub",
+      "výstup": "ats_c_av1968",
+      "vzor": "ats_c_a005_n_rub",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 22,
+        "Cloth2Color": 23,
+        "Leather1Color": 36,
+        "Leather2Color": 37,
+        "Metal1Color": 25,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a005_n_sil",
+      "výstup": "ats_c_av1970",
+      "vzor": "ats_c_a005_n_sil",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 22,
+        "Cloth2Color": 22,
+        "Leather1Color": 21,
+        "Leather2Color": 44,
+        "Metal1Color": 0,
+        "Metal2Color": 38
+      }
+    },
+    {
+      "recept": "ats_c_a005_n_sye",
+      "výstup": "ats_c_av1972",
+      "vzor": "ats_c_a005_n_sye",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 22,
+        "Cloth2Color": 44,
+        "Leather1Color": 24,
+        "Leather2Color": 25,
+        "Metal1Color": 33,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a005_n_ver",
+      "výstup": "ats_c_av1974",
+      "vzor": "ats_c_a005_n_ver",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 22,
+        "Cloth2Color": 10,
+        "Leather1Color": 30,
+        "Leather2Color": 31,
+        "Metal1Color": 41,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a006_e_ada",
+      "výstup": "ats_c_a006_e_ada",
+      "vzor": "ats_c_a001_e_ada",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a006_e_ada"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 46,
+        "Leather1Color": 23,
+        "Leather2Color": 45,
+        "Metal1Color": 2,
+        "Metal2Color": 31
+      }
+    },
+    {
+      "recept": "ats_c_a006_e_bla",
+      "výstup": "ats_c_av1929",
+      "vzor": "ats_c_a006_e_bla",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 19,
+        "Cloth2Color": 16,
+        "Leather1Color": 22,
+        "Leather2Color": 45,
+        "Metal1Color": 3,
+        "Metal2Color": 7
+      }
+    },
+    {
+      "recept": "ats_c_a006_e_bro",
+      "výstup": "ats_c_av1927",
+      "vzor": "ats_c_a006_e_bro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 6,
+        "Cloth2Color": 8,
+        "Leather1Color": 13,
+        "Leather2Color": 15,
+        "Metal1Color": 22,
+        "Metal2Color": 21
+      }
+    },
+    {
+      "recept": "ats_c_a006_e_cop",
+      "výstup": "ats_c_av1931",
+      "vzor": "ats_c_a006_e_cop",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 6,
+        "Cloth2Color": 8,
+        "Leather1Color": 1,
+        "Leather2Color": 6,
+        "Metal1Color": 17,
+        "Metal2Color": 18
+      }
+    },
+    {
+      "recept": "ats_c_a006_e_gol",
+      "výstup": "ats_c_av1941",
+      "vzor": "ats_c_a006_e_gol",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 19,
+        "Cloth2Color": 16,
+        "Leather1Color": 10,
+        "Leather2Color": 10,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a006_e_iro",
+      "výstup": "ats_c_av1943",
+      "vzor": "ats_c_a006_e_iro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 19,
+        "Cloth2Color": 16,
+        "Leather1Color": 1,
+        "Leather2Color": 7,
+        "Metal1Color": 5,
+        "Metal2Color": 54
+      }
+    },
+    {
+      "recept": "ats_c_a006_e_mit",
+      "výstup": "ats_c_a006_e_mit",
+      "vzor": "ats_c_a001_e_mit",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a006_e_mit"
+      ],
+      "barvy": {
+        "Cloth1Color": 20,
+        "Cloth2Color": 20,
+        "Leather1Color": 20,
+        "Leather2Color": 20,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a006_e_myr",
+      "výstup": "ats_c_a006_e_myr",
+      "vzor": "ats_c_a008_e_myr",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a006_e_myr"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 21,
+        "Leather1Color": 21,
+        "Leather2Color": 22,
+        "Metal1Color": 48,
+        "Metal2Color": 33
+      }
+    },
+    {
+      "recept": "ats_c_a006_e_rub",
+      "výstup": "ats_c_av1933",
+      "vzor": "ats_c_a006_e_rub",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 19,
+        "Cloth2Color": 16,
+        "Leather1Color": 23,
+        "Leather2Color": 23,
+        "Metal1Color": 24,
+        "Metal2Color": 25
+      }
+    },
+    {
+      "recept": "ats_c_a006_e_sil",
+      "výstup": "ats_c_av1935",
+      "vzor": "ats_c_a006_e_sil",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 19,
+        "Cloth2Color": 16,
+        "Leather1Color": 12,
+        "Leather2Color": 13,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a006_e_sye",
+      "výstup": "ats_c_av1937",
+      "vzor": "ats_c_a006_e_sye",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 19,
+        "Cloth2Color": 16,
+        "Leather1Color": 22,
+        "Leather2Color": 45,
+        "Metal1Color": 32,
+        "Metal2Color": 33
+      }
+    },
+    {
+      "recept": "ats_c_a006_e_ver",
+      "výstup": "ats_c_av1939",
+      "vzor": "ats_c_a006_e_ver",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 19,
+        "Cloth2Color": 16,
+        "Leather1Color": 22,
+        "Leather2Color": 45,
+        "Metal1Color": 40,
+        "Metal2Color": 41
+      }
+    },
+    {
+      "recept": "ats_c_a006_n_ada",
+      "výstup": "ats_c_a006_n_ada",
+      "vzor": "ats_c_a001_n_ada",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a006_n_ada"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 46,
+        "Leather1Color": 23,
+        "Leather2Color": 45,
+        "Metal1Color": 2,
+        "Metal2Color": 31
+      }
+    },
+    {
+      "recept": "ats_c_a006_n_bla",
+      "výstup": "ats_c_av1928",
+      "vzor": "ats_c_a006_n_bla",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 19,
+        "Cloth2Color": 16,
+        "Leather1Color": 22,
+        "Leather2Color": 45,
+        "Metal1Color": 3,
+        "Metal2Color": 7
+      }
+    },
+    {
+      "recept": "ats_c_a006_n_bro",
+      "výstup": "ats_c_av1926",
+      "vzor": "ats_c_a006_n_bro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 6,
+        "Cloth2Color": 8,
+        "Leather1Color": 13,
+        "Leather2Color": 15,
+        "Metal1Color": 22,
+        "Metal2Color": 21
+      }
+    },
+    {
+      "recept": "ats_c_a006_n_cop",
+      "výstup": "ats_c_av1930",
+      "vzor": "ats_c_a006_n_cop",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 6,
+        "Cloth2Color": 8,
+        "Leather1Color": 1,
+        "Leather2Color": 6,
+        "Metal1Color": 17,
+        "Metal2Color": 18
+      }
+    },
+    {
+      "recept": "ats_c_a006_n_gol",
+      "výstup": "ats_c_av1940",
+      "vzor": "ats_c_a006_n_gol",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 19,
+        "Cloth2Color": 16,
+        "Leather1Color": 10,
+        "Leather2Color": 10,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a006_n_iro",
+      "výstup": "ats_c_av1942",
+      "vzor": "ats_c_a006_n_iro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 19,
+        "Cloth2Color": 16,
+        "Leather1Color": 1,
+        "Leather2Color": 7,
+        "Metal1Color": 5,
+        "Metal2Color": 54
+      }
+    },
+    {
+      "recept": "ats_c_a006_n_mit",
+      "výstup": "ats_c_a006_n_mit",
+      "vzor": "ats_c_a001_n_mit",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a006_n_mit"
+      ],
+      "barvy": {
+        "Cloth1Color": 20,
+        "Cloth2Color": 20,
+        "Leather1Color": 20,
+        "Leather2Color": 20,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a006_n_myr",
+      "výstup": "ats_c_a006_n_myr",
+      "vzor": "ats_c_a008_e_myr",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a006_n_myr"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 21,
+        "Leather1Color": 21,
+        "Leather2Color": 22,
+        "Metal1Color": 48,
+        "Metal2Color": 33
+      }
+    },
+    {
+      "recept": "ats_c_a006_n_rub",
+      "výstup": "ats_c_av1932",
+      "vzor": "ats_c_a006_n_rub",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 19,
+        "Cloth2Color": 16,
+        "Leather1Color": 23,
+        "Leather2Color": 23,
+        "Metal1Color": 24,
+        "Metal2Color": 25
+      }
+    },
+    {
+      "recept": "ats_c_a006_n_sil",
+      "výstup": "ats_c_av1934",
+      "vzor": "ats_c_a006_n_sil",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 19,
+        "Cloth2Color": 16,
+        "Leather1Color": 12,
+        "Leather2Color": 13,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a006_n_sye",
+      "výstup": "ats_c_av1936",
+      "vzor": "ats_c_a006_n_sye",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 19,
+        "Cloth2Color": 16,
+        "Leather1Color": 22,
+        "Leather2Color": 45,
+        "Metal1Color": 32,
+        "Metal2Color": 33
+      }
+    },
+    {
+      "recept": "ats_c_a006_n_ver",
+      "výstup": "ats_c_av1938",
+      "vzor": "ats_c_a006_n_ver",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 19,
+        "Cloth2Color": 16,
+        "Leather1Color": 22,
+        "Leather2Color": 45,
+        "Metal1Color": 40,
+        "Metal2Color": 41
+      }
+    },
+    {
+      "recept": "ats_c_a007_e_ada",
+      "výstup": "ats_c_a007_e_ada",
+      "vzor": "ats_c_a001_e_ada",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a007_e_ada"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 46,
+        "Leather1Color": 23,
+        "Leather2Color": 45,
+        "Metal1Color": 2,
+        "Metal2Color": 31
+      }
+    },
+    {
+      "recept": "ats_c_a007_e_bla",
+      "výstup": "ats_c_av1983",
+      "vzor": "ats_c_a007_e_bla",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 23,
+        "Leather1Color": 45,
+        "Leather2Color": 23,
+        "Metal1Color": 3,
+        "Metal2Color": 7
+      }
+    },
+    {
+      "recept": "ats_c_a007_e_bro",
+      "výstup": "ats_c_av1981",
+      "vzor": "ats_c_a007_e_bro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 15,
+        "Cloth2Color": 14,
+        "Leather1Color": 15,
+        "Leather2Color": 14,
+        "Metal1Color": 22,
+        "Metal2Color": 23
+      }
+    },
+    {
+      "recept": "ats_c_a007_e_cop",
+      "výstup": "ats_c_av1985",
+      "vzor": "ats_c_a007_e_cop",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 2,
+        "Cloth2Color": 3,
+        "Leather1Color": 1,
+        "Leather2Color": 7,
+        "Metal1Color": 18,
+        "Metal2Color": 17
+      }
+    },
+    {
+      "recept": "ats_c_a007_e_gol",
+      "výstup": "ats_c_av1995",
+      "vzor": "ats_c_a007_e_gol",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 9,
+        "Cloth2Color": 11,
+        "Leather1Color": 59,
+        "Leather2Color": 10,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a007_e_iro",
+      "výstup": "ats_c_av1997",
+      "vzor": "ats_c_a007_e_iro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 21,
+        "Cloth2Color": 21,
+        "Leather1Color": 1,
+        "Leather2Color": 7,
+        "Metal1Color": 5,
+        "Metal2Color": 6
+      }
+    },
+    {
+      "recept": "ats_c_a007_e_mit",
+      "výstup": "ats_c_a007_e_mit",
+      "vzor": "ats_c_a001_e_mit",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a007_e_mit"
+      ],
+      "barvy": {
+        "Cloth1Color": 20,
+        "Cloth2Color": 20,
+        "Leather1Color": 20,
+        "Leather2Color": 20,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a007_e_myr",
+      "výstup": "ats_c_a007_e_myr",
+      "vzor": "ats_c_a008_e_myr",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a007_e_myr"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 21,
+        "Leather1Color": 21,
+        "Leather2Color": 22,
+        "Metal1Color": 48,
+        "Metal2Color": 33
+      }
+    },
+    {
+      "recept": "ats_c_a007_e_rub",
+      "výstup": "ats_c_av1987",
+      "vzor": "ats_c_a007_e_rub",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 45,
+        "Cloth2Color": 52,
+        "Leather1Color": 45,
+        "Leather2Color": 52,
+        "Metal1Color": 24,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a007_e_sil",
+      "výstup": "ats_c_av1989",
+      "vzor": "ats_c_a007_e_sil",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 21,
+        "Cloth2Color": 21,
+        "Leather1Color": 22,
+        "Leather2Color": 22,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a007_e_sye",
+      "výstup": "ats_c_av1991",
+      "vzor": "ats_c_a007_e_sye",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 45,
+        "Cloth2Color": 25,
+        "Leather1Color": 25,
+        "Leather2Color": 25,
+        "Metal1Color": 32,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a007_e_ver",
+      "výstup": "ats_c_av1993",
+      "vzor": "ats_c_a007_e_ver",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 45,
+        "Cloth2Color": 31,
+        "Leather1Color": 31,
+        "Leather2Color": 49,
+        "Metal1Color": 40,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a007_n_ada",
+      "výstup": "ats_c_a007_n_ada",
+      "vzor": "ats_c_a001_n_ada",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a007_n_ada"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 46,
+        "Leather1Color": 23,
+        "Leather2Color": 45,
+        "Metal1Color": 2,
+        "Metal2Color": 31
+      }
+    },
+    {
+      "recept": "ats_c_a007_n_bla",
+      "výstup": "ats_c_av1982",
+      "vzor": "ats_c_a007_n_bla",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 23,
+        "Leather1Color": 45,
+        "Leather2Color": 23,
+        "Metal1Color": 3,
+        "Metal2Color": 7
+      }
+    },
+    {
+      "recept": "ats_c_a007_n_bro",
+      "výstup": "ats_c_av1980",
+      "vzor": "ats_c_a007_n_bro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 15,
+        "Cloth2Color": 14,
+        "Leather1Color": 15,
+        "Leather2Color": 14,
+        "Metal1Color": 22,
+        "Metal2Color": 23
+      }
+    },
+    {
+      "recept": "ats_c_a007_n_cop",
+      "výstup": "ats_c_av1984",
+      "vzor": "ats_c_a007_n_cop",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 2,
+        "Cloth2Color": 3,
+        "Leather1Color": 1,
+        "Leather2Color": 7,
+        "Metal1Color": 18,
+        "Metal2Color": 17
+      }
+    },
+    {
+      "recept": "ats_c_a007_n_gol",
+      "výstup": "ats_c_av1994",
+      "vzor": "ats_c_a007_n_gol",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 9,
+        "Cloth2Color": 11,
+        "Leather1Color": 59,
+        "Leather2Color": 10,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a007_n_iro",
+      "výstup": "ats_c_av1996",
+      "vzor": "ats_c_a007_n_iro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 21,
+        "Cloth2Color": 21,
+        "Leather1Color": 1,
+        "Leather2Color": 7,
+        "Metal1Color": 5,
+        "Metal2Color": 6
+      }
+    },
+    {
+      "recept": "ats_c_a007_n_mit",
+      "výstup": "ats_c_a007_n_mit",
+      "vzor": "ats_c_a001_n_mit",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a007_n_mit"
+      ],
+      "barvy": {
+        "Cloth1Color": 20,
+        "Cloth2Color": 20,
+        "Leather1Color": 20,
+        "Leather2Color": 20,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a007_n_myr",
+      "výstup": "ats_c_a007_n_myr",
+      "vzor": "ats_c_a008_e_myr",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a007_n_myr"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 21,
+        "Leather1Color": 21,
+        "Leather2Color": 22,
+        "Metal1Color": 48,
+        "Metal2Color": 33
+      }
+    },
+    {
+      "recept": "ats_c_a007_n_rub",
+      "výstup": "ats_c_av1986",
+      "vzor": "ats_c_a007_n_rub",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 45,
+        "Cloth2Color": 52,
+        "Leather1Color": 45,
+        "Leather2Color": 52,
+        "Metal1Color": 24,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a007_n_sil",
+      "výstup": "ats_c_av1988",
+      "vzor": "ats_c_a007_n_sil",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 21,
+        "Cloth2Color": 21,
+        "Leather1Color": 22,
+        "Leather2Color": 22,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a007_n_sye",
+      "výstup": "ats_c_av1990",
+      "vzor": "ats_c_a007_n_sye",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 45,
+        "Cloth2Color": 25,
+        "Leather1Color": 25,
+        "Leather2Color": 25,
+        "Metal1Color": 32,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a007_n_ver",
+      "výstup": "ats_c_av1992",
+      "vzor": "ats_c_a007_n_ver",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 45,
+        "Cloth2Color": 31,
+        "Leather1Color": 31,
+        "Leather2Color": 49,
+        "Metal1Color": 40,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a008_e_ada",
+      "výstup": "ats_c_a008_e_ada",
+      "vzor": "ats_c_a001_e_ada",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a008_e_ada"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 46,
+        "Leather1Color": 23,
+        "Leather2Color": 45,
+        "Metal1Color": 2,
+        "Metal2Color": 31
+      }
+    },
+    {
+      "recept": "ats_c_a008_e_bla",
+      "výstup": "ats_c_av2018",
+      "vzor": "ats_c_a008_e_bla",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 45,
+        "Cloth2Color": 23,
+        "Leather1Color": 45,
+        "Leather2Color": 23,
+        "Metal1Color": 7,
+        "Metal2Color": 7
+      }
+    },
+    {
+      "recept": "ats_c_a008_e_bro",
+      "výstup": "ats_c_av2016",
+      "vzor": "ats_c_a008_e_bro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 3,
+        "Cloth2Color": 15,
+        "Leather1Color": 2,
+        "Leather2Color": 3,
+        "Metal1Color": 19,
+        "Metal2Color": 19
+      }
+    },
+    {
+      "recept": "ats_c_a008_e_cop",
+      "výstup": "ats_c_av2020",
+      "vzor": "ats_c_a008_e_cop",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 3,
+        "Cloth2Color": 3,
+        "Leather1Color": 2,
+        "Leather2Color": 2,
+        "Metal1Color": 17,
+        "Metal2Color": 17
+      }
+    },
+    {
+      "recept": "ats_c_a008_e_gol",
+      "výstup": "ats_c_av2030",
+      "vzor": "ats_c_a008_e_gol",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 11,
+        "Cloth2Color": 11,
+        "Leather1Color": 10,
+        "Leather2Color": 10,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a008_e_iro",
+      "výstup": "ats_c_av2032",
+      "vzor": "ats_c_a008_e_iro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 21,
+        "Leather1Color": 21,
+        "Leather2Color": 22,
+        "Metal1Color": 5,
+        "Metal2Color": 6
+      }
+    },
+    {
+      "recept": "ats_c_a008_e_mit",
+      "výstup": "ats_c_a008_e_mit",
+      "vzor": "ats_c_a001_e_mit",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a008_e_mit"
+      ],
+      "barvy": {
+        "Cloth1Color": 20,
+        "Cloth2Color": 20,
+        "Leather1Color": 20,
+        "Leather2Color": 20,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a008_e_myr",
+      "výstup": "ats_c_av0256",
+      "vzor": "ats_c_a008_e_myr",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 21,
+        "Leather1Color": 21,
+        "Leather2Color": 22,
+        "Metal1Color": 48,
+        "Metal2Color": 33
+      }
+    },
+    {
+      "recept": "ats_c_a008_e_rub",
+      "výstup": "ats_c_av2022",
+      "vzor": "ats_c_a008_e_rub",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 52,
+        "Cloth2Color": 52,
+        "Leather1Color": 52,
+        "Leather2Color": 52,
+        "Metal1Color": 24,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a008_e_sil",
+      "výstup": "ats_c_av2024",
+      "vzor": "ats_c_a008_e_sil",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 20,
+        "Cloth2Color": 44,
+        "Leather1Color": 21,
+        "Leather2Color": 20,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a008_e_sye",
+      "výstup": "ats_c_av2026",
+      "vzor": "ats_c_a008_e_sye",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 25,
+        "Cloth2Color": 25,
+        "Leather1Color": 25,
+        "Leather2Color": 25,
+        "Metal1Color": 32,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a008_e_ver",
+      "výstup": "ats_c_av2028",
+      "vzor": "ats_c_a008_e_ver",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 49,
+        "Cloth2Color": 49,
+        "Leather1Color": 31,
+        "Leather2Color": 49,
+        "Metal1Color": 40,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a008_n_ada",
+      "výstup": "ats_c_a008_n_ada",
+      "vzor": "ats_c_a001_n_ada",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a008_n_ada"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 46,
+        "Leather1Color": 23,
+        "Leather2Color": 45,
+        "Metal1Color": 2,
+        "Metal2Color": 31
+      }
+    },
+    {
+      "recept": "ats_c_a008_n_bla",
+      "výstup": "ats_c_av2017",
+      "vzor": "ats_c_a008_n_bla",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 45,
+        "Cloth2Color": 23,
+        "Leather1Color": 45,
+        "Leather2Color": 23,
+        "Metal1Color": 7,
+        "Metal2Color": 7
+      }
+    },
+    {
+      "recept": "ats_c_a008_n_bro",
+      "výstup": "ats_c_av2015",
+      "vzor": "ats_c_a008_n_bro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 3,
+        "Cloth2Color": 15,
+        "Leather1Color": 2,
+        "Leather2Color": 3,
+        "Metal1Color": 19,
+        "Metal2Color": 19
+      }
+    },
+    {
+      "recept": "ats_c_a008_n_cop",
+      "výstup": "ats_c_av2019",
+      "vzor": "ats_c_a008_n_cop",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 3,
+        "Cloth2Color": 3,
+        "Leather1Color": 2,
+        "Leather2Color": 2,
+        "Metal1Color": 17,
+        "Metal2Color": 17
+      }
+    },
+    {
+      "recept": "ats_c_a008_n_gol",
+      "výstup": "ats_c_av2029",
+      "vzor": "ats_c_a008_n_gol",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 11,
+        "Cloth2Color": 11,
+        "Leather1Color": 10,
+        "Leather2Color": 10,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a008_n_iro",
+      "výstup": "ats_c_av2031",
+      "vzor": "ats_c_a008_n_iro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 21,
+        "Leather1Color": 21,
+        "Leather2Color": 22,
+        "Metal1Color": 5,
+        "Metal2Color": 6
+      }
+    },
+    {
+      "recept": "ats_c_a008_n_mit",
+      "výstup": "ats_c_a008_n_mit",
+      "vzor": "ats_c_a001_n_mit",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a008_n_mit"
+      ],
+      "barvy": {
+        "Cloth1Color": 20,
+        "Cloth2Color": 20,
+        "Leather1Color": 20,
+        "Leather2Color": 20,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a008_n_myr",
+      "výstup": "ats_c_a008_n_myr",
+      "vzor": "ats_c_a008_e_myr",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a008_n_myr"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 21,
+        "Leather1Color": 21,
+        "Leather2Color": 22,
+        "Metal1Color": 48,
+        "Metal2Color": 33
+      }
+    },
+    {
+      "recept": "ats_c_a008_n_rub",
+      "výstup": "ats_c_av2021",
+      "vzor": "ats_c_a008_n_rub",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 52,
+        "Cloth2Color": 52,
+        "Leather1Color": 52,
+        "Leather2Color": 52,
+        "Metal1Color": 24,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a008_n_sil",
+      "výstup": "ats_c_av2023",
+      "vzor": "ats_c_a008_n_sil",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 20,
+        "Cloth2Color": 44,
+        "Leather1Color": 21,
+        "Leather2Color": 20,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a008_n_sye",
+      "výstup": "ats_c_av2025",
+      "vzor": "ats_c_a008_n_sye",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 25,
+        "Cloth2Color": 25,
+        "Leather1Color": 25,
+        "Leather2Color": 25,
+        "Metal1Color": 32,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a008_n_ver",
+      "výstup": "ats_c_av2027",
+      "vzor": "ats_c_a008_n_ver",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 49,
+        "Cloth2Color": 49,
+        "Leather1Color": 31,
+        "Leather2Color": 49,
+        "Metal1Color": 40,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a009_e_ada",
+      "výstup": "ats_c_a009_e_ada",
+      "vzor": "ats_c_a001_e_ada",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a009_e_ada"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 46,
+        "Leather1Color": 23,
+        "Leather2Color": 45,
+        "Metal1Color": 2,
+        "Metal2Color": 31
+      }
+    },
+    {
+      "recept": "ats_c_a009_e_bla",
+      "výstup": "ats_c_a009_e_bla",
+      "vzor": "ats_c_a001_e_bla",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a009_e_bla"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 12,
+        "Leather1Color": 45,
+        "Leather2Color": 14,
+        "Metal1Color": 7,
+        "Metal2Color": 3
+      }
+    },
+    {
+      "recept": "ats_c_a009_e_bro",
+      "výstup": "ats_c_a009_e_bro",
+      "vzor": "ats_c_a001_e_bro",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a009_e_bro"
+      ],
+      "barvy": {
+        "Cloth1Color": 15,
+        "Cloth2Color": 14,
+        "Leather1Color": 13,
+        "Leather2Color": 15,
+        "Metal1Color": 22,
+        "Metal2Color": 21
+      }
+    },
+    {
+      "recept": "ats_c_a009_e_cop",
+      "výstup": "ats_c_a009_e_cop",
+      "vzor": "ats_c_a001_e_cop",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a009_e_cop"
+      ],
+      "barvy": {
+        "Cloth1Color": 5,
+        "Cloth2Color": 7,
+        "Leather1Color": 5,
+        "Leather2Color": 7,
+        "Metal1Color": 17,
+        "Metal2Color": 16
+      }
+    },
+    {
+      "recept": "ats_c_a009_e_gol",
+      "výstup": "ats_c_a009_e_gol",
+      "vzor": "ats_c_a001_e_gol",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a009_e_gol"
+      ],
+      "barvy": {
+        "Cloth1Color": 8,
+        "Cloth2Color": 9,
+        "Leather1Color": 9,
+        "Leather2Color": 10,
+        "Metal1Color": 9,
+        "Metal2Color": 8
+      }
+    },
+    {
+      "recept": "ats_c_a009_e_iro",
+      "výstup": "ats_c_a009_e_iro",
+      "vzor": "ats_c_a001_e_iro",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a009_e_iro"
+      ],
+      "barvy": {
+        "Cloth1Color": 11,
+        "Cloth2Color": 21,
+        "Leather1Color": 13,
+        "Leather2Color": 14,
+        "Metal1Color": 6,
+        "Metal2Color": 5
+      }
+    },
+    {
+      "recept": "ats_c_a009_e_mit",
+      "výstup": "ats_c_a009_e_mit",
+      "vzor": "ats_c_a001_e_mit",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a009_e_mit"
+      ],
+      "barvy": {
+        "Cloth1Color": 20,
+        "Cloth2Color": 20,
+        "Leather1Color": 20,
+        "Leather2Color": 20,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a009_e_myr",
+      "výstup": "ats_c_a009_e_myr",
+      "vzor": "ats_c_a001_e_myr",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a009_e_myr"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 46,
+        "Leather1Color": 23,
+        "Leather2Color": 45,
+        "Metal1Color": 2,
+        "Metal2Color": 31
+      }
+    },
+    {
+      "recept": "ats_c_a009_e_rub",
+      "výstup": "ats_c_a009_e_rub",
+      "vzor": "ats_c_a001_e_rub",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a009_e_rub"
+      ],
+      "barvy": {
+        "Cloth1Color": 37,
+        "Cloth2Color": 13,
+        "Leather1Color": 15,
+        "Leather2Color": 14,
+        "Metal1Color": 25,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a009_e_sil",
+      "výstup": "ats_c_a009_e_sil",
+      "vzor": "ats_c_a001_e_sil",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a009_e_sil"
+      ],
+      "barvy": {
+        "Cloth1Color": 21,
+        "Cloth2Color": 20,
+        "Leather1Color": 13,
+        "Leather2Color": 12,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a009_e_sye",
+      "výstup": "ats_c_a009_e_sye",
+      "vzor": "ats_c_a001_e_sye",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a009_e_sye"
+      ],
+      "barvy": {
+        "Cloth1Color": 46,
+        "Cloth2Color": 13,
+        "Leather1Color": 15,
+        "Leather2Color": 14,
+        "Metal1Color": 33,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a009_e_ver",
+      "výstup": "ats_c_a009_e_ver",
+      "vzor": "ats_c_a001_e_ver",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a009_e_ver"
+      ],
+      "barvy": {
+        "Cloth1Color": 31,
+        "Cloth2Color": 13,
+        "Leather1Color": 15,
+        "Leather2Color": 14,
+        "Metal1Color": 41,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a009_n_ada",
+      "výstup": "ats_c_a009_n_ada",
+      "vzor": "ats_c_a001_n_ada",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a009_n_ada"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 46,
+        "Leather1Color": 23,
+        "Leather2Color": 45,
+        "Metal1Color": 2,
+        "Metal2Color": 31
+      }
+    },
+    {
+      "recept": "ats_c_a009_n_bla",
+      "výstup": "ats_c_a009_n_bla",
+      "vzor": "ats_c_a001_n_bla",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a009_n_bla"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 12,
+        "Leather1Color": 45,
+        "Leather2Color": 14,
+        "Metal1Color": 7,
+        "Metal2Color": 3
+      }
+    },
+    {
+      "recept": "ats_c_a009_n_bro",
+      "výstup": "ats_c_a009_n_bro",
+      "vzor": "ats_c_a001_n_bro",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a009_n_bro"
+      ],
+      "barvy": {
+        "Cloth1Color": 15,
+        "Cloth2Color": 14,
+        "Leather1Color": 13,
+        "Leather2Color": 15,
+        "Metal1Color": 22,
+        "Metal2Color": 21
+      }
+    },
+    {
+      "recept": "ats_c_a009_n_cop",
+      "výstup": "ats_c_a009_n_cop",
+      "vzor": "ats_c_a001_n_cop",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a009_n_cop"
+      ],
+      "barvy": {
+        "Cloth1Color": 5,
+        "Cloth2Color": 7,
+        "Leather1Color": 5,
+        "Leather2Color": 7,
+        "Metal1Color": 17,
+        "Metal2Color": 16
+      }
+    },
+    {
+      "recept": "ats_c_a009_n_gol",
+      "výstup": "ats_c_a009_n_gol",
+      "vzor": "ats_c_a001_n_gol",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a009_n_gol"
+      ],
+      "barvy": {
+        "Cloth1Color": 8,
+        "Cloth2Color": 9,
+        "Leather1Color": 9,
+        "Leather2Color": 10,
+        "Metal1Color": 9,
+        "Metal2Color": 8
+      }
+    },
+    {
+      "recept": "ats_c_a009_n_iro",
+      "výstup": "ats_c_a009_n_iro",
+      "vzor": "ats_c_a001_n_iro",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a009_n_iro"
+      ],
+      "barvy": {
+        "Cloth1Color": 11,
+        "Cloth2Color": 21,
+        "Leather1Color": 13,
+        "Leather2Color": 14,
+        "Metal1Color": 6,
+        "Metal2Color": 5
+      }
+    },
+    {
+      "recept": "ats_c_a009_n_mit",
+      "výstup": "ats_c_a009_n_mit",
+      "vzor": "ats_c_a001_n_mit",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a009_n_mit"
+      ],
+      "barvy": {
+        "Cloth1Color": 20,
+        "Cloth2Color": 20,
+        "Leather1Color": 20,
+        "Leather2Color": 20,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a009_n_myr",
+      "výstup": "ats_c_a009_n_myr",
+      "vzor": "ats_c_a001_n_myr",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a009_n_myr"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 46,
+        "Leather1Color": 23,
+        "Leather2Color": 45,
+        "Metal1Color": 2,
+        "Metal2Color": 31
+      }
+    },
+    {
+      "recept": "ats_c_a009_n_rub",
+      "výstup": "ats_c_a009_n_rub",
+      "vzor": "ats_c_a001_n_rub",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a009_n_rub"
+      ],
+      "barvy": {
+        "Cloth1Color": 37,
+        "Cloth2Color": 13,
+        "Leather1Color": 15,
+        "Leather2Color": 14,
+        "Metal1Color": 25,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a009_n_sil",
+      "výstup": "ats_c_a009_n_sil",
+      "vzor": "ats_c_a001_n_sil",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a009_n_sil"
+      ],
+      "barvy": {
+        "Cloth1Color": 21,
+        "Cloth2Color": 20,
+        "Leather1Color": 13,
+        "Leather2Color": 12,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a009_n_sye",
+      "výstup": "ats_c_a009_n_sye",
+      "vzor": "ats_c_a001_n_sye",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a009_n_sye"
+      ],
+      "barvy": {
+        "Cloth1Color": 46,
+        "Cloth2Color": 13,
+        "Leather1Color": 15,
+        "Leather2Color": 14,
+        "Metal1Color": 33,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a009_n_ver",
+      "výstup": "ats_c_a009_n_ver",
+      "vzor": "ats_c_a001_n_ver",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a009_n_ver"
+      ],
+      "barvy": {
+        "Cloth1Color": 31,
+        "Cloth2Color": 13,
+        "Leather1Color": 15,
+        "Leather2Color": 14,
+        "Metal1Color": 41,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a010_e_ada",
+      "výstup": "ats_c_a010_e_ada",
+      "vzor": "ats_c_a001_e_ada",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a010_e_ada"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 46,
+        "Leather1Color": 23,
+        "Leather2Color": 45,
+        "Metal1Color": 2,
+        "Metal2Color": 31
+      }
+    },
+    {
+      "recept": "ats_c_a010_e_gol",
+      "výstup": "ats_c_a010_e_gol",
+      "vzor": "ats_c_a005_e_gol",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a010_e_gol"
+      ],
+      "barvy": {
+        "Cloth1Color": 15,
+        "Cloth2Color": 10,
+        "Leather1Color": 9,
+        "Leather2Color": 32,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a010_e_iro",
+      "výstup": "ats_c_a010_e_iro",
+      "vzor": "ats_c_a005_e_iro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 12,
+        "Cloth2Color": 13,
+        "Leather1Color": 12,
+        "Leather2Color": 15,
+        "Metal1Color": 54,
+        "Metal2Color": 5
+      }
+    },
+    {
+      "recept": "ats_c_a010_e_mit",
+      "výstup": "ats_c_a010_e_mit",
+      "vzor": "ats_c_a001_e_mit",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a010_e_mit"
+      ],
+      "barvy": {
+        "Cloth1Color": 20,
+        "Cloth2Color": 20,
+        "Leather1Color": 20,
+        "Leather2Color": 20,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a010_e_myr",
+      "výstup": "ats_c_a010_e_myr",
+      "vzor": "ats_c_a008_e_myr",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a010_e_myr"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 21,
+        "Leather1Color": 21,
+        "Leather2Color": 22,
+        "Metal1Color": 48,
+        "Metal2Color": 33
+      }
+    },
+    {
+      "recept": "ats_c_a010_e_sye",
+      "výstup": "ats_c_a010_e_sye",
+      "vzor": "ats_c_a005_e_sye",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a010_e_sye"
+      ],
+      "barvy": {
+        "Cloth1Color": 22,
+        "Cloth2Color": 44,
+        "Leather1Color": 24,
+        "Leather2Color": 25,
+        "Metal1Color": 33,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a010_n_ada",
+      "výstup": "ats_c_a010_n_ada",
+      "vzor": "ats_c_a001_n_ada",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a010_n_ada"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 46,
+        "Leather1Color": 23,
+        "Leather2Color": 45,
+        "Metal1Color": 2,
+        "Metal2Color": 31
+      }
+    },
+    {
+      "recept": "ats_c_a010_n_gol",
+      "výstup": "ats_c_a010_n_gol",
+      "vzor": "ats_c_a005_n_gol",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a010_n_gol"
+      ],
+      "barvy": {
+        "Cloth1Color": 15,
+        "Cloth2Color": 10,
+        "Leather1Color": 9,
+        "Leather2Color": 32,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a010_n_iro",
+      "výstup": "ats_c_a010_n_iro",
+      "vzor": "ats_c_a005_n_iro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 12,
+        "Cloth2Color": 13,
+        "Leather1Color": 12,
+        "Leather2Color": 15,
+        "Metal1Color": 54,
+        "Metal2Color": 5
+      }
+    },
+    {
+      "recept": "ats_c_a010_n_mit",
+      "výstup": "ats_c_a010_n_mit",
+      "vzor": "ats_c_a001_n_mit",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a010_n_mit"
+      ],
+      "barvy": {
+        "Cloth1Color": 20,
+        "Cloth2Color": 20,
+        "Leather1Color": 20,
+        "Leather2Color": 20,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a010_n_myr",
+      "výstup": "ats_c_a010_n_myr",
+      "vzor": "ats_c_a008_e_myr",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a010_n_myr"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 21,
+        "Leather1Color": 21,
+        "Leather2Color": 22,
+        "Metal1Color": 48,
+        "Metal2Color": 33
+      }
+    },
+    {
+      "recept": "ats_c_a010_n_sye",
+      "výstup": "ats_c_a010_n_sye",
+      "vzor": "ats_c_a005_n_sye",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a010_n_sye"
+      ],
+      "barvy": {
+        "Cloth1Color": 22,
+        "Cloth2Color": 44,
+        "Leather1Color": 24,
+        "Leather2Color": 25,
+        "Metal1Color": 33,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a011_e_ada",
+      "výstup": "ats_c_a011_e_ada",
+      "vzor": "ats_c_a001_e_ada",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a011_e_ada"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 46,
+        "Leather1Color": 23,
+        "Leather2Color": 45,
+        "Metal1Color": 2,
+        "Metal2Color": 31
+      }
+    },
+    {
+      "recept": "ats_c_a011_e_gol",
+      "výstup": "ats_c_a011_e_gol",
+      "vzor": "ats_c_a008_e_gol",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a011_e_gol"
+      ],
+      "barvy": {
+        "Cloth1Color": 11,
+        "Cloth2Color": 11,
+        "Leather1Color": 10,
+        "Leather2Color": 10,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a011_e_iro",
+      "výstup": "ats_c_a011_e_iro",
+      "vzor": "ats_c_a008_e_iro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 21,
+        "Leather1Color": 21,
+        "Leather2Color": 22,
+        "Metal1Color": 5,
+        "Metal2Color": 6
+      }
+    },
+    {
+      "recept": "ats_c_a011_e_mit",
+      "výstup": "ats_c_a011_e_mit",
+      "vzor": "ats_c_a001_e_mit",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a011_e_mit"
+      ],
+      "barvy": {
+        "Cloth1Color": 20,
+        "Cloth2Color": 20,
+        "Leather1Color": 20,
+        "Leather2Color": 20,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a011_e_myr",
+      "výstup": "ats_c_a011_e_myr",
+      "vzor": "ats_c_a008_e_myr",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a011_e_myr"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 21,
+        "Leather1Color": 21,
+        "Leather2Color": 22,
+        "Metal1Color": 48,
+        "Metal2Color": 33
+      }
+    },
+    {
+      "recept": "ats_c_a011_e_sye",
+      "výstup": "ats_c_a011_e_sye",
+      "vzor": "ats_c_a008_e_sye",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a011_e_sye"
+      ],
+      "barvy": {
+        "Cloth1Color": 25,
+        "Cloth2Color": 25,
+        "Leather1Color": 25,
+        "Leather2Color": 25,
+        "Metal1Color": 32,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a011_n_ada",
+      "výstup": "ats_c_a011_n_ada",
+      "vzor": "ats_c_a001_n_ada",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a011_n_ada"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 46,
+        "Leather1Color": 23,
+        "Leather2Color": 45,
+        "Metal1Color": 2,
+        "Metal2Color": 31
+      }
+    },
+    {
+      "recept": "ats_c_a011_n_gol",
+      "výstup": "ats_c_a011_n_gol",
+      "vzor": "ats_c_a008_n_gol",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a011_n_gol"
+      ],
+      "barvy": {
+        "Cloth1Color": 11,
+        "Cloth2Color": 11,
+        "Leather1Color": 10,
+        "Leather2Color": 10,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a011_n_iro",
+      "výstup": "ats_c_a011_n_iro",
+      "vzor": "ats_c_a008_n_iro",
+      "díl": 16,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 21,
+        "Leather1Color": 21,
+        "Leather2Color": 22,
+        "Metal1Color": 5,
+        "Metal2Color": 6
+      }
+    },
+    {
+      "recept": "ats_c_a011_n_mit",
+      "výstup": "ats_c_a011_n_mit",
+      "vzor": "ats_c_a001_n_mit",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a011_n_mit"
+      ],
+      "barvy": {
+        "Cloth1Color": 20,
+        "Cloth2Color": 20,
+        "Leather1Color": 20,
+        "Leather2Color": 20,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a011_n_myr",
+      "výstup": "ats_c_a011_n_myr",
+      "vzor": "ats_c_a008_e_myr",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a011_n_myr"
+      ],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 21,
+        "Leather1Color": 21,
+        "Leather2Color": 22,
+        "Metal1Color": 48,
+        "Metal2Color": 33
+      }
+    },
+    {
+      "recept": "ats_c_a011_n_sye",
+      "výstup": "ats_c_a011_n_sye",
+      "vzor": "ats_c_a008_n_sye",
+      "díl": 16,
+      "změněné_předlohy": [
+        "ats_c_a011_n_sye"
+      ],
+      "barvy": {
+        "Cloth1Color": 25,
+        "Cloth2Color": 25,
+        "Leather1Color": 25,
+        "Leather2Color": 25,
+        "Metal1Color": 32,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a101_e_ada",
+      "výstup": "ats_c_av0754",
+      "vzor": "ats_c_a101_e_ada",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 42,
+        "Cloth2Color": 45,
+        "Leather1Color": 42,
+        "Leather2Color": 43,
+        "Metal1Color": 30,
+        "Metal2Color": 29
+      }
+    },
+    {
+      "recept": "ats_c_a101_e_bla",
+      "výstup": "ats_c_av1786",
+      "vzor": "ats_c_a101_e_bla",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 45,
+        "Cloth2Color": 99,
+        "Leather1Color": 45,
+        "Leather2Color": 45,
+        "Metal1Color": 3,
+        "Metal2Color": 57
+      }
+    },
+    {
+      "recept": "ats_c_a101_e_bro",
+      "výstup": "ats_c_av1784",
+      "vzor": "ats_c_a101_e_bro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 15,
+        "Cloth2Color": 45,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 19,
+        "Metal2Color": 19
+      }
+    },
+    {
+      "recept": "ats_c_a101_e_cop",
+      "výstup": "ats_c_av1788",
+      "vzor": "ats_c_a101_e_cop",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 3,
+        "Cloth2Color": 45,
+        "Leather1Color": 3,
+        "Leather2Color": 0,
+        "Metal1Color": 17,
+        "Metal2Color": 16
+      }
+    },
+    {
+      "recept": "ats_c_a101_e_gol",
+      "výstup": "ats_c_av1798",
+      "vzor": "ats_c_a101_e_gol",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 50,
+        "Cloth2Color": 45,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a101_e_iro",
+      "výstup": "ats_c_av1800",
+      "vzor": "ats_c_a101_e_iro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 21,
+        "Cloth2Color": 45,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 5,
+        "Metal2Color": 6
+      }
+    },
+    {
+      "recept": "ats_c_a101_e_mit",
+      "výstup": "ats_c_av0756",
+      "vzor": "ats_c_a101_e_mit",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 26,
+        "Cloth2Color": 45,
+        "Leather1Color": 26,
+        "Leather2Color": 27,
+        "Metal1Color": 38,
+        "Metal2Color": 37
+      }
+    },
+    {
+      "recept": "ats_c_a101_e_myr",
+      "výstup": "ats_c_av0758",
+      "vzor": "ats_c_a101_e_myr",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 45,
+        "Leather1Color": 23,
+        "Leather2Color": 22,
+        "Metal1Color": 49,
+        "Metal2Color": 49
+      }
+    },
+    {
+      "recept": "ats_c_a101_e_rub",
+      "výstup": "ats_c_av1790",
+      "vzor": "ats_c_a101_e_rub",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 52,
+        "Cloth2Color": 45,
+        "Leather1Color": 52,
+        "Leather2Color": 52,
+        "Metal1Color": 24,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a101_e_sil",
+      "výstup": "ats_c_av1792",
+      "vzor": "ats_c_a101_e_sil",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 44,
+        "Cloth2Color": 45,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a101_e_sye",
+      "výstup": "ats_c_av1794",
+      "vzor": "ats_c_a101_e_sye",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 25,
+        "Cloth2Color": 45,
+        "Leather1Color": 25,
+        "Leather2Color": 25,
+        "Metal1Color": 32,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a101_e_ver",
+      "výstup": "ats_c_av1796",
+      "vzor": "ats_c_a101_e_ver",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 49,
+        "Cloth2Color": 45,
+        "Leather1Color": 31,
+        "Leather2Color": 49,
+        "Metal1Color": 40,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a101_n_ada",
+      "výstup": "ats_c_av0753",
+      "vzor": "ats_c_a101_n_ada",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 42,
+        "Cloth2Color": 45,
+        "Leather1Color": 42,
+        "Leather2Color": 43,
+        "Metal1Color": 30,
+        "Metal2Color": 29
+      }
+    },
+    {
+      "recept": "ats_c_a101_n_bla",
+      "výstup": "ats_c_av1785",
+      "vzor": "ats_c_a101_n_bla",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 45,
+        "Cloth2Color": 45,
+        "Leather1Color": 45,
+        "Leather2Color": 23,
+        "Metal1Color": 7,
+        "Metal2Color": 7
+      }
+    },
+    {
+      "recept": "ats_c_a101_n_bro",
+      "výstup": "ats_c_av1783",
+      "vzor": "ats_c_a101_n_bro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 15,
+        "Cloth2Color": 45,
+        "Leather1Color": 23,
+        "Leather2Color": 0,
+        "Metal1Color": 19,
+        "Metal2Color": 19
+      }
+    },
+    {
+      "recept": "ats_c_a101_n_cop",
+      "výstup": "ats_c_av1787",
+      "vzor": "ats_c_a101_n_cop",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 3,
+        "Cloth2Color": 45,
+        "Leather1Color": 3,
+        "Leather2Color": 0,
+        "Metal1Color": 17,
+        "Metal2Color": 16
+      }
+    },
+    {
+      "recept": "ats_c_a101_n_gol",
+      "výstup": "ats_c_av1797",
+      "vzor": "ats_c_a101_n_gol",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 50,
+        "Cloth2Color": 45,
+        "Leather1Color": 10,
+        "Leather2Color": 10,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a101_n_iro",
+      "výstup": "ats_c_av1799",
+      "vzor": "ats_c_a101_n_iro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 22,
+        "Cloth2Color": 45,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 5,
+        "Metal2Color": 6
+      }
+    },
+    {
+      "recept": "ats_c_a101_n_mit",
+      "výstup": "ats_c_av0755",
+      "vzor": "ats_c_a101_n_mit",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 26,
+        "Cloth2Color": 45,
+        "Leather1Color": 26,
+        "Leather2Color": 27,
+        "Metal1Color": 38,
+        "Metal2Color": 37
+      }
+    },
+    {
+      "recept": "ats_c_a101_n_myr",
+      "výstup": "ats_c_av0757",
+      "vzor": "ats_c_a101_n_myr",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 45,
+        "Leather1Color": 23,
+        "Leather2Color": 22,
+        "Metal1Color": 49,
+        "Metal2Color": 49
+      }
+    },
+    {
+      "recept": "ats_c_a101_n_rub",
+      "výstup": "ats_c_av1789",
+      "vzor": "ats_c_a101_n_rub",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 52,
+        "Cloth2Color": 45,
+        "Leather1Color": 52,
+        "Leather2Color": 52,
+        "Metal1Color": 24,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a101_n_sil",
+      "výstup": "ats_c_av1791",
+      "vzor": "ats_c_a101_n_sil",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 44,
+        "Cloth2Color": 45,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a101_n_sye",
+      "výstup": "ats_c_av1793",
+      "vzor": "ats_c_a101_n_sye",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 25,
+        "Cloth2Color": 45,
+        "Leather1Color": 25,
+        "Leather2Color": 25,
+        "Metal1Color": 32,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a101_n_ver",
+      "výstup": "ats_c_av1795",
+      "vzor": "ats_c_a101_n_ver",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 49,
+        "Cloth2Color": 45,
+        "Leather1Color": 31,
+        "Leather2Color": 49,
+        "Metal1Color": 40,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a104_e_ada",
+      "výstup": "ats_c_av0766",
+      "vzor": "ats_c_a104_e_ada",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 42,
+        "Cloth2Color": 43,
+        "Leather1Color": 42,
+        "Leather2Color": 43,
+        "Metal1Color": 30,
+        "Metal2Color": 29
+      }
+    },
+    {
+      "recept": "ats_c_a104_e_bla",
+      "výstup": "ats_c_av1838",
+      "vzor": "ats_c_a104_e_bla",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 3,
+        "Metal2Color": 57
+      }
+    },
+    {
+      "recept": "ats_c_a104_e_bro",
+      "výstup": "ats_c_av1836",
+      "vzor": "ats_c_a104_e_bro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 19,
+        "Metal2Color": 19
+      }
+    },
+    {
+      "recept": "ats_c_a104_e_cop",
+      "výstup": "ats_c_av1840",
+      "vzor": "ats_c_a104_e_cop",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 3,
+        "Cloth2Color": 45,
+        "Leather1Color": 3,
+        "Leather2Color": 0,
+        "Metal1Color": 17,
+        "Metal2Color": 16
+      }
+    },
+    {
+      "recept": "ats_c_a104_e_gol",
+      "výstup": "ats_c_av1850",
+      "vzor": "ats_c_a104_e_gol",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 50,
+        "Cloth2Color": 45,
+        "Leather1Color": 10,
+        "Leather2Color": 10,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a104_e_iro",
+      "výstup": "ats_c_av1852",
+      "vzor": "ats_c_a104_e_iro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 5,
+        "Metal2Color": 6
+      }
+    },
+    {
+      "recept": "ats_c_a104_e_mit",
+      "výstup": "ats_c_av0768",
+      "vzor": "ats_c_a104_e_mit",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 26,
+        "Cloth2Color": 27,
+        "Leather1Color": 26,
+        "Leather2Color": 27,
+        "Metal1Color": 38,
+        "Metal2Color": 37
+      }
+    },
+    {
+      "recept": "ats_c_a104_e_myr",
+      "výstup": "ats_c_av0770",
+      "vzor": "ats_c_a104_e_myr",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 22,
+        "Leather1Color": 23,
+        "Leather2Color": 22,
+        "Metal1Color": 49,
+        "Metal2Color": 49
+      }
+    },
+    {
+      "recept": "ats_c_a104_e_rub",
+      "výstup": "ats_c_av1842",
+      "vzor": "ats_c_a104_e_rub",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 52,
+        "Cloth2Color": 52,
+        "Leather1Color": 52,
+        "Leather2Color": 52,
+        "Metal1Color": 24,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a104_e_sil",
+      "výstup": "ats_c_av1844",
+      "vzor": "ats_c_a104_e_sil",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a104_e_sye",
+      "výstup": "ats_c_av1846",
+      "vzor": "ats_c_a104_e_sye",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 25,
+        "Cloth2Color": 25,
+        "Leather1Color": 25,
+        "Leather2Color": 25,
+        "Metal1Color": 32,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a104_e_ver",
+      "výstup": "ats_c_av1848",
+      "vzor": "ats_c_a104_e_ver",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 49,
+        "Cloth2Color": 49,
+        "Leather1Color": 31,
+        "Leather2Color": 49,
+        "Metal1Color": 40,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a104_n_ada",
+      "výstup": "ats_c_av0765",
+      "vzor": "ats_c_a104_n_ada",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 42,
+        "Cloth2Color": 43,
+        "Leather1Color": 42,
+        "Leather2Color": 43,
+        "Metal1Color": 30,
+        "Metal2Color": 29
+      }
+    },
+    {
+      "recept": "ats_c_a104_n_bla",
+      "výstup": "ats_c_av1837",
+      "vzor": "ats_c_a104_n_bla",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 45,
+        "Cloth2Color": 23,
+        "Leather1Color": 45,
+        "Leather2Color": 23,
+        "Metal1Color": 7,
+        "Metal2Color": 7
+      }
+    },
+    {
+      "recept": "ats_c_a104_n_bro",
+      "výstup": "ats_c_av1835",
+      "vzor": "ats_c_a104_n_bro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 19,
+        "Metal2Color": 19
+      }
+    },
+    {
+      "recept": "ats_c_a104_n_cop",
+      "výstup": "ats_c_av1839",
+      "vzor": "ats_c_a104_n_cop",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 3,
+        "Cloth2Color": 45,
+        "Leather1Color": 3,
+        "Leather2Color": 0,
+        "Metal1Color": 17,
+        "Metal2Color": 16
+      }
+    },
+    {
+      "recept": "ats_c_a104_n_gol",
+      "výstup": "ats_c_av1849",
+      "vzor": "ats_c_a104_n_gol",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 11,
+        "Cloth2Color": 45,
+        "Leather1Color": 10,
+        "Leather2Color": 10,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a104_n_iro",
+      "výstup": "ats_c_av1851",
+      "vzor": "ats_c_a104_n_iro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 5,
+        "Metal2Color": 6
+      }
+    },
+    {
+      "recept": "ats_c_a104_n_mit",
+      "výstup": "ats_c_av0767",
+      "vzor": "ats_c_a104_n_mit",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 26,
+        "Cloth2Color": 27,
+        "Leather1Color": 26,
+        "Leather2Color": 27,
+        "Metal1Color": 38,
+        "Metal2Color": 37
+      }
+    },
+    {
+      "recept": "ats_c_a104_n_myr",
+      "výstup": "ats_c_av0769",
+      "vzor": "ats_c_a104_n_myr",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 22,
+        "Leather1Color": 23,
+        "Leather2Color": 22,
+        "Metal1Color": 49,
+        "Metal2Color": 49
+      }
+    },
+    {
+      "recept": "ats_c_a104_n_rub",
+      "výstup": "ats_c_av1841",
+      "vzor": "ats_c_a104_n_rub",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 52,
+        "Cloth2Color": 52,
+        "Leather1Color": 52,
+        "Leather2Color": 52,
+        "Metal1Color": 24,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a104_n_sil",
+      "výstup": "ats_c_av1843",
+      "vzor": "ats_c_a104_n_sil",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a104_n_sye",
+      "výstup": "ats_c_av1845",
+      "vzor": "ats_c_a104_n_sye",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 25,
+        "Cloth2Color": 25,
+        "Leather1Color": 25,
+        "Leather2Color": 25,
+        "Metal1Color": 32,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a104_n_ver",
+      "výstup": "ats_c_av1847",
+      "vzor": "ats_c_a104_n_ver",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 49,
+        "Cloth2Color": 49,
+        "Leather1Color": 31,
+        "Leather2Color": 49,
+        "Metal1Color": 40,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a105_e_ada",
+      "výstup": "ats_c_av0748",
+      "vzor": "ats_c_a105_e_ada",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 42,
+        "Cloth2Color": 45,
+        "Leather1Color": 42,
+        "Leather2Color": 43,
+        "Metal1Color": 30,
+        "Metal2Color": 29
+      }
+    },
+    {
+      "recept": "ats_c_a105_e_bla",
+      "výstup": "ats_c_av1768",
+      "vzor": "ats_c_a105_e_bla",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 45,
+        "Cloth2Color": 45,
+        "Leather1Color": 23,
+        "Leather2Color": 23,
+        "Metal1Color": 3,
+        "Metal2Color": 57
+      }
+    },
+    {
+      "recept": "ats_c_a105_e_bro",
+      "výstup": "ats_c_av1766",
+      "vzor": "ats_c_a105_e_bro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 15,
+        "Cloth2Color": 45,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 19,
+        "Metal2Color": 19
+      }
+    },
+    {
+      "recept": "ats_c_a105_e_cop",
+      "výstup": "ats_c_av1770",
+      "vzor": "ats_c_a105_e_cop",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 3,
+        "Cloth2Color": 45,
+        "Leather1Color": 3,
+        "Leather2Color": 0,
+        "Metal1Color": 17,
+        "Metal2Color": 16
+      }
+    },
+    {
+      "recept": "ats_c_a105_e_gol",
+      "výstup": "ats_c_av1780",
+      "vzor": "ats_c_a105_e_gol",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 50,
+        "Cloth2Color": 45,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a105_e_iro",
+      "výstup": "ats_c_av1782",
+      "vzor": "ats_c_a105_e_iro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 21,
+        "Cloth2Color": 45,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 5,
+        "Metal2Color": 6
+      }
+    },
+    {
+      "recept": "ats_c_a105_e_mit",
+      "výstup": "ats_c_av0750",
+      "vzor": "ats_c_a105_e_mit",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 26,
+        "Cloth2Color": 45,
+        "Leather1Color": 26,
+        "Leather2Color": 27,
+        "Metal1Color": 38,
+        "Metal2Color": 37
+      }
+    },
+    {
+      "recept": "ats_c_a105_e_myr",
+      "výstup": "ats_c_av0752",
+      "vzor": "ats_c_a105_e_myr",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 45,
+        "Leather1Color": 23,
+        "Leather2Color": 22,
+        "Metal1Color": 49,
+        "Metal2Color": 49
+      }
+    },
+    {
+      "recept": "ats_c_a105_e_rub",
+      "výstup": "ats_c_av1772",
+      "vzor": "ats_c_a105_e_rub",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 52,
+        "Cloth2Color": 45,
+        "Leather1Color": 52,
+        "Leather2Color": 52,
+        "Metal1Color": 24,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a105_e_sil",
+      "výstup": "ats_c_av1774",
+      "vzor": "ats_c_a105_e_sil",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 44,
+        "Cloth2Color": 45,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a105_e_sye",
+      "výstup": "ats_c_av1776",
+      "vzor": "ats_c_a105_e_sye",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 25,
+        "Cloth2Color": 45,
+        "Leather1Color": 25,
+        "Leather2Color": 25,
+        "Metal1Color": 32,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a105_e_ver",
+      "výstup": "ats_c_av1778",
+      "vzor": "ats_c_a105_e_ver",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 31,
+        "Cloth2Color": 45,
+        "Leather1Color": 31,
+        "Leather2Color": 49,
+        "Metal1Color": 40,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a105_n_ada",
+      "výstup": "ats_c_av0747",
+      "vzor": "ats_c_a105_n_ada",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 42,
+        "Cloth2Color": 45,
+        "Leather1Color": 42,
+        "Leather2Color": 43,
+        "Metal1Color": 30,
+        "Metal2Color": 29
+      }
+    },
+    {
+      "recept": "ats_c_a105_n_bla",
+      "výstup": "ats_c_av1767",
+      "vzor": "ats_c_a105_n_bla",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 45,
+        "Cloth2Color": 45,
+        "Leather1Color": 45,
+        "Leather2Color": 23,
+        "Metal1Color": 7,
+        "Metal2Color": 7
+      }
+    },
+    {
+      "recept": "ats_c_a105_n_bro",
+      "výstup": "ats_c_av1765",
+      "vzor": "ats_c_a105_n_bro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 15,
+        "Cloth2Color": 45,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 19,
+        "Metal2Color": 19
+      }
+    },
+    {
+      "recept": "ats_c_a105_n_cop",
+      "výstup": "ats_c_av1769",
+      "vzor": "ats_c_a105_n_cop",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 3,
+        "Cloth2Color": 45,
+        "Leather1Color": 3,
+        "Leather2Color": 0,
+        "Metal1Color": 17,
+        "Metal2Color": 16
+      }
+    },
+    {
+      "recept": "ats_c_a105_n_gol",
+      "výstup": "ats_c_av1779",
+      "vzor": "ats_c_a105_n_gol",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 50,
+        "Cloth2Color": 45,
+        "Leather1Color": 10,
+        "Leather2Color": 10,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a105_n_iro",
+      "výstup": "ats_c_av1781",
+      "vzor": "ats_c_a105_n_iro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 21,
+        "Cloth2Color": 45,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 5,
+        "Metal2Color": 6
+      }
+    },
+    {
+      "recept": "ats_c_a105_n_mit",
+      "výstup": "ats_c_av0749",
+      "vzor": "ats_c_a105_n_mit",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 26,
+        "Cloth2Color": 45,
+        "Leather1Color": 26,
+        "Leather2Color": 27,
+        "Metal1Color": 38,
+        "Metal2Color": 37
+      }
+    },
+    {
+      "recept": "ats_c_a105_n_myr",
+      "výstup": "ats_c_av0751",
+      "vzor": "ats_c_a105_n_myr",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 45,
+        "Leather1Color": 23,
+        "Leather2Color": 22,
+        "Metal1Color": 49,
+        "Metal2Color": 49
+      }
+    },
+    {
+      "recept": "ats_c_a105_n_rub",
+      "výstup": "ats_c_av1771",
+      "vzor": "ats_c_a105_n_rub",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 52,
+        "Cloth2Color": 45,
+        "Leather1Color": 52,
+        "Leather2Color": 52,
+        "Metal1Color": 24,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a105_n_sil",
+      "výstup": "ats_c_av1773",
+      "vzor": "ats_c_a105_n_sil",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 44,
+        "Cloth2Color": 45,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a105_n_sye",
+      "výstup": "ats_c_av1775",
+      "vzor": "ats_c_a105_n_sye",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 25,
+        "Cloth2Color": 45,
+        "Leather1Color": 25,
+        "Leather2Color": 25,
+        "Metal1Color": 32,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a105_n_ver",
+      "výstup": "ats_c_av1777",
+      "vzor": "ats_c_a105_n_ver",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 49,
+        "Cloth2Color": 45,
+        "Leather1Color": 31,
+        "Leather2Color": 49,
+        "Metal1Color": 40,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a108_e_ada",
+      "výstup": "ats_c_av0736",
+      "vzor": "ats_c_a108_e_ada",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 42,
+        "Cloth2Color": 43,
+        "Leather1Color": 42,
+        "Leather2Color": 43,
+        "Metal1Color": 30,
+        "Metal2Color": 29
+      }
+    },
+    {
+      "recept": "ats_c_a108_e_bla",
+      "výstup": "ats_c_av1732",
+      "vzor": "ats_c_a108_e_bla",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 57,
+        "Leather2Color": 0,
+        "Metal1Color": 3,
+        "Metal2Color": 57
+      }
+    },
+    {
+      "recept": "ats_c_a108_e_bro",
+      "výstup": "ats_c_av1730",
+      "vzor": "ats_c_a108_e_bro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 19,
+        "Metal2Color": 19
+      }
+    },
+    {
+      "recept": "ats_c_a108_e_cop",
+      "výstup": "ats_c_av1734",
+      "vzor": "ats_c_a108_e_cop",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 3,
+        "Cloth2Color": 45,
+        "Leather1Color": 3,
+        "Leather2Color": 0,
+        "Metal1Color": 17,
+        "Metal2Color": 16
+      }
+    },
+    {
+      "recept": "ats_c_a108_e_gol",
+      "výstup": "ats_c_av1744",
+      "vzor": "ats_c_a108_e_gol",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a108_e_iro",
+      "výstup": "ats_c_av1746",
+      "vzor": "ats_c_a108_e_iro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 5,
+        "Metal2Color": 6
+      }
+    },
+    {
+      "recept": "ats_c_a108_e_mit",
+      "výstup": "ats_c_av0738",
+      "vzor": "ats_c_a108_e_mit",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 26,
+        "Cloth2Color": 27,
+        "Leather1Color": 26,
+        "Leather2Color": 27,
+        "Metal1Color": 38,
+        "Metal2Color": 37
+      }
+    },
+    {
+      "recept": "ats_c_a108_e_myr",
+      "výstup": "ats_c_av0740",
+      "vzor": "ats_c_a108_e_myr",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 23,
+        "Leather1Color": 23,
+        "Leather2Color": 22,
+        "Metal1Color": 49,
+        "Metal2Color": 49
+      }
+    },
+    {
+      "recept": "ats_c_a108_e_rub",
+      "výstup": "ats_c_av1736",
+      "vzor": "ats_c_a108_e_rub",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 52,
+        "Cloth2Color": 52,
+        "Leather1Color": 52,
+        "Leather2Color": 52,
+        "Metal1Color": 24,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a108_e_sil",
+      "výstup": "ats_c_av1738",
+      "vzor": "ats_c_a108_e_sil",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a108_e_sye",
+      "výstup": "ats_c_av1740",
+      "vzor": "ats_c_a108_e_sye",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 25,
+        "Cloth2Color": 25,
+        "Leather1Color": 25,
+        "Leather2Color": 25,
+        "Metal1Color": 32,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a108_e_ver",
+      "výstup": "ats_c_av1742",
+      "vzor": "ats_c_a108_e_ver",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 49,
+        "Cloth2Color": 49,
+        "Leather1Color": 31,
+        "Leather2Color": 49,
+        "Metal1Color": 40,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a108_n_ada",
+      "výstup": "ats_c_av0735",
+      "vzor": "ats_c_a108_n_ada",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 42,
+        "Cloth2Color": 43,
+        "Leather1Color": 42,
+        "Leather2Color": 43,
+        "Metal1Color": 30,
+        "Metal2Color": 29
+      }
+    },
+    {
+      "recept": "ats_c_a108_n_bla",
+      "výstup": "ats_c_av1731",
+      "vzor": "ats_c_a108_n_bla",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 45,
+        "Cloth2Color": 23,
+        "Leather1Color": 45,
+        "Leather2Color": 23,
+        "Metal1Color": 7,
+        "Metal2Color": 7
+      }
+    },
+    {
+      "recept": "ats_c_a108_n_bro",
+      "výstup": "ats_c_av1729",
+      "vzor": "ats_c_a108_n_bro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 19,
+        "Metal2Color": 19
+      }
+    },
+    {
+      "recept": "ats_c_a108_n_cop",
+      "výstup": "ats_c_av1733",
+      "vzor": "ats_c_a108_n_cop",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 3,
+        "Cloth2Color": 45,
+        "Leather1Color": 3,
+        "Leather2Color": 0,
+        "Metal1Color": 17,
+        "Metal2Color": 16
+      }
+    },
+    {
+      "recept": "ats_c_a108_n_gol",
+      "výstup": "ats_c_av1743",
+      "vzor": "ats_c_a108_n_gol",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 11,
+        "Cloth2Color": 45,
+        "Leather1Color": 10,
+        "Leather2Color": 10,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a108_n_iro",
+      "výstup": "ats_c_av1745",
+      "vzor": "ats_c_a108_n_iro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 5,
+        "Metal2Color": 6
+      }
+    },
+    {
+      "recept": "ats_c_a108_n_mit",
+      "výstup": "ats_c_av0737",
+      "vzor": "ats_c_a108_n_mit",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 26,
+        "Cloth2Color": 27,
+        "Leather1Color": 26,
+        "Leather2Color": 27,
+        "Metal1Color": 38,
+        "Metal2Color": 37
+      }
+    },
+    {
+      "recept": "ats_c_a108_n_myr",
+      "výstup": "ats_c_av0739",
+      "vzor": "ats_c_a108_n_myr",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 22,
+        "Leather1Color": 23,
+        "Leather2Color": 22,
+        "Metal1Color": 49,
+        "Metal2Color": 49
+      }
+    },
+    {
+      "recept": "ats_c_a108_n_rub",
+      "výstup": "ats_c_av1735",
+      "vzor": "ats_c_a108_n_rub",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 52,
+        "Cloth2Color": 52,
+        "Leather1Color": 52,
+        "Leather2Color": 52,
+        "Metal1Color": 24,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a108_n_sil",
+      "výstup": "ats_c_av1737",
+      "vzor": "ats_c_a108_n_sil",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a108_n_sye",
+      "výstup": "ats_c_av1739",
+      "vzor": "ats_c_a108_n_sye",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 25,
+        "Cloth2Color": 25,
+        "Leather1Color": 25,
+        "Leather2Color": 25,
+        "Metal1Color": 32,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a108_n_ver",
+      "výstup": "ats_c_av1741",
+      "vzor": "ats_c_a108_n_ver",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 49,
+        "Cloth2Color": 49,
+        "Leather1Color": 31,
+        "Leather2Color": 49,
+        "Metal1Color": 40,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a109_e_ada",
+      "výstup": "ats_c_av0742",
+      "vzor": "ats_c_a109_e_ada",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 42,
+        "Cloth2Color": 43,
+        "Leather1Color": 42,
+        "Leather2Color": 43,
+        "Metal1Color": 30,
+        "Metal2Color": 29
+      }
+    },
+    {
+      "recept": "ats_c_a109_e_bla",
+      "výstup": "ats_c_av1750",
+      "vzor": "ats_c_a109_e_bla",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 3,
+        "Metal2Color": 57
+      }
+    },
+    {
+      "recept": "ats_c_a109_e_bro",
+      "výstup": "ats_c_av1748",
+      "vzor": "ats_c_a109_e_bro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 19,
+        "Metal2Color": 19
+      }
+    },
+    {
+      "recept": "ats_c_a109_e_cop",
+      "výstup": "ats_c_av1752",
+      "vzor": "ats_c_a109_e_cop",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 3,
+        "Cloth2Color": 45,
+        "Leather1Color": 3,
+        "Leather2Color": 0,
+        "Metal1Color": 17,
+        "Metal2Color": 16
+      }
+    },
+    {
+      "recept": "ats_c_a109_e_gol",
+      "výstup": "ats_c_av1762",
+      "vzor": "ats_c_a109_e_gol",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 45,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a109_e_iro",
+      "výstup": "ats_c_av1764",
+      "vzor": "ats_c_a109_e_iro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 5,
+        "Metal2Color": 6
+      }
+    },
+    {
+      "recept": "ats_c_a109_e_mit",
+      "výstup": "ats_c_av0744",
+      "vzor": "ats_c_a109_e_mit",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 26,
+        "Cloth2Color": 27,
+        "Leather1Color": 26,
+        "Leather2Color": 27,
+        "Metal1Color": 38,
+        "Metal2Color": 37
+      }
+    },
+    {
+      "recept": "ats_c_a109_e_myr",
+      "výstup": "ats_c_av0746",
+      "vzor": "ats_c_a109_e_myr",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 22,
+        "Leather1Color": 23,
+        "Leather2Color": 22,
+        "Metal1Color": 49,
+        "Metal2Color": 49
+      }
+    },
+    {
+      "recept": "ats_c_a109_e_rub",
+      "výstup": "ats_c_av1754",
+      "vzor": "ats_c_a109_e_rub",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 52,
+        "Cloth2Color": 52,
+        "Leather1Color": 52,
+        "Leather2Color": 52,
+        "Metal1Color": 89,
+        "Metal2Color": 91
+      }
+    },
+    {
+      "recept": "ats_c_a109_e_sil",
+      "výstup": "ats_c_av1756",
+      "vzor": "ats_c_a109_e_sil",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a109_e_sye",
+      "výstup": "ats_c_av1758",
+      "vzor": "ats_c_a109_e_sye",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 25,
+        "Cloth2Color": 25,
+        "Leather1Color": 25,
+        "Leather2Color": 25,
+        "Metal1Color": 32,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a109_e_ver",
+      "výstup": "ats_c_av1760",
+      "vzor": "ats_c_a109_e_ver",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 49,
+        "Cloth2Color": 49,
+        "Leather1Color": 31,
+        "Leather2Color": 49,
+        "Metal1Color": 40,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a109_n_ada",
+      "výstup": "ats_c_av0741",
+      "vzor": "ats_c_a109_n_ada",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 42,
+        "Cloth2Color": 43,
+        "Leather1Color": 42,
+        "Leather2Color": 43,
+        "Metal1Color": 30,
+        "Metal2Color": 29
+      }
+    },
+    {
+      "recept": "ats_c_a109_n_bla",
+      "výstup": "ats_c_av1749",
+      "vzor": "ats_c_a109_n_bla",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 45,
+        "Cloth2Color": 23,
+        "Leather1Color": 45,
+        "Leather2Color": 23,
+        "Metal1Color": 7,
+        "Metal2Color": 7
+      }
+    },
+    {
+      "recept": "ats_c_a109_n_bro",
+      "výstup": "ats_c_av1747",
+      "vzor": "ats_c_a109_n_bro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 19,
+        "Metal2Color": 19
+      }
+    },
+    {
+      "recept": "ats_c_a109_n_cop",
+      "výstup": "ats_c_av1751",
+      "vzor": "ats_c_a109_n_cop",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 3,
+        "Cloth2Color": 45,
+        "Leather1Color": 3,
+        "Leather2Color": 0,
+        "Metal1Color": 17,
+        "Metal2Color": 16
+      }
+    },
+    {
+      "recept": "ats_c_a109_n_gol",
+      "výstup": "ats_c_av1761",
+      "vzor": "ats_c_a109_n_gol",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 11,
+        "Cloth2Color": 45,
+        "Leather1Color": 10,
+        "Leather2Color": 10,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a109_n_iro",
+      "výstup": "ats_c_av1763",
+      "vzor": "ats_c_a109_n_iro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 5,
+        "Metal2Color": 6
+      }
+    },
+    {
+      "recept": "ats_c_a109_n_mit",
+      "výstup": "ats_c_av0743",
+      "vzor": "ats_c_a109_n_mit",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 26,
+        "Cloth2Color": 27,
+        "Leather1Color": 26,
+        "Leather2Color": 27,
+        "Metal1Color": 38,
+        "Metal2Color": 37
+      }
+    },
+    {
+      "recept": "ats_c_a109_n_myr",
+      "výstup": "ats_c_av0745",
+      "vzor": "ats_c_a109_n_myr",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 22,
+        "Leather1Color": 23,
+        "Leather2Color": 22,
+        "Metal1Color": 49,
+        "Metal2Color": 49
+      }
+    },
+    {
+      "recept": "ats_c_a109_n_rub",
+      "výstup": "ats_c_av1753",
+      "vzor": "ats_c_a109_n_rub",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 52,
+        "Cloth2Color": 52,
+        "Leather1Color": 52,
+        "Leather2Color": 52,
+        "Metal1Color": 24,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a109_n_sil",
+      "výstup": "ats_c_av1755",
+      "vzor": "ats_c_a109_n_sil",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a109_n_sye",
+      "výstup": "ats_c_av1757",
+      "vzor": "ats_c_a109_n_sye",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 25,
+        "Cloth2Color": 25,
+        "Leather1Color": 25,
+        "Leather2Color": 25,
+        "Metal1Color": 32,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a109_n_ver",
+      "výstup": "ats_c_av1759",
+      "vzor": "ats_c_a109_n_ver",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 49,
+        "Cloth2Color": 49,
+        "Leather1Color": 31,
+        "Leather2Color": 49,
+        "Metal1Color": 40,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a110_e_ada",
+      "výstup": "ats_c_av0784",
+      "vzor": "ats_c_a110_e_ada",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 42,
+        "Cloth2Color": 43,
+        "Leather1Color": 42,
+        "Leather2Color": 43,
+        "Metal1Color": 30,
+        "Metal2Color": 29
+      }
+    },
+    {
+      "recept": "ats_c_a110_e_bla",
+      "výstup": "ats_c_av1911",
+      "vzor": "ats_c_a110_e_bla",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 3,
+        "Metal2Color": 57
+      }
+    },
+    {
+      "recept": "ats_c_a110_e_bro",
+      "výstup": "ats_c_av1909",
+      "vzor": "ats_c_a110_e_bro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 19,
+        "Metal2Color": 19
+      }
+    },
+    {
+      "recept": "ats_c_a110_e_cop",
+      "výstup": "ats_c_av1913",
+      "vzor": "ats_c_a110_e_cop",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 3,
+        "Cloth2Color": 45,
+        "Leather1Color": 3,
+        "Leather2Color": 0,
+        "Metal1Color": 17,
+        "Metal2Color": 16
+      }
+    },
+    {
+      "recept": "ats_c_a110_e_gol",
+      "výstup": "ats_c_av1923",
+      "vzor": "ats_c_a110_e_gol",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a110_e_iro",
+      "výstup": "ats_c_av1925",
+      "vzor": "ats_c_a110_e_iro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 5,
+        "Metal2Color": 6
+      }
+    },
+    {
+      "recept": "ats_c_a110_e_mit",
+      "výstup": "ats_c_av0786",
+      "vzor": "ats_c_a110_e_mit",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 26,
+        "Cloth2Color": 27,
+        "Leather1Color": 26,
+        "Leather2Color": 27,
+        "Metal1Color": 38,
+        "Metal2Color": 37
+      }
+    },
+    {
+      "recept": "ats_c_a110_e_myr",
+      "výstup": "ats_c_av0788",
+      "vzor": "ats_c_a110_e_myr",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 22,
+        "Leather1Color": 23,
+        "Leather2Color": 22,
+        "Metal1Color": 49,
+        "Metal2Color": 49
+      }
+    },
+    {
+      "recept": "ats_c_a110_e_rub",
+      "výstup": "ats_c_av1915",
+      "vzor": "ats_c_a110_e_rub",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 52,
+        "Cloth2Color": 52,
+        "Leather1Color": 52,
+        "Leather2Color": 52,
+        "Metal1Color": 24,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a110_e_sil",
+      "výstup": "ats_c_av1917",
+      "vzor": "ats_c_a110_e_sil",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a110_e_sye",
+      "výstup": "ats_c_av1919",
+      "vzor": "ats_c_a110_e_sye",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 25,
+        "Cloth2Color": 25,
+        "Leather1Color": 25,
+        "Leather2Color": 25,
+        "Metal1Color": 32,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a110_e_ver",
+      "výstup": "ats_c_av1921",
+      "vzor": "ats_c_a110_e_ver",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 49,
+        "Cloth2Color": 49,
+        "Leather1Color": 31,
+        "Leather2Color": 49,
+        "Metal1Color": 40,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a110_n_ada",
+      "výstup": "ats_c_av0783",
+      "vzor": "ats_c_a110_n_ada",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 42,
+        "Cloth2Color": 43,
+        "Leather1Color": 42,
+        "Leather2Color": 43,
+        "Metal1Color": 30,
+        "Metal2Color": 29
+      }
+    },
+    {
+      "recept": "ats_c_a110_n_bla",
+      "výstup": "ats_c_av1910",
+      "vzor": "ats_c_a110_n_bla",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 45,
+        "Cloth2Color": 23,
+        "Leather1Color": 45,
+        "Leather2Color": 23,
+        "Metal1Color": 7,
+        "Metal2Color": 7
+      }
+    },
+    {
+      "recept": "ats_c_a110_n_bro",
+      "výstup": "ats_c_av1908",
+      "vzor": "ats_c_a110_n_bro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 19,
+        "Metal2Color": 19
+      }
+    },
+    {
+      "recept": "ats_c_a110_n_cop",
+      "výstup": "ats_c_av1912",
+      "vzor": "ats_c_a110_n_cop",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 3,
+        "Cloth2Color": 45,
+        "Leather1Color": 3,
+        "Leather2Color": 0,
+        "Metal1Color": 17,
+        "Metal2Color": 16
+      }
+    },
+    {
+      "recept": "ats_c_a110_n_gol",
+      "výstup": "ats_c_av1922",
+      "vzor": "ats_c_a110_n_gol",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 11,
+        "Cloth2Color": 45,
+        "Leather1Color": 10,
+        "Leather2Color": 10,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a110_n_iro",
+      "výstup": "ats_c_av1924",
+      "vzor": "ats_c_a110_n_iro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 5,
+        "Metal2Color": 6
+      }
+    },
+    {
+      "recept": "ats_c_a110_n_mit",
+      "výstup": "ats_c_av0785",
+      "vzor": "ats_c_a110_n_mit",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 26,
+        "Cloth2Color": 27,
+        "Leather1Color": 26,
+        "Leather2Color": 27,
+        "Metal1Color": 38,
+        "Metal2Color": 37
+      }
+    },
+    {
+      "recept": "ats_c_a110_n_myr",
+      "výstup": "ats_c_av0787",
+      "vzor": "ats_c_a110_n_myr",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 22,
+        "Leather1Color": 23,
+        "Leather2Color": 22,
+        "Metal1Color": 49,
+        "Metal2Color": 49
+      }
+    },
+    {
+      "recept": "ats_c_a110_n_rub",
+      "výstup": "ats_c_av1914",
+      "vzor": "ats_c_a110_n_rub",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 52,
+        "Cloth2Color": 52,
+        "Leather1Color": 52,
+        "Leather2Color": 52,
+        "Metal1Color": 24,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a110_n_sil",
+      "výstup": "ats_c_av1916",
+      "vzor": "ats_c_a110_n_sil",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a110_n_sye",
+      "výstup": "ats_c_av1918",
+      "vzor": "ats_c_a110_n_sye",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 25,
+        "Cloth2Color": 25,
+        "Leather1Color": 25,
+        "Leather2Color": 25,
+        "Metal1Color": 32,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a110_n_ver",
+      "výstup": "ats_c_av1920",
+      "vzor": "ats_c_a110_n_ver",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 49,
+        "Cloth2Color": 49,
+        "Leather1Color": 31,
+        "Leather2Color": 49,
+        "Metal1Color": 40,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a111_e_ada",
+      "výstup": "ats_c_av0796",
+      "vzor": "ats_c_a111_e_ada",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 42,
+        "Cloth2Color": 43,
+        "Leather1Color": 42,
+        "Leather2Color": 43,
+        "Metal1Color": 30,
+        "Metal2Color": 29
+      }
+    },
+    {
+      "recept": "ats_c_a111_e_bla",
+      "výstup": "ats_c_av2001",
+      "vzor": "ats_c_a111_e_bla",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 3,
+        "Metal2Color": 57
+      }
+    },
+    {
+      "recept": "ats_c_a111_e_bro",
+      "výstup": "ats_c_av1999",
+      "vzor": "ats_c_a111_e_bro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 19,
+        "Metal2Color": 19
+      }
+    },
+    {
+      "recept": "ats_c_a111_e_cop",
+      "výstup": "ats_c_av2003",
+      "vzor": "ats_c_a111_e_cop",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 3,
+        "Cloth2Color": 45,
+        "Leather1Color": 3,
+        "Leather2Color": 0,
+        "Metal1Color": 17,
+        "Metal2Color": 16
+      }
+    },
+    {
+      "recept": "ats_c_a111_e_gol",
+      "výstup": "ats_c_av2012",
+      "vzor": "ats_c_a111_e_gol",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a111_e_iro",
+      "výstup": "ats_c_av2014",
+      "vzor": "ats_c_a111_e_iro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 5,
+        "Metal2Color": 6
+      }
+    },
+    {
+      "recept": "ats_c_a111_e_mit",
+      "výstup": "ats_c_av0798",
+      "vzor": "ats_c_a111_e_mit",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 26,
+        "Cloth2Color": 27,
+        "Leather1Color": 26,
+        "Leather2Color": 27,
+        "Metal1Color": 38,
+        "Metal2Color": 37
+      }
+    },
+    {
+      "recept": "ats_c_a111_e_myr",
+      "výstup": "ats_c_av0800",
+      "vzor": "ats_c_a111_e_myr",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 22,
+        "Leather1Color": 23,
+        "Leather2Color": 22,
+        "Metal1Color": 49,
+        "Metal2Color": 49
+      }
+    },
+    {
+      "recept": "ats_c_a111_e_rub",
+      "výstup": "ats_c_av2005",
+      "vzor": "ats_c_a111_e_rub",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 52,
+        "Cloth2Color": 52,
+        "Leather1Color": 88,
+        "Leather2Color": 52,
+        "Metal1Color": 89,
+        "Metal2Color": 91
+      }
+    },
+    {
+      "recept": "ats_c_a111_e_sil",
+      "výstup": "ats_c_av2007",
+      "vzor": "ats_c_a111_e_sil",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a111_e_sye",
+      "výstup": "ats_c_av2009",
+      "vzor": "ats_c_a111_e_sye",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 25,
+        "Cloth2Color": 25,
+        "Leather1Color": 25,
+        "Leather2Color": 25,
+        "Metal1Color": 32,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a111_e_ver",
+      "výstup": "ats_c_a111_e_ver",
+      "vzor": "ats_c_a111_n_ver",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 49,
+        "Cloth2Color": 49,
+        "Leather1Color": 31,
+        "Leather2Color": 49,
+        "Metal1Color": 40,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a111_n_ada",
+      "výstup": "ats_c_av0795",
+      "vzor": "ats_c_a111_n_ada",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 42,
+        "Cloth2Color": 43,
+        "Leather1Color": 42,
+        "Leather2Color": 43,
+        "Metal1Color": 30,
+        "Metal2Color": 29
+      }
+    },
+    {
+      "recept": "ats_c_a111_n_bla",
+      "výstup": "ats_c_av2000",
+      "vzor": "ats_c_a111_n_bla",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 45,
+        "Cloth2Color": 23,
+        "Leather1Color": 45,
+        "Leather2Color": 23,
+        "Metal1Color": 7,
+        "Metal2Color": 7
+      }
+    },
+    {
+      "recept": "ats_c_a111_n_bro",
+      "výstup": "ats_c_av1998",
+      "vzor": "ats_c_a111_n_bro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 19,
+        "Metal2Color": 19
+      }
+    },
+    {
+      "recept": "ats_c_a111_n_cop",
+      "výstup": "ats_c_av2002",
+      "vzor": "ats_c_a111_n_cop",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 3,
+        "Cloth2Color": 45,
+        "Leather1Color": 3,
+        "Leather2Color": 0,
+        "Metal1Color": 17,
+        "Metal2Color": 16
+      }
+    },
+    {
+      "recept": "ats_c_a111_n_gol",
+      "výstup": "ats_c_av2011",
+      "vzor": "ats_c_a111_n_gol",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 11,
+        "Cloth2Color": 45,
+        "Leather1Color": 10,
+        "Leather2Color": 10,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a111_n_iro",
+      "výstup": "ats_c_av2013",
+      "vzor": "ats_c_a111_n_iro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 5,
+        "Metal2Color": 6
+      }
+    },
+    {
+      "recept": "ats_c_a111_n_mit",
+      "výstup": "ats_c_av0797",
+      "vzor": "ats_c_a111_n_mit",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 26,
+        "Cloth2Color": 27,
+        "Leather1Color": 26,
+        "Leather2Color": 27,
+        "Metal1Color": 38,
+        "Metal2Color": 37
+      }
+    },
+    {
+      "recept": "ats_c_a111_n_myr",
+      "výstup": "ats_c_av0799",
+      "vzor": "ats_c_a111_n_myr",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 22,
+        "Leather1Color": 23,
+        "Leather2Color": 22,
+        "Metal1Color": 49,
+        "Metal2Color": 49
+      }
+    },
+    {
+      "recept": "ats_c_a111_n_rub",
+      "výstup": "ats_c_av2004",
+      "vzor": "ats_c_a111_n_rub",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 52,
+        "Cloth2Color": 52,
+        "Leather1Color": 52,
+        "Leather2Color": 52,
+        "Metal1Color": 24,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a111_n_sil",
+      "výstup": "ats_c_av2006",
+      "vzor": "ats_c_a111_n_sil",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 0,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a111_n_sye",
+      "výstup": "ats_c_av2008",
+      "vzor": "ats_c_a111_n_sye",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 25,
+        "Cloth2Color": 25,
+        "Leather1Color": 25,
+        "Leather2Color": 25,
+        "Metal1Color": 32,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a111_n_ver",
+      "výstup": "ats_c_av2010",
+      "vzor": "ats_c_a111_n_ver",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 49,
+        "Cloth2Color": 49,
+        "Leather1Color": 31,
+        "Leather2Color": 49,
+        "Metal1Color": 40,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a112_e_ada",
+      "výstup": "ats_c_av0760",
+      "vzor": "ats_c_a112_e_ada",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 42,
+        "Cloth2Color": 45,
+        "Leather1Color": 42,
+        "Leather2Color": 43,
+        "Metal1Color": 30,
+        "Metal2Color": 29
+      }
+    },
+    {
+      "recept": "ats_c_a112_e_bla",
+      "výstup": "ats_c_av1804",
+      "vzor": "ats_c_a112_e_bla",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 175,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 3,
+        "Metal2Color": 57
+      }
+    },
+    {
+      "recept": "ats_c_a112_e_bro",
+      "výstup": "ats_c_av1802",
+      "vzor": "ats_c_a112_e_bro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 45,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 19,
+        "Metal2Color": 19
+      }
+    },
+    {
+      "recept": "ats_c_a112_e_cop",
+      "výstup": "ats_c_av1806",
+      "vzor": "ats_c_a112_e_cop",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 3,
+        "Cloth2Color": 45,
+        "Leather1Color": 3,
+        "Leather2Color": 0,
+        "Metal1Color": 17,
+        "Metal2Color": 16
+      }
+    },
+    {
+      "recept": "ats_c_a112_e_gol",
+      "výstup": "ats_c_av1816",
+      "vzor": "ats_c_a112_e_gol",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 45,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a112_e_iro",
+      "výstup": "ats_c_av1818",
+      "vzor": "ats_c_a112_e_iro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 45,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 5,
+        "Metal2Color": 6
+      }
+    },
+    {
+      "recept": "ats_c_a112_e_mit",
+      "výstup": "ats_c_av0762",
+      "vzor": "ats_c_a112_e_mit",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 26,
+        "Cloth2Color": 45,
+        "Leather1Color": 26,
+        "Leather2Color": 27,
+        "Metal1Color": 38,
+        "Metal2Color": 37
+      }
+    },
+    {
+      "recept": "ats_c_a112_e_myr",
+      "výstup": "ats_c_av0764",
+      "vzor": "ats_c_a112_e_myr",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 45,
+        "Leather1Color": 23,
+        "Leather2Color": 22,
+        "Metal1Color": 49,
+        "Metal2Color": 49
+      }
+    },
+    {
+      "recept": "ats_c_a112_e_rub",
+      "výstup": "ats_c_av1808",
+      "vzor": "ats_c_a112_e_rub",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 52,
+        "Cloth2Color": 45,
+        "Leather1Color": 52,
+        "Leather2Color": 52,
+        "Metal1Color": 89,
+        "Metal2Color": 91
+      }
+    },
+    {
+      "recept": "ats_c_a112_e_sil",
+      "výstup": "ats_c_av1810",
+      "vzor": "ats_c_a112_e_sil",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 45,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a112_e_sye",
+      "výstup": "ats_c_av1812",
+      "vzor": "ats_c_a112_e_sye",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 25,
+        "Cloth2Color": 45,
+        "Leather1Color": 25,
+        "Leather2Color": 25,
+        "Metal1Color": 32,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a112_e_ver",
+      "výstup": "ats_c_av1814",
+      "vzor": "ats_c_a112_e_ver",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 49,
+        "Cloth2Color": 45,
+        "Leather1Color": 31,
+        "Leather2Color": 49,
+        "Metal1Color": 40,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a112_n_ada",
+      "výstup": "ats_c_av0759",
+      "vzor": "ats_c_a112_n_ada",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 42,
+        "Cloth2Color": 45,
+        "Leather1Color": 42,
+        "Leather2Color": 43,
+        "Metal1Color": 30,
+        "Metal2Color": 29
+      }
+    },
+    {
+      "recept": "ats_c_a112_n_bla",
+      "výstup": "ats_c_av1803",
+      "vzor": "ats_c_a112_n_bla",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 45,
+        "Cloth2Color": 45,
+        "Leather1Color": 45,
+        "Leather2Color": 23,
+        "Metal1Color": 7,
+        "Metal2Color": 7
+      }
+    },
+    {
+      "recept": "ats_c_a112_n_bro",
+      "výstup": "ats_c_av1801",
+      "vzor": "ats_c_a112_n_bro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 45,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 19,
+        "Metal2Color": 19
+      }
+    },
+    {
+      "recept": "ats_c_a112_n_cop",
+      "výstup": "ats_c_av1805",
+      "vzor": "ats_c_a112_n_cop",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 3,
+        "Cloth2Color": 45,
+        "Leather1Color": 3,
+        "Leather2Color": 0,
+        "Metal1Color": 17,
+        "Metal2Color": 16
+      }
+    },
+    {
+      "recept": "ats_c_a112_n_gol",
+      "výstup": "ats_c_av1815",
+      "vzor": "ats_c_a112_n_gol",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 10,
+        "Cloth2Color": 45,
+        "Leather1Color": 10,
+        "Leather2Color": 10,
+        "Metal1Color": 9,
+        "Metal2Color": 9
+      }
+    },
+    {
+      "recept": "ats_c_a112_n_iro",
+      "výstup": "ats_c_av1817",
+      "vzor": "ats_c_a112_n_iro",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 45,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 5,
+        "Metal2Color": 6
+      }
+    },
+    {
+      "recept": "ats_c_a112_n_mit",
+      "výstup": "ats_c_av0761",
+      "vzor": "ats_c_a112_n_mit",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 26,
+        "Cloth2Color": 45,
+        "Leather1Color": 26,
+        "Leather2Color": 27,
+        "Metal1Color": 38,
+        "Metal2Color": 37
+      }
+    },
+    {
+      "recept": "ats_c_a112_n_myr",
+      "výstup": "ats_c_av0763",
+      "vzor": "ats_c_a112_n_myr",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 23,
+        "Cloth2Color": 45,
+        "Leather1Color": 23,
+        "Leather2Color": 22,
+        "Metal1Color": 49,
+        "Metal2Color": 49
+      }
+    },
+    {
+      "recept": "ats_c_a112_n_rub",
+      "výstup": "ats_c_av1807",
+      "vzor": "ats_c_a112_n_rub",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 52,
+        "Cloth2Color": 45,
+        "Leather1Color": 52,
+        "Leather2Color": 52,
+        "Metal1Color": 24,
+        "Metal2Color": 24
+      }
+    },
+    {
+      "recept": "ats_c_a112_n_sil",
+      "výstup": "ats_c_av1809",
+      "vzor": "ats_c_a112_n_sil",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 0,
+        "Cloth2Color": 45,
+        "Leather1Color": 0,
+        "Leather2Color": 0,
+        "Metal1Color": 0,
+        "Metal2Color": 0
+      }
+    },
+    {
+      "recept": "ats_c_a112_n_sye",
+      "výstup": "ats_c_av1811",
+      "vzor": "ats_c_a112_n_sye",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 25,
+        "Cloth2Color": 45,
+        "Leather1Color": 25,
+        "Leather2Color": 25,
+        "Metal1Color": 32,
+        "Metal2Color": 32
+      }
+    },
+    {
+      "recept": "ats_c_a112_n_ver",
+      "výstup": "ats_c_av1813",
+      "vzor": "ats_c_a112_n_ver",
+      "díl": 17,
+      "změněné_předlohy": [],
+      "barvy": {
+        "Cloth1Color": 49,
+        "Cloth2Color": 45,
+        "Leather1Color": 31,
+        "Leather2Color": 49,
+        "Metal1Color": 40,
+        "Metal2Color": 40
+      }
+    },
+    {
+      "recept": "ats_c_a201_e_ada",
+      "výstup": "ats_c_av0778",
+      "vzor": "ats_c_a201_e_ada",
+      "díl": 14,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 57,
+        "xModelPart1": 57
+      }
+    },
+    {
+      "recept": "ats_c_a201_e_bla",
+      "výstup": "ats_c_av1892",
+      "vzor": "ats_c_a201_e_bla",
+      "díl": 14,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 57,
+        "xModelPart1": 57
+      }
+    },
+    {
+      "recept": "ats_c_a201_e_bro",
+      "výstup": "ats_c_av1890",
+      "vzor": "ats_c_a201_e_bro",
+      "díl": 14,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 22,
+        "xModelPart1": 22
+      }
+    },
+    {
+      "recept": "ats_c_a201_e_cop",
+      "výstup": "ats_c_av1894",
+      "vzor": "ats_c_a201_e_cop",
+      "díl": 14,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 53,
+        "xModelPart1": 53
+      }
+    },
+    {
+      "recept": "ats_c_a201_e_gol",
+      "výstup": "ats_c_av1904",
+      "vzor": "ats_c_a201_e_gol",
+      "díl": 14,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 87,
+        "xModelPart1": 87
+      }
+    },
+    {
+      "recept": "ats_c_a201_e_iro",
+      "výstup": "ats_c_av1906",
+      "vzor": "ats_c_a201_e_iro",
+      "díl": 14,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 52,
+        "xModelPart1": 52
+      }
+    },
+    {
+      "recept": "ats_c_a201_e_mit",
+      "výstup": "ats_c_av0780",
+      "vzor": "ats_c_a201_e_mit",
+      "díl": 14,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 86,
+        "xModelPart1": 86
+      }
+    },
+    {
+      "recept": "ats_c_a201_e_myr",
+      "výstup": "ats_c_av0782",
+      "vzor": "ats_c_a201_e_myr",
+      "díl": 14,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 88,
+        "xModelPart1": 88
+      }
+    },
+    {
+      "recept": "ats_c_a201_e_rub",
+      "výstup": "ats_c_av1896",
+      "vzor": "ats_c_a201_e_rub",
+      "díl": 14,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 53,
+        "xModelPart1": 53
+      }
+    },
+    {
+      "recept": "ats_c_a201_e_sil",
+      "výstup": "ats_c_av1898",
+      "vzor": "ats_c_a201_e_sil",
+      "díl": 14,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 57,
+        "xModelPart1": 57
+      }
+    },
+    {
+      "recept": "ats_c_a201_e_sye",
+      "výstup": "ats_c_av1900",
+      "vzor": "ats_c_a201_e_sye",
+      "díl": 14,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 56,
+        "xModelPart1": 56
+      }
+    },
+    {
+      "recept": "ats_c_a201_e_ver",
+      "výstup": "ats_c_av1902",
+      "vzor": "ats_c_a201_e_ver",
+      "díl": 14,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 51,
+        "xModelPart1": 51
+      }
+    },
+    {
+      "recept": "ats_c_a201_n_ada",
+      "výstup": "ats_c_av0777",
+      "vzor": "ats_c_a201_n_ada",
+      "díl": 14,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 57,
+        "xModelPart1": 57
+      }
+    },
+    {
+      "recept": "ats_c_a201_n_bla",
+      "výstup": "ats_c_av1891",
+      "vzor": "ats_c_a201_n_bla",
+      "díl": 14,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 57,
+        "xModelPart1": 57
+      }
+    },
+    {
+      "recept": "ats_c_a201_n_bro",
+      "výstup": "ats_c_av1889",
+      "vzor": "ats_c_a201_n_bro",
+      "díl": 14,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 43,
+        "xModelPart1": 43
+      }
+    },
+    {
+      "recept": "ats_c_a201_n_cop",
+      "výstup": "ats_c_av1893",
+      "vzor": "ats_c_a201_n_cop",
+      "díl": 14,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 53,
+        "xModelPart1": 53
+      }
+    },
+    {
+      "recept": "ats_c_a201_n_gol",
+      "výstup": "ats_c_av1903",
+      "vzor": "ats_c_a201_n_gol",
+      "díl": 14,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 87,
+        "xModelPart1": 87
+      }
+    },
+    {
+      "recept": "ats_c_a201_n_iro",
+      "výstup": "ats_c_av1905",
+      "vzor": "ats_c_a201_n_iro",
+      "díl": 14,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 52,
+        "xModelPart1": 52
+      }
+    },
+    {
+      "recept": "ats_c_a201_n_mit",
+      "výstup": "ats_c_av0779",
+      "vzor": "ats_c_a201_n_mit",
+      "díl": 14,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 86,
+        "xModelPart1": 86
+      }
+    },
+    {
+      "recept": "ats_c_a201_n_myr",
+      "výstup": "ats_c_av0781",
+      "vzor": "ats_c_a201_n_myr",
+      "díl": 14,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 88,
+        "xModelPart1": 88
+      }
+    },
+    {
+      "recept": "ats_c_a201_n_rub",
+      "výstup": "ats_c_av1895",
+      "vzor": "ats_c_a201_n_rub",
+      "díl": 14,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 53,
+        "xModelPart1": 53
+      }
+    },
+    {
+      "recept": "ats_c_a201_n_sil",
+      "výstup": "ats_c_av1897",
+      "vzor": "ats_c_a201_n_sil",
+      "díl": 14,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 57,
+        "xModelPart1": 57
+      }
+    },
+    {
+      "recept": "ats_c_a201_n_sye",
+      "výstup": "ats_c_av1899",
+      "vzor": "ats_c_a201_n_sye",
+      "díl": 14,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 56,
+        "xModelPart1": 56
+      }
+    },
+    {
+      "recept": "ats_c_a201_n_ver",
+      "výstup": "ats_c_av1901",
+      "vzor": "ats_c_a201_n_ver",
+      "díl": 14,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 51,
+        "xModelPart1": 51
+      }
+    },
+    {
+      "recept": "ats_c_a202_e_ada",
+      "výstup": "ats_c_av0802",
+      "vzor": "ats_c_a202_e_ada",
+      "díl": 56,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 253,
+        "xModelPart1": 253
+      }
+    },
+    {
+      "recept": "ats_c_a202_e_bla",
+      "výstup": "ats_c_av2036",
+      "vzor": "ats_c_a202_e_bla",
+      "díl": 56,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 57,
+        "xModelPart1": 57
+      }
+    },
+    {
+      "recept": "ats_c_a202_e_bro",
+      "výstup": "ats_c_av2034",
+      "vzor": "ats_c_a202_e_bro",
+      "díl": 56,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 13,
+        "xModelPart1": 13
+      }
+    },
+    {
+      "recept": "ats_c_a202_e_cop",
+      "výstup": "ats_c_av2038",
+      "vzor": "ats_c_a202_e_cop",
+      "díl": 56,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 12,
+        "xModelPart1": 12
+      }
+    },
+    {
+      "recept": "ats_c_a202_e_gol",
+      "výstup": "ats_c_av2048",
+      "vzor": "ats_c_a202_e_gol",
+      "díl": 56,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 112,
+        "xModelPart1": 112
+      }
+    },
+    {
+      "recept": "ats_c_a202_e_iro",
+      "výstup": "ats_c_av2050",
+      "vzor": "ats_c_a202_e_iro",
+      "díl": 56,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 53,
+        "xModelPart1": 53
+      }
+    },
+    {
+      "recept": "ats_c_a202_e_mit",
+      "výstup": "ats_c_av0804",
+      "vzor": "ats_c_a202_e_mit",
+      "díl": 56,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 88,
+        "xModelPart1": 88
+      }
+    },
+    {
+      "recept": "ats_c_a202_e_myr",
+      "výstup": "ats_c_av0806",
+      "vzor": "ats_c_a202_e_myr",
+      "díl": 56,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 86,
+        "xModelPart1": 86
+      }
+    },
+    {
+      "recept": "ats_c_a202_e_rub",
+      "výstup": "ats_c_av2040",
+      "vzor": "ats_c_a202_e_rub",
+      "díl": 56,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 243,
+        "xModelPart1": 243
+      }
+    },
+    {
+      "recept": "ats_c_a202_e_sil",
+      "výstup": "ats_c_av2042",
+      "vzor": "ats_c_a202_e_sil",
+      "díl": 56,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 111,
+        "xModelPart1": 111
+      }
+    },
+    {
+      "recept": "ats_c_a202_e_sye",
+      "výstup": "ats_c_av2044",
+      "vzor": "ats_c_a202_e_sye",
+      "díl": 56,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 122,
+        "xModelPart1": 122
+      }
+    },
+    {
+      "recept": "ats_c_a202_e_ver",
+      "výstup": "ats_c_av2046",
+      "vzor": "ats_c_a202_e_ver",
+      "díl": 56,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 196,
+        "xModelPart1": 196
+      }
+    },
+    {
+      "recept": "ats_c_a202_n_ada",
+      "výstup": "ats_c_av0801",
+      "vzor": "ats_c_a202_n_ada",
+      "díl": 56,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 134,
+        "xModelPart1": 134
+      }
+    },
+    {
+      "recept": "ats_c_a202_n_bla",
+      "výstup": "ats_c_av2035",
+      "vzor": "ats_c_a202_n_bla",
+      "díl": 56,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 96,
+        "xModelPart1": 96
+      }
+    },
+    {
+      "recept": "ats_c_a202_n_bro",
+      "výstup": "ats_c_av2033",
+      "vzor": "ats_c_a202_n_bro",
+      "díl": 56,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 13,
+        "xModelPart1": 13
+      }
+    },
+    {
+      "recept": "ats_c_a202_n_cop",
+      "výstup": "ats_c_av2037",
+      "vzor": "ats_c_a202_n_cop",
+      "díl": 56,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 12,
+        "xModelPart1": 12
+      }
+    },
+    {
+      "recept": "ats_c_a202_n_gol",
+      "výstup": "ats_c_av2047",
+      "vzor": "ats_c_a202_n_gol",
+      "díl": 56,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 132,
+        "xModelPart1": 132
+      }
+    },
+    {
+      "recept": "ats_c_a202_n_iro",
+      "výstup": "ats_c_av2049",
+      "vzor": "ats_c_a202_n_iro",
+      "díl": 56,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 111,
+        "xModelPart1": 111
+      }
+    },
+    {
+      "recept": "ats_c_a202_n_mit",
+      "výstup": "ats_c_av0803",
+      "vzor": "ats_c_a202_n_mit",
+      "díl": 56,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 61,
+        "xModelPart1": 61
+      }
+    },
+    {
+      "recept": "ats_c_a202_n_myr",
+      "výstup": "ats_c_av0805",
+      "vzor": "ats_c_a202_n_myr",
+      "díl": 56,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 235,
+        "xModelPart1": 235
+      }
+    },
+    {
+      "recept": "ats_c_a202_n_rub",
+      "výstup": "ats_c_av2039",
+      "vzor": "ats_c_a202_n_rub",
+      "díl": 56,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 210,
+        "xModelPart1": 210
+      }
+    },
+    {
+      "recept": "ats_c_a202_n_sil",
+      "výstup": "ats_c_av2041",
+      "vzor": "ats_c_a202_n_sil",
+      "díl": 56,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 87,
+        "xModelPart1": 87
+      }
+    },
+    {
+      "recept": "ats_c_a202_n_sye",
+      "výstup": "ats_c_av2043",
+      "vzor": "ats_c_a202_n_sye",
+      "díl": 56,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 136,
+        "xModelPart1": 136
+      }
+    },
+    {
+      "recept": "ats_c_a202_n_ver",
+      "výstup": "ats_c_av2045",
+      "vzor": "ats_c_a202_n_ver",
+      "díl": 56,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 137,
+        "xModelPart1": 137
+      }
+    },
+    {
+      "recept": "ats_c_a203_e_ada",
+      "výstup": "ats_c_av0790",
+      "vzor": "ats_c_a203_e_ada",
+      "díl": 57,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 230,
+        "xModelPart1": 230
+      }
+    },
+    {
+      "recept": "ats_c_a203_e_bla",
+      "výstup": "ats_c_av1947",
+      "vzor": "ats_c_a203_e_bla",
+      "díl": 57,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 67,
+        "xModelPart1": 67
+      }
+    },
+    {
+      "recept": "ats_c_a203_e_bro",
+      "výstup": "ats_c_av1945",
+      "vzor": "ats_c_a203_e_bro",
+      "díl": 57,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 42,
+        "xModelPart1": 42
+      }
+    },
+    {
+      "recept": "ats_c_a203_e_cop",
+      "výstup": "ats_c_av1949",
+      "vzor": "ats_c_a203_e_cop",
+      "díl": 57,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 43,
+        "xModelPart1": 43
+      }
+    },
+    {
+      "recept": "ats_c_a203_e_gol",
+      "výstup": "ats_c_av1959",
+      "vzor": "ats_c_a203_e_gol",
+      "díl": 57,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 63,
+        "xModelPart1": 63
+      }
+    },
+    {
+      "recept": "ats_c_a203_e_iro",
+      "výstup": "ats_c_av1961",
+      "vzor": "ats_c_a203_e_iro",
+      "díl": 57,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 54,
+        "xModelPart1": 54
+      }
+    },
+    {
+      "recept": "ats_c_a203_e_mit",
+      "výstup": "ats_c_av0792",
+      "vzor": "ats_c_a203_e_mit",
+      "díl": 57,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 66,
+        "xModelPart1": 66
+      }
+    },
+    {
+      "recept": "ats_c_a203_e_myr",
+      "výstup": "ats_c_av0794",
+      "vzor": "ats_c_a203_e_myr",
+      "díl": 57,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 86,
+        "xModelPart1": 86
+      }
+    },
+    {
+      "recept": "ats_c_a203_e_rub",
+      "výstup": "ats_c_av1951",
+      "vzor": "ats_c_a203_e_rub",
+      "díl": 57,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 197,
+        "xModelPart1": 197
+      }
+    },
+    {
+      "recept": "ats_c_a203_e_sil",
+      "výstup": "ats_c_av1953",
+      "vzor": "ats_c_a203_e_sil",
+      "díl": 57,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 58,
+        "xModelPart1": 58
+      }
+    },
+    {
+      "recept": "ats_c_a203_e_sye",
+      "výstup": "ats_c_av1955",
+      "vzor": "ats_c_a203_e_sye",
+      "díl": 57,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 65,
+        "xModelPart1": 65
+      }
+    },
+    {
+      "recept": "ats_c_a203_e_ver",
+      "výstup": "ats_c_av1957",
+      "vzor": "ats_c_a203_e_ver",
+      "díl": 57,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 116,
+        "xModelPart1": 116
+      }
+    },
+    {
+      "recept": "ats_c_a203_n_ada",
+      "výstup": "ats_c_av0789",
+      "vzor": "ats_c_a203_n_ada",
+      "díl": 57,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 203,
+        "xModelPart1": 203
+      }
+    },
+    {
+      "recept": "ats_c_a203_n_bla",
+      "výstup": "ats_c_av1946",
+      "vzor": "ats_c_a203_n_bla",
+      "díl": 57,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 194,
+        "xModelPart1": 194
+      }
+    },
+    {
+      "recept": "ats_c_a203_n_bro",
+      "výstup": "ats_c_av1944",
+      "vzor": "ats_c_a203_n_bro",
+      "díl": 57,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 22,
+        "xModelPart1": 22
+      }
+    },
+    {
+      "recept": "ats_c_a203_n_cop",
+      "výstup": "ats_c_av1948",
+      "vzor": "ats_c_a203_n_cop",
+      "díl": 57,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 23,
+        "xModelPart1": 23
+      }
+    },
+    {
+      "recept": "ats_c_a203_n_gol",
+      "výstup": "ats_c_av1958",
+      "vzor": "ats_c_a203_n_gol",
+      "díl": 57,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 152,
+        "xModelPart1": 152
+      }
+    },
+    {
+      "recept": "ats_c_a203_n_iro",
+      "výstup": "ats_c_av1960",
+      "vzor": "ats_c_a203_n_iro",
+      "díl": 57,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 186,
+        "xModelPart1": 186
+      }
+    },
+    {
+      "recept": "ats_c_a203_n_mit",
+      "výstup": "ats_c_av0791",
+      "vzor": "ats_c_a203_n_mit",
+      "díl": 57,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 214,
+        "xModelPart1": 214
+      }
+    },
+    {
+      "recept": "ats_c_a203_n_myr",
+      "výstup": "ats_c_av0793",
+      "vzor": "ats_c_a203_n_myr",
+      "díl": 57,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 53,
+        "xModelPart1": 53
+      }
+    },
+    {
+      "recept": "ats_c_a203_n_rub",
+      "výstup": "ats_c_av1950",
+      "vzor": "ats_c_a203_n_rub",
+      "díl": 57,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 205,
+        "xModelPart1": 205
+      }
+    },
+    {
+      "recept": "ats_c_a203_n_sil",
+      "výstup": "ats_c_av1952",
+      "vzor": "ats_c_a203_n_sil",
+      "díl": 57,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 131,
+        "xModelPart1": 131
+      }
+    },
+    {
+      "recept": "ats_c_a203_n_sye",
+      "výstup": "ats_c_av1954",
+      "vzor": "ats_c_a203_n_sye",
+      "díl": 57,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 187,
+        "xModelPart1": 187
+      }
+    },
+    {
+      "recept": "ats_c_a203_n_ver",
+      "výstup": "ats_c_av1956",
+      "vzor": "ats_c_a203_n_ver",
+      "díl": 57,
+      "změněné_předlohy": [],
+      "barvy": {
+        "ModelPart1": 137,
+        "xModelPart1": 137
+      }
+    }
+  ],
+  "adamantinové_zbraně": {
+    "ats_c_w001_e_ada": "ats_c_w001_e_ada",
+    "ats_c_w002_e_ada": "ats_c_w002_e_ada",
+    "ats_c_w003_e_ada": "ats_c_w003_e_ada",
+    "ats_c_w004_e_ada": "ats_c_w004_e_ada",
+    "ats_c_w101_e_ada": "ats_c_w101_e_ada",
+    "ats_c_w102_e_ada": "ats_c_w102_e_ada",
+    "ats_c_w103_e_ada": "ats_c_w103_e_ada",
+    "ats_c_w104_e_ada": "ats_c_w104_e_ada",
+    "ats_c_w105_e_ada": "ats_c_w105_e_ada",
+    "ats_c_w106_e_ada": "ats_c_w106_e_ada",
+    "ats_c_w107_e_ada": "ats_c_w107_e_ada",
+    "ats_c_w108_e_ada": "ats_c_w108_e_ada",
+    "ats_c_w201_e_ada": "ats_c_w201_e_ada",
+    "ats_c_w202_e_ada": "ats_c_w202_e_ada",
+    "ats_c_w203_e_ada": "ats_c_w203_e_ada",
+    "ats_c_w204_e_ada": "ats_c_w204_e_ada",
+    "ats_c_w205_e_ada": "ats_c_w205_e_ada",
+    "ats_c_w206_e_ada": "ats_c_w206_e_ada",
+    "ats_c_w207_e_ada": "ats_c_w207_e_ada",
+    "ats_c_w401_e_ada": "ats_c_w401_e_ada",
+    "ats_c_w402_e_ada": "ats_c_w402_e_ada",
+    "ats_c_w403_e_ada": "ats_c_w403_e_ada",
+    "ats_c_w404_e_ada": "ats_c_w404_e_ada",
+    "ats_c_w405_e_ada": "ats_c_w405_e_ada",
+    "ats_c_w406_e_ada": "ats_c_w406_e_ada",
+    "ats_c_w407_e_ada": "ats_c_w407_e_ada",
+    "ats_c_w408_e_ada": "ats_c_w408_e_ada",
+    "ats_c_w409_e_ada": "ats_c_w409_e_ada",
+    "ats_c_w501_e_ada": "ats_c_w501_e_ada",
+    "ats_c_w502_e_ada": "ats_c_w502_e_ada",
+    "ats_c_w503_e_ada": "ats_c_w503_e_ada"
+  },
+  "poklad": {
+    "pojmenované": {
+      "nw_wswmls006": [
+        0,
+        1
+      ],
+      "nw_wswmdg005": [
+        4
+      ],
+      "x2_wswmbs006": [
+        6
+      ],
+      "nw_wswmbs004": [
+        7
+      ],
+      "nw_wswmka004": [
+        9
+      ],
+      "nw_wplmhb006": [
+        14
+      ],
+      "nw_wplmss004": [
+        17
+      ],
+      "nw_wplmhb009": [
+        19
+      ],
+      "nw_wplmsc004": [
+        20
+      ],
+      "x2_it_crewpwhip2": [
+        22
+      ],
+      "x2_wmgst001": [
+        26
+      ],
+      "x2_it_wmgrd001": [
+        27
+      ],
+      "nw_wmgmrd005": [
+        28
+      ],
+      "x2_wdbmqs006": [
+        31
+      ],
+      "x2_wdbmqs007": [
+        34
+      ],
+      "nw_wbwmln003": [
+        41
+      ],
+      "nw_wbwmxl006": [
+        44
+      ],
+      "nw_wbwmxh006": [
+        48
+      ],
+      "nw_wblmfl009": [
+        54
+      ],
+      "nw_wblmhw004": [
+        55
+      ],
+      "x2_wblmhw006": [
+        56
+      ]
+    },
+    "slotové_zbraně": [
+      "slot_3_1_bastard",
+      "slot_3_1_battlea",
+      "slot_3_1_bic",
+      "slot_3_1_dlouhym",
+      "slot_3_1_doublea",
+      "slot_3_1_doubles",
+      "slot_3_1_dwarven",
+      "slot_3_1_dyka",
+      "slot_3_1_greatax",
+      "slot_3_1_halapar",
+      "slot_3_1_hul",
+      "slot_3_1_kama",
+      "slot_3_1_katana",
+      "slot_3_1_kopi",
+      "slot_3_1_kord",
+      "slot_3_1_kosa",
+      "slot_3_1_kratkym",
+      "slot_3_1_kukri",
+      "slot_3_1_kyj",
+      "slot_3_1_lehkyce",
+      "slot_3_1_lightha",
+      "slot_3_1_palcat",
+      "slot_3_1_remdih",
+      "slot_3_1_rucnise",
+      "slot_3_1_scimita",
+      "slot_3_1_srp",
+      "slot_3_1_strpalc",
+      "slot_3_1_tezkyce",
+      "slot_3_1_velkyme",
+      "slot_3_1_warhamm"
+    ],
+    "slotové_kameny": [
+      "kamenslot_05_09",
+      "kamenslot_05_14",
+      "kamenslot_06_09",
+      "kamenslot_06_14",
+      "kamenslot_07_09",
+      "kamenslot_07_14",
+      "kamenslot_09_09",
+      "kamenslot_09_14",
+      "kamenslot_10_09",
+      "kamenslot_10_14",
+      "kamenslot_13_09",
+      "kamenslot_13_14",
+      "kamenslot_at4",
+      "kamenslot_at5"
+    ]
+  },
+  "typy_zbrojíře": {
+    "16": 240,
+    "17": 192,
+    "14": 24,
+    "56": 24,
+    "57": 24
+  }
+}
