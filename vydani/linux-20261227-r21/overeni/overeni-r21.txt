@@ -1,0 +1,108 @@
+Kandelábrie I r21 · ověření finální sestavy
+Modul SHA-256 9fb53bdde89c941832470678a6c299b52f67a21d6da25e1f02292a0b87610837
+Výchozí nasazené vydání pro přehled změn je r12 s opravou Olog-haiů.
+Základem balení je poslední vydaný Linuxový ZIP r20.
+
+Sešit pokladnic byl uložen 27. prosince 2026 v 18:53:09 SEČ.
+Vstupní SHA-256 86c78f21239d1f6c3656260a5a3e02ff0cf36911624c9b572561b28ec5fc2d07.
+Z listů Železná Věž, Bílá Žíla, Povolání a Přehled se převzaly výběry, vlastnosti a parametry losu.
+
+Kompilace NWScript · 30 skriptů, 0 chyb.
+Modul má 351 oblastí a 28 závislostí HAK. Znovusestavení z r20 dalo bajtově shodný soubor.
+Přesný výsledný modul bez měřicích skriptů spustil NWN:EE Server 8193.37-17.
+Server: Module loaded
+K1ATS|DATA_READY
+K1VYLOHY|READY
+
+Herní zkoušky proběhly v izolovaném klientu. Měřicí kopie měla připravenou pozici,
+stav zámku Železné věže a měřicí skript na vstupu. Truhly vyvolal běžný režim interakce.
+Nedostatek peněz, konec herního dne, svěřená zbraň a smrt žoldáka byly připravené.
+Při zkoušce XP a dluhu byl použit skutečný kód odměny a vyúčtování. Na uplynutí
+posmrtné lhůty se čekalo 60 skutečných sekund.
+
+ŽELEZNÁ VĚŽ
+52 předloh z aktuálního listu. Bojové šablony dostaly vlastnosti ve skupinách podle sešitu.
+Při vzorku s převahou paladinských povolání dostal hráč 5 310 zl. a prsten síly +4
+s jednou 5% imunitou. Další čtení odměny nepřidalo zlato. Ve vzorku hlavní skupiny
+mága vznikl amulet a korunka. Ve zkoušce s paladinem vzniklo také válečné kladivo
+se dvěma různými prvky 1k4. Původní klíč je v inventáři předlohy Železného Kolosu.
+Kód skládání nápisu z bloků odpovídá původním prostředkům. Slotový los a Koruna
+používají své dosavadní skripty.
+
+BÍLÁ ŽÍLA
+5 typů seker × 2 varianty slotů, 4 typy zbrojí × 2 jakosti, 3 typy štítů × 2 jakosti.
+Vedlejší schrány mají dosavadní obsah. Hlavní truhla vydala například 2 012 zl.,
+dvě různé sekery s jedním a dvěma sloty, rytířskou zbroj s OČ 11 a pavézu s OČ 6.
+Ověřena tvorba standardních i výjimečných kusů. Los na šest typů velmi silných
+kamenů je samostatný s pravděpodobností 10 %.
+
+MAUGOVÉ
+Popis předloh a umístění: 34 spouští, šest pozic na stanoviště, obnova 180 s.
+Sólo 20/21/22/23/24/25 má 4/5/6/5/6/6 členů. Ověřená skladba po úrovních je
+ve výpisu ROSTER. Poručík má násobek XP 1,00 a kladivoun 1,10.
+Při skutečném příchodu na 26. úrovni se vytvořila šestice před zamčenou mříží.
+První byl kapitán s 450 ŽB na y=26,8. Mříž je na y=23,2. Kapitán měl na obou
+zbraních spuštění účinků při zásahu. Záchrany proti strachu a zpomalení mají DC 25.
+Sečné a bodné imunity pěšáka, poručíka, seržanta, kladivouna a kapitána jsou
+5/7/10/12/20 %. Kapitán má dále 10 % drtivé.
+
+ŽOLDÁCI
+Při nájmu bojovníka na 5. úrovni se zaplatilo 500 zl. a vybavilo šest kusů služby.
+Po 4 999 XP zůstal na 5. úrovni, po 1 dalším XP postoupil na 6. úroveň.
+Při neplacení vznikl dluh 600 zl., po vypršení dalšího dne se služba zastavila.
+Doplatek 1 200 zl. pokryl dluh i následující den a službu znovu spustil.
+Kouzlo Raise Dead vrátilo 1 ŽB. Silná Živá voda v testu společného
+skriptu obnovila plných 70 ŽB. Před vypršením lhůty nebyla obnova u Andělky
+dostupná. Po lhůtě původní tělo zmizelo a skutečná funkce obnovy vracela
+žoldáka na 6. úrovni. Propuštění vrátilo svěřený předmět a odstranilo nájem.
+
+VZOREK Z NATIVNÍHO KLIENTA
+[Sun Dec 27 19:17:29] K21QA|START|lv=26
+[Sun Dec 27 19:17:35] K21QA|TOWER|gold=5310|opened=1|mask=2
+[Sun Dec 27 19:17:35] K21QA|TOWER|k1zv_loot40|k1zv_loot40|stack=1|ac=0|0/0/4 3/0/3 3/1/3 3/2/3 20/13/1
+[Sun Dec 27 19:17:35] K21QA|TOWER|kamenslot_09_06|kamenslot_09_06|stack=1|ac=0|
+[Sun Dec 27 19:17:35] K21QA|TOWER|kamenslot_at1|kamenslot_attack1|stack=1|ac=0|
+[Sun Dec 27 19:17:35] K21QA|TOWER-REOPEN|delta=0
+[Sun Dec 27 19:17:41] K21QA|VEIN|opened=1|rolled=1
+[Sun Dec 27 19:17:41] K21QA|VEIN|wb8_tresgold|NW_IT_GOLD001|stack=2012|ac=0|
+[Sun Dec 27 19:17:41] K21QA|VEIN|k1bz_loot121|k1bz_loot121|stack=1|ac=6|1/0/3 20/13/1
+[Sun Dec 27 19:17:41] K21QA|VEIN|k1bz_loot092|k1bz_loot092|stack=1|ac=11|1/0/3 20/7/2 22/2/3 41/1/1
+[Sun Dec 27 19:17:41] K21QA|VEIN|k1bz_loot021|slot_1_0_battleaxe|stack=1|ac=0|6/0/3 16/10/8 16/0/7 74/0/11 83/3/0
+[Sun Dec 27 19:17:41] K21QA|VEIN|k1bz_loot052|slot_2_0_doubleaxe|stack=1|ac=0|6/0/3 16/7/8 16/0/7 74/0/13 83/1/0
+[Sun Dec 27 19:17:47] K21QA|MAUG|lv=26|count=6|gateLocked=1
+[Sun Dec 27 19:17:47] K21QA|MAUG|wbmg_maugcap|HP=450|y=      26.799999237|immunity=20|onHit=1/1
+[Sun Dec 27 19:17:47] K21QA|MAUG|wbmg_maugham|HP=400|y=      27.799999237|immunity=12|onHit=0/0
+[Sun Dec 27 19:17:47] K21QA|MAUG|wbmg_maugham|HP=400|y=      28.756835938|immunity=12|onHit=0/0
+[Sun Dec 27 19:17:47] K21QA|MAUG|wbmg_maugserg|HP=375|y=      30.200000763|immunity=10|onHit=0/0
+[Sun Dec 27 19:17:47] K21QA|MAUG|wbmg_maugserg|HP=375|y=      30.832166672|immunity=10|onHit=0/0
+[Sun Dec 27 19:17:47] K21QA|MAUG|wbmg_maugham|HP=400|y=      31.000000000|immunity=12|onHit=0/0
+[Sun Dec 27 19:17:47] K21QA|ROSTER|20|wbmg_maugfoot|wbmg_maugfoot|wbmg_mauglieu|wbmg_mauglieu
+[Sun Dec 27 19:17:47] K21QA|ROSTER|21|wbmg_maugfoot|wbmg_maugfoot|wbmg_mauglieu|wbmg_mauglieu|wbmg_maugserg
+[Sun Dec 27 19:17:47] K21QA|ROSTER|22|wbmg_maugfoot|wbmg_maugfoot|wbmg_mauglieu|wbmg_mauglieu|wbmg_maugserg|wbmg_maugserg
+[Sun Dec 27 19:17:47] K21QA|ROSTER|23|wbmg_mauglieu|wbmg_mauglieu|wbmg_maugserg|wbmg_maugserg|wbmg_maugham
+[Sun Dec 27 19:17:47] K21QA|ROSTER|24|wbmg_mauglieu|wbmg_mauglieu|wbmg_maugserg|wbmg_maugserg|wbmg_maugham|wbmg_maugham
+[Sun Dec 27 19:17:47] K21QA|ROSTER|25|wbmg_maugham|wbmg_maugham|wbmg_maugham|wbmg_maugserg|wbmg_maugserg|wbmg_maugserg
+[Sun Dec 27 19:17:47] K21QA|ROSTER|26|wbmg_maugcap|wbmg_maugham|wbmg_maugham|wbmg_maugserg|wbmg_maugserg|wbmg_maugham
+[Sun Dec 27 19:17:49] K21QA|HIRE-CHECK|gold=10154|owner=1|max=1|canJoin=1|saved=0
+[Sun Dec 27 19:17:49] K21QA|HIRED|hench_straze_01|delta=-500|wage=500
+[Sun Dec 27 19:17:53] K21QA|GEAR|level=5|k1hg_010/k1hg_011/k1hg_012/k1hg_013/k1hg_014/k1hg_015
+[Sun Dec 27 19:17:54] K21QA|XP|award=4999|level=5|xp=14999
+[Sun Dec 27 19:17:54] K21QA|XP|award=1|level=6|xp=15000
+[Sun Dec 27 19:17:57] K21QA|DEBT-EMPTY|taken=9654
+[Sun Dec 27 19:17:57] K21QA|DEBT|600|hold=0
+[Sun Dec 27 19:17:57] K21QA|HOLD|1|commandable=0
+[Sun Dec 27 19:17:57] K21QA|SETTLED|gold=800|due=0|hold=0
+[Sun Dec 27 19:18:02] K21QA|CORPSE|valid=1|dead=1|eligibleAtAngel=0
+[Sun Dec 27 19:18:06] K21QA|RAISE|level=6|hp=1|eligibleAtAngel=0
+[Sun Dec 27 19:18:11] K21QA|WATER|handled=1|hp=70
+[Sun Dec 27 19:18:14] K21QA|RAISE|level=6|hp=70|eligibleAtAngel=0
+[Sun Dec 27 19:19:18] K21QA|ANGEL|ready=1|oldBody=0
+[Sun Dec 27 19:19:18] K21QA|ANGEL|loaded=1|level=6
+[Sun Dec 27 19:19:21] K21QA|RETURN|sent=1|saved=0
+[Sun Dec 27 19:19:21] K21QA|DONE
+
+Čtyři kontrolní role na stropu s vybavením po uměle přidělených XP.
+[Sun Dec 27 19:21:32] K21CAP|hench_straze_01|lv=30|xp=435000|wage=3000|gear=k1hg_060/k1hg_061/k1hg_062/k1hg_063/k1hg_064/k1hg_065
+[Sun Dec 27 19:21:41] K21CAP|hench_straze_02|lv=30|xp=435000|wage=3000|gear=k1hg_260/k1hg_261/k1hg_262/k1hg_263/k1hg_264/k1hg_265
+[Sun Dec 27 19:21:50] K21CAP|hench_straze_03|lv=30|xp=435000|wage=3000|gear=k1hg_360/k1hg_361/k1hg_362/k1hg_363/k1hg_364/k1hg_365
+[Sun Dec 27 19:21:59] K21CAP|hench_straze_04|lv=30|xp=435000|wage=3000|gear=k1hg_460/k1hg_461/k1hg_462/k1hg_463/k1hg_464/k1hg_465
