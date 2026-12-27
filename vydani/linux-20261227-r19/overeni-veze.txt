@@ -1,0 +1,17 @@
+Železná Věž · ověření klíče a pokladu
+
+V oddělené kopii klient otestoval chybný kámen, správných pět kamenů,
+odemčení dveří ke kupoli a běžné otevření zamčené truhly s vydaným klíčem.
+Kameny a pozice postavy byly v připraveném stavu. Obsah a spotřeba klíče
+jsou výsledkem normálního otevření truhly ve hře.
+
+[Sun Dec 27 14:14:05] K19QA|START|old-altar=0
+[Sun Dec 27 14:14:06] K19QA|LET|go|key=0|closed=1|flag=0
+[Sun Dec 27 14:14:07] K19QA|LET|gg|key=0|closed=1|flag=1
+[Sun Dec 27 14:14:08] K19QA|LET|oo|key=0|closed=1|flag=1
+[Sun Dec 27 14:14:09] K19QA|LET|ll|key=0|closed=1|flag=1
+[Sun Dec 27 14:14:10] K19QA|LET|ee|key=0|closed=1|flag=1
+[Sun Dec 27 14:14:11] K19QA|LET|mm|key=1|closed=0|flag=0
+[Sun Dec 27 14:14:23] K19QA|LOOT|nw_wmgmrd005|Rod of Reversal
+[Sun Dec 27 14:14:23] K19QA|CHEST|open=1|locked=0|filled=1|count=1|key=0
+[Sun Dec 27 14:14:25] K19QA|END

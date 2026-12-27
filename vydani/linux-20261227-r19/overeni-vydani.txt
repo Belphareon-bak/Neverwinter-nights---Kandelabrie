@@ -1,0 +1,10 @@
+Ověření vydání Kandelábrie I r19 pro Linux
+
+PASS: CRC ZIP a SHA-256 všech 51 souborů z SHA256SUMS.
+ZIP: 1341974137 B, SHA-256 e16769f0a3a1e91e2925fe6ca4df052e36f9b22487e0ba346d64b8a3defb69e5
+
+Modul r19 je reprodukovatelný z přesného modulu r18. 351 oblastí, 28 HAKů, český TLK.
+Zkompilováno 24 vstupních skriptů. Neinstrumentovaný export načetl oddělený server.
+Server: Module loaded
+[Sun Dec 27 14:21:53] K1ATS|DATA_READY
+[Sun Dec 27 14:21:54] K1VYLOHY|READY

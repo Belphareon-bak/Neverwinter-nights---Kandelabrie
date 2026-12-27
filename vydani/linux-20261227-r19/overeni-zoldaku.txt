@@ -1,0 +1,64 @@
+Kandelábrie I r19 · žoldáci
+Modul SHA-256 dfdae57ff4f853a3cef57c5bc2e1ef10868d49e5e3f13429c2c5e5e99eee8365
+
+Zkoušky v izolovaném klientu. Půjčovna a Andělčin dialog používají herní volby.
+Pozice, půjčený předmět a smrt při zkoušce byly připravené. U hraniční zkoušky
+úrovně 30 se nastavilo potřebné množství XP a spustil skutečný výcvik.
+
+1. Žoldákovi se v dialogu zaplatila jedna záloha 4 000 zl. Základní výstroj
+   dostal do ruky a na tělo. Po smrti zůstal uložený nájem i svěřený meč.
+2. Po novém procesu s vyexportovanou postavou se padlý obnovil u Andělky
+   se stejnou výbavou a zůstatkem zlata. Další proces ověřil stejný návrat
+   u půjčovny. Druhá platba v obou případech byla 0 zl.
+3. Žoldák ve skutečně uloženém režimu plížení byl po dalším spuštění mimo
+   režim plížení. Obnovil se i živý Vrhač humusu.
+4. Sedm Orků dalo hráči i žoldákovi 560 XP. Žoldák postoupil z úrovně 5 na 6
+   a po obnovení nájmu zachoval postup. Na strop 30 dosáhlo všech 24 předloh.
+5. Původní databáze s tabulkou rental bez sloupce fallen se načetla a doplnila.
+
+[Sun Dec 27 14:17:52] K19QA|HIRED|gold=40844|saved=1|fallen=0|name=hench_straze_01|gear=k1h_gs/k1h_armor|loan=0
+[Sun Dec 27 14:17:59] K19QA|FALLEN|gold=40844|saved=1|fallen=1|name=|gear=/|loan=0
+[Sun Dec 27 14:21:46] K19QA|START-AFTER-RESTART|gold=40844|saved=1|fallen=1|name=|gear=/|loan=0|stealth=0
+[Sun Dec 27 14:21:54] K19QA|RECOVERED-ANDELKA|gold=40844|saved=1|fallen=0|name=hench_straze_01|gear=k1h_gs/k1h_armor|loan=1|stealth=0
+[Sun Dec 27 14:23:00] K19QA|RECOVERED-MERCHANT|gold=40844|saved=1|fallen=0|name=hench_straze_01|gear=k1h_gs/k1h_armor|loan=1|stealth=0
+[Sun Dec 27 14:23:03] K19QA|SAVED-STEALTH|gold=40844|saved=1|fallen=0|name=hench_straze_01|gear=k1h_gs/k1h_armor|loan=1|stealth=1
+[Sun Dec 27 14:27:33] K19QA|STEALTH-OFF-AFTER-RESTART|id=hench_straze_01|stealth=0|gold=40844|saved=1|loan=0
+[Sun Dec 27 14:23:57] K19QA|STEALTH-AFTER|id=hench_straze_02|on=0|saved=1
+[Sun Dec 27 14:09:16] K19QA|EARNED|id=hench_straze_01|lv=5|hp=60/60|bab=2|ac=21|gold=24844|pcxp=210560|xp=560|saved=1|fallen=0|deposit=4000|loan=1|gear=k1h_gs/k1h_armor|stealth=0
+[Sun Dec 27 14:09:28] K19QA|RESTORED|id=hench_straze_01|lv=6|hp=68/70|bab=3|ac=21|gold=24844|pcxp=210560|xp=560|saved=1|fallen=0|deposit=4000|loan=1|gear=k1h_gs/k1h_armor|stealth=0
+[Sun Dec 27 14:12:55] K19QA|CAP|hench_drowak_01|base=5|lv=30|maxHP=60->285|AB=25|AC=21|gold=4844|class=15|gear=k1h_hammer/k1h_armor|stored=1
+[Sun Dec 27 14:12:56] K19QA|CAP|hench_drowak_02|base=10|lv=30|maxHP=100->240|AB=25|AC=22|gold=4844|class=24|gear=k1h_hammer/k1h_armor|stored=1
+[Sun Dec 27 14:12:57] K19QA|CAP|hench_drowak_03|base=15|lv=30|maxHP=150->330|AB=20|AC=26|gold=4844|class=21|gear=k1h_hammer/k1h_armor|stored=1
+[Sun Dec 27 14:12:58] K19QA|CAP|hench_drowak_04|base=20|lv=30|maxHP=200->300|AB=25|AC=31|gold=4844|class=23|gear=k1h_hammer/k1h_armor|stored=1
+[Sun Dec 27 14:12:59] K19QA|CAP|hench_druidy_01|base=5|lv=30|maxHP=60->285|AB=20|AC=25|gold=4844|class=12|gear=k1h_hammer/k1h_armor|stored=1
+[Sun Dec 27 14:13:00] K19QA|CAP|hench_druidy_02|base=10|lv=30|maxHP=100->280|AB=20|AC=24|gold=4844|class=12|gear=k1h_hammer/k1h_armor|stored=1
+[Sun Dec 27 14:13:01] K19QA|CAP|hench_druidy_03|base=15|lv=30|maxHP=150->255|AB=15|AC=19|gold=4844|class=10|gear=k1h_staff/k1h_robe|stored=1
+[Sun Dec 27 14:13:02] K19QA|CAP|hench_druidy_04|base=20|lv=30|maxHP=200->330|AB=20|AC=30|gold=4844|class=12|gear=k1h_hammer/k1h_armor|stored=1
+[Sun Dec 27 14:13:03] K19QA|CAP|hench_odpady_01|base=5|lv=30|maxHP=60->210|AB=20|AC=19|gold=4844|class=8|gear=k1h_ss/k1h_leather|stored=1
+[Sun Dec 27 14:13:04] K19QA|CAP|hench_odpady_02|base=10|lv=30|maxHP=100->260|AB=20|AC=21|gold=4844|class=8|gear=k1h_ss/k1h_leather|stored=1
+[Sun Dec 27 14:13:05] K19QA|CAP|hench_odpady_03|base=15|lv=30|maxHP=150->270|AB=15|AC=21|gold=4844|class=17|gear=k1h_staff/k1h_robe|stored=1
+[Sun Dec 27 14:13:06] K19QA|CAP|hench_odpady_04|base=20|lv=30|maxHP=200->330|AB=25|AC=29|gold=4844|class=24|gear=k1h_hammer/k1h_armor|stored=1
+[Sun Dec 27 14:13:07] K19QA|CAP|hench_straze_01|base=5|lv=30|maxHP=60->310|AB=22|AC=21|gold=4844|class=20|gear=k1h_gs/k1h_armor|stored=1
+[Sun Dec 27 14:13:08] K19QA|CAP|hench_straze_02|base=10|lv=30|maxHP=100->260|AB=22|AC=21|gold=4844|class=24|gear=k1h_ss/k1h_leather|stored=1
+[Sun Dec 27 14:13:09] K19QA|CAP|hench_straze_03|base=15|lv=30|maxHP=150->225|AB=15|AC=21|gold=4844|class=10|gear=k1h_staff/k1h_robe|stored=1
+[Sun Dec 27 14:13:10] K19QA|CAP|hench_straze_04|base=20|lv=30|maxHP=200->300|AB=15|AC=27|gold=4844|class=17|gear=k1h_staff/k1h_robe|stored=1
+[Sun Dec 27 14:13:11] K19QA|CAP|hench_undead_01|base=5|lv=30|maxHP=60->435|AB=15|AC=21|gold=4844|class=19|gear=k1h_hammer/k1h_armor|stored=1
+[Sun Dec 27 14:13:12] K19QA|CAP|hench_undead_02|base=10|lv=30|maxHP=100->240|AB=15|AC=23|gold=4844|class=19|gear=k1h_hammer/k1h_armor|stored=1
+[Sun Dec 27 14:13:13] K19QA|CAP|hench_undead_03|base=15|lv=30|maxHP=150->255|AB=15|AC=21|gold=4844|class=10|gear=k1h_staff/k1h_robe|stored=1
+[Sun Dec 27 14:13:14] K19QA|CAP|hench_undead_04|base=20|lv=30|maxHP=200->350|AB=15|AC=31|gold=4844|class=19|gear=k1h_hammer/k1h_armor|stored=1
+[Sun Dec 27 14:13:15] K19QA|CAP|hench_zoldak_01|base=5|lv=30|maxHP=60->435|AB=25|AC=21|gold=4844|class=36|gear=k1h_hammer/k1h_armor|stored=1
+[Sun Dec 27 14:13:16] K19QA|CAP|hench_zoldak_02|base=10|lv=30|maxHP=100->240|AB=25|AC=22|gold=4844|class=15|gear=k1h_hammer/k1h_armor|stored=1
+[Sun Dec 27 14:13:17] K19QA|CAP|hench_zoldak_03|base=15|lv=30|maxHP=150->255|AB=15|AC=20|gold=4844|class=10|gear=k1h_staff/k1h_robe|stored=1
+[Sun Dec 27 14:13:18] K19QA|CAP|hench_zoldak_04|base=20|lv=30|maxHP=200->280|AB=15|AC=24|gold=4844|class=17|gear=k1h_staff/k1h_robe|stored=1
+
+Při vyúčtování se odečetl první herní den. Test použil stejný výpočet jako obsluha ubytovny.
+[Sun Dec 27 14:28:59] K19QA|START-REFUND|id=hench_straze_01|gold=40844|saved=1
+[Sun Dec 27 14:28:59] K19QA|HELD-WITH-GEAR|id=|gold=44444|saved=0
+[Sun Dec 27 14:29:03] K19QA|SETTLED|id=|gold=44444|saved=0
+[Sun Dec 27 14:29:03] K19QA|END
+
+SQLite PRAGMA integrity_check = ok.
+Neinstrumentovaná linuxová sestava nastartovala.
+Server: Module loaded
+[Sun Dec 27 14:21:53] K1ATS|DATA_READY
+[Sun Dec 27 14:21:54] K1VYLOHY|READY

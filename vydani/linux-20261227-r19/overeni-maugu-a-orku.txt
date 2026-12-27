@@ -1,0 +1,75 @@
+Ověření Maugů a orků v místním klientu NWN:EE
+Vstupní modul r18 165968ba169778fc19017c84f132ef1afb85bd8f3ca73e18162b8a5b781cd457
+Postava lvl 21, vždy začíná s 210 000 XP. AB je odečteno z hodů v bojovém výpisu.
+Kopie modulu přidává pouze zkušební pozorování a připravenou pozici.
+
+[Sun Dec 27 13:57:37] K19QA|MOB|wbmi_ranar|HP=325|AC=37|BAB=22|STR=26|DEX=10|weapon=nw_waxmgr009
+[Sun Dec 27 13:57:37] K19QA|MOB|wbmi_stopar|HP=260|AC=36|BAB=22|STR=22|DEX=20|weapon=wbv_luk
+[Sun Dec 27 13:57:37] K19QA|MOB|orca001|HP=250|AC=28|BAB=15|STR=26|DEX=10|weapon=nw_waxmgr009
+[Sun Dec 27 13:57:37] K19QA|MOB|orca002|HP=250|AC=30|BAB=15|STR=30|DEX=10|weapon=nw_waxmgr009
+[Sun Dec 27 13:57:37] K19QA|MOB|orca_blu|HP=250|AC=28|BAB=15|STR=26|DEX=10|weapon=x0_wblmms002
+[Sun Dec 27 13:57:37] K19QA|MOB|orcchiefa001|HP=325|AC=37|BAB=22|STR=26|DEX=10|weapon=nw_waxmgr009
+[Sun Dec 27 13:57:37] K19QA|MOB|wbmg_maugfoot|HP=233|AC=27|BAB=13|STR=24|DEX=15|weapon=zep_cre_maug2sw
+[Sun Dec 27 13:57:37] K19QA|MOB|wbmg_mauglieu|HP=360|AC=30|BAB=16|STR=28|DEX=15|weapon=zep_cre_maugpulv
+[Sun Dec 27 13:57:37] K19QA|MOB|wbmg_maugserg|HP=510|AC=32|BAB=18|STR=30|DEX=15|weapon=zep_cre_maug2sw
+[Sun Dec 27 13:57:37] K19QA|MOB|wbmg_maugham|HP=585|AC=34|BAB=18|STR=32|DEX=18|weapon=zep_cre_maugwh5
+[Sun Dec 27 13:57:37] K19QA|MOB|wbmg_maugcap|HP=630|AC=35|BAB=19|STR=32|DEX=16|weapon=zep_cre_maugwh4
+
+[Sun Dec 27 14:07:33] K19QA|ROSTER|orca001|orca001|HP=250|AC=28
+[Sun Dec 27 14:07:41] K19QA|ITEM|orca001|nw_waxmgr009
+[Sun Dec 27 14:07:42] K19QA|XP|orca001|80
+[Sun Dec 27 14:07:42] K19QA|ROSTER|orca_blu|orca_blu|HP=250|AC=28
+[Sun Dec 27 14:07:51] K19QA|ITEM|orca_blu|x0_wblmms002
+[Sun Dec 27 14:07:51] K19QA|XP|orca_blu|84
+[Sun Dec 27 14:07:52] K19QA|ROSTER|orca002|orca002|HP=250|AC=30
+[Sun Dec 27 14:08:00] K19QA|ITEM|orca002|nw_waxmgr009
+[Sun Dec 27 14:08:01] K19QA|XP|orca002|84
+[Sun Dec 27 14:08:01] K19QA|ROSTER|orcchiefa001|orcchiefa001|HP=325|AC=37
+[Sun Dec 27 14:08:09] K19QA|ITEM|orcchiefa001|nw_waxmgr009
+[Sun Dec 27 14:08:10] K19QA|XP|orcchiefa001|93
+[Sun Dec 27 14:08:11] K19QA|ROSTER|wbmi_ranar|wbmi_ranar|HP=325|AC=37
+[Sun Dec 27 14:08:19] K19QA|ITEM|wbmi_ranar|nw_waxmgr009
+[Sun Dec 27 14:08:19] K19QA|XP|wbmi_ranar|93
+[Sun Dec 27 14:08:20] K19QA|ROSTER|wbmi_stopar|wbmi_stopar|HP=260|AC=36
+[Sun Dec 27 14:08:28] K19QA|ITEM|wbmi_stopar|wbv_sekera
+[Sun Dec 27 14:08:29] K19QA|XP|wbmi_stopar|93
+[Sun Dec 27 14:08:30] K19QA|ROSTER|wbmi_stopar_axe|wbmi_stopar|HP=260|AC=36
+[Sun Dec 27 14:08:38] K19QA|ITEM|wbmi_stopar_axe|wbv_sekera
+[Sun Dec 27 14:08:38] K19QA|XP|wbmi_stopar_axe|93
+[Sun Dec 27 14:08:39] K19QA|ROSTER|wbmg_maugfoot|wbmg_maugfoot|HP=233|AC=27
+[Sun Dec 27 14:08:48] K19QA|ITEM|wbmg_maugfoot|zep_cre_maug2sw
+[Sun Dec 27 14:08:48] K19QA|XP|wbmg_maugfoot|1
+[Sun Dec 27 14:08:49] K19QA|ROSTER|wbmg_mauglieu|wbmg_mauglieu|HP=360|AC=31
+[Sun Dec 27 14:08:57] K19QA|ITEM|wbmg_mauglieu|zep_cre_maugpulv
+[Sun Dec 27 14:08:58] K19QA|XP|wbmg_mauglieu|76
+[Sun Dec 27 14:08:58] K19QA|ROSTER|wbmg_maugserg|wbmg_maugserg|HP=510|AC=32
+[Sun Dec 27 14:09:06] K19QA|ITEM|wbmg_maugserg|zep_cre_maug2sw
+[Sun Dec 27 14:09:07] K19QA|XP|wbmg_maugserg|101
+[Sun Dec 27 14:09:08] K19QA|ROSTER|wbmg_maugham|wbmg_maugham|HP=585|AC=34
+[Sun Dec 27 14:09:16] K19QA|ITEM|wbmg_maugham|zep_cre_maugwh5
+[Sun Dec 27 14:09:16] K19QA|XP|wbmg_maugham|110
+[Sun Dec 27 14:09:17] K19QA|ROSTER|wbmg_maugcap|wbmg_maugcap|HP=630|AC=35
+[Sun Dec 27 14:09:25] K19QA|ITEM|wbmg_maugcap|zep_cre_maugwh4
+[Sun Dec 27 14:09:26] K19QA|XP|wbmg_maugcap|91
+[CHAT WINDOW TEXT] [Sun Dec 27 14:07:39] orca001 attacks Orathe : *miss* : (3 + 26 = 29)
+[CHAT WINDOW TEXT] [Sun Dec 27 14:07:49] orca_blu attacks Orathe : *hit* : (16 + 29 = 45)
+[CHAT WINDOW TEXT] [Sun Dec 27 14:07:58] orca002 attacks Orathe : *hit* : (4 + 28 = 32)
+[CHAT WINDOW TEXT] [Sun Dec 27 14:08:07] orcchiefa001 attacks Orathe : *hit* : (11 + 35 = 46)
+[CHAT WINDOW TEXT] [Sun Dec 27 14:08:17] wbmi_ranar attacks Orathe : *hit* : (13 + 35 = 48)
+[CHAT WINDOW TEXT] [Sun Dec 27 14:08:25] wbmi_stopar attacks Orathe : *miss* : (3 + 29 = 32)
+[CHAT WINDOW TEXT] [Sun Dec 27 14:08:34] wbmi_stopar_axe attacks Orathe : *miss* : (5 + 29 = 34)
+[CHAT WINDOW TEXT] [Sun Dec 27 14:08:44] wbmg_maugfoot attacks Orathe : *hit* : (14 + 23 = 37)
+[CHAT WINDOW TEXT] [Sun Dec 27 14:08:54] wbmg_mauglieu attacks Orathe : *hit* : (18 + 32 = 50 : Threat Roll: 19 + 32 = 51)
+[CHAT WINDOW TEXT] [Sun Dec 27 14:09:03] wbmg_maugserg attacks Orathe : *hit* : (14 + 32 = 46)
+[CHAT WINDOW TEXT] [Sun Dec 27 14:09:12] wbmg_maugham attacks Orathe : *hit* : (20 + 38 = 58 : Threat Roll: 6 + 38 = 44)
+[CHAT WINDOW TEXT] [Sun Dec 27 14:09:22] wbmg_maugcap attacks Orathe : *hit* : (5 + 38 = 43)
+
+[Sun Dec 27 14:14:34] K19QA|BOW|early|wbv_luk|AC=36
+[Sun Dec 27 14:14:38] K19QA|BOW|mid|wbv_luk|AC=36
+[Sun Dec 27 14:14:44] K19QA|BOW|late|wbv_luk|AC=36
+[CHAT WINDOW TEXT] [Sun Dec 27 14:14:39] StoparLuk attacks Orathe : *hit* : (3 + 30 = 33)
+
+[Sun Dec 27 14:17:22] K19QA|ROSTER|KladivounVeze|zep_maugcom001|HP=150|AC=31
+[Sun Dec 27 14:17:30] K19QA|ITEM|KladivounVeze|zep_cre_maugwh5
+[Sun Dec 27 14:17:30] K19QA|XP|KladivounVeze|101
+[CHAT WINDOW TEXT] [Sun Dec 27 14:17:28] KladivounVeze attacks Orathe : *hit* : (8 + 30 = 38)
