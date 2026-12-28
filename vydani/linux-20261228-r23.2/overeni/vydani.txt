@@ -1,0 +1,11 @@
+Obnova z r23.1 a ERF prošla.
+Aktualizace obsahuje stejný modul. Kontrolní součty všech souborů souhlasí.
+Kandelabrie-I-Linux-20261228-r23.2-aktualizace.zip: OK
+SHA256SUMS OK 5 souborů včetně manifestu, 28 HAK, kand_002.tlk
+MOD dbe21752a1f0a34818de3073466d816354f501b56c6fa3c593b1b5d0def2bbe0
+Server: Module loaded
+[Mon Dec 28 14:40:39] K1ATS|DATA_READY
+[Mon Dec 28 14:40:39] K1VYLOHY|READY
+Diagnostické řádky s error/failed 0
+
+PASS · start v izolovaném profilu bez hráčů, server ukončen

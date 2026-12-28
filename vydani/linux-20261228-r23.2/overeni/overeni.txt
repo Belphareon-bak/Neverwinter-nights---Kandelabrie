@@ -1,0 +1,17 @@
+NWServer · dlouhý meč · výjimečná jakost
+40 oddělených arén v každém běhu, 8 obránců v každé skupině, 5 útočníků na obránce.
+Obránce k1tav_f30, útočníci k1tav_f05 s k1hg_f00 a zrychlením, bez vlastní AI.
+qadmg = událost OnDamaged, qahit = OnPhysicalAttacked včetně minutí.
+Poměr je odhad četnosti zásahů, nikoli výpis jednotlivých hodů kostkou.
+
+Skupina                 r23.1               r23.2
+Mithril s ametystem     325/712  45,6 %     314/691  45,4 %
+Kontrola čisté +4       312/710  43,9 %     306/688  44,5 %
+Kontrola čisté +8       185/712  26,0 %     173/691  25,0 %
+Mithril s onyxem        303/710  42,7 %     158/684  23,1 %
+Totéž, ideální výbrus   284/706  40,2 %     120/681  17,6 %
+
+Zobrazené OČ obránců s onyxem zůstalo 22 a 23. Přínos se projevil v boji.
+Zkouška dlouhým mečem ověřuje sečný útok, nikoli všechny druhy zbraní.
+U všech čtyř šablon ověřeny v datech tři typy podmíněného OČ a obecný bonus.
+Záznamy pred.txt a po.txt pocházejí z testovacích kopií. Vydaný modul mění pouze čtyři UTI.

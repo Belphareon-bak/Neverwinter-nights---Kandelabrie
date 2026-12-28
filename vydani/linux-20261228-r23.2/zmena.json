@@ -1,0 +1,33 @@
+{
+  "modul_r231_sha256": "89a80c4fdac6c24e7a250d6281549bc8786b63a06aaa3165ff0bb46e781a329d",
+  "modul_r232_sha256": "dbe21752a1f0a34818de3073466d816354f501b56c6fa3c593b1b5d0def2bbe0",
+  "erf_sha256": "9bf05e8759cabfca32669bd9f994eee615faaab9eb5250f0c7b3bc1138cf5c0d",
+  "prostredky": [
+    "ats_c_j109_e_oyx.uti",
+    "ats_c_j109_n_oyx.uti",
+    "ats_c_j121_e_oyx.uti",
+    "ats_c_j121_n_oyx.uti"
+  ],
+  "amulety": {
+    "ats_c_j109_n_oyx": {
+      "obecne": 3,
+      "proti_zbranim_pred": 3,
+      "proti_zbranim_po": 4
+    },
+    "ats_c_j109_e_oyx": {
+      "obecne": 4,
+      "proti_zbranim_pred": 4,
+      "proti_zbranim_po": 8
+    },
+    "ats_c_j121_n_oyx": {
+      "obecne": 4,
+      "proti_zbranim_pred": 4,
+      "proti_zbranim_po": 5
+    },
+    "ats_c_j121_e_oyx": {
+      "obecne": 5,
+      "proti_zbranim_pred": 5,
+      "proti_zbranim_po": 9
+    }
+  }
+}
