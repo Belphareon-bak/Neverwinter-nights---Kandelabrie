@@ -1,0 +1,353 @@
+{
+  "modul_r23_sha256": "7d349100d74896c806a2a3ecdc5961d7f47dd08059dbb9bedd8147e7d6b5feea",
+  "modul_r231_sha256": "89a80c4fdac6c24e7a250d6281549bc8786b63a06aaa3165ff0bb46e781a329d",
+  "erf_sha256": "be04eadd463c2ff0f773264bfe8f99275702f04cf935f84490a6d8f11e28f35e",
+  "prostredky": [
+    "ats_c_j100_e_oyx.uti",
+    "ats_c_j100_n_oyx.uti",
+    "ats_c_j102_e_oyx.uti",
+    "ats_c_j102_n_oyx.uti",
+    "ats_c_j103_e_oyx.uti",
+    "ats_c_j103_n_oyx.uti",
+    "ats_c_j104_e_oyx.uti",
+    "ats_c_j104_n_oyx.uti",
+    "ats_c_j107_e_oyx.uti",
+    "ats_c_j107_n_oyx.uti",
+    "ats_c_j108_e_oyx.uti",
+    "ats_c_j108_n_oyx.uti",
+    "ats_c_j112_e_oyx.uti",
+    "ats_c_j112_n_oyx.uti",
+    "ats_c_j113_e_oyx.uti",
+    "ats_c_j113_n_oyx.uti",
+    "ats_c_j115_e_oyx.uti",
+    "ats_c_j115_n_oyx.uti",
+    "ats_c_j116_e_oyx.uti",
+    "ats_c_j116_n_oyx.uti",
+    "ats_c_j119_e_oyx.uti",
+    "ats_c_j119_n_oyx.uti",
+    "ats_c_j120_e_oyx.uti",
+    "ats_c_j120_n_oyx.uti",
+    "ats_c_jv0983.uti",
+    "ats_c_jv0984.uti",
+    "ats_c_jv0985.uti",
+    "ats_c_jv0986.uti",
+    "ats_c_jv2357.uti",
+    "ats_c_jv2358.uti",
+    "ats_c_jv2359.uti",
+    "ats_c_jv2360.uti",
+    "ats_c_jv2389.uti",
+    "ats_c_jv2390.uti",
+    "ats_c_jv2391.uti",
+    "ats_c_jv2392.uti",
+    "ats_c_jv2417.uti",
+    "ats_c_jv2418.uti",
+    "ats_c_jv2419.uti",
+    "ats_c_jv2420.uti",
+    "ats_c_jv2445.uti",
+    "ats_c_jv2446.uti",
+    "ats_c_jv2447.uti",
+    "ats_c_jv2448.uti",
+    "ats_c_jv2475.uti",
+    "ats_c_jv2476.uti",
+    "ats_c_jv2477.uti",
+    "ats_c_jv2478.uti",
+    "ats_c_jv2501.uti",
+    "ats_c_jv2502.uti",
+    "ats_c_jv2503.uti",
+    "ats_c_jv2504.uti",
+    "ats_c_jv2525.uti",
+    "ats_c_jv2526.uti",
+    "ats_c_jv2527.uti",
+    "ats_c_jv2528.uti",
+    "ats_c_jv2545.uti",
+    "ats_c_jv2546.uti",
+    "ats_c_jv2547.uti",
+    "ats_c_jv2548.uti",
+    "ats_c_jv2557.uti",
+    "ats_c_jv2558.uti",
+    "ats_c_jv2559.uti",
+    "ats_c_jv2560.uti",
+    "k1atd102.ncs",
+    "k1atd102.nss",
+    "k1atdata.ncs",
+    "k1atdata.nss"
+  ],
+  "amulety": {
+    "ATS_C_J100_N_OYX": [
+      "Měděný amulet s onyxem",
+      1,
+      {
+        "k1min": "13",
+        "k1max": "61",
+        "k1oldmin": "121",
+        "k1oldmax": "150"
+      }
+    ],
+    "ATS_C_J100_E_OYX": [
+      "Měděný amulet s onyxem · výjimečná jakost",
+      2,
+      {
+        "k1min": "16",
+        "k1max": "63"
+      }
+    ],
+    "ATS_C_J112_N_OYX": [
+      "Měděný amulet s onyxem · ideální výbrus",
+      2,
+      {
+        "k1min": "61",
+        "k1max": "91",
+        "k1oldmin": "161",
+        "k1oldmax": "190"
+      }
+    ],
+    "ATS_C_J112_E_OYX": [
+      "Měděný amulet s onyxem · ideální výbrus · výjimečná jakost",
+      3,
+      {
+        "k1min": "63",
+        "k1max": "93"
+      }
+    ],
+    "ATS_C_J102_N_OYX": [
+      "Bronzový amulet s onyxem",
+      1,
+      {
+        "k1min": "15",
+        "k1max": "62",
+        "k1oldmin": "131",
+        "k1oldmax": "160"
+      }
+    ],
+    "ATS_C_J102_E_OYX": [
+      "Bronzový amulet s onyxem · výjimečná jakost",
+      2,
+      {
+        "k1min": "17",
+        "k1max": "64"
+      }
+    ],
+    "ATS_C_J113_N_OYX": [
+      "Bronzový amulet s onyxem · ideální výbrus",
+      2,
+      {
+        "k1min": "62",
+        "k1max": "92",
+        "k1oldmin": "171",
+        "k1oldmax": "200"
+      }
+    ],
+    "ATS_C_J113_E_OYX": [
+      "Bronzový amulet s onyxem · ideální výbrus · výjimečná jakost",
+      3,
+      {
+        "k1min": "64",
+        "k1max": "93"
+      }
+    ],
+    "ATS_C_J103_N_OYX": [
+      "Stříbrný amulet s onyxem",
+      1,
+      {
+        "k1min": "60",
+        "k1max": "90",
+        "k1oldmin": "151",
+        "k1oldmax": "180"
+      }
+    ],
+    "ATS_C_J103_E_OYX": [
+      "Stříbrný amulet s onyxem · výjimečná jakost",
+      2,
+      {
+        "k1min": "62",
+        "k1max": "92"
+      }
+    ],
+    "ATS_C_J115_N_OYX": [
+      "Stříbrný amulet s onyxem · ideální výbrus",
+      2,
+      {
+        "k1min": "113",
+        "k1max": "164",
+        "k1oldmin": "191",
+        "k1oldmax": "220"
+      }
+    ],
+    "ATS_C_J115_E_OYX": [
+      "Stříbrný amulet s onyxem · ideální výbrus · výjimečná jakost",
+      3,
+      {
+        "k1min": "117",
+        "k1max": "167"
+      }
+    ],
+    "ATS_C_J104_N_OYX": [
+      "Zlatý amulet s onyxem",
+      2,
+      {
+        "k1min": "108",
+        "k1max": "159",
+        "k1oldmin": "161",
+        "k1oldmax": "190"
+      }
+    ],
+    "ATS_C_J104_E_OYX": [
+      "Zlatý amulet s onyxem · výjimečná jakost",
+      3,
+      {
+        "k1min": "111",
+        "k1max": "162"
+      }
+    ],
+    "ATS_C_J116_N_OYX": [
+      "Zlatý amulet s onyxem · ideální výbrus",
+      3,
+      {
+        "k1bal_max": "231",
+        "k1min": "188",
+        "k1max": "252",
+        "k1oldmin": "201",
+        "k1oldmax": "230"
+      }
+    ],
+    "ATS_C_J116_E_OYX": [
+      "Zlatý amulet s onyxem · ideální výbrus · výjimečná jakost",
+      4,
+      {
+        "k1bal_max": "231",
+        "k1min": "192",
+        "k1max": "256"
+      }
+    ],
+    "ATS_C_J107_N_OYX": [
+      "Verdicitový amulet s onyxem",
+      3,
+      {
+        "k1bal_min": "181",
+        "k1bal_max": "211",
+        "k1min": "184",
+        "k1max": "248",
+        "k1oldmin": "181",
+        "k1oldmax": "210"
+      }
+    ],
+    "ATS_C_J107_E_OYX": [
+      "Verdicitový amulet s onyxem · výjimečná jakost",
+      4,
+      {
+        "k1bal_min": "181",
+        "k1bal_max": "211",
+        "k1min": "189",
+        "k1max": "253"
+      }
+    ],
+    "ATS_C_J119_N_OYX": [
+      "Verdicitový amulet s onyxem · ideální výbrus",
+      4,
+      {
+        "k1bal_min": "221",
+        "k1bal_max": "251",
+        "k1min": "287",
+        "k1max": "368",
+        "k1oldmin": "221",
+        "k1oldmax": "250"
+      }
+    ],
+    "ATS_C_J119_E_OYX": [
+      "Verdicitový amulet s onyxem · ideální výbrus · výjimečná jakost",
+      5,
+      {
+        "k1bal_min": "221",
+        "k1bal_max": "251",
+        "k1min": "293",
+        "k1max": "373"
+      }
+    ],
+    "ATS_C_J108_N_OYX": [
+      "Syenitový amulet s onyxem",
+      3,
+      {
+        "k1bal_min": "181",
+        "k1bal_max": "211",
+        "k1min": "185",
+        "k1max": "250",
+        "k1oldmin": "181",
+        "k1oldmax": "210"
+      }
+    ],
+    "ATS_C_J108_E_OYX": [
+      "Syenitový amulet s onyxem · výjimečná jakost",
+      4,
+      {
+        "k1bal_min": "181",
+        "k1bal_max": "211",
+        "k1min": "190",
+        "k1max": "254"
+      }
+    ],
+    "ATS_C_J120_N_OYX": [
+      "Syenitový amulet s onyxem · ideální výbrus",
+      4,
+      {
+        "k1bal_min": "221",
+        "k1bal_max": "251",
+        "k1min": "289",
+        "k1max": "369",
+        "k1oldmin": "221",
+        "k1oldmax": "250"
+      }
+    ],
+    "ATS_C_J120_E_OYX": [
+      "Syenitový amulet s onyxem · ideální výbrus · výjimečná jakost",
+      5,
+      {
+        "k1bal_min": "221",
+        "k1bal_max": "251",
+        "k1min": "295",
+        "k1max": "375"
+      }
+    ]
+  },
+  "prsteny": {
+    "ATS_C_J006_E_AMY": "ats_c_jv2358",
+    "ATS_C_J006_E_JDE": "ats_c_jv2390",
+    "ATS_C_J006_E_LAZ": "ats_c_jv2418",
+    "ATS_C_J006_E_MAL": "ats_c_jv2446",
+    "ATS_C_J006_E_OPL": "ats_c_jv2502",
+    "ATS_C_J006_E_OYX": "ats_c_jv2476",
+    "ATS_C_J006_E_PRL": "ats_c_jv2526",
+    "ATS_C_J006_E_RBY": "ats_c_jv2546",
+    "ATS_C_J006_E_SAP": "ats_c_jv0984",
+    "ATS_C_J006_E_TRQ": "ats_c_jv2558",
+    "ATS_C_J006_N_AMY": "ats_c_jv2357",
+    "ATS_C_J006_N_JDE": "ats_c_jv2389",
+    "ATS_C_J006_N_LAZ": "ats_c_jv2417",
+    "ATS_C_J006_N_MAL": "ats_c_jv2445",
+    "ATS_C_J006_N_OPL": "ats_c_jv2501",
+    "ATS_C_J006_N_OYX": "ats_c_jv2475",
+    "ATS_C_J006_N_PRL": "ats_c_jv2525",
+    "ATS_C_J006_N_RBY": "ats_c_jv2545",
+    "ATS_C_J006_N_SAP": "ats_c_jv0983",
+    "ATS_C_J006_N_TRQ": "ats_c_jv2557",
+    "ATS_C_J018_E_AMY": "ats_c_jv2360",
+    "ATS_C_J018_E_JDE": "ats_c_jv2392",
+    "ATS_C_J018_E_LAZ": "ats_c_jv2420",
+    "ATS_C_J018_E_MAL": "ats_c_jv2448",
+    "ATS_C_J018_E_OPL": "ats_c_jv2504",
+    "ATS_C_J018_E_OYX": "ats_c_jv2478",
+    "ATS_C_J018_E_PRL": "ats_c_jv2528",
+    "ATS_C_J018_E_RBY": "ats_c_jv2548",
+    "ATS_C_J018_E_SAP": "ats_c_jv0986",
+    "ATS_C_J018_E_TRQ": "ats_c_jv2560",
+    "ATS_C_J018_N_AMY": "ats_c_jv2359",
+    "ATS_C_J018_N_JDE": "ats_c_jv2391",
+    "ATS_C_J018_N_LAZ": "ats_c_jv2419",
+    "ATS_C_J018_N_MAL": "ats_c_jv2447",
+    "ATS_C_J018_N_OPL": "ats_c_jv2503",
+    "ATS_C_J018_N_OYX": "ats_c_jv2477",
+    "ATS_C_J018_N_PRL": "ats_c_jv2527",
+    "ATS_C_J018_N_RBY": "ats_c_jv2547",
+    "ATS_C_J018_N_SAP": "ats_c_jv0985",
+    "ATS_C_J018_N_TRQ": "ats_c_jv2559"
+  }
+}

@@ -32,6 +32,7 @@ Finální katalog výrobků a navazující trasy pro všech 11 řemesel. [Řemes
 
 | Sestava | Co je potřeba | Návod |
 | --- | --- | --- |
+| Kandelábrie I · oprava r23.1 | Zlatnictví ATS, vyžaduje kompletní r23 | [Aktualizace](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20261228-r23.1) · [Report změn](vydani/linux-20261228-r23.1/ZMENY.md) |
 | Kandelábrie I · kompletní sestava r23 | NWN:EE, modul, 28 HAKů a český TLK z balíku | [ZIP pro Linux](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20261228-r23) · [Instalace a ověření](vydani/linux-20261228-r23/README.md) |
 | Kandelábrie I · kompletní sestava r22 | NWN:EE, modul, 28 HAKů a český TLK z balíku | [ZIP pro Linux](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20261227-r22) · [Instalace a ověření](vydani/linux-20261227-r22/README.md) |
 | Kandelábrie I · aktualizace r9 | Kompletní sestava r6 nebo její novější aktualizace | [ZIP pro Linux](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20261226-r9) · [Vstup ze Sněhového Sedla](dungeony/hvezdarna-druheho-nebe/napojeni/vstup-r9/README.md) |
