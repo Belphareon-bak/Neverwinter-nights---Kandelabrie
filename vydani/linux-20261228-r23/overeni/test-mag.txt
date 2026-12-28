@@ -1,0 +1,9 @@
+QA23|player 21
+QA23|k1tav_w21 got=k1tav_w21 lvl=21 ai=k23_heart gold=22744 weapon= actions=65535 spells=3 cler=0
+QA23|back=1 k1tav_w21
+QA23|k1tav_w21 hp=148 master=1 fire=1 combat=0 action=4 dmg=0 enemyHP=235 missiles=3 brand=2 mode=0 expert=0 kd=0
+QA23|k1tav_w21 hp=148 master=1 fire=1 combat=0 action=4 dmg=0 enemyHP=235 missiles=3 brand=2 mode=0 expert=0 kd=0
+QA23|k1tav_w21 hp=148 master=1 fire=1 combat=0 action=4 dmg=144 enemyHP=91 missiles=2 brand=2 mode=0 expert=0 kd=0
+QA23|k1tav_w21 hp=113 master=1 fire=1 combat=1 action=4 dmg=282 enemyHP=1 missiles=1 brand=2 mode=0 expert=0 kd=0
+QA23|k1tav_w21 hp=100 master=1 fire=1 combat=1 action=4 dmg=282 enemyHP=1 missiles=1 brand=2 mode=0 expert=0 kd=0
+QA23|DONE

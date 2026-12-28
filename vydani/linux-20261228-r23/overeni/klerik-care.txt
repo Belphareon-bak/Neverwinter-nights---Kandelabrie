@@ -1,0 +1,9 @@
+QA23|spell=149 uses=1 effects=27,
+QA23|spell=126 uses=1 effects=31,39,
+QA23|spell=147 uses=1 effects=32,
+QA23|spell=152 uses=1 effects=61,
+QA23|spell=149 uses=0 effects=
+QA23|spell=126 uses=0 effects=
+QA23|spell=147 uses=0 effects=
+QA23|spell=152 uses=0 effects=
+QA23|DONE

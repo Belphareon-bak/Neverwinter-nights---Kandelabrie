@@ -1,0 +1,27 @@
+QA23|k23_vetr_kn area=vetropat z=       0.199999988 mat=4 cleric=10
+QA23|k23_yue_kn area=fen_podt_prt1 z=       0.000000000 mat=4 cleric=10
+QA23|k23_yue_kn q_b_vestment armor=k1hg_plate_021 weapon=k1hg_020 before=100
+QA23|k23_vetr_kn q_b_vestment armor=k1hg_plate_021 weapon=k1hg_020 before=100
+QA23|k23_yue_kn effect=546 active=1 gold=80 S546
+QA23|k23_vetr_kn effect=546 active=0 gold=80
+QA23|k23_yue_kn q_b_darkfire armor=k1hg_plate_021 weapon=k1hg_020 before=80
+QA23|k23_vetr_kn q_b_darkfire armor=k1hg_plate_021 weapon=k1hg_020 before=80
+QA23|k23_yue_kn effect=548 active=1 gold=60 S546 S548
+QA23|k23_vetr_kn effect=548 active=1 gold=60 S546 S548
+QA23|k23_yue_kn q_b_negprot armor=k1hg_plate_021 weapon=k1hg_020 before=60
+QA23|k23_vetr_kn q_b_negprot armor=k1hg_plate_021 weapon=k1hg_020 before=60
+QA23|k23_yue_kn effect=125 active=1 gold=40 S125 S125 S125 S546 S548
+QA23|k23_vetr_kn effect=125 active=1 gold=40 S125 S125 S125 S546 S548
+QA23|k23_yue_kn q_b_evilprot armor=k1hg_plate_021 weapon=k1hg_020 before=40
+QA23|k23_vetr_kn q_b_evilprot armor=k1hg_plate_021 weapon=k1hg_020 before=40
+QA23|k23_yue_kn effect=138 active=1 gold=20 S125 S125 S125 S138 S138 S546 S548 S138 S138 S138
+QA23|k23_vetr_kn effect=138 active=1 gold=20 S125 S125 S125 S138 S138 S546 S548 S138 S138 S138
+QA23|k23_yue_kn q_b_weapon armor=k1hg_plate_021 weapon=k1hg_020 before=20
+QA23|k23_vetr_kn q_b_weapon armor=k1hg_plate_021 weapon=k1hg_020 before=20
+QA23|k23_yue_kn effect=545 active=1 gold=0 S125 S125 S125 S138 S138 S546 S548 S138 S138 S545 S138
+QA23|k23_vetr_kn effect=545 active=1 gold=0 S125 S125 S125 S138 S138 S546 S548 S138 S138 S545 S138
+QA23|k23_yue_kn q_b_weapon armor=k1hg_plate_021 weapon=k1hg_020 before=0
+QA23|k23_vetr_kn q_b_weapon armor=k1hg_plate_021 weapon=k1hg_020 before=0
+QA23|k23_yue_kn effect=545 active=1 gold=0 S125 S125 S125 S138 S138 S546 S548 S138 S138 S545 S138
+QA23|k23_vetr_kn effect=545 active=1 gold=0 S125 S125 S125 S138 S138 S546 S548 S138 S138 S545 S138
+QA23|DONE

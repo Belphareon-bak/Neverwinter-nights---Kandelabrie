@@ -1,0 +1,8 @@
+k1hosp_yue default Poradil bys mi, kde si mohu najmout pomocníka? Chodí mi sem různí žoldnéři, o kterého bys měl/a zájem? PASS
+k1hosp_pec default Poradil bys mi, kde si mohu najmout pomocníka? Chodí mi sem různí žoldnéři, o kterého bys měl/a zájem? PASS
+k1hosp_paliv quest_t_retriev Poradil bys mi, kde si mohu najmout pomocníka? Chodí mi sem různí žoldnéři, o kterého bys měl/a zájem? PASS
+k1hosp_paliv quest_t_retrieve Poradil bys mi, kde si mohu najmout pomocníka? Chodí mi sem různí žoldnéři, o kterého bys měl/a zájem? PASS
+k1hosp_paliv quest_t_start Poradil bys mi, kde si mohu najmout pomocníka? Chodí mi sem různí žoldnéři, o kterého bys měl/a zájem? PASS
+k1hosp_paliv quest_t_finished Poradil bys mi, kde si mohu najmout pomocníka? Chodí mi sem různí žoldnéři, o kterého bys měl/a zájem? PASS
+k1hosp_vetr default Poradil bys mi, kde si mohu najmout pomocníka? Chodí mi sem různí žoldnéři, o kterého bys měl/a zájem? PASS
+Only four DLG resources changed. All seven starts and 28 recruitment paths passed.

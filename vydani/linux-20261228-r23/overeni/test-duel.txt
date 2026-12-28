@@ -1,0 +1,9 @@
+QA23|duel Arena0 disarmable=1 types=0000 down=1 armed=1 final= power=1 dmg=550
+QA23|duel Arena1 disarmable=1 types=0000 down=1 armed=1 final=k1hg_300 power=1 dmg=519
+QA23|duel Arena2 disarmable=1 types=0000 down=1 armed=1 final=k1hg_300 power=1 dmg=446
+QA23|duel Arena3 disarmable=1 types=0000 down=1 armed=1 final= power=1 dmg=644
+QA23|duel Arena4 disarmable=1 types=0000 down=1 armed=1 final=k1hg_300 power=0 dmg=382
+QA23|duel Arena5 disarmable=1 types=0000 down=0 armed=1 final=k1hg_300 power=0 dmg=319
+QA23|duel Arena6 disarmable=1 types=0000 down=1 armed=1 final= power=0 dmg=394
+QA23|duel Arena7 disarmable=1 types=0000 down=1 armed=1 final= power=0 dmg=377
+QA23|DONE

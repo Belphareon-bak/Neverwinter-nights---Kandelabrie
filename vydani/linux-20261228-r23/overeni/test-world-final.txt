@@ -1,0 +1,84 @@
+QA23|pc 21  host=palivec
+QA23|roster wbs_maugtres_m levels=40
+QA23|roster wbs_p2_water_m levels=40
+QA23|roster wbs_n1_market_m levels=40
+QA23|roster wbs_maugarm_m levels=40
+QA23|roster wbs_n2_sl_m levels=40
+QA23|roster wbs_n3_s_m levels=40
+QA23|k1tav_f21 got=k1tav_f21 lvl=21 ai=k23_heart gold=102744 weapon= actions=65535 spells=0 cler=0
+QA23|back=1 k1tav_f21
+QA23|k1tav_r21 got=k1tav_r21 lvl=21 ai=k23_heart gold=100644 weapon= actions=65535 spells=0 cler=0
+QA23|back=1 k1tav_r21
+QA23|k1tav_s21 got=k1tav_s21 lvl=21 ai=k23_heart gold=98544 weapon= actions=65535 spells=0 cler=3
+QA23|back=1 k1tav_s21
+QA23|k1tav_w21 got=k1tav_w21 lvl=21 ai=k23_heart gold=96444 weapon= actions=65535 spells=3 cler=0
+QA23|back=1 k1tav_w21
+QA23|hench_drowak_01 got=hench_drowak_01 lvl=21 ai=k23_heart gold=94344 weapon= actions=65535 spells=0 cler=0
+QA23|back=1 hench_drowak_01
+QA23|hench_drowak_02 got=hench_drowak_02 lvl=21 ai=k23_heart gold=92244 weapon= actions=65535 spells=0 cler=0
+QA23|back=1 hench_drowak_02
+QA23|hench_drowak_03 got=hench_drowak_03 lvl=21 ai=k23_heart gold=90144 weapon= actions=65535 spells=0 cler=0
+QA23|back=1 hench_drowak_03
+QA23|hench_drowak_04 got=hench_drowak_04 lvl=21 ai=k23_heart gold=88044 weapon= actions=65535 spells=0 cler=0
+QA23|back=1 hench_drowak_04
+QA23|hench_druidy_01 got=hench_druidy_01 lvl=21 ai=k23_heart gold=85944 weapon= actions=65535 spells=0 cler=0
+QA23|back=1 hench_druidy_01
+QA23|hench_druidy_02 got=hench_druidy_02 lvl=21 ai=k23_heart gold=83844 weapon= actions=65535 spells=0 cler=0
+QA23|back=1 hench_druidy_02
+QA23|hench_druidy_03 got=hench_druidy_03 lvl=21 ai=k23_heart gold=81744 weapon= actions=65535 spells=3 cler=0
+QA23|back=1 hench_druidy_03
+QA23|hench_druidy_04 got=hench_druidy_04 lvl=21 ai=k23_heart gold=79644 weapon= actions=65535 spells=0 cler=0
+QA23|back=1 hench_druidy_04
+QA23|hench_odpady_01 got=hench_odpady_01 lvl=21 ai=k23_heart gold=77544 weapon= actions=65535 spells=0 cler=0
+QA23|back=1 hench_odpady_01
+QA23|hench_odpady_02 got=hench_odpady_02 lvl=21 ai=k23_heart gold=75444 weapon= actions=65535 spells=0 cler=0
+QA23|back=1 hench_odpady_02
+QA23|hench_odpady_03 got=hench_odpady_03 lvl=21 ai=k23_heart gold=73344 weapon= actions=65535 spells=0 cler=0
+QA23|back=1 hench_odpady_03
+QA23|hench_odpady_04 got=hench_odpady_04 lvl=21 ai=k23_heart gold=71244 weapon= actions=65535 spells=0 cler=0
+QA23|back=1 hench_odpady_04
+QA23|hench_straze_01 got=hench_straze_01 lvl=21 ai=k23_heart gold=69144 weapon= actions=65535 spells=0 cler=0
+QA23|back=1 hench_straze_01
+QA23|hench_straze_02 got=hench_straze_02 lvl=21 ai=k23_heart gold=67044 weapon= actions=65535 spells=0 cler=0
+QA23|back=1 hench_straze_02
+QA23|hench_straze_03 got=hench_straze_03 lvl=21 ai=k23_heart gold=64944 weapon= actions=65535 spells=3 cler=0
+QA23|back=1 hench_straze_03
+QA23|hench_straze_04 got=hench_straze_04 lvl=21 ai=k23_heart gold=62844 weapon= actions=65535 spells=0 cler=0
+QA23|back=1 hench_straze_04
+QA23|hench_undead_01 got=hench_undead_01 lvl=21 ai=k23_heart gold=60744 weapon= actions=65535 spells=0 cler=0
+QA23|back=1 hench_undead_01
+QA23|hench_undead_02 got=hench_undead_02 lvl=21 ai=k23_heart gold=58644 weapon= actions=65535 spells=0 cler=0
+QA23|back=1 hench_undead_02
+QA23|hench_undead_03 got=hench_undead_03 lvl=21 ai=k23_heart gold=56544 weapon= actions=65535 spells=3 cler=0
+QA23|back=1 hench_undead_03
+QA23|hench_undead_04 got=hench_undead_04 lvl=21 ai=k23_heart gold=54444 weapon= actions=65535 spells=0 cler=0
+QA23|back=1 hench_undead_04
+QA23|hench_zoldak_01 got=hench_zoldak_01 lvl=21 ai=k23_heart gold=52344 weapon= actions=65535 spells=0 cler=0
+QA23|back=1 hench_zoldak_01
+QA23|hench_zoldak_02 got=hench_zoldak_02 lvl=21 ai=k23_heart gold=50244 weapon= actions=65535 spells=0 cler=0
+QA23|back=1 hench_zoldak_02
+QA23|hench_zoldak_03 got=hench_zoldak_03 lvl=21 ai=k23_heart gold=48144 weapon= actions=65535 spells=3 cler=0
+QA23|back=1 hench_zoldak_03
+QA23|hench_zoldak_04 got=hench_zoldak_04 lvl=21 ai=k23_heart gold=46044 weapon= actions=65535 spells=0 cler=0
+QA23|back=1 hench_zoldak_04
+QA23|k1tav_w21 got=k1tav_w21 lvl=21 ai=k23_heart gold=43944 weapon= actions=65535 spells=3 cler=0
+QA23|back=1 k1tav_w21
+QA23|mage=k1tav_w21 area=wbmi_plus1 attack=4 igms=3 brand=2 enemy=1
+QA23|wbs_maugtres_m area=wbmi_plus1 count=5 cap=wbmg_maugcap pos=      26.500000000,      20.000000000 bard=15 perf=24 song=15 curse=0
+QA23|mage=k1tav_w21 area=wbmi_sestup attack=65535 igms=3 brand=2 enemy=1
+QA23|wbs_maugarm_m area=wbmi_sestup count=5 cap=wbmg_maugcap pos=      24.000000000,      35.600002289 bard=15 perf=24 song=15 curse=0
+QA23|mage=k1tav_w21 area=wbmi_mesto attack=65535 igms=3 brand=2 enemy=1
+QA23|wbs_n1_market_m area=wbmi_mesto count=5 cap=wbmg_maugcap pos=      62.700000763,      62.900001526 bard=15 perf=24 song=15 curse=0
+QA23|mage=k1tav_w21 area=wbmi_vyhne attack=65535 igms=3 brand=2 enemy=1
+QA23|wbs_n2_sl_m area=wbmi_vyhne count=5 cap=wbmg_maugcap pos=     118.699996948,      79.400001526 bard=15 perf=24 song=15 curse=0
+QA23|mage=k1tav_w21 area=wbmi_dobyvky attack=65535 igms=3 brand=2 enemy=1
+QA23|wbs_n3_s_m area=wbmi_dobyvky count=5 cap=wbmg_maugcap pos=      81.000000000,      65.900001526 bard=15 perf=24 song=15 curse=0
+QA23|mage=k1tav_w21 area=wbmi_plus2 attack=4 igms=3 brand=2 enemy=1
+QA23|wbs_p2_water_m area=wbmi_plus2 count=5 cap=wbmg_maugcap pos=      76.500000000,      76.699996948 bard=15 perf=24 song=15 curse=0
+QA23|mage=k1tav_w21 area=wbmi_plus2 attack=65535 igms=3 brand=2 enemy=1
+QA23|wbs_p2_water_m area=wbmi_plus2 count=5 cap=wbmg_maugcap pos=      76.735168457,      75.879135132 bard=15 perf=24 song=14 curse=1
+QA23|interact distance=       1.460310340 combat=0
+QA23|source=0 filling=0 flow=00
+QA23|source=1 filling=1 flow=11
+QA23|source=1 filling=0 flow=11
+QA23|DONE

@@ -1,0 +1,13 @@
+q_b_vestment Kouzelné roucho na zbroj nebo štít (20 zl.)
+q_b_darkfire Temný oheň na zbraň (20 zl.)
+q_b_negprot Ochrana před negativní energií (20 zl.)
+q_b_evilprot Ochrana před zlem (20 zl.)
+q_b_weapon Větší magická zbraň (20 zl.)
+vetropat Bratr Matěj [125, 138, 545, 546, 548]
+fen_podt_prt1 Kněžka Zilra [125, 138, 545, 546, 548]
+PASS: identical 5 services, effects on NPC, 20 gp each, original NPCs and Kandahar unchanged
+Kandahár Kovárna [(17.9, 6.7), (23.5, 17.8), (1.9, 14.0)]
+Větrovský Hrad - Nádvoří [(85.0, 29.2), (84.0, 21.8)]
+Yueathindry´nn - Předměstí [(63.0, 35.2)]
+Horská Vesnice – Kovárna [(19.9, 15.9)]
+PASS: bomb base 3 ingots, 1 base per alchemy recipe, no static shop listing

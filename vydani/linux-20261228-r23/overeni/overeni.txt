@@ -1,0 +1,12 @@
+Úroveň | OČ před | OČ se štítem | Vzorky s aktivní Expertizou z 73
+1 | 24 | 26 | 72
+5 | 27 | 30 | 72
+6 | 27 | 30 | 72
+10 | 28 | 31 | 72
+15 | 33 | 38 | 72
+20 | 36 | 42 | 72
+21 | 36 | 42 | 72
+25 | 36 | 42 | 72
+30 | 41 | 48 | 45
+PASS · 40 šablon, 7 sad, 4 dialogy, 9 úrovní na NWServeru, výměna staré sady a zachování svěřených předmětů.
+OČ před bojem měří GetAC. Režim Expertizy sleduje GetActionMode po 0,25 s proti bojovníkovi úrovně 30. Oba nesmrtelní, majitel NPC. Test neměří bonus za konkrétní hod ani výhry.

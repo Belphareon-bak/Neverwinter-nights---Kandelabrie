@@ -1,0 +1,28 @@
+QA23|stock=111
+QA23|wbmi_plus2 fill=1 count=2 ok=2
+QA23|wbmi_plus1 fill=1 count=9 ok=9
+QA23|wbmi_sestup fill=1 count=11 ok=11
+QA23|wbmi_mesto fill=1 count=18 ok=18
+QA23|wbmi_vyhne fill=1 count=11 ok=11
+QA23|wbmi_dobyvky fill=1 count=1 ok=1
+QA23|wbmi_dul1 fill=1 count=1 ok=1
+QA23|wbmi_dul2 fill=1 count=1 ok=1
+QA23|stock=000
+QA23|wbmi_plus2 fill=0 count=2 ok=2
+QA23|wbmi_plus1 fill=0 count=9 ok=9
+QA23|wbmi_sestup fill=0 count=11 ok=11
+QA23|wbmi_mesto fill=0 count=18 ok=18
+QA23|wbmi_vyhne fill=0 count=11 ok=11
+QA23|wbmi_dobyvky fill=0 count=1 ok=1
+QA23|wbmi_dul1 fill=0 count=1 ok=1
+QA23|wbmi_dul2 fill=0 count=1 ok=1
+QA23|stock=111
+QA23|wbmi_plus2 fill=1 count=2 ok=2
+QA23|wbmi_plus1 fill=1 count=9 ok=9
+QA23|wbmi_sestup fill=1 count=11 ok=11
+QA23|wbmi_mesto fill=1 count=18 ok=18
+QA23|wbmi_vyhne fill=1 count=11 ok=11
+QA23|wbmi_dobyvky fill=1 count=1 ok=1
+QA23|wbmi_dul1 fill=1 count=1 ok=1
+QA23|wbmi_dul2 fill=1 count=1 ok=1
+QA23|DONE

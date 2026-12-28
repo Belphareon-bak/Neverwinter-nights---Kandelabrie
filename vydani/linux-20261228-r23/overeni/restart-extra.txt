@@ -1,0 +1,13 @@
+QA23|wbmi_dobyvky total=5 live=5 full=5
+QA23|wbmi_dul1 total=6 live=6 full=6
+QA23|wbmi_dul2 total=15 live=15 full=15
+QA23|resets=0 lane=h50 cargo=wb8_bataxe1 keys=10
+QA23|wbmi_dobyvky total=5 live=5 full=5
+QA23|wbmi_dul1 total=6 live=6 full=6
+QA23|wbmi_dul2 total=15 live=15 full=15
+QA23|resets=1 lane=h70 cargo=wb8_bataxe1 keys=10
+QA23|wbmi_dobyvky total=5 live=5 full=5
+QA23|wbmi_dul1 total=6 live=6 full=6
+QA23|wbmi_dul2 total=15 live=15 full=15
+QA23|resets=2 lane=h70 cargo=wb8_bataxe1 keys=10
+QA23|DONE

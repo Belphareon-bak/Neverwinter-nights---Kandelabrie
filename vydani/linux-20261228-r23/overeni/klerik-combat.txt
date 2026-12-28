@@ -1,0 +1,37 @@
+QA23|feat Arena21 mode=0 type=0 expert=0 power=0
+QA23|k1tav_s01 lvl=1 Arena1 weapon=k1hg_300 enemy=1 seen=1 act=3 dmg=5 igms=0 inflict=0 prayer=0 light=0 ac=26 bab=0 kd=0 exp=0 power=0
+QA23|k1tav_s03 lvl=3 Arena3 weapon=k1hg_300 enemy=1 seen=1 act=3 dmg=2 igms=0 inflict=0 prayer=0 light=0 ac=22 bab=2 kd=0 exp=0 power=0
+QA23|k1tav_s05 lvl=5 Arena5 weapon=k1hg_310 enemy=1 seen=1 act=4 dmg=0 igms=0 inflict=2 prayer=0 light=0 ac=26 bab=3 kd=0 exp=0 power=0
+QA23|k1tav_s06 lvl=6 Arena6 weapon=k1hg_110 enemy=1 seen=1 act=4 dmg=0 igms=0 inflict=2 prayer=0 light=0 ac=26 bab=4 kd=0 exp=0 power=0
+QA23|k1tav_s12 lvl=12 Arena12 weapon=k1hg_120 enemy=1 seen=1 act=4 dmg=0 igms=0 inflict=2 prayer=0 light=0 ac=26 bab=9 kd=0 exp=0 power=0
+QA23|k1tav_s21 lvl=21 Arena21 weapon=k1hg_v2_140 enemy=1 seen=1 act=3 dmg=0 igms=0 inflict=2 prayer=0 light=2 ac=26 bab=16 kd=1 exp=0 power=0
+QA23|k1tav_s30 lvl=30 Arena30 weapon=k1hg_v2_160 enemy=1 seen=1 act=3 dmg=14 igms=0 inflict=2 prayer=0 light=2 ac=26 bab=20 kd=1 exp=0 power=0
+QA23|feat Arena21 mode=0 type=0 expert=0 power=0
+QA23|feat Arena21 mode=0 type=0 expert=0 power=0
+QA23|feat Arena21 mode=0 type=0 expert=0 power=0
+QA23|feat Arena21 mode=0 type=0 expert=0 power=0
+QA23|feat Arena21 mode=0 type=0 expert=0 power=0
+QA23|feat Arena21 mode=0 type=0 expert=0 power=0
+QA23|feat Arena21 mode=0 type=0 expert=0 power=0
+QA23|feat Arena21 mode=0 type=0 expert=0 power=0
+QA23|feat Arena21 mode=0 type=0 expert=0 power=0
+QA23|feat Arena21 mode=0 type=0 expert=0 power=0
+QA23|feat Arena21 mode=0 type=0 expert=0 power=0
+QA23|feat Arena21 mode=0 type=0 expert=0 power=0
+QA23|feat Arena21 mode=0 type=0 expert=0 power=0
+QA23|feat Arena21 mode=0 type=0 expert=0 power=0
+QA23|feat Arena21 mode=0 type=0 expert=0 power=0
+QA23|feat Arena21 mode=0 type=0 expert=0 power=0
+QA23|feat Arena21 mode=0 type=0 expert=0 power=0
+QA23|feat Arena21 mode=0 type=0 expert=0 power=0
+QA23|feat Arena21 mode=0 type=0 expert=0 power=0
+QA23|k1tav_s01 lvl=1 Arena1 weapon=k1hg_300 enemy=1 seen=1 act=3 dmg=14 igms=0 inflict=0 prayer=0 light=0 ac=26 bab=0 kd=0 exp=0 power=0
+QA23|k1tav_s03 lvl=3 Arena3 weapon=k1hg_300 enemy=1 seen=1 act=3 dmg=10 igms=0 inflict=0 prayer=0 light=0 ac=22 bab=2 kd=0 exp=0 power=0
+QA23|k1tav_s05 lvl=5 Arena5 weapon=k1hg_310 enemy=1 seen=1 act=3 dmg=16 igms=0 inflict=0 prayer=0 light=0 ac=26 bab=3 kd=0 exp=0 power=0
+QA23|k1tav_s06 lvl=6 Arena6 weapon=k1hg_110 enemy=1 seen=1 act=3 dmg=39 igms=0 inflict=2 prayer=0 light=0 ac=26 bab=4 kd=1 exp=0 power=0
+QA23|k1tav_s12 lvl=12 Arena12 weapon=k1hg_120 enemy=1 seen=1 act=3 dmg=93 igms=0 inflict=2 prayer=0 light=0 ac=26 bab=9 kd=1 exp=0 power=0
+QA23|k1tav_s21 lvl=21 Arena21 weapon=k1hg_v2_140 enemy=1 seen=1 act=3 dmg=171 igms=0 inflict=2 prayer=0 light=2 ac=26 bab=16 kd=1 exp=0 power=0
+QA23|k1tav_s30 lvl=30 Arena30 weapon=k1hg_v2_160 enemy=1 seen=1 act=3 dmg=368 igms=0 inflict=2 prayer=0 light=2 ac=26 bab=20 kd=1 exp=0 power=0
+QA23|feat Arena21 mode=0 type=0 expert=0 power=0
+QA23|feat Arena21 mode=0 type=0 expert=0 power=0
+QA23|DONE

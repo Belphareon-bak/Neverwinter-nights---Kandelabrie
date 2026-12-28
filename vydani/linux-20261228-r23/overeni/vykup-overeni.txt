@@ -1,0 +1,6 @@
+Plátové brnění stráže +2 Stolen 1 -> 0
+Kroužková košile noční hlídky +1 Stolen 1 -> 0
+Hrudní plát pokladní stráže +3 Stolen 1 -> 0
+VetrovZbrane accepts base type 16, cap 3000
+58 items from 58 configured slots
+PASS NWServer loot and legacy inventory simulation. No live sale tested.

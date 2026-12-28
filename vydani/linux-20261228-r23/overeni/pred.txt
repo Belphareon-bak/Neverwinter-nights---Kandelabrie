@@ -1,0 +1,19 @@
+QA23|Df01 ac=24 feat=0 sword=k1hg_000 shield=
+QA23|Df05 ac=27 feat=0 sword=k1hg_010 shield=
+QA23|Df06 ac=27 feat=1 sword=k1hg_010 shield=
+QA23|Df10 ac=28 feat=1 sword=k1hg_020 shield=
+QA23|Df15 ac=33 feat=1 sword=k1hg_v2_030 shield=
+QA23|Df20 ac=36 feat=1 sword=k1hg_v2_040 shield=
+QA23|Df21 ac=36 feat=1 sword=k1hg_v2_040 shield=
+QA23|Df25 ac=36 feat=1 sword=k1hg_v2_050 shield=
+QA23|Df30 ac=41 feat=1 sword=k1hg_v2_060 shield=
+QA23|Df01 samples=0 peak=24 fighting=1
+QA23|Df05 samples=0 peak=27 fighting=1
+QA23|Df06 samples=72 peak=27 fighting=1
+QA23|Df10 samples=72 peak=28 fighting=1
+QA23|Df15 samples=72 peak=33 fighting=1
+QA23|Df20 samples=72 peak=36 fighting=1
+QA23|Df21 samples=72 peak=36 fighting=1
+QA23|Df25 samples=72 peak=36 fighting=1
+QA23|Df30 samples=72 peak=41 fighting=1
+QA23|DONE

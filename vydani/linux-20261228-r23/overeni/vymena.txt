@@ -1,0 +1,10 @@
+QA23|kit2 sword=ats_c_w103_e_ada shield=wb8_shld1 ac=18
+QA23|kit1 sword=k1hg_000 shield= ac=16
+QA23|kit0 sword=k1hg_000 shield= ac=16
+QA23|kit2 sword=ats_c_w103_e_ada shield=wb8_shld1 ac=38
+QA23|kit1 sword=k1hg_000 shield= ac=36
+QA23|kit0 sword=k1hg_f40 shield=k1hg_f46 ac=42
+QA23|kit2 sword=ats_c_w103_e_ada shield=wb8_shld1 ac=38
+QA23|kit1 sword=k1hg_000 shield= ac=36
+QA23|kit0 sword=k1hg_f40 shield=k1hg_f46 ac=42
+QA23|DONE
