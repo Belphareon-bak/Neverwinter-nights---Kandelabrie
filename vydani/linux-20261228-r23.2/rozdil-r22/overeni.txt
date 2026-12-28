@@ -1,0 +1,12 @@
+Kandelabrie-r22-na-r23.2.zip: OK
+V adresáři ./test nebyl nalezen žádný modul se SHA-256 původní r22.
+Více shod s r22. Zadej cestu k jednomu modulu jako první argument.
+Zvolený soubor nemá SHA-256 původní r22.
+Ověřený vstup r22: Záloha 28.MOD
+Ověřený modul r23.2: r23.2/Záloha 28.MOD SHA-256 dbe21752a1f0a34818de3073466d816354f501b56c6fa3c593b1b5d0def2bbe0
+Ověřený vstup r22: ./test/Kandelabrie281226.mod
+Ověřený modul r23.2: r23.2/Kandelabrie281226.mod SHA-256 dbe21752a1f0a34818de3073466d816354f501b56c6fa3c593b1b5d0def2bbe0
+Výstup už existuje. Zvol jinou cestu.
+Ověřený vstup r22: Kandelabrie281226.mod
+Ověřený modul r23.2: vlastní výstup.mod SHA-256 dbe21752a1f0a34818de3073466d816354f501b56c6fa3c593b1b5d0def2bbe0
+PASS
