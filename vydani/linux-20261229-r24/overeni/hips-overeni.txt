@@ -1,0 +1,13 @@
+NWServer | pracovní r24 6560fb8056deb00680337da202f186f17ae09fcfca5abec1ae31333a0146f7a2
+PASS | 15 bez HiPS
+Kontrola | imunita na zákeřný útok, rozsah poškození 7.0 20.0
+PASS | duel16 | skrytí 5 | první zásah po každém skrytí (0 bez zásahu) [26, 29, 34, 41, 0]
+PASS | duel21 | skrytí 5 | první zásah po každém skrytí (0 bez zásahu) [58, 64, 45, 48, 50]
+PASS | duel30 | skrytí 5 | první zásah po každém skrytí (0 bez zásahu) [70, 73, 66, 57, 59]
+PASS | strong | skrytí 5 | první zásah po každém skrytí (0 bez zásahu) [38, 46, 48, 51, 52]
+PASS | 26 | low | řízené volání taktiky, skrytí a zásah
+PASS | 26 | switch26 | řízené volání taktiky, skrytí a zásah
+PASS | skryté následování, konečná vzdálenost v metrech 2.0
+PASS | trap | dokončeno ve skrytu, bez odhalení
+PASS | lock | dokončeno ve skrytu, bez odhalení
+PASS | bez povelu klid, boj po povelu, útoku pána a napadení pána

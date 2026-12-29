@@ -1,0 +1,67 @@
+Pracovní r24 84cbe0a644742d2d2361d14e547eb5c8ed33d9a2261f6f2eda58c9b0a62f95d5
+PASS | r22 5.55 m seen=1 attack=1 dmg=194
+PASS | r22 14.52 m seen=1 attack=1 dmg=198
+PASS | r22 22.51 m seen=0 attack=0 dmg=0
+PASS | r22 25.51 m seen=0 attack=0 dmg=0
+PASS | pred 5.55 m seen=1 attack=1 dmg=197
+PASS | pred 14.52 m seen=1 attack=1 dmg=107
+PASS | pred 22.51 m seen=0 attack=0 dmg=0
+PASS | pred 25.51 m seen=0 attack=0 dmg=0
+PASS | po 5.55 m seen=1 attack=0 dmg=0
+PASS | po 14.52 m seen=1 attack=0 dmg=0
+PASS | po 22.51 m seen=0 attack=0 dmg=0
+PASS | po 25.51 m seen=0 attack=0 dmg=0
+PASS | boj | pasti, bojovník, klerik, tulák. Max. zásah proti cíli bez imunity a s imunitou 61 11
+PASS | boj w01 útoky 4 seslání 4 nw_s0_magmiss posílení 0 připravené střely a bouře 0/0
+PASS | boj w04 útoky 4 seslání 4 nw_s0_magmiss posílení 0 připravené střely a bouře 0/0
+PASS | boj w05 útoky 4 seslání 8 nw_s0_magmiss posílení 0 připravené střely a bouře 0/0
+PASS | boj w07 útoky 4 seslání 8 nw_s0_magmiss posílení 0 připravené střely a bouře 0/0
+PASS | boj w08 útoky 4 seslání 4 x0_s0_missstorm1 posílení 0 připravené střely a bouře 0/0
+PASS | boj w13 útoky 4 seslání 4 x0_s0_missstorm1 posílení 0 připravené střely a bouře 0/0
+PASS | boj w14 útoky 4 seslání 4 x0_s0_missstorm2 posílení 0 připravené střely a bouře 0/0
+PASS | boj w20 útoky 4 seslání 4 x0_s0_missstorm2 posílení 0 připravené střely a bouře 0/0
+PASS | boj w21 útoky 4 seslání 4 x0_s0_missstorm2 posílení 1 připravené střely a bouře 0/0
+PASS | boj w30 útoky 4 seslání 4 x0_s0_missstorm2 posílení 1 připravené střely a bouře 0/0
+PASS | bojplne | pasti, bojovník, klerik, tulák. Max. zásah proti cíli bez imunity a s imunitou 60 17
+PASS | bojplne w01 útoky 4 seslání 4 nw_s0_magmiss posílení 0 připravené střely a bouře 1/1
+PASS | bojplne w04 útoky 4 seslání 4 nw_s0_magmiss posílení 0 připravené střely a bouře 2/2
+PASS | bojplne w05 útoky 4 seslání 8 nw_s0_magmiss posílení 0 připravené střely a bouře 2/2
+PASS | bojplne w07 útoky 4 seslání 8 nw_s0_magmiss posílení 0 připravené střely a bouře 3/3
+PASS | bojplne w08 útoky 4 seslání 4 x0_s0_missstorm1 posílení 0 připravené střely a bouře 3/3
+PASS | bojplne w13 útoky 4 seslání 4 x0_s0_missstorm1 posílení 0 připravené střely a bouře 5/5
+PASS | bojplne w14 útoky 4 seslání 4 x0_s0_missstorm2 posílení 0 připravené střely a bouře 5/5
+PASS | bojplne w20 útoky 4 seslání 4 x0_s0_missstorm2 posílení 0 připravené střely a bouře 6/6
+PASS | bojplne w21 útoky 4 seslání 4 x0_s0_missstorm2 posílení 1 připravené střely a bouře 6/6
+PASS | bojplne w30 útoky 4 seslání 4 x0_s0_missstorm2 posílení 1 připravené střely a bouře 6/6
+PASS | bojvse w01 útoky 4 seslání 4 nw_s0_magmiss posílení 0 připravené střely a bouře 0/0
+PASS | bojvse w02 útoky 4 seslání 4 nw_s0_magmiss posílení 0 připravené střely a bouře 0/0
+PASS | bojvse w03 útoky 4 seslání 4 nw_s0_magmiss posílení 0 připravené střely a bouře 0/0
+PASS | bojvse w04 útoky 4 seslání 4 nw_s0_magmiss posílení 0 připravené střely a bouře 0/0
+PASS | bojvse w05 útoky 4 seslání 8 nw_s0_magmiss posílení 0 připravené střely a bouře 0/0
+PASS | bojvse w06 útoky 4 seslání 8 nw_s0_magmiss posílení 0 připravené střely a bouře 0/0
+PASS | bojvse w07 útoky 4 seslání 8 nw_s0_magmiss posílení 0 připravené střely a bouře 0/0
+PASS | bojvse w08 útoky 4 seslání 4 x0_s0_missstorm1 posílení 0 připravené střely a bouře 0/0
+PASS | bojvse w09 útoky 4 seslání 4 x0_s0_missstorm1 posílení 0 připravené střely a bouře 0/0
+PASS | bojvse w10 útoky 4 seslání 4 x0_s0_missstorm1 posílení 0 připravené střely a bouře 0/0
+PASS | bojvse w11 útoky 4 seslání 4 x0_s0_missstorm1 posílení 0 připravené střely a bouře 0/0
+PASS | bojvse w12 útoky 4 seslání 4 x0_s0_missstorm1 posílení 0 připravené střely a bouře 0/0
+PASS | bojvse w13 útoky 4 seslání 4 x0_s0_missstorm1 posílení 0 připravené střely a bouře 0/0
+PASS | bojvse w14 útoky 4 seslání 4 x0_s0_missstorm2 posílení 0 připravené střely a bouře 0/0
+PASS | bojvse w15 útoky 4 seslání 4 x0_s0_missstorm2 posílení 0 připravené střely a bouře 0/0
+PASS | bojvse w16 útoky 4 seslání 4 x0_s0_missstorm2 posílení 0 připravené střely a bouře 0/0
+PASS | bojvse w17 útoky 4 seslání 4 x0_s0_missstorm2 posílení 0 připravené střely a bouře 0/0
+PASS | bojvse w18 útoky 4 seslání 4 x0_s0_missstorm2 posílení 0 připravené střely a bouře 0/0
+PASS | bojvse w19 útoky 4 seslání 4 x0_s0_missstorm2 posílení 0 připravené střely a bouře 0/0
+PASS | bojvse w20 útoky 4 seslání 4 x0_s0_missstorm2 posílení 0 připravené střely a bouře 0/0
+PASS | bojvse w21 útoky 4 seslání 4 x0_s0_missstorm2 posílení 1 připravené střely a bouře 0/0
+PASS | bojvse w22 útoky 4 seslání 4 x0_s0_missstorm2 posílení 1 připravené střely a bouře 0/0
+PASS | bojvse w23 útoky 4 seslání 4 x0_s0_missstorm2 posílení 1 připravené střely a bouře 0/0
+PASS | bojvse w24 útoky 4 seslání 4 x0_s0_missstorm2 posílení 1 připravené střely a bouře 0/0
+PASS | bojvse w25 útoky 4 seslání 4 x0_s0_missstorm2 posílení 1 připravené střely a bouře 0/0
+PASS | bojvse w26 útoky 4 seslání 4 x0_s0_missstorm2 posílení 1 připravené střely a bouře 0/0
+PASS | bojvse w27 útoky 4 seslání 4 x0_s0_missstorm2 posílení 1 připravené střely a bouře 0/0
+PASS | bojvse w28 útoky 4 seslání 4 x0_s0_missstorm2 posílení 1 připravené střely a bouře 0/0
+PASS | bojvse w29 útoky 4 seslání 4 x0_s0_missstorm2 posílení 1 připravené střely a bouře 0/0
+PASS | bojvse w30 útoky 4 seslání 4 x0_s0_missstorm2 posílení 1 připravené střely a bouře 0/0
+PASS | simulace blokujících dveří, past zastavila předání původnímu skriptu, bez pasti prošlo
+PASS | Štít → Melfův kyselinový šíp, dvojice nepřátel → Firebrand

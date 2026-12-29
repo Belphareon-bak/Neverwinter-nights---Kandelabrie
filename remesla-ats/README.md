@@ -1,8 +1,8 @@
 # Řemesla ATS v Kandelábrii I
 
-Katalog r23.2 obsahuje **3 544 výrobních variant a 11 řemesel**. Sešit má samostatné listy oborů, filtry, trasy s nejméně 30 ATS na krok a rozpočty surovin při účinných atributech 8 a 18.
+Katalog r24 obsahuje **3 544 výrobních variant a 11 řemesel**. Sešit má samostatné listy oborů, filtry, trasy s nejméně 30 ATS na krok a rozpočty surovin při účinných atributech 8 a 18.
 
-- [Aktuální katalog pro Kandelábrii I r23.2](../vydani/linux-20261228-r23.2/Kandelabrie-I-ATS.xlsx)
+- [Aktuální katalog pro Kandelábrii I r24](../vydani/linux-20261229-r24/Kandelabrie-I-ATS.xlsx)
 - [Katalog a výpočty vydání ATS r6](vydani-20261225-r6/Kandelabrie-I-ATS.xlsx)
 - [Sešit průchodu a statistik](vydani-20261225-r6/Kandel%C3%A1brie%20I%20%E2%80%93%20Pr%C5%AFchod%20%C5%99emesly%20a%20statistiky%20ATS.xlsx)
 - [Průchod řemesly](vydani-20261225-r6/usporny-pruchod-ats.md)

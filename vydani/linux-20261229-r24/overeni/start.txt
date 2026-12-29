@@ -1,0 +1,9 @@
+Kandelabrie-I-Linux-20261229-r24.zip: OK
+SHA256SUMS OK 45 souborů včetně manifestu, 28 HAK, kand_002.tlk
+MOD 612c1d96deec6db87cd4dcd90b1d6cc3e2849d3c2870bc3dbec93b8e734bf449
+Server: Module loaded
+[Tue Dec 29 18:06:35] K1ATS|DATA_READY
+[Tue Dec 29 18:06:36] K1VYLOHY|READY
+Diagnostické řádky s error/failed 0
+
+PASS · start v izolovaném profilu bez hráčů, server ukončen

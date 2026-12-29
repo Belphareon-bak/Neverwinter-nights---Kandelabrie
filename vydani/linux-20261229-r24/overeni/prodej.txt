@@ -1,0 +1,21 @@
+Klient NWN:EE, kopie vydání s měřicím skriptem. Obchod otevřen přímo přes OpenStore. Prodej kradeného amuletu přetažením do nabídky obchodu.
+612c1d96deec6db87cd4dcd90b1d6cc3e2849d3c2870bc3dbec93b8e734bf449
+QA24|shop=LanaleyShop npc=Lanaley area=vetrobchod
+QA24|creature=lanaley
+QA24|creature=ramirez
+QA24|creature=
+QA24|creature=bartolomej
+QA24|creature=estefona
+QA24|creature=banker
+QA24|creature=leonard
+QA24|step=0 stolen=1 inbag=1 gold=4844
+QA24|step=1 stolen=1 inbag=1 gold=4844
+QA24|step=2 stolen=1 inbag=1 gold=4844
+QA24|step=3 stolen=1 inbag=1 gold=4844
+QA24|step=4 stolen=1 inbag=1 gold=4844
+QA24|step=5 stolen=1 inbag=1 gold=4844
+QA24|step=6 stolen=1 inbag=1 gold=4844
+QA24|step=7 stolen=1 inbag=1 gold=4844
+QA24|step=8 stolen=1 inbag=0 gold=6344
+QA24|DONE
+PASS | připsáno 1 500 zlatých

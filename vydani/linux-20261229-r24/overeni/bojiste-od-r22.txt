@@ -1,0 +1,64 @@
+Výchozí r22 37ade2d92a9d0fb8d76a8c6d62745ec93515f1b2a1dafbd768af5d267243fe5d 
+Pracovní r24 6560fb8056deb00680337da202f186f17ae09fcfca5abec1ae31333a0146f7a2
+PASS | Tulák 1–40, jediná změna od r22 je HiPS od 16. úrovně
+PASS | Služební vybavení tuláka 42 beze změny
+Společná změna po najmutí | k23_heart
+Společná změna po najmutí | k23_notice
+Společná změna po najmutí | k23_round
+PASS | 3 532 různých výstupních předloh | změněno nebo přidáno 117
+37 Odstranění nefunkčního vzhledu
+44 Rubicitový prsten s esencí ohně
+24 Nový onyxový amulet
+4 Mithrilový onyx
+1 Velké zelené rukavice
+3 Odstranění vzhledu a ostrosti
+4 Léčitelská výbava bez nefunkční aktivace
+PASS | Stříbro 60
+PASS | Adamantin 31
+4688 výstupů, 3544 receptů QA23|DONE
+PASS | Suroviny podle registru včetně množství, ověřených vstupů 11274
+PASS | Ochrana podle kovu a jakosti {'Měď': 28, 'Bronz': 28, 'Železo': 36, 'Stříbro': 44, 'Zlato': 40, 'Rubicit': 44, 'Syenit': 44, 'Verdicit': 44, 'Myrkandit': 60, 'Mithril': 60, 'Adamantin': 60, 'Magnetit': 8}
+[('imunita', 1146), ('d', 986), ('kriticke', 937), ('bonus', 902), ('zakladni', 759), ('zraneni', 685), ('vylepseni', 653), ('ac', 625), ('zachrany', 621), ('hmotnost', 412), ('povolani', 243), ('uroven', 236), ('×', 236), ('svetlo', 235), ('utok', 197), ('bonusove', 193), ('vydrz', 147), ('dex', 144), ('sr', 110), ('str', 106), ('wis', 104), ('con', 103), ('cha', 98), ('mighty', 96), ('int', 94), ('kov', 72), ('dalsi', 72), ('spot', 70), ('soustredeni', 66), ('regenerace', 58), ('tumble', 52), ('odolnost', 52), ('vizualni', 51), ('discipline', 47), ('silnejsi', 45), ('heal', 45), ('presvedceni', 44), ('leceni', 44), ('spellcraft', 42), ('concentration', 42), ('unique', 41), ('listen', 38), ('elemental', 37), ('mestiluv', 36), ('ohniva', 36)]
+PASS | Vybrané číselné bonusy, imunity a záchrany. Společných položek 3407
+PASS | Těžba Měď 0 50
+PASS | Těžba Bronz 18 90
+PASS | Těžba Železo 58 130
+PASS | Těžba Stříbro 98 170
+PASS | Těžba Zlato 148 220
+PASS | Těžba Magnetit 198 270
+PASS | Těžba Verdicit 248 320
+PASS | Těžba Rubicit 308 380
+PASS | Těžba Syenit 328 400
+PASS | Těžba Mithril 358 430
+PASS | Těžba Adamantin 408 480
+PASS | Těžba Myrkandit 438 510
+PASS | Těžba Malachit 8 80
+PASS | Těžba Ametyst 38 110
+PASS | Těžba Lapis lazuli 56 128
+PASS | Těžba Tyrkys 78 150
+PASS | Těžba Jadeit 128 200
+PASS | Těžba Opál 88 160
+PASS | Těžba Onyx 108 180
+PASS | Těžba Perla 168 240
+PASS | Těžba Safír 188 260
+PASS | Těžba Černý safír 228 300
+PASS | Těžba Ohnivý opál 308 380
+PASS | Těžba Rubín 358 430
+PASS | Těžba Smaragd 388 460
+PASS | Těžba Diamant 423 495
+PASS | Tavení Měď 0 40
+PASS | Tavení Bronz 30 80
+PASS | Tavení Železo 70 120
+PASS | Tavení Stříbro 100 150
+PASS | Tavení Zlato 130 180
+PASS | Tavení Magnetit 170 220
+PASS | Tavení Verdicit 200 250
+PASS | Tavení Rubicit 230 280
+PASS | Tavení Syenit 260 330
+PASS | Tavení Mithril 310 360
+PASS | Tavení Adamantin 340 390
+PASS | Tavení Myrkandit 370 420
+PASS | 26 ložisek, 12 kovů, těžba při Síle 17 a 18, výstup tavení 1k3 + 2/1/0
+SHA-256 6560fb8056deb00680337da202f186f17ae09fcfca5abec1ae31333a0146f7a2
+Shoda tagů vzoru s recepty 3407
+PASS | 101 textilních a kožených výrobků mimo vzor má stejné vlastnosti jako v r22. Zbývajících 24 nových onyxů ověřeno podle kovu, jakosti a výbrusu.

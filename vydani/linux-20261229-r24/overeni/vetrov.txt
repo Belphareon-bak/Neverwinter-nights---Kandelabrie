@@ -1,0 +1,4 @@
+PASS | Větrovský obchodnický cech | Lanaley | BlackMarket 0 → 1 | BM_MarkDown 25 | MaxBuyPrice 1500 | jediný změněný bajt v prostředcích
+Podklad 6560fb8056deb00680337da202f186f17ae09fcfca5abec1ae31333a0146f7a2 
+Vydání 612c1d96deec6db87cd4dcd90b1d6cc3e2849d3c2870bc3dbec93b8e734bf449
+Změny od r22 473

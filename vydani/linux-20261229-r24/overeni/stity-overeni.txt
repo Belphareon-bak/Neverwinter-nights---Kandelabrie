@@ -1,0 +1,55 @@
+Před 84cbe0a644742d2d2361d14e547eb5c8ed33d9a2261f6f2eda58c9b0a62f95d5 
+Po 19356e4a3e7b62d4d874f205303c9f24bd5f97789c8fac715bb26e9d5f99b564
+PASS | Původní NCS shodný s r22. Změny pouze nw_c2_default6.nss a .ncs.
+PASS | pred cloudgiant001_0 | max 2.0 m | HP 600 → 600
+PASS | pred cloudgiant001_519 | max 2.0 m | HP 600 → 592
+PASS | pred cloudgiant001_47 | max 31.4 m | HP 600 → 563
+PASS | pred cloudgiant001_524 | max 31.4 m | HP 600 → 553
+PASS | pred lyc_goblin3_0 | max 1.9 m | HP 130 → 130
+PASS | pred lyc_goblin3_519 | max 1.9 m | HP 130 → 95
+PASS | pred lyc_goblin3_47 | max 31.4 m | HP 130 → 104
+PASS | pred lyc_goblin3_524 | max 31.4 m | HP 130 → 84
+PASS | pred ogre002_0 | max 1.9 m | HP 78 → 78
+PASS | pred ogre002_519 | max 1.9 m | HP 78 → 72
+PASS | pred ogre002_47 | max 39.2 m | HP 78 → 56
+PASS | pred ogre002_524 | max 31.2 m | HP 78 → 55
+PASS | pred EffectFrightened | útěk přes 10 m
+PASS | pred creature008_0 | max 2.6 m | HP 115 → 115
+PASS | pred creature008_519 | max 2.6 m | HP 115 → 89
+PASS | pred creature008_47 | max 32.6 m | HP 115 → 91
+PASS | pred creature008_524 | max 32.5 m | HP 115 → 67
+PASS | pred ar_trpaobrance01_0 | max 1.9 m | HP 542 → 542
+PASS | pred ar_trpaobrance01_519 | max 1.9 m | HP 542 → 426
+PASS | pred ar_trpaobrance01_47 | max 31.4 m | HP 542 → 441
+PASS | pred ar_trpaobrance01_524 | max 31.4 m | HP 542 → 358
+PASS | pred sharkgoblin001_0 | max 2.4 m | HP 302 → 302
+PASS | pred sharkgoblin001_519 | max 2.4 m | HP 302 → 249
+PASS | pred sharkgoblin001_47 | max 32.4 m | HP 302 → 278
+PASS | pred sharkgoblin001_524 | max 32.3 m | HP 302 → 264
+PASS | pred SignalFlee | útěk přes 10 m
+PASS | po cloudgiant001_0 | max 2.0 m | HP 600 → 600
+PASS | po cloudgiant001_519 | max 2.0 m | HP 600 → 593
+PASS | po cloudgiant001_47 | max 2.0 m | HP 600 → 526
+PASS | po cloudgiant001_524 | max 2.0 m | HP 600 → 419
+PASS | po lyc_goblin3_0 | max 1.9 m | HP 130 → 130
+PASS | po lyc_goblin3_519 | max 1.9 m | HP 130 → 106
+PASS | po lyc_goblin3_47 | max 1.9 m | HP 130 → 34
+PASS | po lyc_goblin3_524 | max 1.9 m | HP 130 → 37
+PASS | po ogre002_0 | max 1.9 m | HP 78 → 78
+PASS | po ogre002_519 | max 1.9 m | HP 78 → 24
+PASS | po ogre002_47 | max 1.9 m | HP 78 → smrt
+PASS | po ogre002_524 | max 1.9 m | HP 78 → smrt
+PASS | po EffectFrightened | útěk přes 10 m
+PASS | po creature008_0 | max 2.6 m | HP 115 → 115
+PASS | po creature008_519 | max 2.6 m | HP 115 → 86
+PASS | po creature008_47 | max 2.6 m | HP 115 → smrt
+PASS | po creature008_524 | max 2.6 m | HP 115 → smrt
+PASS | po ar_trpaobrance01_0 | max 1.9 m | HP 542 → 542
+PASS | po ar_trpaobrance01_519 | max 1.9 m | HP 542 → 445
+PASS | po ar_trpaobrance01_47 | max 1.9 m | HP 542 → 162
+PASS | po ar_trpaobrance01_524 | max 1.9 m | HP 542 → smrt
+PASS | po sharkgoblin001_0 | max 2.4 m | HP 302 → 302
+PASS | po sharkgoblin001_519 | max 2.4 m | HP 302 → 237
+PASS | po sharkgoblin001_47 | max 2.4 m | HP 302 → 136
+PASS | po sharkgoblin001_524 | max 2.4 m | HP 302 → 57
+PASS | po SignalFlee | útěk přes 10 m
