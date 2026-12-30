@@ -9,15 +9,15 @@ ZIP obsahuje jediný soubor `modules/Kandelabrie - Finalni sestava.mod`. Celý m
 1. Stáhni ZIP s koncovkou `r25-aktualizace.zip` a jeho soubor `.sha256` do stejné složky. Ověř je příkazem `sha256sum -c Kandelabrie-I-Linux-20261230-r25-aktualizace.zip.sha256`.
 2. Zastav server a zálohuj modul, aktivní profil včetně `settings.tml`, databáze a trezor postav.
 3. Rozbal ZIP mimo profil. V adresáři `modules` nahraď pouze stávající modul. Zachovej jméno, které používá spouštěcí příkaz serveru.
-4. **V aktivním souboru `settings.tml` nastav v sekci `[ruleset]` hodnotu `item-level-restrictions = false`.** Nastavení předej jen jednou a zkontroluj případné přepsání při spuštění. [Ukázka](pravidla-r25.tml) je výřez. Nepřepisuj jí celý profil. Zabudovaný limit podle ceny by jinak odmítal část výrobků ještě před kontrolou jejich úrovně v modulu.
-5. Spusť server. Ověř načtení modulu a zprávy `K1ATS|DATA_READY` a `K1VYLOHY|READY`. Zkontroluj například lehký žlutý plášť, který má jít nasadit od 8. úrovně.
+4. Připrav [NWNX:EE Core a Item](https://github.com/nwnxee/unified/releases) odpovídající verzi NWServeru. Ověřeno na Linuxu s 8193.37-17. V aktivním `settings.tml` v sekci `[ruleset]` ponech nebo obnov `item-level-restrictions = true`. [Ukázka](pravidla-r25.tml) je jen výřez. Zkontroluj také parametry spuštění.
+5. Spusť server bez hráčů a ověř `K25ILR|READY`, `K1ATS|DATA_READY` a `K1VYLOHY|READY`. Při chybě pluginu server neotevírej. Vyzkoušej přihlášení testovací postavy, nasazení zlatého dlouhého meče na 8. úrovni a opětovné přihlášení po restartu. Při návratu ke staršímu modulu zohledni výbavu postav, která by bez výjimky neprošla kontrolou.
 
 Při návratu na r24 zastav server, vrať původní modul a původní hodnotu nastavení. Zachovej zálohu dat z doby před aktualizací.
 
 ## Ověření a reprodukce
 
-Rozbalený modul má 188 096 345 bajtů a SHA-256 `e852b481334c2282be596ed3c99c9d2d54a26fb3c2ad6f6f7ca2c802fee74e9a`.
+Rozbalený modul má 188 401 385 bajtů a SHA-256 `5e4b34e7eddf068575944744ce1d0dc5784062b4e3fafce879f63ca6d46b9cc0`.
 
-[Start serveru](overeni/start.txt) · [Souhrn zkoušek včetně dřívějších sestavení](overeni/kontrola.txt)
+[Ověření úrovní a restartu](overeni/start.txt) · [Výsledky jednotlivých předloh](overeni/ats.log) · [Souhrn zkoušek včetně dřívějších sestavení](overeni/kontrola.txt)
 
 Pro sestavení ze zdrojů repozitáře spusť v této složce `python3 sestav.py cesta/k/puvodni-r24.mod vystup-r25.mod`. Vstupem je modul z plného vydání r24 před samostatnou opravou Lanaley. Skript ověří [otisky](zmena.json) vstupu, archivu změn i výsledku. Pro běžnou aktualizaci stačí hotový modul ze ZIPu.

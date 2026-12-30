@@ -1,7 +1,6 @@
-MOD e852b481334c2282be596ed3c99c9d2d54a26fb3c2ad6f6f7ca2c802fee74e9a | ARE 351 | HAK 28 | TLK kand_002
-[Wed Dec 30 22:42:52] K1ATS|DATA_READY
-[Wed Dec 30 22:42:52] K1VYLOHY|READY
-Server: Module loaded
-Chyby 0
-PASS pravidla r25, item-level-restrictions = false
-PASS | Oddělený start bez testovacích skriptů, server ukončen.
+NWServer 8193.37-17, NWNX Core a Item, item-level-restrictions = true
+Testovací kopie s přidaným scénářem a kontrolní zbraní. Výsledky v ats.log.
+3 244 z 3 244 úrovní podle Excelu. Dalších 4 640 předloh beze změny.
+Zlatý meč ve vaku 13 → 8, po restartu 8. Kontrolní meč bez ATS 13.
+Při inicializaci s OBJECT_INVALID vypisuje NWNX varování o zahození argumentů.
+Přihlášení hráče s kontrolou ELC nebylo ověřeno. Starší záznamy v kontrola.txt patří k předchozím sestavením.
