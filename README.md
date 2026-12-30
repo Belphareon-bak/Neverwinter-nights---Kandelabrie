@@ -32,6 +32,7 @@ Finální katalog výrobků a navazující trasy pro všech 11 řemesel. [Řemes
 
 | Sestava | Co je potřeba | Návod |
 | --- | --- | --- |
+| Kandelábrie I · aktualizace r25 | Celý modul pro r24, vyžaduje změnu nastavení ATS | [ZIP pro Linux](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20261230-r25) · [Ruční instalace](vydani/linux-20261230-r25/README.md) · [Změny](vydani/linux-20261230-r25/ZMENY.md) |
 | Kandelábrie I · kompletní sestava r24 | NWN:EE, 351 oblastí, 28 HAKů, český TLK a katalog ATS | [ZIP pro Linux](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20261229-r24) · [Instalace a ověření](vydani/linux-20261229-r24/README.md) |
 | Kandelábrie I · oprava r23.2 | Mithrilový onyx, aktualizace z r23.1 | [Aktualizace](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20261228-r23.2) · [Report změn](vydani/linux-20261228-r23.2/ZMENY.md) |
 | Kandelábrie I · oprava r23.1 | Zlatnictví ATS, vyžaduje kompletní r23 | [Aktualizace](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20261228-r23.1) · [Report změn](vydani/linux-20261228-r23.1/ZMENY.md) |

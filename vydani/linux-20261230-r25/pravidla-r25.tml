@@ -1,0 +1,3 @@
+# Pouze výřez pro profil serveru r25. Nepřepisuj jím celý settings.tml.
+[ruleset]
+item-level-restrictions = false

@@ -1,0 +1,9 @@
+392ff602e3c9a23fd7f6565cc486f7a4f31cde180ffef32a4e901072a529e0c9
+QA24|spell lvl=5 extend=0 hour=120 duration=600 remaining=592 conceal=50
+QA24|spell lvl=7 extend=1 hour=120 duration=1680 remaining=1672 conceal=50
+QA24|spell lvl=10 extend=0 hour=120 duration=1200 remaining=1192 conceal=50
+QA24|spell lvl=10 extend=1 hour=120 duration=2400 remaining=2392 conceal=50
+QA24|spell lvl=20 extend=0 hour=120 duration=2400 remaining=2392 conceal=50
+QA24|spell lvl=40 extend=0 hour=120 duration=4800 remaining=4792 conceal=50
+QA24|spell lvl=40 extend=1 hour=120 duration=9600 remaining=9592 conceal=50
+QA24|DONE

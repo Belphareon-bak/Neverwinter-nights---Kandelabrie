@@ -1,0 +1,168 @@
+PASS následování bojovníka, 2 zdroje a 3 kompilace proti 5722ca37f6418e600b95794a90b1bc242352d01a4689d63b07fef14edb9b453e
+PASS 40 kleriků, 7 služebních opasků, 2 zdroje, 4 kompilace. Předchozí kontrola družiny 0ff454bcbf82ecb9c3a73b51b9f1f601a9e49f010feeb95652f027c725d9e8c3
+PASS r25 klerik 3 zdroje, 5 kompilací proti ef6b92026123619b5e142b82637f75ba1976ecbdf51cd3594c5cfbe91205e9f7
+PASS proti předchozí r25 změněny pouze 2 zdroje a 4 kompilace AI
+PASS mezikrok zámky 7 zdrojů a 7 kompilací pro zámky
+PASS r25 e852b481334c2282be596ed3c99c9d2d54a26fb3c2ad6f6f7ca2c802fee74e9a 351 oblastí, 38 úkolů, 4 nástěnky, Lanaley, HiPS 16–40, HAK/TLK 29/29
+Dřívější integrační testy před doplněním zámků c92d7e79cbfb9e71cbce23f4d62aa24977a9a39ee4b27355bf35e3138a003c29
+PASS tulák 2 odpojení a obnova, jeden klient
+PASS lékárny 14 Counter({'MnichVetrov': 3, 'andelka_obchod1': 2, 'fen_nocromantshop1': 2, 'kramarka': 1, 'ObchodRandal1': 1, 'ObchodRandal': 1, 'kramarka2': 1, 'KasimShop': 1, 'lyc_wlethn': 1, 'OL_YATHRIN': 1})
+PASS těžba 7/7
+PASS Hradiště, XP a zrychlená obnova
+PASS volby 45
+PASS navraty 149
+PASS restart 129
+PASS priklady 47
+PASS odmen 50
+PASS boj 26
+PASS rozsah-vybava 192
+PASS rozsah-zlato 192
+PASS puvodni 51
+PASS urovne 33
+PASS klient vývěska, stříbro, Ithren
+PASS skutečné odpojení jednoho hráče na NWServeru bez restartu
+Testy po doplnění zámků 3c9fd326ed8ebb4092ad59f5aeaa87e126296f659512bb848b0d1debf525db2b
+PASS tulák, opakování, zrušení, potvrzený útok, dveře, pasti, klíče, vypršení nabídky
+PASS NWServer ilr6 000
+PASS NWServer ilr8 100
+PASS NWServer ilr10 100
+PASS NWServer ilr12 100
+PASS NWServer ilr13 111
+PASS NWServer ilroff10 111
+PASS zničení testovací truhly po potvrzení
+Předchozí kontrola výstroje b9b9c34e22c3bff366ae11cd094694408d9c2ca6449313326dacfaa5b18b683d
+PASS 880/880, hospody 4 × 40, ostatní 24 × 30, bez skryté výstroje, odhození a nezařazených součástí sady
+Opravené zbroje 270 změna OČ 2 10 modely 310 použitých předloh 238
+Střední zbroj ['hench_drowak_02', 'hench_drowak_03', 'hench_drowak_04', 'hench_druidy_01', 'hench_druidy_02', 'hench_druidy_04', 'hench_undead_02', 'hench_undead_04', 'hench_zoldak_02']
+PASS klient 32 sestav, 8 detailů bojovníka
+PASS obnova starého nájmu, 1 bojovník. Výhrada – po simulaci odpojení v témže klientu zůstal i starý portrét.
+Kontrola Expertízy před úpravou róby 02259addd79173c483cf843cde4e8fcdc1616a94316979c2e88144cd734d95d1
+PASS NWServer 40/40 bojovníků před a po úpravě. Oheň bez aktivace, fyzický zásah, obnovení a vypršení Expertízy.
+PASS NWServer 4/4 souboje s běžnými útoky na úrovních 5, 15, 21 a 30
+PASS NWServer 880/880 sestav výstroje beze změny po úpravě Expertízy
+Test mága před změnou krejčovství f9a8a073d0a3001f9fe3f7fd3bec80a72da8c15c4aee86e97cec74182479421e
+PASS NWServer 40/40 mágů, 7 stupňů róby, výměna původní sady bez duplikace, OČ i vlastnosti zachovány. 840 ostatních sestav beze změny.
+PASS klient 8 snímků mága na úrovních 1, 5, 10, 15, 21, 25, 30 a 40
+Kontroly craftu na předchozím modulu b5fbff154627300f66caa81d0660ea936d97f3a79ea9052913a62b7d2c65a4f3
+PASS NWServer 102/102 receptů, nasazení a kapacita kouzel po odpočinku. Slotů navíc 258 vyšší požadavek s ILR 87
+PASS Excel 102 změněných buněk G a úroveň pláště E654, ostatní údaje i listy zachovány
+PASS NWServer oproti prvnímu posílení 50 výrobků šesti povolání dostalo po jednom slotu navíc. Zbývajících 52 beze změny.
+Dřívější testy pláště 34585c1d2363559449b431204dbc96a9d9db9bf5f560fe05e2dc9c1260896ea0
+PASS klient postupplast7 lehký žlutý plášť, nový a původní kus, OČ, pohlcení +2/+3 a sejmutí
+PASS klient postupplast8 lehký žlutý plášť, nový a původní kus, OČ, pohlcení +2/+3 a sejmutí
+PASS klient vstup se starším nasazeným pláštěm, obrana a sejmutí
+PASS 3 582 řádků Excelu • 3 544 receptů • 4 688 výsledků NWServeru
+S úrovní 4388 výsledků, bez úrovně 300 alchymie 44 rozdíly podle ceny 1653 receptů 1931 variant
+Counter({'Zlatnictví': 2220, 'Výroba zbraní': 796, 'Krejčovství': 582, 'Výroba zbrojí': 505, 'Výroba luků a kuší': 200, 'Alchymie': 44, 'Výroba střeliva': 41})
+PASS sólový klient 7 stříbro, zlato, verdicit, plášť, kontrolní meč bez ATS, Silnější obnova I
+PASS sólový klient 8 stříbro, zlato, verdicit, plášť, kontrolní meč bez ATS, Silnější obnova I
+PASS sólový klient 10 stříbro, zlato, verdicit, plášť, kontrolní meč bez ATS, Silnější obnova I
+PASS sólový klient 13 stříbro, zlato, verdicit, plášť, kontrolní meč bez ATS, Silnější obnova I
+PASS sólový klient 2, po zamítnutí použití lektvaru, jedu a bomby zachován jeden kus
+PASS sólový klient 2, po zamítnutí použití lektvaru, jedu a bomby zachovány také balíčky po třech kusech
+PASS NWServer klerik 1–40 před a po, Ochrana před zlem 40/40, Clarity v boji 36/36, zachování slotů s imunitou na 11. úrovni
+mysl-souboj.txt úroveň 11 účinná Clarity 1 / 1
+mysl-souboj.txt účinná Clarity 35 / 36
+mysl-repeat.txt úroveň 11 účinná Clarity 6 / 6
+mysl-repeat.txt úroveň 14 účinná Clarity 6 / 6
+mysl-repeat.txt účinná Clarity 12 / 12
+PASS NWServer klerik 5 pán a 2 spojenci 10101000000 klerik 10101000000 bez zásahu vzdáleného člena a cizí postavy
+PASS NWServer klerik 11 pán a 2 spojenci 11111111101 klerik 11111111101 bez zásahu vzdáleného člena a cizí postavy
+PASS NWServer klerik 20 pán a 2 spojenci 11111111111 klerik 11111111111 bez zásahu vzdáleného člena a cizí postavy
+PASS NWServer klerik 40 pán a 2 spojenci 11111111111 klerik 11111110011 bez zásahu vzdáleného člena a cizí postavy
+PASS NWServer klerik 11 proti 01 útok zbraní True spotřeba {'light': 0, 'destroy': 0, 'drain': 0, 'inflict': 0}
+PASS NWServer klerik 11 proti 40 útok zbraní True spotřeba {'light': 1, 'destroy': 0, 'drain': 0, 'inflict': 1}
+PASS NWServer klerik 20 proti 01 útok zbraní True spotřeba {'light': 0, 'destroy': 0, 'drain': 0, 'inflict': 0}
+PASS NWServer klerik 20 proti 40 útok zbraní True spotřeba {'light': 0, 'destroy': 2, 'drain': 1, 'inflict': 0}
+PASS NWServer domény 14 a 19 na 40 úrovních, účinek Kůry 38/38, Neviditelnosti 7/7, Vylepšené neviditelnosti 31/31
+PASS skupinové sesílání domén 3 110110/110110/110110/110110/000000/000000
+PASS skupinové sesílání domén 9 110110/110110/110110/110110/000000/000000
+PASS skupinové sesílání domén 10 101111/101111/101111/101111/000000/000000
+PASS skupinové sesílání domén 11 101111/101111/101111/101111/000000/000000
+PASS skupinové sesílání domén 20 101111/101111/101111/101111/000000/000000
+PASS skupinové sesílání domén 40 101111/101111/101111/101111/000000/000000
+PASS sólový klient, simulace nájmu bez domén, 11. úroveň, XP 55123 a nájem zachovány, Kůra na hráči
+Před úpravou f01_0 11.5 12.8
+PASS f01_0 oba souboje, návraty v metrech 2.0 2.0 bez útoku na okolní cíl
+Před úpravou f11_0 11.5 12.8
+PASS f11_0 oba souboje, návraty v metrech 2.0 1.9 bez útoku na okolní cíl
+Před úpravou f20_0 10.3 13.2
+PASS f20_0 oba souboje, návraty v metrech 1.9 2.0 bez útoku na okolní cíl
+Před úpravou f40_0 10.3 13.1
+PASS f40_0 oba souboje, návraty v metrech 1.9 1.9 bez útoku na okolní cíl
+PASS k1hen_hold a NW_ASC_MODE_STAND_GROUND
+PASS Kandelabrie oba souboje, návraty v metrech 1.8 1.9 bez útoku na okolní cíl
+cil-pred.txt f11_1 zásah druhého True výběr nečinného False
+cil-pred.txt f11_2 zásah druhého False výběr nečinného True
+cil-pred.txt f11_3 zásah druhého False výběr nečinného True
+cil-pred.txt f11_4 zásah druhého False výběr nečinného True
+cil-pred.txt f20_3 zásah druhého True výběr nečinného False
+cil-pred.txt f40_3 zásah druhého True výběr nečinného False
+cil-po7.txt f11_1 zásah druhého True výběr nečinného False
+  zbývající HP nečinného 14
+cil-po7.txt f11_2 zásah druhého True výběr nečinného True
+  zbývající HP nečinného 1
+cil-po7.txt f11_3 zásah druhého True výběr nečinného True
+  zbývající HP nečinného 1
+cil-po7.txt f11_4 zásah druhého False výběr nečinného False
+  zbývající HP nečinného 14
+cil-po7.txt f20_3 zásah druhého True výběr nečinného False
+  zbývající HP nečinného 14
+cil-po7.txt f40_3 zásah druhého True výběr nečinného True
+  zbývající HP nečinného 1
+cil-opak7.txt f11_1 zásah druhého True výběr nečinného False
+  zbývající HP nečinného 14
+cil-opak7.txt f11_2 zásah druhého True výběr nečinného True
+  zbývající HP nečinného 1
+cil-opak7.txt f11_3 zásah druhého True výběr nečinného False
+  zbývající HP nečinného 14
+cil-opak7.txt f11_4 zásah druhého False výběr nečinného False
+  zbývající HP nečinného 14
+cil-opak7.txt f20_3 zásah druhého True výběr nečinného False
+  zbývající HP nečinného 14
+cil-opak7.txt f40_3 zásah druhého True výběr nečinného False
+  zbývající HP nečinného 14
+cil-bez7.txt f11_1 zásah druhého True výběr nečinného False
+  zbývající HP nečinného 14
+cil-bez7.txt f11_2 zásah druhého True výběr nečinného False
+  zbývající HP nečinného 14
+cil-bez7.txt f11_3 zásah druhého True výběr nečinného False
+  zbývající HP nečinného 14
+cil-bez7.txt f11_4 zásah druhého False výběr nečinného False
+  zbývající HP nečinného 14
+cil-bez7.txt f20_3 zásah druhého True výběr nečinného False
+  zbývající HP nečinného 14
+cil-bez7.txt f40_3 zásah druhého True výběr nečinného False
+  zbývající HP nečinného 14
+postupcil25g/results.txt Kandelabrie zásah druhého True výběr nečinného False
+  zbývající HP nečinného 14
+PASS přechod na dalšího útočníka
+PASS Displacement pred 6 s za úroveň, 7 seslání, Extend ×2, 50 %
+PASS Displacement po 120 s za úroveň, 7 seslání, Extend ×2, 50 %
+PASS 40 úrovní klerika, Temný oheň 36/36 na zbrani, dvě volby rozhovoru
+PASS klerik 3 automaticky 010001000000 po obou žádostech 010001000000
+PASS klerik 5 automaticky 110101000000 po obou žádostech 110101000000
+PASS klerik 7 automaticky 110101001000 po obou žádostech 110101001000
+PASS klerik 8 automaticky 111101001100 po obou žádostech 111111001100
+PASS klerik 9 automaticky 111101001100 po obou žádostech 111111011100
+PASS klerik 10 automaticky 111101101101 po obou žádostech 111111111101
+PASS klerik 11 automaticky 111101101101 po obou žádostech 111111111101
+PASS klerik 20 automaticky 111101101111 po obou žádostech 111111111111
+PASS klerik 40 automaticky 111101101111 po obou žádostech 111111111111
+PASS klient, Volnost pohybu a Ochrana před živly z rozhovoru
+PASS mág 1–40, příprava kouzel a žádné doplnění při opakovaném vystrojení
+PASS klient, mág 11, žádost o ochranu před živly
+PASS mág 1 automaticky 10010000 po žádosti 10010000
+PASS mág 3 automaticky 10011000 po žádosti 10011000
+PASS mág 5 automaticky 10011100 po žádosti 10011110
+PASS mág 6 automaticky 10011100 po žádosti 10011110
+PASS mág 7 automaticky 10011101 po žádosti 10011111
+PASS mág 8 automaticky 10011101 po žádosti 10011111
+PASS mág 9 automaticky 10011101 po žádosti 10011111
+PASS mág 10 automaticky 01111101 po žádosti 01111111
+PASS mág 11 automaticky 01111101 po žádosti 01111111
+PASS mág 20 automaticky 01111101 po žádosti 01111111
+PASS mág 40 automaticky 01111101 po žádosti 01111111
+PASS Plamenná zbraň a síla GMW na obyčejných zbraních v 11 družinách
+PASS obě ručně vyžádané ochrany klerika na úrovni 11
+PASS útoky z hole 2×40 úrovní, Štít a dvojice protivníků
