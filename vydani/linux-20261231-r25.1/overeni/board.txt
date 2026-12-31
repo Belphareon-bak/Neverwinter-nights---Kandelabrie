@@ -1,0 +1,9 @@
+QA24|near=1
+QA24|SHOT bedna
+QA24|near=1
+QA24|SHOT mefit
+QA24|near=1
+QA24|SHOT palac
+QA24|SHOT anibeth
+QA24|SHOT denik
+QA24|DONE

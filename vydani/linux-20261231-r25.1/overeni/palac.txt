@@ -1,0 +1,4 @@
+QA24|step=3 skip=1
+QA24|SHOT anibeth
+QA24|SHOT zapis
+QA24|DONE

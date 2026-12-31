@@ -1,0 +1,7 @@
+QA24|SHOT klik
+QA24|USED kq_bedna        1.032001495
+QA24|SHOT nabidka
+QA24|SHOT obsah
+QA24|STEP 4
+QA24|SHOT denik
+QA24|DONE

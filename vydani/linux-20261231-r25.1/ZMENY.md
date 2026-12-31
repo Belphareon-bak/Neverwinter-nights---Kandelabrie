@@ -1,0 +1,4 @@
+- Přesnější pokyny u 26 zakázek z nástěnek a 12 původních úkolů.
+- Aktuální cíl na nástěnce, v deníku a při připomenutí zakázky.
+- Opravené umístění bedny s vlaštovkou, bedny s plášti a pytlů s pískem.
+- Jasnější rozhovory v paláci, u Pipety a kováře. Opravený směr k Temnému hradu.
