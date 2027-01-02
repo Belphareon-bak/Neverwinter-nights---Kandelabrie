@@ -1,0 +1,7 @@
+166baba51abba777d7d2aa85c66c315c262167a5c9469ee1bff357f81ffe85c3
+K25ILR|READY
+[Sat Jan  2 12:58:48] K1ATS|DATA_READY
+[Sat Jan  2 12:58:49] K1VYLOHY|READY
+Server: Module loaded
+N [12:58:48] [NWNXLib] [Utils.cpp:472] Function called on OBJECT_INVALID
+W [12:58:48] [NWNXLib] [ScriptAPI.cpp:65] Argument stack not empty after running NWNX_Item::SetMinEquipLevelOverride from wbd_modload.ncs. Discarding unused arguments

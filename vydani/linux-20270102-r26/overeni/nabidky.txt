@@ -1,0 +1,15 @@
+Bojovník, 8. úroveň, zaměření na dlouhý luk
+1. Vyrobený jasanový dlouhý luk s konopnou tětivou (od 6. úrovně, ATS_C_C101_N_LSH)
+2. Vyrobené Střední Rukavice - Kaštanové (od 8. úrovně, ATS_C_T203_N_C10)
+3. Vyrobený Střední Pásek - Fialový (od 7. úrovně, ATS_C_T003_N_C13)
+4. Stříbrný prsten s ohnivým opálem · ideální výbrus · negativní energie 1 % (od 6. úrovně, ATS_C_J015_N_FOP)
+5. Helma s hřívou · Zlato (od 8. úrovně, ATS_C_A101_N_GOL)
+6. Vyrobený Střední Plášť - Hnědý (od 8. úrovně, ATS_C_T102_N_C04)
+
+Bojovník, 8. úroveň, zaměření na bastardí meč
+1. Bastardí meč · Zlato (od 8. úrovně, ATS_C_W104_N_GOL)
+2. Kožená Zbroj - Limetková (od 8. úrovně, ATS_C_T404_N_C09)
+3. Vyrobené Střední Boty - Světle Modré (od 8. úrovně, ATS_C_T702_N_C01)
+4. Zlatý amulet s onyxem (od 6. úrovně, ATS_C_J104_N_OYX)
+5. Stříbrný prsten s ohnivým opálem · ideální výbrus · negativní energie 1 % (od 6. úrovně, ATS_C_J015_N_FOP)
+6. Vyrobený Střední Plášť - Hnědý (od 8. úrovně, ATS_C_T102_N_C04)

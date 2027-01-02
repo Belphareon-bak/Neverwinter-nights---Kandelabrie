@@ -1,0 +1,76 @@
+Kandelábrie I · r26 pro Linux · 2. ledna 2027
+
+Ověřené soubory (SHA-256)
+ZIP       960e387aed102644d36100e28a09af4d91cd1c9ee7adfa273881447801bcb884
+Modul r26 166baba51abba777d7d2aa85c66c315c262167a5c9469ee1bff357f81ffe85c3
+Sešit ATS 390f3aff2c0fc3fe192045e7f651ce536606a43898ca9c2e81810271947365a4
+R25.1     cea564d55e4580935d2e646713e448060d532b8c310ee73d629f36ac1a2e2be0 (modul)
+
+Rozsah
+V ZIPu je jen modules/Kandelabrie - Finalni sestava.mod.
+Sestavení z vydané r25.1 a změnového archivu ERF dalo shodný modul po bajtech.
+3 762 změněných a 35 nových prostředků, žádný odebraný. Celkem 23 101.
+Sestava proti prvnímu testu r26 navíc upravuje pouze dvě konverzace,
+tři skripty portálů, jejich spustitelné verze a ladicí symboly.
+Ostatní prostředky jsou shodné po bajtech. Vyvážení rób je odložené.
+
+Zkoušky na výsledné r26
+Meziměstské portály v klientu prošly ve všech šesti směrech za 1 000 zl.
+Všichni tři mágové odmítli cestu s 999 zl. Zrušení volby ponechalo zlato
+i místo postavy beze změny. Podrobnosti jsou v portaly.txt.
+Na NWServeru s testovacími skripty prošlo 192/192 kombinací zakázek
+se zlatem a 192/192 s vybavením. V každé sérii se uklidilo osm objektů.
+Podrobnosti jsou v test-rozsah-zlato.txt, test-rozsah-vybava.txt
+a test-puvodni.txt.
+
+Přímá zkouška distribučního modulu
+2/2 starty v odděleném profilu NWServeru s NWNX Core a Item, bez hráčů.
+351 oblastí, 28 HAKů, TLK kand_002, item-level-restrictions = true.
+Při obou startech se načetl modul i hlášení K25ILR, K1ATS a K1VYLOHY.
+NWNX při startu v wbd_modload hlásí OBJECT_INVALID a nevyprázdněný
+zásobník po SetMinEquipLevelOverride. Stejné hlášení se stejnou verzí
+NWNX vzniklo při srovnávacím spuštění původní r25.1. Viz start-1.txt,
+start-2.txt a porovnani-r25-1-1.txt. Kontroly minim na předmětech prošly.
+
+Kontrola dat
+5 635/5 635 minim souhlasí mezi sešitem, popisy, modulem a údaji pro NWNX.
+Z toho 3 347 současných a 2 288 starších předloh.
+114 změněných úrovní v krejčovství, viz urovne.tsv. Doplněno 103 dříve
+prázdných hodnot, upraveno pět rób tajemného lučištníka a šest pásků.
+Bez úrovně zbývá 68 nenasaditelných položek, žádný nositelný kus.
+U 753 současných krejčovských předloh zůstaly bonusy podle tabulky před
+změnou úrovní. U šesti rób zůstává původní stav bez bonusu k OČ.
+
+Dřívější zkoušky na sestavě před zlevněním portálů
+SHA-256 modulu e96d95fbb483502230f0c18a7d4b38aa63d430376cf02ffb3b4528f390858109
+Změna portálů se těchto předmětů ani skriptů pomocníků nedotkla.
+
+Herní klient NWN:EE, připravené postavy v lokálních testovacích kopiích
+Všech 414 zkoušených předloh šlo nasadit na požadované úrovni.
+Všech 404 pokusů o úroveň níž bylo odmítnuto. Deset kusů má minimum 1.
+Součástí je všech 165 současných rób, jejich 130 starších předloh
+a všech 63 současných bojových rukavic. U rób prošlo 295/295 pokusů
+na minimu a 287/287 pod minimem. Změna OČ odpovídala původnímu bonusu
+a účinku obratnosti postavy. Jednotlivé pokusy uvádí nasazeni.tsv.
+Dvě výstroje bojovníka, šest různých nabídek v každé sérii, viz nabidky.txt.
+U mága se po smrti a vyzvednutí v jiné hospodě nezměnil stav zlata.
+Po návratu mág zasáhl posílenou menší Isaacovou bouří celkem 3×.
+Mág na úrovni 25 dosáhl INT 29, OČ 34 a pohlcení 10/+5.
+Lapka na úrovni 25 zvládl zámek i zneškodnění odhalené pasti s TO 75.
+Po prvním neúplném pokusu dostal v testu více času dojít k truhle.
+Váček se zapínal a vypínal, sbíral zlato i věci u nositele i mága.
+V druhé zkoušce získal nositel 890 zl. Výpis obsahuje pomocnici.txt.
+
+NWServer s testovacími skripty v oddělených kopiích r26
+7 032/7 032 kontrol variant ATS a 2 348/2 348 obnov starších kusů.
+Ve výlohách prošlo 2 348 starších nabídek, 66 kontrol popisů ochrany
+a 125 kontrol předloh spojených se změnou úrovně. Série se překrývají.
+Prošlo 250/250 kontrol předmětových odměn.
+
+Meze ověření
+Zkoušky předmětů a úkolů používaly připravené stavy a testovací obsluhu
+událostí. Serverové scénáře simulovaly boj a připsání zkušeností.
+V izolovaných profilech klienta chyběly starší tabulky pd, IBS_DAMAGE
+a IBS_PRICE. Produkční data ani veřejný server se při testech nepoužily.
+Neproběhla souběžná hra dvou připojených hráčů ani opakování všech
+dřívějších scénářů jednotlivých oblastí na výsledné sestavě.

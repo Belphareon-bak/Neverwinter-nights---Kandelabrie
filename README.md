@@ -2,6 +2,13 @@
 
 Rozšíření pro **Neverwinter Nights: Enhanced Edition**. Repozitář obsahuje dobrodružství **Hvězdárna druhého nebe** pro úrovně **35–40**, mithrilové doly **Bílá Žíla**, **Frakční války** pro Kandelábrii I a samostatnou **Zkušebnu dobrodruhů**.
 
+## [Kandelábrie I · r26 pro Linux](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20270102-r26)
+
+- Opravy výrobků ATS a pestřejší odměny za úkoly.
+- Vyzvednutí žoldáků v jiné hospodě a lepší výstroj pomocníků.
+- Městské portály za 1 000 zl. a nový váček sběrače.
+- Úpravy lovů, Mithrilové hory a Železné věže.
+
 ## Hvězdárna druhého nebe
 
 Na opuštěné horské observatoři zůstalo světlo, které i po letech volá o pomoc. Skrze poškozené dílny, Kopuli a Schody do nebe vede cesta k solarovi Ithrenovi, poslednímu strážci průchodu do Horních sfér. [Přehled dungeonu](dungeony/hvezdarna-druheho-nebe/README.md)
@@ -32,6 +39,7 @@ Finální katalog výrobků a navazující trasy pro všech 11 řemesel. [Řemes
 
 | Sestava | Co je potřeba | Návod |
 | --- | --- | --- |
+| Kandelábrie I · aktualizace r26 | Celý modul pro r25 a r25.1, vyžaduje NWNX:EE Core a Item | [ZIP pro Linux](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20270102-r26) · [Instalace](vydani/linux-20270102-r26/README.md) · [Změny](vydani/linux-20270102-r26/ZMENY.md) |
 | Kandelábrie I · oprava r25.1 | Celý modul s opravami úkolů, vyžaduje NWNX:EE Core a Item | [ZIP pro Linux](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20261231-r25.1) · [Ruční instalace](vydani/linux-20261231-r25.1/README.md) · [Změny](vydani/linux-20261231-r25.1/ZMENY.md) |
 | Kandelábrie I · aktualizace r25 | Celý modul pro r24, vyžaduje NWNX:EE Core a Item, omezení úrovní zapnuté | [ZIP pro Linux](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20261230-r25) · [Ruční instalace](vydani/linux-20261230-r25/README.md) · [Změny](vydani/linux-20261230-r25/ZMENY.md) |
 | Kandelábrie I · kompletní sestava r24 | NWN:EE, 351 oblastí, 28 HAKů, český TLK a katalog ATS | [ZIP pro Linux](https://github.com/Belphareon-bak/Neverwinter-nights---Kandelabrie/releases/tag/kandelabrie-i-linux-20261229-r24) · [Instalace a ověření](vydani/linux-20261229-r24/README.md) |

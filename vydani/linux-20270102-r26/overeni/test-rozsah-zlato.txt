@@ -1,0 +1,623 @@
+KQ|BOARD|kq_board_v area=vetrov002 access=5 mats 0 0 4 4 4 4 4 0
+KQ|BOARD|kq_board_t area=timpanie access=5 mats 1 0 0 0 1 1 1 1
+KQ|BOARD|kq_board_k area=bobrihorymest001 access=6 mats 0 3 3 3 3 3 3 0
+KQ|BOARD|kq_board_p area=lyc_yueatpredmes access=5 mats 4 0 0 0 4 4 4 4
+KQ|LIMITS|1 10 11 20 21
+KQ|RECOVERY|PASS
+KQ|TOOL|14 step=2
+KQ|BOARD|kq_vaha area=timpanie access=8 mats 1 1 1 1 1 1 1 1
+KQ|HERE|kq_vaha 1
+KQ|TOOL|7 step=2
+KQ|TOOL|14 step=2
+KQ|QUIZ|1 case=2 retry=3
+KQ|QUIZ|14 case=0 retry=2
+KQ|HERE|kq_vaha 2
+KQ|TOOL|7 step=2
+KQ|QUIZ|13 case=1 retry=3
+KQ|QUIZ|19 case=1 retry=3
+KQ|BOARD|kq_plaste area=vetrov003 access=8 mats 3 3 3 3 3 3 3 3
+KQ|HERE|kq_plaste 1
+KQ|QUIZ|1 case=2 retry=3
+KQ|QUIZ|7 case=2 retry=2
+KQ|QUIZ|14 case=2 retry=2
+KQ|QUIZ|13 case=1 retry=3
+KQ|HERE|kq_vaha 3
+KQ|TOOL|7 step=2
+KQ|TOOL|14 step=2
+KQ|TOOL|14 step=2
+KQ|HERE|kq_plaste 2
+KQ|QUIZ|19 case=2 retry=3
+KQ|QUIZ|7 case=0 retry=2
+KQ|QUIZ|1 case=1 retry=3
+KQ|QUIZ|2 case=2 retry=3
+KQ|QUIZ|9 case=0 retry=3
+KQ|QUIZ|13 case=2 retry=3
+KQ|TOOL|14 step=2
+KQ|HERE|kq_plaste 3
+KQ|QUIZ|7 case=2 retry=2
+KQ|QUIZ|14 case=1 retry=2
+KQ|HERE|kq_vaha 4
+KQ|TOOL|7 step=2
+KQ|QUIZ|2 case=2 retry=3
+KQ|QUIZ|19 case=1 retry=3
+KQ|QUIZ|1 case=1 retry=3
+KQ|BOARD|kq_bedna area=oblast002 access=8 mats 4 4 4 4 4 4 4 4
+KQ|HERE|kq_bedna 3
+KQ|QUIZ|5 case=1 retry=3
+KQ|QUIZ|9 case=1 retry=3
+KQ|TOOL|14 step=2
+KQ|HERE|kq_plaste 4
+KQ|QUIZ|2 case=1 retry=3
+KQ|QUIZ|13 case=2 retry=3
+KQ|PASS|1 repeat=0 level=1 steps=5 gold=350 xpCounter=650
+KQ|TOOL|14 step=2
+KQ|HERE|kq_vaha 1
+KQ|TOOL|7 step=2
+KQ|PASS|14 repeat=0 level=2 steps=4 gold=550 xpCounter=950
+KQ|QUIZ|7 case=0 retry=2
+KQ|OWNER|4 foreign denied
+KQ|DEATH|4 5 0 kq_loot_4
+KQ|QUIZ|19 case=2 retry=3
+KQ|PASS|13 repeat=0 level=1 steps=5 gold=400 xpCounter=750
+KQ|QUIZ|20 case=2 retry=3
+KQ|PASS|19 repeat=0 level=1 steps=5 gold=450 xpCounter=800
+KQ|TOOL|10 step=3
+KQ|QUIZ|10 case=2 retry=2
+KQ|QUIZ|15 case=2 retry=3
+KQ|QUIZ|1 case=2 retry=3
+KQ|HERE|kq_vaha 5
+KQ|TOOL|7 step=2
+KQ|PASS|1 repeat=0 level=2 steps=5 gold=350 xpCounter=650
+KQ|HERE|kq_bedna 4
+KQ|HERE|kq_vaha 2
+KQ|TOOL|7 step=2
+KQ|BOARD|kq_voda area=timpanie access=8 mats 1 1 1 1 1 1 1 1
+KQ|HERE|kq_voda 5
+KQ|TOOL|8 step=2
+KQ|PASS|3 repeat=0 level=5 steps=4 gold=550 xpCounter=1000
+KQ|QUIZ|14 case=2 retry=2
+KQ|QUIZ|2 case=0 retry=3
+KQ|PASS|14 repeat=0 level=3 steps=4 gold=550 xpCounter=950
+KQ|HERE|kq_plaste 1
+KQ|PASS|13 repeat=0 level=2 steps=5 gold=400 xpCounter=750
+KQ|QUIZ|5 case=0 retry=3
+KQ|HERE|kq_plaste 5
+KQ|PASS|19 repeat=0 level=2 steps=5 gold=450 xpCounter=800
+KQ|PASS|1 repeat=0 level=3 steps=5 gold=350 xpCounter=650
+KQ|HERE|kq_vaha 3
+KQ|TOOL|7 step=2
+KQ|QUIZ|9 case=1 retry=3
+KQ|OWNER|17 foreign denied
+KQ|DEATH|17 5 0 kq_loot_17
+KQ|BOARD|kq_sklo area=area access=8 mats 14 14 14 3 3 3 14 14
+KQ|HERE|kq_sklo 5
+KQ|HERE|kq_plaste 2
+KQ|QUIZ|7 case=1 retry=2
+KQ|QUIZ|15 case=1 retry=3
+KQ|PASS|12 repeat=0 level=5 steps=4 gold=350 xpCounter=600
+KQ|PASS|9 repeat=0 level=3 steps=5 gold=650 xpCounter=1200
+KQ|QUIZ|13 case=1 retry=3
+KQ|PASS|13 repeat=0 level=3 steps=5 gold=400 xpCounter=750
+KQ|TOOL|14 step=2
+KQ|PASS|14 repeat=0 level=4 steps=4 gold=550 xpCounter=950
+KQ|TOOL|14 step=2
+KQ|PASS|7 repeat=0 level=1 steps=4 gold=350 xpCounter=650
+KQ|QUIZ|2 case=1 retry=3
+KQ|PASS|19 repeat=0 level=3 steps=5 gold=450 xpCounter=800
+KQ|HERE|kq_plaste 3
+KQ|OWNER|4 foreign denied
+KQ|DEATH|4 6 0 kq_loot_4
+KQ|PASS|1 repeat=0 level=4 steps=5 gold=350 xpCounter=650
+KQ|OWNER|4 foreign denied
+KQ|DEATH|4 5 1 kq_loot_4
+KQ|HERE|kq_bedna 5
+KQ|QUIZ|19 case=2 retry=3
+KQ|TOOL|10 step=3
+KQ|HERE|kq_vaha 4
+KQ|TOOL|7 step=2
+KQ|OWNER|6 foreign denied
+KQ|DEATH|6 6 0 kq_loot_6
+KQ|QUIZ|20 case=0 retry=3
+KQ|PASS|5 repeat=0 level=4 steps=5 gold=850 xpCounter=1500
+KQ|QUIZ|1 case=1 retry=3
+KQ|PASS|7 repeat=0 level=2 steps=4 gold=350 xpCounter=650
+KQ|TOOL|10 step=3
+KQ|QUIZ|10 case=1 retry=2
+KQ|PASS|8 repeat=0 level=5 steps=4 gold=500 xpCounter=900
+KQ|PASS|9 repeat=0 level=4 steps=5 gold=650 xpCounter=1200
+KQ|HERE|kq_vaha 6
+KQ|TOOL|7 step=2
+KQ|PASS|3 repeat=0 level=6 steps=4 gold=550 xpCounter=1000
+KQ|HERE|kq_voda 6
+KQ|TOOL|8 step=2
+KQ|PASS|13 repeat=0 level=4 steps=5 gold=400 xpCounter=750
+KQ|HERE|kq_bedna 3
+KQ|PASS|2 repeat=0 level=1 steps=5 gold=450 xpCounter=800
+KQ|QUIZ|14 case=0 retry=2
+KQ|QUIZ|5 case=0 retry=3
+KQ|HERE|kq_plaste 6
+KQ|PASS|19 repeat=0 level=4 steps=5 gold=450 xpCounter=800
+KQ|HERE|kq_plaste 4
+KQ|OWNER|17 foreign denied
+KQ|DEATH|17 6 0 kq_loot_17
+KQ|QUIZ|15 case=2 retry=3
+KQ|PASS|7 repeat=0 level=3 steps=4 gold=350 xpCounter=650
+KQ|PASS|20 repeat=0 level=4 steps=5 gold=800 xpCounter=1500
+KQ|PASS|10 repeat=0 level=5 steps=4 gold=950 xpCounter=1550
+KQ|PASS|1 repeat=0 level=5 steps=5 gold=350 xpCounter=650
+KQ|PASS|2 repeat=0 level=2 steps=5 gold=450 xpCounter=800
+KQ|QUIZ|9 case=0 retry=3
+KQ|PASS|4 repeat=0 level=5 steps=3 gold=700 xpCounter=1200
+KQ|PASS|6 repeat=0 level=6 steps=3 gold=1250 xpCounter=2150
+KQ|HERE|kq_sklo 6
+KQ|OWNER|17 foreign denied
+KQ|DEATH|17 5 1 kq_loot_17
+KQ|QUIZ|7 case=0 retry=2
+KQ|PASS|12 repeat=0 level=6 steps=4 gold=350 xpCounter=600
+KQ|PASS|14 repeat=0 level=5 steps=4 gold=550 xpCounter=950
+KQ|QUIZ|13 case=1 retry=3
+KQ|HERE|kq_vaha 5
+KQ|TOOL|7 step=2
+KQ|PASS|5 repeat=0 level=5 steps=5 gold=850 xpCounter=1500
+KQ|HERE|kq_bedna 4
+KQ|TOOL|14 step=2
+KQ|QUIZ|2 case=1 retry=3
+KQ|TOOL|14 step=2
+KQ|PASS|2 repeat=0 level=3 steps=5 gold=450 xpCounter=800
+KQ|PASS|9 repeat=0 level=5 steps=5 gold=650 xpCounter=1200
+KQ|OWNER|4 foreign denied
+KQ|DEATH|4 7 0 kq_loot_4
+KQ|HERE|kq_plaste 5
+KQ|OWNER|4 foreign denied
+KQ|DEATH|4 6 1 kq_loot_4
+KQ|PASS|7 repeat=0 level=4 steps=4 gold=350 xpCounter=650
+KQ|OWNER|16 foreign denied
+KQ|DEATH|16 5 0 kq_loot_16
+KQ|QUIZ|19 case=2 retry=3
+KQ|HERE|kq_bedna 6
+KQ|TOOL|10 step=3
+KQ|QUIZ|20 case=2 retry=3
+KQ|PASS|13 repeat=0 level=5 steps=5 gold=400 xpCounter=750
+KQ|OWNER|6 foreign denied
+KQ|DEATH|6 7 0 kq_loot_6
+KQ|QUIZ|1 case=2 retry=3
+KQ|TOOL|10 step=3
+KQ|QUIZ|10 case=2 retry=2
+KQ|PASS|8 repeat=0 level=6 steps=4 gold=500 xpCounter=900
+KQ|PASS|15 repeat=0 level=3 steps=5 gold=650 xpCounter=1150
+KQ|HERE|kq_vaha 7
+KQ|TOOL|7 step=2
+KQ|PASS|3 repeat=0 level=7 steps=4 gold=550 xpCounter=1000
+KQ|HERE|kq_voda 7
+KQ|TOOL|8 step=2
+KQ|QUIZ|14 case=0 retry=2
+KQ|PASS|2 repeat=0 level=4 steps=5 gold=450 xpCounter=800
+KQ|QUIZ|5 case=2 retry=3
+KQ|HERE|kq_plaste 7
+KQ|PASS|19 repeat=0 level=5 steps=5 gold=450 xpCounter=800
+KQ|PASS|20 repeat=0 level=5 steps=5 gold=800 xpCounter=1500
+KQ|PASS|1 repeat=0 level=6 steps=5 gold=350 xpCounter=650
+KQ|QUIZ|15 case=0 retry=3
+KQ|PASS|10 repeat=0 level=6 steps=4 gold=950 xpCounter=1550
+KQ|PASS|4 repeat=0 level=6 steps=3 gold=700 xpCounter=1200
+KQ|QUIZ|9 case=2 retry=3
+KQ|HERE|kq_bedna 5
+KQ|HERE|kq_sklo 7
+KQ|OWNER|17 foreign denied
+KQ|DEATH|17 5 2 kq_loot_17
+KQ|OWNER|17 foreign denied
+KQ|DEATH|17 6 1 kq_loot_17
+KQ|OWNER|17 foreign denied
+KQ|DEATH|17 7 0 kq_loot_17
+KQ|PASS|7 repeat=0 level=5 steps=4 gold=350 xpCounter=650
+KQ|PASS|6 repeat=0 level=7 steps=3 gold=1250 xpCounter=2150
+KQ|PASS|15 repeat=0 level=4 steps=5 gold=650 xpCounter=1150
+KQ|PASS|14 repeat=0 level=6 steps=4 gold=550 xpCounter=950
+KQ|PASS|12 repeat=0 level=7 steps=4 gold=350 xpCounter=600
+KQ|QUIZ|7 case=2 retry=2
+KQ|OWNER|18 foreign denied
+KQ|DEATH|18 7 0 kq_loot_18
+KQ|PASS|5 repeat=0 level=6 steps=5 gold=850 xpCounter=1500
+KQ|QUIZ|13 case=0 retry=3
+KQ|HERE|kq_vaha 6
+KQ|TOOL|7 step=2
+KQ|TOOL|14 step=2
+KQ|QUIZ|2 case=2 retry=3
+KQ|PASS|2 repeat=0 level=5 steps=5 gold=450 xpCounter=800
+KQ|HERE|kq_plaste 6
+KQ|PASS|9 repeat=0 level=6 steps=5 gold=650 xpCounter=1200
+KQ|TOOL|14 step=2
+KQ|OWNER|4 foreign denied
+KQ|DEATH|4 7 1 kq_loot_4
+KQ|OWNER|4 foreign denied
+KQ|DEATH|4 8 0 kq_loot_4
+KQ|HERE|kq_bedna 7
+KQ|TOOL|10 step=3
+KQ|QUIZ|19 case=2 retry=3
+KQ|PASS|13 repeat=0 level=6 steps=5 gold=400 xpCounter=750
+KQ|QUIZ|20 case=1 retry=3
+KQ|OWNER|6 foreign denied
+KQ|DEATH|6 8 0 kq_loot_6
+KQ|OWNER|16 foreign denied
+KQ|DEATH|16 6 0 kq_loot_16
+KQ|OWNER|16 foreign denied
+KQ|DEATH|16 5 1 kq_loot_16
+KQ|PASS|8 repeat=0 level=7 steps=4 gold=500 xpCounter=900
+KQ|QUIZ|1 case=0 retry=3
+KQ|PASS|17 repeat=0 level=5 steps=3 gold=1000 xpCounter=1800
+KQ|TOOL|10 step=3
+KQ|QUIZ|10 case=0 retry=2
+KQ|HERE|kq_vaha 8
+KQ|TOOL|7 step=2
+KQ|PASS|3 repeat=0 level=8 steps=4 gold=550 xpCounter=1000
+KQ|HERE|kq_voda 8
+KQ|TOOL|8 step=2
+KQ|PASS|19 repeat=0 level=6 steps=5 gold=450 xpCounter=800
+KQ|QUIZ|14 case=2 retry=2
+KQ|QUIZ|5 case=1 retry=3
+KQ|PASS|20 repeat=0 level=6 steps=5 gold=800 xpCounter=1500
+KQ|HERE|kq_plaste 8
+KQ|PASS|1 repeat=0 level=7 steps=5 gold=350 xpCounter=650
+KQ|PASS|15 repeat=0 level=5 steps=5 gold=650 xpCounter=1150
+KQ|QUIZ|15 case=2 retry=3
+KQ|PASS|10 repeat=0 level=7 steps=4 gold=950 xpCounter=1550
+KQ|PASS|4 repeat=0 level=7 steps=3 gold=700 xpCounter=1200
+KQ|OWNER|17 foreign denied
+KQ|DEATH|17 8 0 kq_loot_17
+KQ|HERE|kq_bedna 6
+KQ|QUIZ|9 case=1 retry=3
+KQ|OWNER|17 foreign denied
+KQ|DEATH|17 6 2 kq_loot_17
+KQ|OWNER|17 foreign denied
+KQ|DEATH|17 7 1 kq_loot_17
+KQ|PASS|7 repeat=0 level=6 steps=4 gold=350 xpCounter=650
+KQ|PASS|14 repeat=0 level=7 steps=4 gold=550 xpCounter=950
+KQ|PASS|6 repeat=0 level=8 steps=3 gold=1250 xpCounter=2150
+KQ|HERE|kq_sklo 8
+KQ|PASS|5 repeat=0 level=7 steps=5 gold=850 xpCounter=1500
+KQ|PASS|18 repeat=0 level=7 steps=4 gold=1300 xpCounter=2300
+KQ|QUIZ|7 case=0 retry=2
+KQ|PASS|12 repeat=0 level=8 steps=4 gold=350 xpCounter=600
+KQ|OWNER|18 foreign denied
+KQ|DEATH|18 8 0 kq_loot_18
+KQ|HERE|kq_vaha 7
+KQ|TOOL|7 step=2
+KQ|QUIZ|13 case=1 retry=3
+KQ|TOOL|14 step=2
+KQ|PASS|2 repeat=0 level=6 steps=5 gold=450 xpCounter=800
+KQ|QUIZ|2 case=2 retry=3
+KQ|HERE|kq_plaste 7
+KQ|PASS|9 repeat=0 level=7 steps=5 gold=650 xpCounter=1200
+KQ|OWNER|16 foreign denied
+KQ|DEATH|16 7 0 kq_loot_16
+KQ|OWNER|16 foreign denied
+KQ|DEATH|16 6 1 kq_loot_16
+KQ|TOOL|14 step=2
+KQ|PASS|13 repeat=0 level=7 steps=5 gold=400 xpCounter=750
+KQ|HERE|kq_bedna 8
+KQ|OWNER|4 foreign denied
+KQ|DEATH|4 9 0 kq_loot_4
+KQ|OWNER|4 foreign denied
+KQ|DEATH|4 8 1 kq_loot_4
+KQ|TOOL|10 step=3
+KQ|QUIZ|19 case=0 retry=3
+KQ|PASS|16 repeat=0 level=5 steps=6 gold=800 xpCounter=1400
+KQ|PASS|17 repeat=0 level=6 steps=3 gold=1000 xpCounter=1800
+KQ|QUIZ|20 case=1 retry=3
+KQ|PASS|8 repeat=0 level=8 steps=4 gold=500 xpCounter=900
+KQ|OWNER|6 foreign denied
+KQ|DEATH|6 9 0 kq_loot_6
+KQ|HERE|kq_vaha 9
+KQ|TOOL|7 step=2
+KQ|TOOL|10 step=3
+KQ|QUIZ|10 case=2 retry=2
+KQ|QUIZ|1 case=2 retry=3
+KQ|HERE|kq_voda 9
+KQ|TOOL|8 step=2
+KQ|PASS|3 repeat=0 level=9 steps=4 gold=550 xpCounter=1000
+KQ|PASS|19 repeat=0 level=7 steps=5 gold=450 xpCounter=800
+KQ|QUIZ|5 case=1 retry=3
+KQ|PASS|20 repeat=0 level=7 steps=5 gold=800 xpCounter=1500
+KQ|HERE|kq_plaste 9
+KQ|QUIZ|14 case=0 retry=2
+KQ|PASS|15 repeat=0 level=6 steps=5 gold=650 xpCounter=1150
+KQ|OWNER|11 foreign denied
+KQ|DEATH|11 9 0 kq_loot_11
+KQ|PASS|1 repeat=0 level=8 steps=5 gold=350 xpCounter=650
+KQ|QUIZ|15 case=1 retry=3
+KQ|PASS|10 repeat=0 level=8 steps=4 gold=950 xpCounter=1550
+KQ|HERE|kq_bedna 7
+KQ|OWNER|17 foreign denied
+KQ|DEATH|17 7 2 kq_loot_17
+KQ|OWNER|17 foreign denied
+KQ|DEATH|17 9 0 kq_loot_17
+KQ|PASS|4 repeat=0 level=8 steps=3 gold=700 xpCounter=1200
+KQ|QUIZ|9 case=1 retry=3
+KQ|QUIZ|7 case=0 retry=2
+KQ|OWNER|17 foreign denied
+KQ|DEATH|17 8 1 kq_loot_17
+KQ|HERE|kq_vaha 8
+KQ|TOOL|7 step=2
+KQ|PASS|18 repeat=0 level=8 steps=4 gold=1300 xpCounter=2300
+KQ|PASS|5 repeat=0 level=8 steps=5 gold=850 xpCounter=1500
+KQ|PASS|14 repeat=0 level=8 steps=4 gold=550 xpCounter=950
+KQ|PASS|7 repeat=0 level=7 steps=4 gold=350 xpCounter=650
+KQ|HERE|kq_sklo 9
+KQ|PASS|6 repeat=0 level=9 steps=3 gold=1250 xpCounter=2150
+KQ|PASS|2 repeat=0 level=7 steps=5 gold=450 xpCounter=800
+KQ|PASS|12 repeat=0 level=9 steps=4 gold=350 xpCounter=600
+KQ|QUIZ|13 case=2 retry=3
+KQ|TOOL|14 step=2
+KQ|OWNER|18 foreign denied
+KQ|DEATH|18 9 0 kq_loot_18
+KQ|QUIZ|2 case=1 retry=3
+KQ|OWNER|16 foreign denied
+KQ|DEATH|16 7 1 kq_loot_16
+KQ|PASS|9 repeat=0 level=8 steps=5 gold=650 xpCounter=1200
+KQ|PASS|16 repeat=0 level=6 steps=6 gold=800 xpCounter=1400
+KQ|HERE|kq_plaste 8
+KQ|PASS|11 repeat=0 level=9 steps=3 gold=1850 xpCounter=3100
+KQ|OWNER|4 foreign denied
+KQ|DEATH|4 9 1 kq_loot_4
+KQ|PASS|13 repeat=0 level=8 steps=5 gold=400 xpCounter=750
+KQ|TOOL|14 step=2
+KQ|PASS|17 repeat=0 level=7 steps=3 gold=1000 xpCounter=1800
+KQ|OWNER|4 foreign denied
+KQ|DEATH|4 10 0 kq_loot_4
+KQ|HERE|kq_bedna 9
+KQ|OWNER|16 foreign denied
+KQ|DEATH|16 8 0 kq_loot_16
+KQ|TOOL|10 step=3
+KQ|PASS|8 repeat=0 level=9 steps=4 gold=500 xpCounter=900
+KQ|QUIZ|19 case=0 retry=3
+KQ|QUIZ|20 case=1 retry=3
+KQ|QUIZ|1 case=0 retry=3
+KQ|OWNER|6 foreign denied
+KQ|DEATH|6 10 0 kq_loot_6
+KQ|TOOL|10 step=3
+KQ|QUIZ|10 case=1 retry=2
+KQ|PASS|3 repeat=0 level=10 steps=4 gold=550 xpCounter=1000
+KQ|PASS|19 repeat=0 level=8 steps=5 gold=450 xpCounter=800
+KQ|PASS|15 repeat=0 level=7 steps=5 gold=650 xpCounter=1150
+KQ|HERE|kq_vaha 10
+KQ|TOOL|7 step=2
+KQ|HERE|kq_voda 10
+KQ|TOOL|8 step=2
+KQ|PASS|20 repeat=0 level=8 steps=5 gold=800 xpCounter=1500
+KQ|QUIZ|5 case=0 retry=3
+KQ|OWNER|11 foreign denied
+KQ|DEATH|11 10 0 kq_loot_11
+KQ|OWNER|17 foreign denied
+KQ|DEATH|17 8 2 kq_loot_17
+KQ|HERE|kq_plaste 10
+KQ|QUIZ|14 case=1 retry=2
+KQ|OWNER|17 foreign denied
+KQ|DEATH|17 9 1 kq_loot_17
+KQ|HERE|kq_bedna 8
+KQ|PASS|4 repeat=0 level=9 steps=3 gold=700 xpCounter=1200
+KQ|QUIZ|15 case=0 retry=3
+KQ|PASS|10 repeat=0 level=9 steps=4 gold=950 xpCounter=1550
+KQ|PASS|1 repeat=0 level=9 steps=5 gold=350 xpCounter=650
+KQ|PASS|7 repeat=0 level=8 steps=4 gold=350 xpCounter=650
+KQ|QUIZ|9 case=2 retry=3
+KQ|PASS|5 repeat=0 level=9 steps=5 gold=850 xpCounter=1500
+KQ|HERE|kq_vaha 9
+KQ|TOOL|7 step=2
+KQ|PASS|14 repeat=0 level=9 steps=4 gold=550 xpCounter=950
+KQ|OWNER|17 foreign denied
+KQ|DEATH|17 10 0 kq_loot_17
+KQ|HERE|kq_sklo 10
+KQ|PASS|2 repeat=0 level=8 steps=5 gold=450 xpCounter=800
+KQ|PASS|18 repeat=0 level=9 steps=4 gold=1300 xpCounter=2300
+KQ|PASS|6 repeat=0 level=10 steps=3 gold=1250 xpCounter=2150
+KQ|PASS|12 repeat=0 level=10 steps=4 gold=350 xpCounter=600
+KQ|OWNER|18 foreign denied
+KQ|DEATH|18 10 0 kq_loot_18
+KQ|QUIZ|7 case=2 retry=2
+KQ|PASS|16 repeat=0 level=7 steps=6 gold=800 xpCounter=1400
+KQ|QUIZ|21 case=2 retry=2
+KQ|QUIZ|13 case=2 retry=3
+KQ|HERE|kq_plaste 9
+KQ|PASS|9 repeat=0 level=9 steps=5 gold=650 xpCounter=1200
+KQ|OWNER|16 foreign denied
+KQ|DEATH|16 8 1 kq_loot_16
+KQ|TOOL|14 step=2
+KQ|QUIZ|22 case=2 retry=2
+KQ|QUIZ|2 case=2 retry=3
+KQ|QUIZ|23 case=1 retry=2
+KQ|PASS|11 repeat=0 level=10 steps=3 gold=1850 xpCounter=3100
+KQ|PASS|17 repeat=0 level=8 steps=3 gold=1000 xpCounter=1800
+KQ|QUIZ|21 case=0 retry=2
+KQ|OWNER|4 foreign denied
+KQ|DEATH|4 10 1 kq_loot_4
+KQ|QUIZ|22 case=0 retry=2
+KQ|PASS|13 repeat=0 level=9 steps=5 gold=400 xpCounter=750
+KQ|QUIZ|23 case=0 retry=2
+KQ|TOOL|10 step=3
+KQ|OWNER|16 foreign denied
+KQ|DEATH|16 9 0 kq_loot_16
+KQ|HERE|kq_bedna 10
+KQ|QUIZ|19 case=0 retry=3
+KQ|QUIZ|21 case=1 retry=2
+KQ|QUIZ|20 case=2 retry=3
+KQ|PASS|8 repeat=0 level=10 steps=4 gold=500 xpCounter=900
+KQ|QUIZ|22 case=2 retry=2
+KQ|QUIZ|23 case=0 retry=2
+KQ|BOARD|kq_stopa area=area021 access=8 mats 6 6 14 14 14 14 14 1
+KQ|HERE|kq_stopa 12
+KQ|PASS|15 repeat=0 level=8 steps=5 gold=650 xpCounter=1150
+KQ|OWNER|17 foreign denied
+KQ|DEATH|17 9 2 kq_loot_17
+KQ|QUIZ|21 case=0 retry=2
+KQ|QUIZ|22 case=0 retry=2
+KQ|PASS|19 repeat=0 level=9 steps=5 gold=450 xpCounter=800
+KQ|PASS|20 repeat=0 level=9 steps=5 gold=800 xpCounter=1500
+KQ|PASS|1 repeat=0 level=10 steps=5 gold=350 xpCounter=650
+KQ|QUIZ|23 case=0 retry=2
+KQ|PASS|4 repeat=0 level=10 steps=3 gold=700 xpCounter=1200
+KQ|PASS|10 repeat=0 level=10 steps=4 gold=950 xpCounter=1550
+KQ|HERE|kq_bedna 9
+KQ|HERE|kq_stopa 13
+KQ|PASS|7 repeat=0 level=9 steps=4 gold=350 xpCounter=650
+KQ|QUIZ|15 case=0 retry=3
+KQ|QUIZ|21 case=2 retry=2
+KQ|OWNER|17 foreign denied
+KQ|DEATH|17 10 1 kq_loot_17
+KQ|PASS|5 repeat=0 level=10 steps=5 gold=850 xpCounter=1500
+KQ|QUIZ|22 case=0 retry=2
+KQ|PASS|2 repeat=0 level=9 steps=5 gold=450 xpCounter=800
+KQ|PASS|14 repeat=0 level=10 steps=4 gold=550 xpCounter=950
+KQ|HERE|kq_stopa 14
+KQ|QUIZ|24 case=1 retry=2
+KQ|PASS|18 repeat=0 level=10 steps=4 gold=1300 xpCounter=2300
+KQ|QUIZ|23 case=2 retry=2
+KQ|BOARD|kq_zrcadlo area=oazapodhor access=8 mats 1 1 1 1 1 1 1 1
+KQ|HERE|kq_zrcadlo 14
+KQ|TOOL|25 step=2
+KQ|HERE|kq_vaha 10
+KQ|TOOL|7 step=2
+KQ|PASS|16 repeat=0 level=8 steps=6 gold=800 xpCounter=1400
+KQ|HERE|kq_plaste 10
+KQ|PASS|9 repeat=0 level=10 steps=5 gold=650 xpCounter=1200
+KQ|PASS|17 repeat=0 level=9 steps=3 gold=1000 xpCounter=1800
+KQ|QUIZ|21 case=0 retry=2
+KQ|QUIZ|24 case=0 retry=2
+KQ|QUIZ|22 case=2 retry=2
+KQ|HERE|kq_stopa 15
+KQ|QUIZ|23 case=0 retry=2
+KQ|HERE|kq_zrcadlo 15
+KQ|TOOL|25 step=2
+KQ|OWNER|16 foreign denied
+KQ|DEATH|16 9 1 kq_loot_16
+KQ|PASS|21 repeat=0 level=11 steps=4 gold=1450 xpCounter=2200
+KQ|PASS|13 repeat=0 level=10 steps=5 gold=400 xpCounter=750
+KQ|PASS|22 repeat=0 level=11 steps=4 gold=1450 xpCounter=2200
+KQ|OWNER|16 foreign denied
+KQ|DEATH|16 10 0 kq_loot_16
+KQ|QUIZ|24 case=0 retry=2
+KQ|QUIZ|21 case=2 retry=2
+KQ|PASS|23 repeat=0 level=11 steps=4 gold=1450 xpCounter=2200
+KQ|PASS|25 repeat=0 level=14 steps=3 gold=2950 xpCounter=5100
+KQ|QUIZ|22 case=1 retry=2
+KQ|PASS|21 repeat=0 level=12 steps=4 gold=1450 xpCounter=2200
+KQ|HERE|kq_stopa 16
+KQ|QUIZ|23 case=1 retry=2
+KQ|PASS|22 repeat=0 level=12 steps=4 gold=1450 xpCounter=2200
+KQ|HERE|kq_zrcadlo 16
+KQ|TOOL|25 step=2
+KQ|PASS|23 repeat=0 level=12 steps=4 gold=1450 xpCounter=2200
+KQ|PASS|15 repeat=0 level=9 steps=5 gold=650 xpCounter=1150
+KQ|QUIZ|24 case=0 retry=2
+KQ|PASS|19 repeat=0 level=10 steps=5 gold=450 xpCounter=800
+KQ|PASS|21 repeat=0 level=13 steps=4 gold=1450 xpCounter=2200
+KQ|PASS|20 repeat=0 level=10 steps=5 gold=800 xpCounter=1500
+KQ|PASS|25 repeat=0 level=15 steps=3 gold=2950 xpCounter=5100
+KQ|QUIZ|21 case=2 retry=2
+KQ|PASS|22 repeat=0 level=13 steps=4 gold=1450 xpCounter=2200
+KQ|HERE|kq_stopa 17
+KQ|QUIZ|22 case=1 retry=2
+KQ|PASS|23 repeat=0 level=13 steps=4 gold=1450 xpCounter=2200
+KQ|HERE|kq_zrcadlo 17
+KQ|TOOL|25 step=2
+KQ|HERE|kq_bedna 10
+KQ|OWNER|17 foreign denied
+KQ|DEATH|17 10 2 kq_loot_17
+KQ|QUIZ|23 case=1 retry=2
+KQ|BOARD|kq_stan area=sevkanddr access=8 mats 3 19 19 19 19 19 19 19
+KQ|HERE|kq_stan 17
+KQ|PASS|21 repeat=0 level=14 steps=4 gold=1450 xpCounter=2200
+KQ|PASS|7 repeat=0 level=10 steps=4 gold=350 xpCounter=650
+KQ|QUIZ|24 case=2 retry=2
+KQ|PASS|22 repeat=0 level=14 steps=4 gold=1450 xpCounter=2200
+KQ|PASS|25 repeat=0 level=16 steps=3 gold=2950 xpCounter=5100
+KQ|HERE|kq_stopa 12
+KQ|PASS|2 repeat=0 level=10 steps=5 gold=450 xpCounter=800
+KQ|QUIZ|21 case=1 retry=2
+KQ|HERE|kq_stopa 18
+KQ|QUIZ|22 case=1 retry=2
+KQ|HERE|kq_zrcadlo 18
+KQ|TOOL|25 step=2
+KQ|PASS|21 repeat=0 level=15 steps=4 gold=1450 xpCounter=2200
+KQ|HERE|kq_stan 18
+KQ|QUIZ|24 case=0 retry=2
+KQ|HERE|kq_stopa 13
+KQ|PASS|22 repeat=0 level=15 steps=4 gold=1450 xpCounter=2200
+KQ|PASS|25 repeat=0 level=17 steps=3 gold=2950 xpCounter=5100
+KQ|PASS|16 repeat=0 level=9 steps=6 gold=800 xpCounter=1400
+KQ|OWNER|16 foreign denied
+KQ|DEATH|16 10 1 kq_loot_16
+KQ|QUIZ|21 case=1 retry=2
+KQ|PASS|17 repeat=0 level=10 steps=3 gold=1000 xpCounter=1800
+KQ|HERE|kq_stopa 19
+KQ|QUIZ|22 case=2 retry=2
+KQ|HERE|kq_stopa 14
+KQ|PASS|21 repeat=0 level=16 steps=4 gold=1450 xpCounter=2200
+KQ|HERE|kq_zrcadlo 19
+KQ|TOOL|25 step=2
+KQ|QUIZ|23 case=0 retry=2
+KQ|PASS|22 repeat=0 level=16 steps=4 gold=1450 xpCounter=2200
+KQ|HERE|kq_stan 19
+KQ|QUIZ|24 case=0 retry=2
+KQ|PASS|23 repeat=0 level=16 steps=4 gold=1450 xpCounter=2200
+KQ|PASS|25 repeat=0 level=18 steps=3 gold=2950 xpCounter=5100
+KQ|PASS|23 repeat=0 level=14 steps=4 gold=1450 xpCounter=2200
+KQ|PASS|15 repeat=0 level=10 steps=5 gold=650 xpCounter=1150
+KQ|PASS|21 repeat=0 level=17 steps=4 gold=1450 xpCounter=2200
+KQ|HERE|kq_stopa 15
+KQ|HERE|kq_stopa 20
+KQ|QUIZ|23 case=2 retry=2
+KQ|PASS|22 repeat=0 level=17 steps=4 gold=1450 xpCounter=2200
+KQ|HERE|kq_zrcadlo 20
+KQ|TOOL|25 step=2
+KQ|PASS|23 repeat=0 level=17 steps=4 gold=1450 xpCounter=2200
+KQ|HERE|kq_stan 20
+KQ|QUIZ|24 case=0 retry=2
+KQ|PASS|23 repeat=0 level=15 steps=4 gold=1450 xpCounter=2200
+KQ|OWNER|26 foreign denied
+KQ|DEATH|26 17 0 kq_loot_26
+KQ|PASS|25 repeat=0 level=19 steps=3 gold=2950 xpCounter=5100
+KQ|PASS|24 repeat=0 level=12 steps=4 gold=2250 xpCounter=4000
+KQ|HERE|kq_stopa 16
+KQ|PASS|21 repeat=0 level=18 steps=4 gold=1450 xpCounter=2200
+KQ|OWNER|26 foreign denied
+KQ|DEATH|26 18 0 kq_loot_26
+KQ|PASS|22 repeat=0 level=18 steps=4 gold=1450 xpCounter=2200
+KQ|PASS|24 repeat=0 level=13 steps=4 gold=2250 xpCounter=4000
+KQ|QUIZ|24 case=0 retry=2
+KQ|PASS|25 repeat=0 level=20 steps=3 gold=2950 xpCounter=5100
+KQ|HERE|kq_stopa 17
+KQ|PASS|16 repeat=0 level=10 steps=6 gold=800 xpCounter=1400
+KQ|PASS|24 repeat=0 level=14 steps=4 gold=2250 xpCounter=4000
+KQ|PASS|21 repeat=0 level=19 steps=4 gold=1450 xpCounter=2200
+KQ|OWNER|26 foreign denied
+KQ|DEATH|26 19 0 kq_loot_26
+KQ|PASS|22 repeat=0 level=19 steps=4 gold=1450 xpCounter=2200
+KQ|PASS|26 repeat=0 level=17 steps=4 gold=3900 xpCounter=6500
+KQ|HERE|kq_stopa 18
+KQ|PASS|26 repeat=0 level=18 steps=4 gold=3900 xpCounter=6500
+KQ|PASS|24 repeat=0 level=15 steps=4 gold=2250 xpCounter=4000
+KQ|PASS|21 repeat=0 level=20 steps=4 gold=1450 xpCounter=2200
+KQ|PASS|23 repeat=0 level=18 steps=4 gold=1450 xpCounter=2200
+KQ|PASS|22 repeat=0 level=20 steps=4 gold=1450 xpCounter=2200
+KQ|PASS|23 repeat=0 level=20 steps=4 gold=1450 xpCounter=2200
+KQ|OWNER|26 foreign denied
+KQ|DEATH|26 20 0 kq_loot_26
+KQ|PASS|24 repeat=0 level=16 steps=4 gold=2250 xpCounter=4000
+KQ|HERE|kq_stopa 19
+KQ|PASS|26 repeat=0 level=19 steps=4 gold=3900 xpCounter=6500
+KQ|PASS|23 repeat=0 level=19 steps=4 gold=1450 xpCounter=2200
+KQ|PASS|24 repeat=0 level=17 steps=4 gold=2250 xpCounter=4000
+KQ|HERE|kq_stopa 20
+KQ|PASS|26 repeat=0 level=20 steps=4 gold=3900 xpCounter=6500
+KQ|PASS|24 repeat=0 level=18 steps=4 gold=2250 xpCounter=4000
+KQ|PASS|24 repeat=0 level=19 steps=4 gold=2250 xpCounter=4000
+KQ|PASS|24 repeat=0 level=20 steps=4 gold=2250 xpCounter=4000
+KQ|GONE|kq_stopa
+KQ|GONE|kq_stan
+KQ|GONE|kq_zrcadlo
+KQ|GONE|kq_sklo
+KQ|GONE|kq_bedna
+KQ|GONE|kq_voda
+KQ|GONE|kq_vaha
+KQ|GONE|kq_plaste
+KQ|DONE

@@ -1,0 +1,66 @@
+Mág po vyzvednutí
+ATSQA|P|hire|vethost|k1tav_w18|1|32200|86400|0|k1hg_v2_330|286|00000|1|0|0|1
+ATSQA|IMPACT|1|18|447|1|1
+ATSQA|IMPACT|1|18|447|1|2
+ATSQA|P|dead|vethost||0|32200|0|0||0|00000|1|1|0|0
+ATSQA|P|wait|vethost||0|32200|0|0||0|00000|1|1|0|0
+ATSQA|P|ready|vethost||0|32200|0|0||0|11111|0|1|0|0
+ATSQA|P|pre|dokyhosp||0|32200|0|0||0|11111|0|1|0|0
+ATSQA|P|claim|dokyhosp|k1tav_w18|1|32200|86400|0|k1hg_v2_330|286|00000|1|0|0|1
+ATSQA|IMPACT|2|18|447|1|1
+ATSQA|IMPACT|2|18|447|1|2
+ATSQA|IMPACT|2|18|447|1|3
+ATSQA|P|post|dokyhosp|k1tav_w18|1|32200|86400|0|k1hg_v2_330|286|00000|1|0|0|1
+ATSQA|DONE
+
+Mág a ochrana
+ATSQA|HEN|najem|k1tav_w25|25|34|176|8/8|14/14|14/14|23/29|10/10|8/8|0|0|25|0|1|31500
+ATSQA|HEN|kontrola|k1tav_w25|25|34|176|8/8|14/14|14/14|23/29|10/10|8/8|0|0|25|0|1|31500
+ATSQA|WORN|kontrola|6|k1hg_w_plast6|Plášť arcimága půjčovny|80|4|1|1|0|3202| 0/3/3/255/2 1/0/4/255/2 22/4/2/0/2
+ATSQA|HIT|0|4|7|0
+ATSQA|HIT|0|1|23|13
+ATSQA|HIT|4|4|23|13
+ATSQA|HIT|4|2|23|13
+ATSQA|HIT|5|4|23|23
+ATSQA|HIT|7|1|23|23
+ATSQA|HIT|0|256|23|23
+ATSQA|DONE
+
+Lapka
+ATSQA|HEN|ready|k1tav_r25|25|k1hg_lapka_6|k1hg_v2_254|55|55|30|28|28|1|50|1|0|1|1|31500|Rukavice mistra zámků
+ATSQA|TRY|trap|0|65535|0|75|1|1|75|1|1|4.44|0|1
+ATSQA|EVENT|qa_dis75|qa_box75|k1tav_r25
+ATSQA|TRY|lock|0|65535|1|75|0|1|15|0|1|2.59|0|1
+ATSQA|TRY|trap|17|13|0|75|0|1|75|0|1|2.24|0|1
+ATSQA|EVENT|qa_done75|qa_box75|k1tav_r25
+ATSQA|HEN|result|k1tav_r25|25|k1hg_lapka_6|k1hg_v2_254|55|55|30|28|28|1|50|1|0|1|1|31500|Rukavice mistra zámků
+ATSQA|TRY|lock|16|65535|0|75|0|1|15|0|1|1.01|0|1
+ATSQA|DONE
+
+Váček
+ATSQA|PC|off|34000|0|Větrovský váček sběrače|13.50|33.20||0.00|0
+ATSQA|PC|on|34137|1|Větrovský váček sběrače · zapnuto|13.50|33.20||0.00|0
+ATSQA|PC|repeat|34137|1|Větrovský váček sběrače · zapnuto|13.50|33.20||0.00|0
+ATSQA|PC|off2|34137|0|Větrovský váček sběrače|13.50|33.20||0.00|0
+ATSQA|PC|back|34338|1|Větrovský váček sběrače · zapnuto|13.50|33.20||0.00|0
+ATSQA|IT|back|||nw_wswss001|1|44||0|NW_WSWSS001|Short Sword
+ATSQA|IT|back|||nw_it_contain001|1|110|nw_it_medkit001|119|NW_IT_CONTAIN001|Large Box
+ATSQA|IT|back|||nw_it_medkit001|3|119||0|NW_IT_MEDKIT001|Healer's Kit +1
+ATSQA|IT|back|||nw_wswss001|1|41||0|NW_WSWSS001|Short Sword
+ATSQA|IT|back|||nw_it_mpotion001|10|2931||0|NW_IT_MPOTION001|Potion of Cure Light Wounds
+ATSQA|IT|back|||k30_vacek|1|0||0|k30_vacek|Větrovský váček sběrače · zapnuto
+ATSQA|DONE
+
+Váček s mágem
+ATSQA|PC|ready|32900|0|Větrovský váček sběrače|13.50|33.20|k1tav_w11|9.48|0
+ATSQA|PC|off|32900|0|Větrovský váček sběrače|13.50|33.20|k1tav_w11|9.48|0
+ATSQA|PC|on|33561|1|Větrovský váček sběrače · zapnuto|13.50|33.20|k1tav_w11|9.48|0
+ATSQA|PC|later|33790|1|Větrovský váček sběrače · zapnuto|13.50|33.20|k1tav_w11|9.48|0
+ATSQA|IT|later|||nw_wswss001|1|54||0|NW_WSWSS001|Short Sword
+ATSQA|IT|later|||nw_wswss001|1|52||0|NW_WSWSS001|Short Sword
+ATSQA|IT|later|||nw_it_mpotion001|10|2931||0|NW_IT_MPOTION001|Potion of Cure Light Wounds
+ATSQA|IT|later|||nw_wswss001|1|51||0|NW_WSWSS001|Short Sword
+ATSQA|IT|later|||nw_wswss001|1|53||0|NW_WSWSS001|Short Sword
+ATSQA|IT|later|||nw_it_mpotion001|10|2931||0|NW_IT_MPOTION001|Potion of Cure Light Wounds
+ATSQA|IT|later|||k30_vacek|1|0||0|k30_vacek|Větrovský váček sběrače · zapnuto
+ATSQA|DONE
